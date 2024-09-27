@@ -1,0 +1,82 @@
+package org.openjfx;
+
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Application;
+//import javafx.fxml.FXMLLoader;
+//import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.TextAlignment;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+
+public class BreakOut extends Application {
+
+    private static final int width = 1024;
+	private static final int height = 768;
+    private int racketWidth = 50;
+    private int racketHeight = 10;
+    private double racketXPos = width / 2.;
+	private double racketYPos = height - 40;
+    private double ballXPos = width / 2; // ball at the center at game start
+    private double ballYPos = height / 2;
+    private int ballYSpeed = 1;
+	private int ballXSpeed = 1;
+    private int ballSize = 10;    
+    private boolean gameStarted = false;
+
+
+    @Override
+    public void start(Stage stage) throws Exception {
+
+        Canvas canvas = new Canvas(width, height);
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+		tl.setCycleCount(Timeline.INDEFINITE);
+		canvas.setOnMouseMoved(e ->  racketXPos  = e.getX());
+		canvas.setOnMouseClicked(e ->  gameStarted = true);
+        stage.setWidth(width);
+        stage.setHeight(height);
+        stage.setTitle("Breakout");
+        stage.setScene(new Scene(new StackPane(canvas)));
+        stage.show();
+        tl.play();
+    }
+
+    private void run(GraphicsContext gc) {
+        // black background: TODO add better graphics using layers.
+		gc.setFill(Color.BLACK); 
+		gc.fillRect(0, 0, width, height);
+		gc.setFill(Color.WHITE);
+		gc.setFont(Font.font(25));
+		if(gameStarted) {
+			ballXPos+=ballXSpeed;
+			ballYPos+=ballYSpeed;
+			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
+
+            if (ballYPos > racketYPos)
+                {
+                    gameStarted=false;
+                }
+
+		} else {
+			gc.setStroke(Color.YELLOW);
+			gc.setTextAlign(TextAlignment.CENTER);
+			gc.strokeText("Click to Restart", width / 2, height / 2);
+			ballXPos = width / 2;
+			ballYPos = height / 2;
+		}
+		
+		gc.fillRect(racketXPos - racketWidth/2, racketYPos - racketHeight/2, racketWidth, racketHeight);
+	}
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+}
