@@ -34,6 +34,8 @@ public class BreakOut extends Application {
     private final double brickWidth = 80;
     private final double brickHeight = 20;
     private boolean[][] bricks = new boolean[brickRows][brickCols];
+    private int score = 0;
+
 
 
 
@@ -66,7 +68,11 @@ public class BreakOut extends Application {
 		gc.fillRect(0, 0, width, height);
 		gc.setFill(Color.WHITE);
 		gc.setFont(Font.font(25));
+        gc.setFill(Color.WHITE);
+        
+
 		if(gameStarted) {
+            gc.fillText("Score: " + score, width/2, height/2);
 			ballXPos+=ballXSpeed;
 			ballYPos+=ballYSpeed;
 			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
@@ -92,8 +98,9 @@ public class BreakOut extends Application {
                             ballYPos + ballSize >= brickY &&
                             ballYPos <= brickY + brickHeight) {
             
-                            ballYSpeed = -ballYSpeed; // La balle rebondit
-                            bricks[i][j] = false; // La brique est cassée
+                            ballYSpeed = -ballYSpeed; 
+                            bricks[i][j] = false; 
+                            score += 10; 
                         }
                     }
                 }
@@ -125,6 +132,7 @@ public class BreakOut extends Application {
                             bricks[i][j] = true; // Toutes les briques sont présentes au début
                         }
                     }
+                    score = 0;
                 }
 
 		} else {
