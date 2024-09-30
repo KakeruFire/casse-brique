@@ -3,8 +3,6 @@ package org.openjfx;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
-//import javafx.fxml.FXMLLoader;
-//import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -138,7 +136,7 @@ public class BreakOut extends Application {
 		} else {
 			gc.setStroke(Color.YELLOW);
 			gc.setTextAlign(TextAlignment.CENTER);
-			gc.strokeText("Click to Restart", width / 2, height / 2);
+			gc.strokeText("Click to Start", width / 2, height / 2);
 			ballXPos = width / 2;
 			ballYPos = height / 2;
 		}
