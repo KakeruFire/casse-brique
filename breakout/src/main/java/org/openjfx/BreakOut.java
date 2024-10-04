@@ -17,16 +17,17 @@ public class BreakOut extends Application {
 
     private static final int width = 1024;
 	private static final int height = 768;
-    private int racketWidth = 50;
-    private int racketHeight = 10;
-    private double racketXPos = width / 2.;
-	private double racketYPos = height - 40;
+
     private double ballXPos = width / 2; // ball at the center at game start
     private double ballYPos = height / 2;
     private int ballYSpeed = 1;
 	private int ballXSpeed = 1;
-    private int ballSize = 10;    
+    private int ballSize = 10; 
+
     private boolean gameStarted = false;
+
+    private Plateforme plateforme;
+
     private final int brickRows = 5;
     private final int brickCols = 12;
     private final double brickWidth = 80;
@@ -44,12 +45,15 @@ public class BreakOut extends Application {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
 		tl.setCycleCount(Timeline.INDEFINITE);
-		canvas.setOnMouseMoved(e ->  racketXPos  = e.getX());
+		canvas.setOnMouseMoved(e ->  plateforme.setXPos(e.getX()));
 		canvas.setOnMouseClicked(e ->  gameStarted = true);
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Breakout");
         stage.setScene(new Scene(new StackPane(canvas)));
+
+        plateforme = new Plateforme(width / 2., height - 40, 100, 10); // les dimensions changent en fonction de la taille de l'ecran
+
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 bricks[i][j] = true; // Toutes les briques sont présentes au début
@@ -104,45 +108,44 @@ public class BreakOut extends Application {
                 }
             }
             
-            if (ballXPos <= 0 || ballXPos >= width - ballSize) {
-                ballXSpeed = -ballXSpeed; // Rebond horizontal
+            if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) { // gere le rebond de la balle au moment de contact avec la plateforme
+                ballYSpeed = -ballYSpeed;
             }
-            
-            if (ballYPos <= 0) {
-                ballYSpeed = -ballYSpeed; // Rebond vertical en haut de l'écran
-            }
-            
-            if (ballYPos > height) {
-                gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
-            }
-            // collision raquette
-            if (ballYPos + ballSize >= racketYPos - racketHeight / 2 &&
-                ballXPos + ballSize >= racketXPos - racketWidth / 2 &&
-                ballXPos <= racketXPos + racketWidth / 2) {
-    
-                ballYSpeed = -ballYSpeed; // Rebond de la balle
-            }
-            if (ballYPos > racketYPos)
-                {
-                    gameStarted=false;
-                    for (int i = 0; i < brickRows; i++) {
-                        for (int j = 0; j < brickCols; j++) {
-                            bricks[i][j] = true; // Toutes les briques sont présentes au début
-                        }
-                    }
-                    score = 0;
-                }
 
-		} else {
-			gc.setStroke(Color.YELLOW);
-			gc.setTextAlign(TextAlignment.CENTER);
-			gc.strokeText("Click to Start", width / 2, height / 2);
-			ballXPos = width / 2;
-			ballYPos = height / 2;
-		}
-		
-		gc.fillRect(racketXPos - racketWidth/2, racketYPos - racketHeight/2, racketWidth, racketHeight);
-	}
+            if (ballXPos <= 0 || ballXPos >= width - ballSize) { // gere le rebond de la balle sur les murs
+                ballXSpeed = -ballXSpeed;
+            }
+
+            if (ballYPos <= 0) { // gere le rebond sur la borne superieur de l'ecran
+                ballYSpeed = -ballYSpeed;
+            }
+
+            if (ballYPos > height) { // echec du joueur quand la balle sort de la zone de jeu
+                gameStarted = false;
+                resetGame();
+            }
+
+        } else {
+            gc.setStroke(Color.YELLOW);
+            gc.setTextAlign(TextAlignment.CENTER);
+            gc.strokeText("Click to Start", width / 2, height / 2);
+            ballXPos = width / 2; //position de la balle au centre (a revoir si on change cela)
+            ballYPos = height / 2;
+        }
+
+        // Dessiner la plateforme
+        plateforme.draw(gc);
+    }
+
+    private void resetGame() {
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                bricks[i][j] = true;
+            }
+        }
+        score = 0;
+    }
+
 
     public static void main(String[] args) {
         launch(args);

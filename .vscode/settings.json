@@ -1,0 +1,6 @@
+{
+    "gradle.nestedProjects": true,
+    "java.debug.settings.exceptionBreakpoint.skipClasses": [
+        
+    ]
+}
