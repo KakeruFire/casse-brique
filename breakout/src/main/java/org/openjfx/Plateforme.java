@@ -1,4 +1,4 @@
-package org.openjfx; 
+package org.openjfx;
 
 import javafx.scene.canvas.GraphicsContext; //permet de dessiner des formes ici la plateforme
 

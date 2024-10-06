@@ -13,6 +13,7 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+
 public class BreakOut extends Application {
 
     private static final int width = 1024;
@@ -34,7 +35,23 @@ public class BreakOut extends Application {
     private final double brickHeight = 20;
     private boolean[][] bricks = new boolean[brickRows][brickCols];
     private int score = 0;
+    
+    Sound music = new Sound();
 
+    public void playMusic(int i){
+        music.setFile(i);
+        music.play();
+        music.loop();
+    }
+
+    public void stopMusic(){
+        music.stop();
+    }
+
+    public void playSoundEffect(int i){
+        music.setFile(i);
+        music.play();
+    }
 
 
 
@@ -60,8 +77,11 @@ public class BreakOut extends Application {
             }
         }
         
+        playMusic(2);
         stage.show();
+        
         tl.play();
+        
     }
 
     private void run(GraphicsContext gc) {
@@ -149,6 +169,7 @@ public class BreakOut extends Application {
 
     public static void main(String[] args) {
         launch(args);
+        
     }
 
 }
