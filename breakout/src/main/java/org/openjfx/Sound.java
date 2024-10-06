@@ -7,19 +7,19 @@ import javax.sound.sampled.Clip;
 
 public class Sound {
     Clip clip;
-    URL soundURL[] = new URL[10]; // Limitez le tableau à 10 si vous n'avez que 10 fichiers
+    URL soundURL[] = new URL[1]; // Limitez le tableau à 10 si vous n'avez que 10 fichiers
 
     public Sound() {
-        soundURL[0] = getClass().getResource("/Music/FarawayHolyLand.wav");
-        soundURL[1] = getClass().getResource("/Music/FarawayHolyLand(Flare).wav");
-        soundURL[2] = getClass().getResource("/Music/FarawayEternalHolyLand.wav");
-        soundURL[3] = getClass().getResource("/Music/FarawayEternalHolyLand(Flare).wav");
-        soundURL[4] = getClass().getResource("/Music/OurMoment.wav");
-        soundURL[5] = getClass().getResource("/Music/BrandNewDaysTheBeginning.wav");
-        soundURL[6] = getClass().getResource("/Music/MassDestruction3fesReload.wav");
-        soundURL[7] = getClass().getResource("/Music/BlindAlley.wav");
-        soundURL[8] = getClass().getResource("/Music/TheJourneyIsFinallyOver.wav");
-        soundURL[9] = getClass().getResource("/Music/MemoriesOfYou.wav");
+        soundURL[0] = getClass().getResource("audio/FarawayHolyLand.wav");
+        // soundURL[1] = getClass().getResource("audio/FarawayHolyLand(Flare).wav");
+        // soundURL[2] = getClass().getResource("audio/FarawayEternalHolyLand.wav");
+        // soundURL[3] = getClass().getResource("audio/FarawayEternalHolyLand(Flare).wav");
+        // soundURL[4] = getClass().getResource("audio/OurMoment.wav");
+        // soundURL[5] = getClass().getResource("audio/BrandNewDaysTheBeginning.wav");
+        // soundURL[6] = getClass().getResource("audio/MassDestruction3fesReload.wav");
+        // soundURL[7] = getClass().getResource("audio/BlindAlley.wav");
+        // soundURL[8] = getClass().getResource("audio/TheJourneyIsFinallyOver.wav");
+        // soundURL[9] = getClass().getResource("audio/MemoriesOfYou.wav");
 
         // Debugging: afficher chaque URL
         for (int i = 0; i < soundURL.length; i++) {
