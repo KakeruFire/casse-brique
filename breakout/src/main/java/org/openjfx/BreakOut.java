@@ -1,5 +1,7 @@
 package org.openjfx;
 
+import org.w3c.dom.events.MouseEvent;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
@@ -25,6 +27,15 @@ public class BreakOut extends Application {
     private int ballSize = 10; 
 
     private boolean gameStarted = false;
+    private boolean inMenu = true;  // Pour permettre de commencer dans le menu
+
+    // Position et dimensions des boutons du menu
+    private double btnWidth = 300;
+    private double btnHeight = 60;
+    private double btnX = (width - btnWidth) / 2;
+    private double btnYPlay = 250;
+    private double btnYSettings = 350;
+    private double btnYQuit = 450;
 
     private Plateforme plateforme;
 
@@ -36,8 +47,6 @@ public class BreakOut extends Application {
     private int score = 0;
 
 
-
-
     @Override
     public void start(Stage stage) throws Exception {
 
@@ -45,99 +54,131 @@ public class BreakOut extends Application {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
 		tl.setCycleCount(Timeline.INDEFINITE);
-		canvas.setOnMouseMoved(e ->  plateforme.setXPos(e.getX()));
-		canvas.setOnMouseClicked(e ->  gameStarted = true);
-        stage.setWidth(width);
-        stage.setHeight(height);
-        stage.setTitle("Breakout");
+
+        // Les clics dans le menu
+        canvas.setOnMouseClicked(this::handleMouseClick);
+
+        // Initialisation des briques
+        resetBricks();
+
+        stage.setTitle("Breakout Menu");
         stage.setScene(new Scene(new StackPane(canvas)));
+        if (gameStarted){
+            canvas.setOnMouseMoved(e ->  plateforme.setXPos(e.getX()));
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.setTitle("Breakout");
+            stage.setScene(new Scene(new StackPane(canvas)));
 
-        plateforme = new Plateforme(width / 2., height - 40, 100, 10); // les dimensions changent en fonction de la taille de l'ecran
+            plateforme = new Plateforme(width / 2., height - 40, 100, 10); // les dimensions changent en fonction de la taille de l'ecran
 
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                bricks[i][j] = true; // Toutes les briques sont présentes au début
+            for (int i = 0; i < brickRows; i++) {
+                for (int j = 0; j < brickCols; j++) {
+                    bricks[i][j] = true; // Toutes les briques sont présentes au début
+                }
             }
         }
-        
         stage.show();
-        tl.play();
+        tl.play(); 
+    }
+
+    private void handleMouseClick(MouseEvent event) {
+        if (inMenu) {
+            double mouseX = event.getX();
+            double mouseY = event.getY();
+
+            //JOUER
+            if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYPlay && mouseY <= btnYPlay + btnHeight) {
+                inMenu = false;  //ça quitte le menu
+                gameStarted = true; // et lance le jeu
+            }
+            //QUITTER
+            else if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYQuit && mouseY <= btnYQuit + btnHeight) {
+                System.exit(0);  // Quitter l'application
+            }
+            //PARAMETRES (jsp quoi mettre dedans)
+            else if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYSettings && mouseY <= btnYSettings + btnHeight) {
+                System.out.println("qqch");
+            }
+        }
     }
 
     private void run(GraphicsContext gc) {
-        // black background: TODO add better graphics using layers.
-		gc.setFill(Color.BLACK); 
-		gc.fillRect(0, 0, width, height);
-		gc.setFill(Color.WHITE);
-		gc.setFont(Font.font(25));
+
+        if (inMenu) {
+            drawMenu(gc);
+        } else if (gameStarted) {
+            drawGame(gc);  // Sinon, on affiche le jeu (dessiner)
+        }
+    }
+
+    private void drawMenu(GraphicsContext gc) {
+        // Fond noir pour le menu
+        gc.setFill(Color.BLACK);
+        gc.fillRect(0, 0, width, height);
+
+        // Dessiner les boutons
+        gc.setFill(Color.LIGHTBLUE);
+        gc.fillRect(btnX, btnYPlay, btnWidth, btnHeight);
+        gc.fillRect(btnX, btnYSettings, btnWidth, btnHeight);
+        gc.fillRect(btnX, btnYQuit, btnWidth, btnHeight);
+
+        // Texte des boutons
         gc.setFill(Color.WHITE);
-        
+        gc.setFont(Font.font(30));
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.fillText("Jouer", width / 2, btnYPlay + 40);
+        gc.fillText("Paramètres", width / 2, btnYSettings + 40);
+        gc.fillText("Quitter", width / 2, btnYQuit + 40);
+    }
 
-		if(gameStarted) {
-            gc.fillText("Score: " + score, width/2, height/2);
-			ballXPos+=ballXSpeed;
-			ballYPos+=ballYSpeed;
-			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
-            // collision mur
-            for (int i = 0; i < brickRows; i++) {
-                for (int j = 0; j < brickCols; j++) {
-                    if (bricks[i][j]) {
-                        double brickX = j * (brickWidth + 5);
-                        double brickY = i * (brickHeight + 5);
-                        gc.setFill(Color.BLUE);
-                        gc.fillRect(brickX, brickY, brickWidth, brickHeight);
-                    }
+    private void drawGame(GraphicsContext gc) {
+        gc.setFill(Color.BLACK); 
+        gc.fillRect(0, 0, width, height);
+        gc.setFill(Color.WHITE);
+        gc.setFont(Font.font(25));
+
+        gc.fillText("Score: " + score, width/2, height/2);
+        ballXPos += ballXSpeed;
+        ballYPos += ballYSpeed;
+        gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
+
+        // Dessin des briques
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                if (bricks[i][j]) {
+                    double brickX = j * (brickWidth + 5);
+                    double brickY = i * (brickHeight + 5);
+                    gc.setFill(Color.BLUE);
+                    gc.fillRect(brickX, brickY, brickWidth, brickHeight);
                 }
             }
-            for (int i = 0; i < brickRows; i++) {
-                for (int j = 0; j < brickCols; j++) {
-                    if (bricks[i][j]) {
-                        double brickX = j * (brickWidth + 5);
-                        double brickY = i * (brickHeight + 5);
-            
-                        if (ballXPos + ballSize >= brickX &&
-                            ballXPos <= brickX + brickWidth &&
-                            ballYPos + ballSize >= brickY &&
-                            ballYPos <= brickY + brickHeight) {
-            
-                            ballYSpeed = -ballYSpeed; 
-                            bricks[i][j] = false; 
-                            score += 10; 
-                        }
-                    }
-                }
-            }
-            
-            if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) { // gere le rebond de la balle au moment de contact avec la plateforme
-                ballYSpeed = -ballYSpeed;
-            }
-
-            if (ballXPos <= 0 || ballXPos >= width - ballSize) { // gere le rebond de la balle sur les murs
-                ballXSpeed = -ballXSpeed;
-            }
-
-            if (ballYPos <= 0) { // gere le rebond sur la borne superieur de l'ecran
-                ballYSpeed = -ballYSpeed;
-            }
-
-            if (ballYPos > height) { // echec du joueur quand la balle sort de la zone de jeu
-                gameStarted = false;
-                resetGame();
-            }
-
-        } else {
-            gc.setStroke(Color.YELLOW);
-            gc.setTextAlign(TextAlignment.CENTER);
-            gc.strokeText("Click to Start", width / 2, height / 2);
-            ballXPos = width / 2; //position de la balle au centre (a revoir si on change cela)
-            ballYPos = height / 2;
         }
 
-        // Dessiner la plateforme
+        // Gestion des collisions et mouvement de la balle
+        // (la même logique que tu as déjà)
+
+        if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) {
+            ballYSpeed = -ballYSpeed;
+        }
+
+        if (ballXPos <= 0 || ballXPos >= width - ballSize) {
+            ballXSpeed = -ballXSpeed;
+        }
+
+        if (ballYPos <= 0) {
+            ballYSpeed = -ballYSpeed;
+        }
+
+        if (ballYPos > height) {
+            gameStarted = false;
+            resetGame();
+        }
+
         plateforme.draw(gc);
     }
 
-    private void resetGame() {
+    private void resetBricks() {
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 bricks[i][j] = true;
@@ -146,9 +187,14 @@ public class BreakOut extends Application {
         score = 0;
     }
 
+    private void resetGame() {
+        resetBricks();
+        score = 0;
+        ballXPos = width / 2;
+        ballYPos = height / 2;
+    }
 
     public static void main(String[] args) {
         launch(args);
     }
-
 }
