@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Paths;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -13,11 +14,13 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.StackPane;
+import javafx.scene.media.Media;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import javafx.scene.media.MediaPlayer;;
 
 public class BreakOut extends Application {
 
@@ -69,28 +72,19 @@ public class BreakOut extends Application {
         }
     }
 
-    // ! Le son ne fonctionne pas
-    Sound music = new Sound();
-
-    public void playMusic(int i) {
-        
-        music.setFile(i);
-        music.play();
-        music.loop();
+    MediaPlayer mediaPlayer;
+    public void music(){
+        String s = "audio/FarawayHolyLand.wav";
+        Media h = new Media(Paths.get(s).toUri().toString()); 
+        mediaPlayer = new MediaPlayer(h);
+        mediaPlayer.play();
     }
 
-    public void stopMusic() {
-        music.stop();
-    }
-
-    public void playSoundEffect(int i) {
-        music.setFile(i);
-        music.play();
-    }
-    // ! Le son ne fonctionne pas
 
     @Override
     public void start(Stage stage) throws Exception {
+
+        music(); // ! MUSIQUE à gérer pour l'instant
 
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -132,10 +126,6 @@ public class BreakOut extends Application {
         gc.setFill(Color.WHITE);
         gc.setFont(Font.font(25));
         gc.setFill(Color.WHITE);
-
-        // ! Début musique
-        playMusic(0); // ? Pour la musique mais ne fonctionne pas
-        // ! Début musique
 
         if (gameStarted) {
             gc.fillText("Score: " + score, width / 2, height / 2);

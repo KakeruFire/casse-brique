@@ -5,6 +5,9 @@ import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 
+
+
+// TODO : à refaire avec MEDIAPLAYER
 public class Sound {
     Clip clip;
     URL soundURL[] = new URL[1]; // Limitez le tableau à 10 si vous n'avez que 10 fichiers
