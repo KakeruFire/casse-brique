@@ -1,6 +1,8 @@
 package org.openjfx;
 
-import javafx.scene.input.MouseEvent;
+import org.w3c.dom.events.MouseEvent;
+
+//import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
@@ -13,6 +15,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import main.java.org.openjfx.Menu;
 
 public class BreakOut extends Application {
 
@@ -28,13 +31,13 @@ public class BreakOut extends Application {
     private boolean gameStarted = false;
     private boolean inMenu = true;  // Pour permettre de commencer dans le menu
 
-    // Position et dimensions des boutons du menu
+    /* Position et dimensions des boutons du menu
     private double btnWidth = 300;
     private double btnHeight = 60;
     private double btnX = (width - btnWidth) / 2;
     private double btnYPlay = 250;
     private double btnYSettings = 350;
-    private double btnYQuit = 450;
+    private double btnYQuit = 450;*/
 
     private Plateforme plateforme;
 
@@ -51,67 +54,66 @@ public class BreakOut extends Application {
 
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-		tl.setCycleCount(Timeline.INDEFINITE);
 
-        // Les clics dans le menu
+        // Initialisation du menu
+        menu = new Menu(width, height);
+
+        plateforme = new Plateforme(width / 2., height - 40, 100, 10);
+
+        // Gère les clics dans le menu
         canvas.setOnMouseClicked(this::handleMouseClick);
 
-        // Initialisation des briques
-        resetBricks();
-
+        // Configuration de la scène
+        Scene scene = new Scene(new StackPane(canvas));
+        stage.setWidth(width);
+        stage.setHeight(height);
         stage.setTitle("Breakout Menu");
         stage.setScene(new Scene(new StackPane(canvas)));
-        if (gameStarted){
-            canvas.setOnMouseMoved(e ->  plateforme.setXPos(e.getX()));
-            stage.setWidth(width);
-            stage.setHeight(height);
-            stage.setTitle("Breakout");
-            stage.setScene(new Scene(new StackPane(canvas)));
+        canvas.setOnMouseMoved(e ->  plateforme.setXPos(e.getX()));
 
-            plateforme = new Plateforme(width / 2., height - 40, 100, 10); // les dimensions changent en fonction de la taille de l'ecran
+        plateforme = new Plateforme(width / 2., height - 40, 100, 10); // les dimensions changent en fonction de la taille de l'ecran
 
-            for (int i = 0; i < brickRows; i++) {
-                for (int j = 0; j < brickCols; j++) {
-                    bricks[i][j] = true; // Toutes les briques sont présentes au début
-                }
-            }
-        }
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+		tl.setCycleCount(Timeline.INDEFINITE);
+        tl.play();
+
         stage.show();
-        tl.play(); 
     }
 
     private void handleMouseClick(MouseEvent event) {
+        double mouseX = event.getX();
+        double mouseY = event.getY();
+
         if (inMenu) {
-            double mouseX = event.getX();
-            double mouseY = event.getY();
 
             //JOUER
-            if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYPlay && mouseY <= btnYPlay + btnHeight) {
+            if (menu.isPlayButtonClicked(mouseX, mouseY)) {
                 inMenu = false;  //ça quitte le menu
                 gameStarted = true; // et lance le jeu
             }
             //QUITTER
-            else if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYQuit && mouseY <= btnYQuit + btnHeight) {
+            else if (menu.isQuitButtonClicked(mouseX, mouseY)) {
                 System.exit(0);  // Quitter l'application
             }
             //PARAMETRES (jsp quoi mettre dedans, on se mettra d'accord)
-            else if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYSettings && mouseY <= btnYSettings + btnHeight) {
+            else if (menu.isSettingsButtonClicked(mouseX, mouseY)) {
                 System.out.println("qqch");
             }
+        }else if(!gameStarted){
+            gameStarted = true;
         }
     }
 
     private void run(GraphicsContext gc) {
 
         if (inMenu) {
-            drawMenu(gc);
+            menu.drawMenu(gc); //affiche le menu
         } else if (gameStarted) {
-            drawGame(gc);  // Sinon, on affiche le jeu (dessiner)
+            drawGame(gc);  // affiche le jeu
         }
     }
 
-    private void drawMenu(GraphicsContext gc) {
+    /*private void drawMenu(GraphicsContext gc) {
         // Fond noir pour le menu
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, width, height);
@@ -129,7 +131,7 @@ public class BreakOut extends Application {
         gc.fillText("Jouer", width / 2, btnYPlay + 40);
         gc.fillText("Paramètres", width / 2, btnYSettings + 40);
         gc.fillText("Quitter", width / 2, btnYQuit + 40);
-    }
+    }*/
 
     private void drawGame(GraphicsContext gc) {
         gc.setFill(Color.BLACK); 
@@ -155,7 +157,6 @@ public class BreakOut extends Application {
         }
 
         // Gestion des collisions et mouvement de la balle
-        // (la même logique que tu as déjà)
 
         if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) {
             ballYSpeed = -ballYSpeed;

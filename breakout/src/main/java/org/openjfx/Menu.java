@@ -1,34 +1,28 @@
 package org.openjfx;
 
-import javafx.scene.input.MouseEvent;
-
-import javafx.animation.Timeline;
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
-import javafx.stage.Stage;
 
-public class Menu extends Application {
+public class Menu{
 
-    private static final int width = 1024;
-	private static final int height = 768;
-
-    private boolean gameStarted = false;
-    private boolean inMenu = true;  // Pour permettre de commencer dans le menu
+    private static final int width;
+	private static final int height;
 
     // Position et dimensions des boutons du menu
     private double btnWidth = 300;
     private double btnHeight = 60;
-    private double btnX = (width - btnWidth) / 2;
+    private double btnX;
     private double btnYPlay = 250;
     private double btnYSettings = 350;
     private double btnYQuit = 450;
 
+    public Menu(int width, int height) {
+        this.width = width;
+        this.height = height;
+        this.btnX = (width - btnWidth) / 2;
+    }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -90,5 +84,18 @@ public class Menu extends Application {
         gc.fillText("Jouer", width / 2, btnYPlay + 40);
         gc.fillText("Paramètres", width / 2, btnYSettings + 40);
         gc.fillText("Quitter", width / 2, btnYQuit + 40);
+    }
+
+    // Méthodes pour vérifier si un bouton a été cliqué
+    public boolean isPlayButtonClicked(double mouseX, double mouseY) {
+        return mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYPlay && mouseY <= btnYPlay + btnHeight;
+    }
+
+    public boolean isSettingsButtonClicked(double mouseX, double mouseY) {
+        return mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYSettings && mouseY <= btnYSettings + btnHeight;
+    }
+
+    public boolean isQuitButtonClicked(double mouseX, double mouseY) {
+        return mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYQuit && mouseY <= btnYQuit + btnHeight;
     }
 }
