@@ -1,7 +1,6 @@
 package org.openjfx;
 
-import org.w3c.dom.events.MouseEvent;
-
+import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
@@ -55,7 +54,7 @@ public class BreakOut extends Application {
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
 		tl.setCycleCount(Timeline.INDEFINITE);
 
-        // Les clics dans le menu
+        // Les clics dans le menu (le problème est ici)
         canvas.setOnMouseClicked(this::handleMouseClick);
 
         // Initialisation des briques
