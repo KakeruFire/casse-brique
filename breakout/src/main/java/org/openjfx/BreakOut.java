@@ -71,7 +71,7 @@ public class BreakOut extends Application {
             e.printStackTrace(); // Afficher l'erreur
         }
     }
-
+    
     MediaPlayer mediaPlayer;
     public void music(){
         String s = "audio/FarawayHolyLand.wav";
@@ -199,7 +199,7 @@ public class BreakOut extends Application {
         plateforme.draw(gc);
     }
 
-    private void resetGame() {
+    private void resetGame() { //Remettre les briques après défaite ou lancement
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 bricks[i][j] = true;
@@ -215,7 +215,7 @@ public class BreakOut extends Application {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) { //main pour le lancement
         launch(args);
 
     }
