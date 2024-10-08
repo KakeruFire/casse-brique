@@ -54,7 +54,7 @@ public class BreakOut extends Application {
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
 		tl.setCycleCount(Timeline.INDEFINITE);
 
-        // Les clics dans le menu (le problème est ici)
+        // Les clics dans le menu
         canvas.setOnMouseClicked(this::handleMouseClick);
 
         // Initialisation des briques
@@ -95,7 +95,7 @@ public class BreakOut extends Application {
             else if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYQuit && mouseY <= btnYQuit + btnHeight) {
                 System.exit(0);  // Quitter l'application
             }
-            //PARAMETRES (jsp quoi mettre dedans)
+            //PARAMETRES (jsp quoi mettre dedans, on se mettra d'accord)
             else if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYSettings && mouseY <= btnYSettings + btnHeight) {
                 System.out.println("qqch");
             }
