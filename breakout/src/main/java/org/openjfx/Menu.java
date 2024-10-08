@@ -1,14 +1,23 @@
 package org.openjfx;
 
+import javafx.scene.input.MouseEvent;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
-public class Menu{
+public class Menu {
 
-    private static final int width;
-	private static final int height;
+    private static final int width = 1024;
+	private static final int height = 768;
 
     // Position et dimensions des boutons du menu
     private double btnWidth = 300;
@@ -18,24 +27,24 @@ public class Menu{
     private double btnYSettings = 350;
     private double btnYQuit = 450;
 
-    public Menu(int width, int height) {
-        this.width = width;
-        this.height = height;
+    private boolean gameStarted = false;
+    private boolean inMenu = true;  // Pour permettre de commencer dans le menu
+
+
+    public Menu() {
         this.btnX = (width - btnWidth) / 2;
     }
 
-    @Override
     public void start(Stage stage) throws Exception {
 
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10)));
 		tl.setCycleCount(Timeline.INDEFINITE);
 
         // Gère les clics dans le menu
         canvas.setOnMouseClicked(this::handleMouseClick);
 
-		canvas.setOnMouseMoved(e ->  plateforme.setXPos(e.getX()));
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Menu du Cooking-Bricks");
@@ -66,7 +75,7 @@ public class Menu{
         }
     }
 
-    private void drawMenu(GraphicsContext gc) {
+    public void drawMenu(GraphicsContext gc) {
         // Fond noir pour le menu
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, width, height);

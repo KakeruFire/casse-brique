@@ -13,7 +13,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import main.java.org.openjfx.Menu;
 
 public class BreakOut extends Application {
 
@@ -39,6 +38,9 @@ public class BreakOut extends Application {
 
     private Plateforme plateforme;
 
+    // Initialisation du menu
+    Menu menu;
+
     private final int brickRows = 5;
     private final int brickCols = 12;
     private final double brickWidth = 80;
@@ -53,10 +55,10 @@ public class BreakOut extends Application {
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        // Initialisation du menu
-        menu = new Menu(width, height);
-
         plateforme = new Plateforme(width / 2., height - 40, 100, 10);
+
+        // Initialisation du menu
+        menu = new Menu();
 
         // Gère les clics dans le menu
         canvas.setOnMouseClicked(this::handleMouseClick);
@@ -103,33 +105,12 @@ public class BreakOut extends Application {
     }
 
     private void run(GraphicsContext gc) {
-
         if (inMenu) {
             menu.drawMenu(gc); //affiche le menu
         } else if (gameStarted) {
             drawGame(gc);  // affiche le jeu
         }
     }
-
-    /*private void drawMenu(GraphicsContext gc) {
-        // Fond noir pour le menu
-        gc.setFill(Color.BLACK);
-        gc.fillRect(0, 0, width, height);
-
-        // Dessiner les boutons
-        gc.setFill(Color.LIGHTBLUE);
-        gc.fillRect(btnX, btnYPlay, btnWidth, btnHeight);
-        gc.fillRect(btnX, btnYSettings, btnWidth, btnHeight);
-        gc.fillRect(btnX, btnYQuit, btnWidth, btnHeight);
-
-        // Texte des boutons
-        gc.setFill(Color.WHITE);
-        gc.setFont(Font.font(30));
-        gc.setTextAlign(TextAlignment.CENTER);
-        gc.fillText("Jouer", width / 2, btnYPlay + 40);
-        gc.fillText("Paramètres", width / 2, btnYSettings + 40);
-        gc.fillText("Quitter", width / 2, btnYQuit + 40);
-    }*/
 
     private void drawGame(GraphicsContext gc) {
         gc.setFill(Color.BLACK); 
