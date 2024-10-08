@@ -1,8 +1,6 @@
 package org.openjfx;
 
-import org.w3c.dom.events.MouseEvent;
-
-//import javafx.scene.input.MouseEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
