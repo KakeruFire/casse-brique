@@ -28,14 +28,6 @@ public class BreakOut extends Application {
     private boolean gameStarted = false;
     private boolean inMenu = true;  // Pour permettre de commencer dans le menu
 
-    /* Position et dimensions des boutons du menu
-    private double btnWidth = 300;
-    private double btnHeight = 60;
-    private double btnX = (width - btnWidth) / 2;
-    private double btnYPlay = 250;
-    private double btnYSettings = 350;
-    private double btnYQuit = 450;*/
-
     private Plateforme plateforme;
 
     // Initialisation du menu
@@ -54,54 +46,30 @@ public class BreakOut extends Application {
 
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+		tl.setCycleCount(Timeline.INDEFINITE);
 
-        plateforme = new Plateforme(width / 2., height - 40, 100, 10);
+        menu = new Menu(); // Affectation du menu
 
-        // Initialisation du menu
-        menu = new Menu();
+        canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
+        canvas.setOnMouseMoved(e ->  plateforme.setXPos(e.getX()));
 
-        // Gère les clics dans le menu
-        canvas.setOnMouseClicked(this::handleMouseClick);
-
-        // Configuration de la scène
-        Scene scene = new Scene(new StackPane(canvas));
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Breakout Menu");
         stage.setScene(new Scene(new StackPane(canvas)));
-        canvas.setOnMouseMoved(e ->  plateforme.setXPos(e.getX()));
 
         plateforme = new Plateforme(width / 2., height - 40, 100, 10); // les dimensions changent en fonction de la taille de l'ecran
 
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-		tl.setCycleCount(Timeline.INDEFINITE);
-        tl.play();
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                bricks[i][j] = true; // Toutes les briques sont présentes au début
+            }
+        }
 
         stage.show();
-    }
 
-    private void handleMouseClick(MouseEvent event) {
-        double mouseX = event.getX();
-        double mouseY = event.getY();
-
-        if (inMenu) {
-
-            //JOUER
-            if (menu.isPlayButtonClicked(mouseX, mouseY)) {
-                inMenu = false;  //ça quitte le menu
-                gameStarted = true; // et lance le jeu
-            }
-            //QUITTER
-            else if (menu.isQuitButtonClicked(mouseX, mouseY)) {
-                System.exit(0);  // Quitter l'application
-            }
-            //PARAMETRES (jsp quoi mettre dedans, on se mettra d'accord)
-            else if (menu.isSettingsButtonClicked(mouseX, mouseY)) {
-                System.out.println("qqch");
-            }
-        }else if(!gameStarted){
-            gameStarted = true;
-        }
+        tl.play();
     }
 
     private void run(GraphicsContext gc) {
@@ -157,6 +125,37 @@ public class BreakOut extends Application {
         plateforme.draw(gc);
     }
 
+    private void resetGame() {
+        resetBricks();
+        score = 0;
+        ballXPos = width / 2;
+        ballYPos = height / 2;
+    }
+
+    private void handleMouseClick(MouseEvent event) {
+        double mouseX = event.getX();
+        double mouseY = event.getY();
+
+        if (inMenu) {
+
+            //JOUER
+            if (menu.isPlayButtonClicked(mouseX, mouseY)) {
+                inMenu = false;  //ça quitte le menu
+                gameStarted = true; // et lance le jeu
+            }
+            //QUITTER
+            else if (menu.isQuitButtonClicked(mouseX, mouseY)) {
+                System.exit(0);  // Quitter l'application
+            }
+            //PARAMETRES (jsp quoi mettre dedans, on se mettra d'accord)
+            else if (menu.isSettingsButtonClicked(mouseX, mouseY)) {
+                System.out.println("qqch");
+            }
+        }else if(!gameStarted){
+            gameStarted = true;
+        }
+    }
+
     private void resetBricks() {
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
@@ -164,13 +163,6 @@ public class BreakOut extends Application {
             }
         }
         score = 0;
-    }
-
-    private void resetGame() {
-        resetBricks();
-        score = 0;
-        ballXPos = width / 2;
-        ballYPos = height / 2;
     }
 
     public static void main(String[] args) {
