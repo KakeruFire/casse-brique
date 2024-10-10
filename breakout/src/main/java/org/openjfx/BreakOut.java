@@ -130,6 +130,7 @@ public class BreakOut extends Application {
         score = 0;
         ballXPos = width / 2;
         ballYPos = height / 2;
+        inMenu = true; //Quand le joueur perd, on retourne au menu
     }
 
     private void handleMouseClick(MouseEvent event) {
