@@ -10,12 +10,15 @@ public class Plateforme extends Sprite{
     public Plateforme(double posX, double posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
     }
+
     public static double getPWidth(){
         return Plateforme.Pwidth;
     }
+
     public static double getPHeight(){
         return Plateforme.Pheight;
     }
+    
     public boolean checkCollision(double ballX, double ballY, double ballSize) {
         return ballY + ballSize >= posY - height && ballX + ballSize >= posX - width/2. && ballX <= posX + width/2.;
         //return ballY + ballSize >= posX - height / 2 && ballX + ballSize >= posX - width / 2 && ballX <= posX + width / 2;

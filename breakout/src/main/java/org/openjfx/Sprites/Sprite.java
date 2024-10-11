@@ -26,8 +26,6 @@ public class Sprite {
             this.width = width;
             this.height = height;
             this.setImage(imageName);
-            
-            
         }
         
         public double getPosX() {

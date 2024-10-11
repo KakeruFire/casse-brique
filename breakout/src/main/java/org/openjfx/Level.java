@@ -34,12 +34,14 @@ public class Level {
     public static int getBrickRows() {
         return brickRows;
     }
+
     /*
     Entrée: un entier i qui est l'indice du Level
     Cette fonction génère le Level correspondant à l'entier
     et met les briques ainsi créer dans le tableau allBrick de Brick
 
      */
+    
     public static void generate(int i){
         int x = Level.posDepX;
         int y = Level.posDepY;

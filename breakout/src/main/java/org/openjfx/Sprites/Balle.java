@@ -37,18 +37,21 @@ public class Balle extends Sprite{
         return false;
     }
 
+    // Méthode pour gérer la collision avec le mur
     public boolean checkCollisionWithWallHori(double largeur) {
         // Collision avec les bords gauche et droit
         if (posX <= 0 || posX >= largeur - radius) return true;
         return false;
     }
 
+    // Méthode pour gérer la collision avec le plafond
     public boolean checkCollisionWithWallVerti() {
         // Collision avec les bords supérieur
         if (this.posY - radius <= 0) return true;
         return false;
     }
 
+    // Méthode pour gérer la collision avec le sol
     public boolean checkCollisionWiththeground(double hauteur){
         if(this.posY + radius >= hauteur) return true;
         return false;

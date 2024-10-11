@@ -24,7 +24,7 @@ public class Sound {
         // soundURL[8] = getClass().getResource("audio/TheJourneyIsFinallyOver.wav");
         // soundURL[9] = getClass().getResource("audio/MemoriesOfYou.wav");
 
-        // Debugging: afficher chaque URL
+        // Debugging: pour afficher chaque URL
         for (int i = 0; i < soundURL.length; i++) {
             if (soundURL[i] == null) {
                 System.err.println("Erreur: Fichier audio non trouvé à l'index " + i);

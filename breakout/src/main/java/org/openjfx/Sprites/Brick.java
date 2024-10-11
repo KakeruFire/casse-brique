@@ -69,13 +69,17 @@ public class Brick extends Sprite{
                     }
                 }
             }
-    }public boolean isDead(){
+    }
+
+    public boolean isDead(){
         return this.resistance == 0;
     }
+
     public void dicrease(){
         this.resistance--;
         if(this.resistance < 0) resistance = 0;
     }
+    
     public void morph(){
         this.setImage(brickImage[this.resistance - 1]);
     }

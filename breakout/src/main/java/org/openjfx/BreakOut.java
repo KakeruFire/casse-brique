@@ -206,8 +206,7 @@ public class BreakOut extends Application {
                 saveScore(bestScore); // Sauvegarder le nouveau meilleur score
             }
         }
-    
-
+        
     public static void main(String[] args) {
         launch(args);
 
