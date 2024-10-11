@@ -20,7 +20,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import javafx.scene.media.MediaPlayer;;
+import javafx.scene.media.MediaPlayer;
 
 public class BreakOut extends Application {
 
