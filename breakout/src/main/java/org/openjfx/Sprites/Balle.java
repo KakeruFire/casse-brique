@@ -1,79 +1,74 @@
 package org.openjfx.Sprites;
 
-//import org.openjfx.Plateforme;
+import javafx.scene.canvas.GraphicsContext;
 
 public class Balle extends Sprite{
     private static final int largeur = 1024;
 	private static final int hauteur = 768;
-    private int radius;
-    private double x;
-    private double y;
-    private int vy;
-	private int vx;
-    private int vmin;
-    private int vmax;
+    private double radius;
+    private double vy;
+	private double vx;
+    private double vmin;
+    private double vmax;
+
         
-    public Balle(int vx, int vy, int vmin, int vmax) { 
-        super(hauteur / 2, largeur / 2, 10, 10, "donut.jpg");
-        this.vx=vx;
-        this.vy=vy;
-        this.vmin=1;
-        this.vmax=3;
-        
+    public Balle(double speed, int vmin, int vmax) {
+        super(largeur / 2., hauteur / 2., 10, 10, "ballemasterclass.png");
+        this.posX = largeur / 2.;
+        this.posY = hauteur / 2.;
+        this.vx = speed;
+        this.vy = speed;
+        this.vmin = vmin;
+        this.vmax = vmax;
+        this.radius = 10;
     }
+    
 
     // Méthode pour gérer la collision avec la raquette
     public boolean checkCollisionWithRaquette(Plateforme plateform) {
-        if (this.x + radius >= plateform.getXPos() && this.x - radius <= plateform.getXPos() + plateform.getWidth() &&
-            this.y + radius >= plateform.getYPos() && this.y - radius <= plateform.getYPos() + plateform.getHeight()) {
-            // this.reboundVertical();
-            return true;
-        }
+        if (this.posX + radius >= plateform.getPosX() && this.posX - radius <= plateform.getPosX() + plateform.getWidth() &&
+            this.posY + radius >= plateform.getPosY() && this.posY - radius <= plateform.getPosY() + plateform.getHeight()) return true;
         return false;
     }
 
     // Méthode pour gérer la collision avec une brique
     public boolean checkCollisionWithBrique(Brick brique) {
-        if (this.x + radius >= brique.getPosX() && this.x - radius <= brique.getPosX() + brique.getBrickWidth() &&
-            this.y + radius >= brique.getPosY() && this.y - radius <= brique.getPosY() + brique.getBrickHeight()) {
-           // this.reboundHorizontal(); // On peut ajuster le rebond en fonction de la direction de l'impact
-            return true;
-        }
+        if (this.posX + radius >= brique.posX && this.posX <= brique.posX + brique.width && this.posY + radius >= brique.posY && this.posY <= brique.posY + brique.height)return true;
         return false;
     }
 
-    public boolean checkCollisionWithWallHori(int hauteur, int largeur) {
+    public boolean checkCollisionWithWallHori(double largeur) {
         // Collision avec les bords gauche et droit
-        if (this.x - radius < 0 || this.x + radius > largeur) {
-            return true;
-        }
+        if (posX <= 0 || posX >= largeur - radius) return true;
         return false;
     }
 
-    public boolean checkCollisionWithWallVerti(int hauteur, int largeur) {
+    public boolean checkCollisionWithWallVerti() {
         // Collision avec les bords supérieur
-        if (this.y + radius < hauteur) {
-            //reboundVertical();
-            return true;
-            }
+        if (this.posY - radius <= 0) return true;
+        return false;
+    }
+
+    public boolean checkCollisionWiththeground(double hauteur){
+        if(this.posY + radius >= hauteur) return true;
         return false;
     }
 
     // Inverser la direction horizontale
-    private void reboundHorizontal() {
-        vx = -vx;  // Inverser la vitesse horizontale
+    public void reboundHorizontal() {
+        this.vx = -vx;  // Inverser la vitesse horizontale
     }
 
     // Inverser la direction verticale
-    private void reboundVertical() {
-        vy = -vy;  // Inverser la vitesse verticale
+    public void reboundVertical() {
+        this.vy = -vy;  // Inverser la vitesse verticale
     }
 
     // Méthode pour mettre à jour la position de la balle
     public void updatePosition(double deltaTime) {
         // Mettre à jour la position en fonction de la vitesse
-        this.x += vx * deltaTime;
-        this.y += vy * deltaTime;
+        this.posX += vx * deltaTime;
+        this.posY += vy * deltaTime;
     }
 
     public void adjustSpeed() {
@@ -96,17 +91,17 @@ public class Balle extends Sprite{
     // Méthode pour vérifier les collisions avant d'appliquer le mouvement
     public void checkFutureCollisionWithWall(int hauteurmur, int largeurmur, double deltaTime) {
         // Calcul de la position prédite
-        double nextX = this.x + vx * deltaTime;
-        double nextY = this.y + vy * deltaTime;
+        double nextX = this.posX + vx * deltaTime;
+        double nextY = this.posY + vy * deltaTime;
 
         // Collision avec les bords gauche et droit
         if (nextX - radius < 0 || nextX + radius > largeurmur) {
             reboundHorizontal();
             // Réinitialiser la position après avoir rebondi
             if (nextX - radius < 0) {
-                this.x = radius;
+                this.posX = radius;
             } else if (nextX + radius > largeurmur) {
-                this.x = largeurmur - radius;
+                this.posX = largeurmur - radius;
             }
         }
 
@@ -115,9 +110,9 @@ public class Balle extends Sprite{
             reboundVertical();
             // Réinitialiser la position après avoir rebondi
             if (nextY - radius < 0) {
-                this.y = radius;
+                this.posY = radius;
             } else if (nextY + radius > hauteurmur) {
-                this.y = hauteurmur - radius;
+                this.posY = hauteurmur - radius;
             }
         }
     }
@@ -144,6 +139,7 @@ public class Balle extends Sprite{
             }
         }
     }
+    
 
     public static void main(String[] args) {
         launch(args);
@@ -153,4 +149,20 @@ public class Balle extends Sprite{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'launch'");
     }
+
+    public double getvy(){
+        return this.vy;
+    }
+
+    public double getvx(){
+        return this.vx;
+    }
+
+    public void resetPosition() {
+        this.posX = largeur / 2;
+        this.posY = hauteur / 2;
+        this.vx = vmin; // Redémarrer avec la vitesse minimale ou initiale
+        this.vy = vmin;
+    }
+    
 }
