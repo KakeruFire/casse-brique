@@ -13,7 +13,7 @@ public class Balle extends Sprite{
 
         
     public Balle(double speed, int vmin, int vmax) {
-        super(largeur / 2., hauteur / 2., 10, 10, "ballemasterclass.png");
+        super(largeur / 2., hauteur / 2., 20, 20, "ballemasterclass.png");
         this.posX = largeur / 2.;
         this.posY = hauteur / 2.;
         this.vx = speed;
