@@ -25,20 +25,24 @@ public class Balle extends Sprite{
     
 
     // Méthode pour gérer la collision avec la raquette
-    public boolean checkCollisionWithRaquette(Plateforme plateform) {
-        if (this.posX + radius >= plateform.getPosX() && this.posX - radius <= plateform.getPosX() + plateform.getWidth() &&
-            this.posY + radius >= plateform.getPosY() && this.posY - radius <= plateform.getPosY() + plateform.getHeight()) return true;
+    public boolean checkCollisionWithRaquetteHeight(Plateforme plateform) {
+        if (this.posX + radius >= plateform.getPosX() && this.posX - radius <= plateform.getPosX() + plateform.getWidth()) return true;
+        return false;
+    }
+
+    public boolean checkCollisionWithRaquetteWidth(Plateforme plateform) {
+        if (this.posY + radius >= plateform.getPosY() && this.posY - radius <= plateform.getPosY() + plateform.getHeight()) return true;
         return false;
     }
 
     // Méthode pour gérer la collision avec une brique
     public boolean checkCollisionWithBriqueHeight(Brick brique, double x, double y, double h, double w) {
-        if (this.posX + radius >= x && this.posX <= x + w && this.posY + radius >= y && this.posY <= y + h)return true;
+        if (this.posX + radius >= x && this.posX <= x + w)return true;
         return false;
     }
 
     public boolean checkCollisionWithBriqueWidth(Brick brique, double x, double y, double h, double w) {
-        if (this.posY + radius >= y && this.posY + radius <= y + h && this.posY + radius >= y + w && this.posY + radius <= y + h + w && (this.posX + radius == y || this.posX + radius == y + w)) return true;
+        if (this.posY + radius >= y && this.posY + radius <= y + h)return true;
         return false;
     }
 
