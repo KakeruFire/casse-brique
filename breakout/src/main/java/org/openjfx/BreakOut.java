@@ -141,41 +141,30 @@ public class BreakOut extends Application {
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
                     if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                        // Positionnement des briques mais leur position physique et non visuelle
                         double brickX = j * (brickWidth + gap) + 5;
                         double brickY = i * (brickHeight + gap) + brickHeight;
-
-                        if (balle.checkCollisionWithBriqueHeight(allBrick[i][j], brickX, brickY, brickHeight,
-                                brickWidth)
-                                && balle.checkCollisionWithBriqueWidth(allBrick[i][j], brickX, brickY, brickHeight,
-                                        brickWidth)) {
-
-                            if (balle.checkCollisionWithBriqueHeight(allBrick[i][j], brickX, brickY, brickHeight,
-                                    brickWidth)) {
-                                balle.reboundVertical();
-                                allBrick[i][j].dicrease();
-                                if (allBrick[i][j].getResistance() != 0)
-                                    allBrick[i][j].morph();
-                                score += 10;
-                            } else {
-                                balle.reboundHorizontal();
-                                allBrick[i][j].dicrease();
-                                if (allBrick[i][j].getResistance() != 0)
-                                    allBrick[i][j].morph();
-                                score += 10;
-                            }
+            
+                        if (balle.checkCollisionWithBriqueVertical(allBrick[i][j], brickX, brickY, brickWidth, brickHeight)) {
+                            balle.reboundVertical();
+                            allBrick[i][j].dicrease();
+                            if (allBrick[i][j].getResistance() != 0)
+                                allBrick[i][j].morph();
+                            score += 10;
+                        } else if (balle.checkCollisionWithBriqueHorizontal(allBrick[i][j], brickX, brickY, brickWidth, brickHeight)) {
+                            balle.reboundHorizontal();
+                            allBrick[i][j].dicrease();
+                            if (allBrick[i][j].getResistance() != 0)
+                                allBrick[i][j].morph();
+                            score += 10;
                         }
                     }
                 }
             }
+            
 
-            if (balle.checkCollisionWithRaquetteHeight(plateforme)) { // gere le rebond de la balle au moment de
+            if (balle.checkCollisionWithRaquette(plateforme)) { // gere le rebond de la balle au moment de
                                                                       // contact avec la plateforme verticalement
                 balle.reboundVertical();
-            }
-            if (balle.checkCollisionWithRaquetteHeight(plateforme)) { // gere le rebond de la balle au moment de
-                                                                      // contact avec la plateforme horizontalement
-                balle.reboundHorizontal();
             }
 
             if (balle.checkCollisionWithWallHori(width)) {

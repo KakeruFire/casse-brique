@@ -25,27 +25,32 @@ public class Balle extends Sprite{
     
 
     // Méthode pour gérer la collision avec la raquette
-    public boolean checkCollisionWithRaquetteHeight(Plateforme plateform) {
-        if (this.posX + radius >= plateform.getPosX() && this.posX - radius <= plateform.getPosX() + plateform.getWidth()) return true;
+    public boolean checkCollisionWithRaquette(Plateforme plateform) {
+        if (this.posX + radius >= plateform.getPosX() && this.posX - radius <= plateform.getPosX() + plateform.getWidth() &&
+            this.posY + radius >= plateform.getPosY() && this.posY - radius <= plateform.getPosY() + plateform.getHeight()) return true;
         return false;
     }
 
-    public boolean checkCollisionWithRaquetteWidth(Plateforme plateform) {
-        if (this.posY + radius >= plateform.getPosY() && this.posY - radius <= plateform.getPosY() + plateform.getHeight()) return true;
+    public boolean checkCollisionWithBriqueVertical(Brick brique, double brickX, double brickY, double brickWidth, double brickHeight) {
+        // Collision sur les côtés gauche ou droit de la brique
+        if (this.posY + radius >= brickY && this.posY - radius <= brickY + brickHeight) {
+            if ((this.posX - radius <= brickX + brickWidth && this.posX + radius >= brickX)) {
+                return true;
+            }
+        }
         return false;
     }
-
-    // Méthode pour gérer la collision avec une brique
-    public boolean checkCollisionWithBriqueHeight(Brick brique, double x, double y, double h, double w) {
-        if (this.posX + radius >= x && this.posX <= x + w)return true;
+    
+    public boolean checkCollisionWithBriqueHorizontal(Brick brique, double brickX, double brickY, double brickWidth, double brickHeight) {
+        // Collision sur le dessus ou le dessous de la brique
+        if (this.posX + radius >= brickX && this.posX - radius <= brickX + brickWidth) {
+            if ((this.posY - radius <= brickY + brickHeight && this.posY + radius >= brickY)) {
+                return true;
+            }
+        }
         return false;
     }
-
-    public boolean checkCollisionWithBriqueWidth(Brick brique, double x, double y, double h, double w) {
-        if (this.posY + radius >= y && this.posY + radius <= y + h)return true;
-        return false;
-    }
-
+    
     // Méthode pour gérer la collision avec le mur
     public boolean checkCollisionWithWallHori(double largeur) {
         // Collision avec les bords gauche et droit
