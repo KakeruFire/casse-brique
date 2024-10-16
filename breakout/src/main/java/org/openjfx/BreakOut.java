@@ -42,7 +42,7 @@ public class BreakOut extends Application {
     private int ballSize = 10;
 
     private boolean gameStarted = false;
-    private boolean inMenu = true;  // Pour permettre de commencer dans le menu
+    private boolean inMenu = true; // Pour permettre de commencer dans le menu
 
     private Plateforme plateforme;
 
@@ -54,65 +54,41 @@ public class BreakOut extends Application {
     private final double brickWidth = 80;
     private final double brickHeight = 20;
     private boolean[][] bricks = new boolean[brickRows][brickCols];
-    private int score = 0;
 
-    private int bestScore = 0;
+    private Score sc = new Score();
 
-    public int loadScore() {
-        int score = 0; // Valeur par défaut
+    private Sound intro = new Sound();
+    private Sound ost1 = new Sound();
+    
+    // public void music() {
+    //     String s = "audio/FarawayHolyLand.wav";
+    //     Media h = new Media(Paths.get(s).toUri().toString());
+    //     mediaPlayer = new MediaPlayer(h);
+    //     mediaPlayer.play();
+    // }
 
-        try (BufferedReader reader = new BufferedReader(new FileReader("Score/highscore.txt"))) {
-            String line = reader.readLine(); // Lire la première ligne du fichier
-            if (line != null) {
-                score = Integer.parseInt(line); // Convertir la ligne en entier
-            }
-        } catch (IOException e) {
-            e.printStackTrace(); // Affiche l'erreur si le fichier n'est pas accessible
-        } catch (NumberFormatException e) {
-            System.err.println("Erreur: Le contenu du fichier n'est pas un nombre valide.");
-        }
-
-        return score; // Retourner le meilleur score (ou 0 si le fichier n'existe pas ou est vide)
-    }
-
-    public void saveScore(int score) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("Score/highscore.txt"))) {
-            writer.write(String.valueOf(score)); // Écrire le score
-            writer.newLine(); // Nouvelle ligne
-        } catch (IOException e) {
-            e.printStackTrace(); // Afficher l'erreur
-        }
-    }
-
-    MediaPlayer mediaPlayer;
-    public void music(){
-        String s = "audio/FarawayHolyLand.wav";
-        Media h = new Media(Paths.get(s).toUri().toString()); 
-        mediaPlayer = new MediaPlayer(h);
-        mediaPlayer.play();
-    }
 
 
     @Override
     public void start(Stage stage) throws Exception {
-
-        music(); // ! MUSIQUE à gérer pour l'instant
+        //* Affectation des musiques
+        // intro.playSound(4); // ! MUSIQUE à gérer pour l'instant
 
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-		tl.setCycleCount(Timeline.INDEFINITE);
+        tl.setCycleCount(Timeline.INDEFINITE);
 
         GraphicsContext score = canvas.getGraphicsContext2D();
         Timeline tlScore = new Timeline(new KeyFrame(Duration.millis(10), e -> run(score)));
 
-        bestScore = loadScore(); // Charger le meilleur score
-        System.out.println("Meilleur score chargé: " + bestScore);
+        // Charger le meilleur score
+        System.out.println("Meilleur score chargé: " + sc.loadScore());
 
         menu = new Menu(); // Affectation du menu
 
         canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
-        canvas.setOnMouseMoved(e ->  plateforme.setXPos(e.getX()));
+        canvas.setOnMouseMoved(e -> plateforme.setXPos(e.getX()));
 
         stage.setWidth(width);
         stage.setHeight(height);
@@ -136,21 +112,20 @@ public class BreakOut extends Application {
 
     private void run(GraphicsContext gc) {
         if (inMenu) {
-            menu.drawMenu(gc); //affiche le menu
+            menu.drawMenu(gc); // affiche le menu
         } else if (gameStarted) {
-            gc.setFill(Color.BLACK); 
+            gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
-            gc.setFill(Color.WHITE);  // affiche le jeu
+            gc.setFill(Color.WHITE); // affiche le jeu
         }
-        
 
-		if(gameStarted) {
-            gc.fillText("Score: " + score, width/2, height/2);
-			ballXPos+=ballXSpeed;
-			ballYPos+=ballYSpeed;
-			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
+        if (gameStarted) {
+            gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
+            ballXPos += ballXSpeed;
+            ballYPos += ballYSpeed;
+            gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
             // collision mur
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
@@ -167,35 +142,36 @@ public class BreakOut extends Application {
                     if (bricks[i][j]) {
                         double brickX = j * (brickWidth + 5);
                         double brickY = i * (brickHeight + 5);
-            
+
                         if (ballXPos + ballSize >= brickX &&
-                            ballXPos <= brickX + brickWidth &&
-                            ballYPos + ballSize >= brickY &&
-                            ballYPos <= brickY + brickHeight) {
-            
-                            ballYSpeed = -ballYSpeed; 
-                            bricks[i][j] = false; 
-                            score += 10; 
+                                ballXPos <= brickX + brickWidth &&
+                                ballYPos + ballSize >= brickY &&
+                                ballYPos <= brickY + brickHeight) {
+
+                            ballYSpeed = -ballYSpeed;
+                            bricks[i][j] = false;
+                            sc.setScore(sc.getScore()+10);
                         }
                     }
                 }
             }
-            
-            if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) { // gere le rebond de la balle au moment de contact avec la plateforme
+
+            if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) { // gere le rebond de la balle au moment de
+                                                                           // contact avec la plateforme
                 ballYSpeed = -ballYSpeed;
             }
 
-        if (ballXPos <= 0 || ballXPos >= width - ballSize) {
-            ballXSpeed = -ballXSpeed;
-        }
+            if (ballXPos <= 0 || ballXPos >= width - ballSize) {
+                ballXSpeed = -ballXSpeed;
+            }
 
-        if (ballYPos <= 0) {
-            ballYSpeed = -ballYSpeed;
-        }
+            if (ballYPos <= 0) {
+                ballYSpeed = -ballYSpeed;
+            }
 
             if (ballYPos > height) { // echec du joueur quand la balle sort de la zone de jeu
                 gameStarted = false;
-                onGameOver();// ! Actualisation du score
+                sc.onGameOver();// ! Actualisation du score
                 resetGame();
             }
 
@@ -203,9 +179,9 @@ public class BreakOut extends Application {
             gc.setStroke(Color.YELLOW);
             gc.setTextAlign(TextAlignment.CENTER);
             // ! Afficher le meilleur score
-            gc.fillText("Meilleur Score: " + bestScore, 120, 60); // Afficher le meilleur score
+            gc.fillText("Meilleur Score: " + sc.getBestScore(), 120, 60); // Afficher le meilleur score
             // ! Afficher le meilleur score
-            ballXPos = width / 2; //position de la balle au centre (a revoir si on change cela)
+            ballXPos = width / 2; // position de la balle au centre (a revoir si on change cela)
             ballYPos = height / 2;
         }
 
@@ -219,8 +195,9 @@ public class BreakOut extends Application {
                 bricks[i][j] = true;
             }
         }
-        score = 0;
-        inMenu = true; //Quand le joueur perd, on retourne au menu
+        sc.resetScore();
+        // ost1.stopSound();
+        inMenu = true; // Quand le joueur perd, on retourne au menu
     }
 
     private void handleMouseClick(MouseEvent event) {
@@ -229,30 +206,23 @@ public class BreakOut extends Application {
 
         if (inMenu) {
 
-            //JOUER
+            // JOUER
             if (menu.isPlayButtonClicked(mouseX, mouseY)) {
-                inMenu = false;  //ça quitte le menu
+                inMenu = false; // ça quitte le menu
                 gameStarted = true; // et lance le jeu
+                // intro.stopSound();
+                // ost1.loopSound(1);
             }
-            //QUITTER
+            // QUITTER
             else if (menu.isQuitButtonClicked(mouseX, mouseY)) {
-                System.exit(0);  // Quitter l'application
+                System.exit(0); // Quitter l'application
             }
-            //PARAMETRES (jsp quoi mettre dedans, on se mettra d'accord)
+            // PARAMETRES (jsp quoi mettre dedans, on se mettra d'accord)
             else if (menu.isSettingsButtonClicked(mouseX, mouseY)) {
                 System.out.println("qqch");
             }
-        }else if(!gameStarted){
+        } else if (!gameStarted) {
             gameStarted = true;
-        }
-    }
-
-    
-
-    public void onGameOver() {
-        if (score > bestScore) {
-            bestScore = score; // Mettre à jour le meilleur score
-            saveScore(bestScore); // Sauvegarder le nouveau meilleur score
         }
     }
 
