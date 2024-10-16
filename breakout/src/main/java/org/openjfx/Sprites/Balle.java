@@ -32,8 +32,13 @@ public class Balle extends Sprite{
     }
 
     // Méthode pour gérer la collision avec une brique
-    public boolean checkCollisionWithBrique(Brick brique, double x, double y, double h, double w) {
+    public boolean checkCollisionWithBriqueHeight(Brick brique, double x, double y, double h, double w) {
         if (this.posX + radius >= x && this.posX <= x + w && this.posY + radius >= y && this.posY <= y + h)return true;
+        return false;
+    }
+
+    public boolean checkCollisionWithBriqueWidth(Brick brique, double x, double y, double h, double w) {
+        if (this.posY + radius >= y && this.posY + radius <= y + h && this.posY + radius >= y + w && this.posY + radius <= y + h + w && (this.posX + radius == y || this.posX + radius == y + w)) return true;
         return false;
     }
 
@@ -121,7 +126,7 @@ public class Balle extends Sprite{
     }
 
     // Mise à jour de la balle à chaque frame
-    public void update(double deltaTime, int hauteurmur, int largeurmur, Plateforme raquette, Brick[] briques, double x, double y, double h, double w) {
+    /*public void update(double deltaTime, int hauteurmur, int largeurmur, Plateforme raquette, Brick[] briques, double x, double y, double h, double w) {
         // Vérifier la future collision avant de mettre à jour la position
         checkFutureCollisionWithWall(hauteurmur, largeurmur, deltaTime);
 
@@ -136,12 +141,15 @@ public class Balle extends Sprite{
 
         // Vérification des collisions avec les briques
         for (int i = 0; i < briques.length; i++) {
-            if (checkCollisionWithBrique(briques[i], x, y, h, w)) {
+            if (checkCollisionWithBriqueHeight(briques[i], x, y, h, w)) {
+                briques[i] = null; // Enlever la brique si collision
+                break;
+            }if(checkCollisionWithBriqueWidth(briques[i], x, y, h, w)){
                 briques[i] = null; // Enlever la brique si collision
                 break;
             }
         }
-    }
+    }*/
     
 
     public static void main(String[] args) {
@@ -159,6 +167,10 @@ public class Balle extends Sprite{
 
     public double getvx(){
         return this.vx;
+    }
+
+    public double getrad(){
+        return this.radius;
     }
 
     public void resetPosition() {

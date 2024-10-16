@@ -146,9 +146,14 @@ public class BreakOut extends Application {
                         double brickX = j * (brickWidth + gap) + 5;
                         double brickY = i * (brickHeight + gap) + brickHeight;
 
-                        if (balle.checkCollisionWithBrique(allBrick[i][j], brickX, brickY, brickHeight, brickWidth)) {
-            
+                        if (balle.checkCollisionWithBriqueHeight(allBrick[i][j], brickX, brickY, brickHeight, brickWidth)) {
                             balle.reboundVertical(); 
+                            allBrick[i][j].dicrease();
+                            if(allBrick[i][j].getResistance() != 0 ) allBrick[i][j].morph();
+                            score += 10;
+                        }
+                        if(balle.checkCollisionWithBriqueWidth(allBrick[i][j], brickX, brickY, brickHeight, brickWidth)){
+                            balle.reboundHorizontal(); 
                             allBrick[i][j].dicrease();
                             if(allBrick[i][j].getResistance() != 0 ) allBrick[i][j].morph();
                             score += 10;
