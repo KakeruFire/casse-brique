@@ -59,21 +59,13 @@ public class BreakOut extends Application {
 
     private Sound intro = new Sound();
     private Sound ost1 = new Sound();
-    
-    // public void music() {
-    //     String s = "audio/FarawayHolyLand.wav";
-    //     Media h = new Media(Paths.get(s).toUri().toString());
-    //     mediaPlayer = new MediaPlayer(h);
-    //     mediaPlayer.play();
-    // }
-
-
 
     @Override
     public void start(Stage stage) throws Exception {
-        //* Affectation des musiques
-        // intro.playSound(4); // ! MUSIQUE à gérer pour l'instant
-
+        // * Affectation des musiques
+        intro.playSound(0);// ! MUSIQUE à gérer pour l'instant
+        
+        
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
@@ -150,7 +142,7 @@ public class BreakOut extends Application {
 
                             ballYSpeed = -ballYSpeed;
                             bricks[i][j] = false;
-                            sc.setScore(sc.getScore()+10);
+                            sc.setScore(sc.getScore() + 10);
                         }
                     }
                 }
@@ -196,7 +188,8 @@ public class BreakOut extends Application {
             }
         }
         sc.resetScore();
-        // ost1.stopSound();
+        ost1.stopSound();
+        intro.playSound(0);
         inMenu = true; // Quand le joueur perd, on retourne au menu
     }
 
@@ -210,8 +203,8 @@ public class BreakOut extends Application {
             if (menu.isPlayButtonClicked(mouseX, mouseY)) {
                 inMenu = false; // ça quitte le menu
                 gameStarted = true; // et lance le jeu
-                // intro.stopSound();
-                // ost1.loopSound(1);
+                intro.stopSound();
+                ost1.loopSound(1); // TODO : à changer par rapport aux niveaux
             }
             // QUITTER
             else if (menu.isQuitButtonClicked(mouseX, mouseY)) {
