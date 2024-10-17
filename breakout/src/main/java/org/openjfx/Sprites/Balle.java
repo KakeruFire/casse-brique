@@ -31,25 +31,16 @@ public class Balle extends Sprite{
         return false;
     }
 
-    public boolean checkCollisionWithBriqueVertical(Brick brique, double brickX, double brickY, double brickWidth, double brickHeight) {
-        // Collision sur les côtés gauche ou droit de la brique
-        if (this.posY + radius >= brickY && this.posY - radius <= brickY + brickHeight) {
-            if ((this.posX - radius <= brickX + brickWidth && this.posX + radius >= brickX)) {
-                return true;
-            }
-        }
-        return false;
+    public boolean checkCollisionWithBrique(Brick brique, double brickX, double brickY, double brickWidth, double brickHeight) {
+        // Collision sur la brique
+        return this.posX + this.radius >= brickX && this.posX <= brickX + brickWidth && this.posY + this.radius >= brickY && this.posY <= brickY + brickHeight;
     }
-    
-    public boolean checkCollisionWithBriqueHorizontal(Brick brique, double brickX, double brickY, double brickWidth, double brickHeight) {
-        // Collision sur le dessus ou le dessous de la brique
-        if (this.posX + radius >= brickX && this.posX - radius <= brickX + brickWidth) {
-            if ((this.posY - radius <= brickY + brickHeight && this.posY + radius >= brickY)) {
-                return true;
-            }
-        }
-        return false;
+
+    public boolean checkCollisionBrickX(double brickX, double brickWidth){
+        //Vérifie la collision de la balle sur la largeur de la brique
+        return this.posX + this.radius - this.vx <= brickX || this.posX - this.radius >= brickX + brickWidth;
     }
+
     
     // Méthode pour gérer la collision avec le mur
     public boolean checkCollisionWithWallHori(double largeur) {
@@ -66,8 +57,8 @@ public class Balle extends Sprite{
     }
 
     // Méthode pour gérer la collision avec le sol
-    public boolean checkCollisionWiththeground(double hauteur){
-        if(this.posY + radius >= hauteur) return true;
+    public boolean checkCollisionWiththeground(Plateforme plateforme){
+        if(this.posY > plateforme.getPosY()) return true;
         return false;
     }
 
