@@ -2,5 +2,6 @@
     "gradle.nestedProjects": true,
     "java.debug.settings.exceptionBreakpoint.skipClasses": [
         
-    ]
+    ],
+    "java.configuration.updateBuildConfiguration": "disabled"
 }
