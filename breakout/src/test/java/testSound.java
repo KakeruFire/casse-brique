@@ -14,7 +14,7 @@ public class TestSound {
                 executerTestAudio();
             });
         } else {
-            executerTestAudio();
+            executerTestAudio(); // Lance executerTestAudio
         }
     }
 
