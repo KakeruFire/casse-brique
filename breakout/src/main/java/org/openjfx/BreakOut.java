@@ -32,9 +32,11 @@ public class BreakOut extends Application {
     private static final int height = 768;
 
     private boolean gameStarted = false;
+    
     private Plateforme plateforme;
+
     private Balle balle;
-    private int speedBall = 3;
+    private double speedBall = 3;
 
     // Brick
     int brickRows = Level.getBrickRows();
@@ -110,8 +112,6 @@ public class BreakOut extends Application {
                                                                                // la taille de l'ecran
         balle = new Balle(speedBall, 1, 4);
 
-        // height - 40
-
         // Brick init()
         Level.allLevelInit();
         Brick.brickInit(0);
@@ -136,6 +136,7 @@ public class BreakOut extends Application {
 
             balle.updatePosition(2);
             balle.drawball(gc);
+
             Brick.display(gc);
             // Collision des briques
             for (int i = 0; i < brickRows; i++) {
@@ -144,15 +145,15 @@ public class BreakOut extends Application {
                         double brickX = j * (brickWidth + gap) + 5;
                         double brickY = i * (brickHeight + gap) + brickHeight;
 
-                              if (balle.checkCollisionWithBrique(allBrick[i][j], brickX, brickY,
-                              brickWidth, brickHeight)) {
-                              
-                              if (balle.checkCollisionBrickX(brickX, brickWidth)) {
-                              balle.reboundHorizontal();
-                              } else {
-                              balle.reboundVertical();
-                              }
-                             
+                        if (balle.checkCollisionWithBrique(allBrick[i][j], brickX, brickY, brickWidth, brickHeight)) {
+                            // Vérifie si la collision provient du côté horizontal
+                            if (balle.checkCollisionBrickX(brickX, brickWidth)) {
+                                // ballXSpeed = -ballXSpeed; // Inverser la direction horizontale
+                                balle.reboundHorizontal();
+                            } else {
+                                // ballYSpeed = -ballYSpeed; // Inverser la direction verticale
+                                balle.reboundVertical();
+                            }
 
                             // Sinon, la collision est verticale
 
@@ -167,30 +168,26 @@ public class BreakOut extends Application {
                 }
             }
 
-              if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
-                if(plateforme.checkCollisionHeight(balle)){
-                    balle.reboundHorizontal();
-                }else{
-                    balle.reboundVertical();
-                }
-              }
-              
-              if (balle.checkCollisionWithWallHori(width)) {
-              balle.reboundHorizontal();
-              }
-              
-              if (balle.checkCollisionWithWallVerti()) {
-              balle.reboundVertical(); // Rebond vertical en haut de l'écran
-              }
-              
-              if (balle.checkCollisionWiththeground(plateforme)) {
-              
-              gameStarted = false;
-              onGameOver();// ! Actualisation du score
-              resetGame();
-              
-              }
-             
+            if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
+                // contact avec la plateforme
+                balle.reboundVertical();
+            }
+
+            if (balle.checkCollisionWithWallHori(width)) {
+                balle.reboundHorizontal();
+            }
+
+            if (balle.checkCollisionWithWallVerti()) {
+                balle.reboundVertical(); // Rebond vertical en haut de l'écran
+            }
+
+            if (balle.checkCollisionWiththeground(plateforme)) {
+
+                gameStarted = false;
+                onGameOver();// ! Actualisation du score
+                resetGame();
+
+            }
 
         } else {
             gc.setStroke(Color.YELLOW);
@@ -199,8 +196,6 @@ public class BreakOut extends Application {
             gc.fillText("Meilleur Score: " + bestScore, 120, 60); // Afficher le meilleur score
             gc.strokeText("Click to Start", width / 2, height / 2);
             // ! Afficher le meilleur score
-            //ballXPos = width / 2; // position de la balle au centre (a revoir si on change cela)
-            //ballYPos = height / 2;
             balle.resetPosition();
             // reset aussi le sens du mouvement !!!!
         }

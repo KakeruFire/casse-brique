@@ -17,14 +17,14 @@ public class Balle{
 
         
     public Balle(double speed, int vmin, int vmax) {
-        //super(largeur / 2., hauteur / 2., 20, 20, "ballemasterclass.png");
+        //super(largeur / 2., hauteur / 2., 20, 20, "ballemasterclass.png"); plus tard pour sprite
         this.posX = largeur / 2.;
         this.posY = hauteur / 2.;
         this.vx = speed;
         this.vy = speed;
         this.vmin = vmin;
         this.vmax = vmax;
-        this.radius = 15;
+        this.radius = 12;
     }
     
 
@@ -42,7 +42,7 @@ public class Balle{
 
     public boolean checkCollisionBrickX(double brickX, double brickWidth){
         //Vérifie la collision de la balle sur la largeur de la brique
-        return this.posX + this.radius - this.vx <= brickX || this.posX - this.radius >= brickX + brickWidth;
+        return this.posX + this.radius - this.vx < brickX || this.posX - this.vx > brickX + brickWidth;
     }
 
     
@@ -129,7 +129,7 @@ public class Balle{
         }
     }
 
-    // Mise à jour de la balle à chaque frame
+    // Mise à jour de la balle à chaque frame (garder si on en a besoin)
     /*public void update(double deltaTime, int hauteurmur, int largeurmur, Plateforme raquette, Brick[] briques, double x, double y, double h, double w) {
         // Vérifier la future collision avant de mettre à jour la position
         checkFutureCollisionWithWall(hauteurmur, largeurmur, deltaTime);
@@ -156,9 +156,9 @@ public class Balle{
     }*/
     
 
-    public static void main(String[] args) {
+    /*public static void main(String[] args) {
         launch(args);
-    }
+    }*/
 
     private static void launch(String[] args) {
         // TODO Auto-generated method stub

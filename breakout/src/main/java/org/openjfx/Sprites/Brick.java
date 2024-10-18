@@ -15,7 +15,7 @@ public class Brick extends Sprite{
     //Constante
     private static final double brickWidth = 80; //80
     private static final double brickHeight = 20; //20
-    private static final int gap = 5; //Espace qu'il y a entre les briques
+    private static final int gap = 6; //Espace qu'il y a entre les briques
     private static final String[] brickImage = {"brick1.png", "brick2.png", "brick3.png"};
 
     private static Brick[][] allBrick = new Brick[Level.getBrickRows()][Level.getBrickCols()]; //Tableau contenant les briques
