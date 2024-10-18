@@ -50,6 +50,8 @@ public class BreakOut extends Application {
     private boolean gameStarted = false;
     private boolean inMenu = true; // Pour permettre de commencer dans le menu
 
+    private double scorbarHeight = 30 ;
+
     private Plateforme plateforme;
 
     // Initialisation du menu
@@ -77,7 +79,7 @@ public class BreakOut extends Application {
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
-        //Affichage du score sur la barre
+       /*  //Affichage du score sur la barre
         Text scoreText = new Text("Score: " + sc.getScore()) ;
         scoreText.setFont(Font.font(20));
         scoreText.setFill(Color.WHITE);
@@ -87,17 +89,18 @@ public class BreakOut extends Application {
         scoreBox.setStyle("-fx-background-color: gray;"); // Couleur de fond de la barre
         scoreBox.setMinHeight(30); // Hauteur de la barre
         scoreBox.setAlignment(Pos.CENTER); // Centre le texte dans la barre
+        */
 
         //Zone du jeu
         StackPane gamePane = new StackPane(canvas) ;
 
         //Saparation entre la zone de jeu 
 
-        BorderPane root = new BorderPane() ;
+        /*BorderPane root = new BorderPane() ;
         root.setTop (scoreBox) ;
-        root.setCenter(gamePane);
+        root.setCenter(gamePane);*/
 
-        Scene scene = new Scene (root, width, height) ;
+        Scene scene = new Scene (gamePane, width, height) ;
         stage.setTitle("Breakout Menu");
         stage.setScene(scene) ;
 
@@ -131,6 +134,7 @@ public class BreakOut extends Application {
             return ;
         } 
         if (gameStarted) {
+
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -149,6 +153,8 @@ public class BreakOut extends Application {
 
             // Dessiner la plateforme
             plateforme.draw(gc);
+
+            drawScorebar(gc);
         } else {
             gc.setStroke(Color.YELLOW);
             gc.setTextAlign(TextAlignment.CENTER);
@@ -165,7 +171,7 @@ public class BreakOut extends Application {
             for (int j = 0; j < brickCols; j++) {
                 if (bricks[i][j]) {
                     double brickX = j * (brickWidth + 5);
-                    double brickY = i * (brickHeight + 5);
+                    double brickY = i * (brickHeight + 5) + scorbarHeight;
                     gc.setFill(Color.BLUE);
                     gc.fillRect(brickX, brickY, brickWidth, brickHeight);
                 }
@@ -206,11 +212,28 @@ public class BreakOut extends Application {
             ballYSpeed = -ballYSpeed;
         }
 
-        if (ballYPos > height) { // echec du joueur quand la balle sort de la zone de jeu
+        if (ballYPos > plateforme.getYPos() + plateforme.getHeight()) { // echec du joueur quand la balle sort de la zone de jeu
             gameStarted = false;
             sc.onGameOver();// ! Actualisation du score
             resetGame();
         }
+    }
+
+    private void drawScorebar (GraphicsContext gc){
+
+        gc.setFill(Color.GRAY);
+        gc.fillRect(0,0, width, scorbarHeight);
+
+        gc.setFill(Color.WHITE) ;
+        gc.setFont(Font.font(20));
+        gc.fillText("Best Score" + sc.getBestScore(), 10, 20);
+
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.fillText("Score: " + sc.getScore(), width / 2, 20);
+
+         // Zone de pause à droite (fonctionnalité à implémenter plus tard)
+        gc.setTextAlign(TextAlignment.RIGHT);
+        gc.fillText("Pause", width - 10, 20); 
     }
 
     private void resetGame() {
@@ -247,6 +270,7 @@ public class BreakOut extends Application {
                 System.out.println("qqch");
             }
         } else if (!gameStarted) {
+            resetGame();
             gameStarted = true;
         }
     }
