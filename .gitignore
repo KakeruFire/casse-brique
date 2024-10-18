@@ -1,6 +1,7 @@
 .gradle
 **/build/
 !src/**/build/
+**/Score/highscore.txt
 
 # Ignore Gradle GUI config
 gradle-app.setting
