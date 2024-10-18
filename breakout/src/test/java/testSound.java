@@ -6,7 +6,7 @@ import javafx.application.Platform;
 public class TestSound {
 
     @Test
-    public void JouerUnSon() {
+    public void testJouerUnSon() {
         // Vérifie si JavaFX est déjà initialisé
         if (!Platform.isFxApplicationThread()) {
             Platform.startup(() -> {

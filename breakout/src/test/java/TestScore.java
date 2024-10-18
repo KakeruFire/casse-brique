@@ -1,0 +1,49 @@
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openjfx.Score;
+
+import java.io.IOException;
+
+public class TestScore {
+    private Score score;
+
+    @BeforeEach
+    public void setUp() {
+        score = new Score();
+    }
+
+    @Test
+    public void testScoreInitial() {
+        assertEquals(0, score.getScore());
+    }
+
+    @Test
+    public void testChargerScoreDepuisFichier() throws IOException {
+        // Simuler l'écriture d'un score dans le fichier
+        score.saveScore(100);
+        Score nouveauScore = new Score();
+        assertEquals(100, nouveauScore.getBestScore());
+    }
+
+    @Test
+    public void testDefinirScore() {
+        score.setScore(50);
+        assertEquals(50, score.getScore());
+    }
+
+    @Test
+    public void testReinitialiserScore() {
+        score.setScore(20);
+        score.resetScore();
+        assertEquals(0, score.getScore());
+    }
+
+    @Test
+    public void testFinDePartieMetAJourMeilleurScore() {
+        score.setScore(150);
+        score.onGameOver();
+        assertEquals(150, score.getBestScore());
+    }
+
+}
