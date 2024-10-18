@@ -24,6 +24,11 @@ public class Sound {
         liens[8] = "audio/";
         liens[9] = "audio/";
     }
+
+    /**
+     * un message
+     * @param index un paramètre
+     */
     public void playSound(int index) {
         String s = this.liens[index];
         Media h = new Media(Paths.get(s).toUri().toString());

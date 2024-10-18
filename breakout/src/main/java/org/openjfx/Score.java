@@ -17,7 +17,11 @@ public class Score {
     public void setScore(int score){
         this.score = score;
     }
+    /**
+     *  Loads the best score from the file.
 
+     * @return the value of the score at the end of the game
+    */
     public int getScore() {
         return this.score;
     }
