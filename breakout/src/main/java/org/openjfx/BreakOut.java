@@ -134,7 +134,7 @@ public class BreakOut extends Application {
         if (gameStarted) {
             gc.fillText("Score: " + score, width / 2, height / 2);
 
-            balle.updatePosition(3);
+            balle.updatePosition(2);
             balle.drawball(gc);
             Brick.display(gc);
             // Collision des briques

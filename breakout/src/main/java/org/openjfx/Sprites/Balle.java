@@ -9,7 +9,7 @@ public class Balle{
 	private static final int hauteur = 768;
     private double posX;
     private double posY;
-    private double radius;
+    private final double radius;
     private double vy;
 	private double vx;
     private double vmin;
