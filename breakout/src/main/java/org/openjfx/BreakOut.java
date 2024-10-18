@@ -2,7 +2,7 @@ package org.openjfx;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
-//import org.openjfx.Sprites.Balle; //retravailler la class balle avant de réutiliser l'importation
+import org.openjfx.Sprites.Balle; //retravailler la class balle avant de réutiliser l'importation
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -31,15 +31,10 @@ public class BreakOut extends Application {
     private static final int width = 1024;
     private static final int height = 768;
 
-    private double ballXPos = width / 2; // ball at the center at game start
-    private double ballYPos = height / 2;
-    private int ballYSpeed = 3;
-    private int ballXSpeed = 3;
-    //private int speedBall = 3;
-    private int ballSize = 15;
     private boolean gameStarted = false;
     private Plateforme plateforme;
-    //private Balle balle;
+    private Balle balle;
+    private int speedBall = 3;
 
     // Brick
     int brickRows = Level.getBrickRows();
@@ -113,7 +108,7 @@ public class BreakOut extends Application {
 
         plateforme = new Plateforme(width / 2., height - 40, "plateform.png"); // les dimensions changent en fonction de
                                                                                // la taille de l'ecran
-        //balle = new Balle(speedBall, 1, 4);
+        balle = new Balle(speedBall, 1, 4);
 
         // height - 40
 
@@ -139,11 +134,8 @@ public class BreakOut extends Application {
         if (gameStarted) {
             gc.fillText("Score: " + score, width / 2, height / 2);
 
-            ballXPos += ballXSpeed;
-            ballYPos += ballYSpeed;
-            gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
-            //balle.updatePosition(2);
-            //balle.draw(gc);
+            balle.updatePosition(3);
+            balle.drawball(gc);
             Brick.display(gc);
             // Collision des briques
             for (int i = 0; i < brickRows; i++) {
@@ -152,32 +144,15 @@ public class BreakOut extends Application {
                         double brickX = j * (brickWidth + gap) + 5;
                         double brickY = i * (brickHeight + gap) + brickHeight;
 
-                        boolean collisionX = ballXPos + ballSize >= brickX && ballXPos <= brickX + brickWidth; // Sur la
-                                                                                                               // largeur
-                        boolean collisionY = ballYPos + ballSize >= brickY && ballYPos <= brickY + brickHeight; // Sur
-                        // la
-                        // longueur
-
-                        if (collisionX && collisionY) {
-                            // Vérifie si la collision provient du côté horizontal
-                            if (ballXPos + ballSize - ballXSpeed < brickX
-                                    || ballXPos - ballXSpeed > brickX + brickWidth) {
-                                ballXSpeed = -ballXSpeed; // Inverser la direction horizontale
-                            } else {
-                                ballYSpeed = -ballYSpeed; // Inverser la direction verticale
-                                // balle.reboundVerticale()
-                            }
-
-                            /*
-                             * if (balle.checkCollisionWithBrique(allBrick[i][j], brickX, brickY,
-                             * brickWidth, brickHeight)) {
-                             * 
-                             * if (balle.checkCollisionBrickX(brickX, brickWidth)) {
-                             * balle.reboundHorizontal();
-                             * } else {
-                             * balle.reboundVertical();
-                             * }
-                             */
+                              if (balle.checkCollisionWithBrique(allBrick[i][j], brickX, brickY,
+                              brickWidth, brickHeight)) {
+                              
+                              if (balle.checkCollisionBrickX(brickX, brickWidth)) {
+                              balle.reboundHorizontal();
+                              } else {
+                              balle.reboundVertical();
+                              }
+                             
 
                             // Sinon, la collision est verticale
 
@@ -192,54 +167,30 @@ public class BreakOut extends Application {
                 }
             }
 
-            if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) { // condition
-                // qui vérifie le rebond de la
-                if(ballXPos + ballSize - ballXSpeed <= plateforme.getPosX()
-                || ballXPos - ballXSpeed >= plateforme.getPosX() + plateforme.getWidth()){
-                    ballXSpeed = -ballXSpeed;
+              if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
+                if(plateforme.checkCollisionHeight(balle)){
+                    balle.reboundHorizontal();
                 }else{
-                    ballYSpeed = -ballYSpeed;
+                    balle.reboundVertical();
                 }
-            }
-
-            if (ballXPos <= 0 || ballXPos >= width - ballSize) {
-                ballXSpeed = -ballXSpeed;
-            }
-
-            if (ballYPos <= 0) {
-                ballYSpeed = -ballYSpeed;
-            }
-
-            if (plateforme.Endgame(ballYPos, ballSize)) { // echec du joueur quand la balle sort
-                // de la zone de jeu
-                gameStarted = false;
-                onGameOver();// ! Actualisation du score
-                resetGame();
-            }
-
-            /*
-             * if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au
-             * moment de
-             * // contact avec la plateforme
-             * balle.reboundVertical();
-             * }
-             * 
-             * if (balle.checkCollisionWithWallHori(width)) {
-             * balle.reboundHorizontal();
-             * }
-             * 
-             * if (balle.checkCollisionWithWallVerti()) {
-             * balle.reboundVertical(); // Rebond vertical en haut de l'écran
-             * }
-             * 
-             * if (balle.checkCollisionWiththeground(plateforme)) {
-             * 
-             * gameStarted = false;
-             * onGameOver();// ! Actualisation du score
-             * resetGame();
-             * 
-             * }
-             */
+              }
+              
+              if (balle.checkCollisionWithWallHori(width)) {
+              balle.reboundHorizontal();
+              }
+              
+              if (balle.checkCollisionWithWallVerti()) {
+              balle.reboundVertical(); // Rebond vertical en haut de l'écran
+              }
+              
+              if (balle.checkCollisionWiththeground(plateforme)) {
+              
+              gameStarted = false;
+              onGameOver();// ! Actualisation du score
+              resetGame();
+              
+              }
+             
 
         } else {
             gc.setStroke(Color.YELLOW);
@@ -248,9 +199,9 @@ public class BreakOut extends Application {
             gc.fillText("Meilleur Score: " + bestScore, 120, 60); // Afficher le meilleur score
             gc.strokeText("Click to Start", width / 2, height / 2);
             // ! Afficher le meilleur score
-            ballXPos = width / 2; // position de la balle au centre (a revoir si on change cela)
-            ballYPos = height / 2;
-            //balle.resetPosition();
+            //ballXPos = width / 2; // position de la balle au centre (a revoir si on change cela)
+            //ballYPos = height / 2;
+            balle.resetPosition();
             // reset aussi le sens du mouvement !!!!
         }
         // Dessiner la plateforme

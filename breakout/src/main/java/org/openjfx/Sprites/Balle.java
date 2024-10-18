@@ -2,9 +2,13 @@ package org.openjfx.Sprites;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class Balle extends Sprite{
+//import javafx.scene.canvas.GraphicsContext;
+
+public class Balle{
     private static final int largeur = 1024;
 	private static final int hauteur = 768;
+    private double posX;
+    private double posY;
     private double radius;
     private double vy;
 	private double vx;
@@ -13,14 +17,14 @@ public class Balle extends Sprite{
 
         
     public Balle(double speed, int vmin, int vmax) {
-        super(largeur / 2., hauteur / 2., 20, 20, "ballemasterclass.png");
+        //super(largeur / 2., hauteur / 2., 20, 20, "ballemasterclass.png");
         this.posX = largeur / 2.;
         this.posY = hauteur / 2.;
         this.vx = speed;
         this.vy = speed;
         this.vmin = vmin;
         this.vmax = vmax;
-        this.radius = 10;
+        this.radius = 15;
     }
     
 
@@ -178,6 +182,18 @@ public class Balle extends Sprite{
         this.posY = hauteur / 2;
         this.vx = vmin; // Redémarrer avec la vitesse minimale ou initiale
         this.vy = vmin;
+    }
+
+    public void drawball(GraphicsContext gc){
+        gc.fillOval(posX, posY, radius, radius);
+    }
+
+    public double getPosX(){
+        return this.posX;
+    }
+
+    public double getPosY(){
+        return this.posY;
     }
     
 }

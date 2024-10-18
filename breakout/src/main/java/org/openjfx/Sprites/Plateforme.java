@@ -14,7 +14,7 @@ public class Plateforme extends Sprite {
     public static double getPWidth() {
         return Plateforme.Pwidth;
     }
- 
+
     public static double getPHeight() {
         return Plateforme.Pheight;
     }
@@ -28,18 +28,20 @@ public class Plateforme extends Sprite {
         // width / 2 && ballX <= posX + width / 2;
     }
 
-    public boolean Endgame(double ballY, double ballSize){
-        return ballY - ballSize >= posY + height;
+    /*public boolean Endgame(Balle balle) {
+        return balle.getPosY() - balle.getrad() >= posY + height || balle.getPosX() + balle.getrad() - balle.getvx() < this.posX || balle.getPosX() - balle.getvx() >= this.posX + this.width;
+    }*/
+
+    public boolean checkCollision(Balle balle) {
+        if (balle.getPosX() + balle.getrad() >= posX && balle.getPosX() -
+                balle.getrad() <= posX + width &&
+                balle.getPosY() + balle.getrad() >= posY && balle.getPosY() - balle.getrad() <= posY + height)
+            return true;
+        return false;
     }
 
-    /*
-     * public boolean checkCollision(Balle balle){
-     * if (balle.getPosX() + balle.getrad() >= posX && balle.getPosX() -
-     * balle.getrad() <= posX + width &&
-     * balle.getPosY() + balle.getrad() >= posY && balle.getPosY() - balle.getrad()
-     * <= posY + height) return true;
-     * return false;
-     * }
-     */
+    public boolean checkCollisionHeight(Balle balle){
+        return balle.getPosX() + balle.getrad() - balle.getvx() <= this.posX || balle.getPosX() - balle.getvx() >= this.posX + this.width;
+    }
 
 }
