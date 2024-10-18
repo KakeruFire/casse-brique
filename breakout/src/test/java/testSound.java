@@ -3,7 +3,7 @@ import org.junit.jupiter.api.Test;
 import org.openjfx.Sound;
 import javafx.application.Platform;
 
-public class testSound {
+public class TestSound {
 
     @Test
     public void JouerUnSon() {
@@ -21,9 +21,10 @@ public class testSound {
     private void executerTestAudio() {
         Sound son = new Sound();
         try {
-            son.playSound(0);  // Indice de la musique à jouer
+            son.playSound(0); // Indice de la musique à jouer
         } catch (Exception e) {
             fail("L'audio n'a pas été trouvé.\n" + e);
         }
     }
+
 }

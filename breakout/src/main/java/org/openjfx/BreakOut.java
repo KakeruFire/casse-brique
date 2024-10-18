@@ -1,19 +1,5 @@
 package org.openjfx;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.nio.file.Paths;
-
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.nio.file.Paths;
-
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -22,13 +8,11 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.StackPane;
-import javafx.scene.media.Media;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import javafx.scene.media.MediaPlayer;
 
 public class BreakOut extends Application {
 
@@ -57,15 +41,13 @@ public class BreakOut extends Application {
 
     private Score sc = new Score();
 
-    private Sound intro = new Sound();
-    private Sound ost1 = new Sound();
+    private Sound ost = new Sound();
 
     @Override
     public void start(Stage stage) throws Exception {
         // * Affectation des musiques
-        intro.playSound(0);// ! MUSIQUE à gérer pour l'instant
-        
-        
+        ost.playMusic(0);// ! MUSIQUE à gérer pour l'instant
+
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
@@ -188,8 +170,7 @@ public class BreakOut extends Application {
             }
         }
         sc.resetScore();
-        ost1.stopSound();
-        intro.playSound(0);
+        ost.playMusic(0);
         inMenu = true; // Quand le joueur perd, on retourne au menu
     }
 
@@ -203,8 +184,8 @@ public class BreakOut extends Application {
             if (menu.isPlayButtonClicked(mouseX, mouseY)) {
                 inMenu = false; // ça quitte le menu
                 gameStarted = true; // et lance le jeu
-                intro.stopSound();
-                ost1.loopSound(1); // TODO : à changer par rapport aux niveaux
+                ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
+
             }
             // QUITTER
             else if (menu.isQuitButtonClicked(mouseX, mouseY)) {
