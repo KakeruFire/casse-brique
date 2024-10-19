@@ -41,8 +41,21 @@ public class BreakOut extends Application {
     Brick[][] allBrick = Brick.getAllBrick();
     int gap = Brick.getGap();
 
+    long loop = 0;
+
+    private int score = 0;
+
+
     private Score sc = new Score();
     private Sound ost = new Sound();
+
+    public static int getWidth(){
+        return width;
+    }
+    public static int getHeight(){
+        return height;
+    }
+
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -73,6 +86,7 @@ public class BreakOut extends Application {
         stage.setHeight(height);
         stage.setTitle("Cooking Brick");
         stage.setScene(new Scene(new StackPane(canvas)));
+        stage.setResizable(false);
 
         plateforme = new Plateforme(width / 2., height - 40, "plateform.png"); // les dimensions changent en fonction de
                                                                                // la taille de l'ecran
@@ -101,22 +115,23 @@ public class BreakOut extends Application {
         }
 
         if (gameStarted) {
+            loop++;
             gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
 
             balle.updatePosition(2);
             balle.drawball(gc);
 
             Brick.display(gc);
+
+            int checkNull = 0;
             // Collision des briques
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
                     if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                        double brickX = j * (brickWidth + gap) + 5;
-                        double brickY = i * (brickHeight + gap) + brickHeight;
 
-                        if (balle.checkCollisionWithBrique(allBrick[i][j], brickX, brickY, brickWidth, brickHeight)) {
+                        if (balle.checkCollisionWithBrique(allBrick[i][j])) {
                             // Vérifie si la collision provient du côté horizontal
-                            if (balle.checkCollisionBrickX(brickX, brickWidth)) {
+                            if (balle.checkCollisionBrickX(allBrick[i][j].getPosX(), allBrick[i][j].getPosY())) {
                                 // ballXSpeed = -ballXSpeed; // Inverser la direction horizontale
                                 balle.reboundHorizontal();
                             } else {
@@ -125,18 +140,24 @@ public class BreakOut extends Application {
                             }
 
                             // Sinon, la collision est verticale
-
-                            allBrick[i][j].dicrease();
-                            if (allBrick[i][j].getResistance() != 0)
-                                allBrick[i][j].morph();
-                            else
-                                allBrick[i][j] = null;// Casser la brique
-                            sc.setScore(sc.getScore() + 10);
-                            ; // Augmenter le score
+                            if(!allBrick[i][j].isInvincible()){
+                                allBrick[i][j].dicrease();
+                                if (allBrick[i][j].getResistance() != 0)
+                                    allBrick[i][j].morph();
+                                sc.setScore(sc.getScore() + 10);
+                                ; // Augmenter le score
+                            }
                         }
-                    }
+                    }else{
+                        checkNull++;
+                    }if(allBrick[i][j] != null && allBrick[i][j].getResistance() == -1) checkNull ++;
                 }
+            }if(checkNull == Level.getBrickRows() * Level.getBrickCols()){ //Si toutes les briques ont été supprimées
+                gameStarted = false;
+                sc.onGameOver();// ! Actualisation du score
+                resetGame();
             }
+
 
             if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
                 // contact avec la plateforme
