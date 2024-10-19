@@ -1,12 +1,8 @@
 package org.openjfx;
-import java.lang.reflect.Array;
-import java.util.Arrays;
 
 import org.openjfx.Sprites.Brick;
 
 import java.util.Random;
-
-import javafx.scene.paint.Color;
 
 public class Level {
     private static final int brickRows = 5;
@@ -42,9 +38,7 @@ public class Level {
 
      */
     
-    public static void generate(int i){
-        int x = Level.posDepX;
-        int y = Level.posDepY;
+     public static void generate(int i){
 
         int counter = 0;
         int counter2 = 0;
@@ -52,8 +46,13 @@ public class Level {
         for (int j = 0; j < brickRows; j++) {
            
             for (int k = 0; k < brickCols; k++) {
-                
+                int x = (k * (Brick.getBrickWidth() + Brick.getGap())) + 5;
+                int y = (j * (Brick.getBrickHeight()+ Brick.getGap())) + Brick.getBrickHeight();
+
                 switch (level[i][j][k]){
+                    case -1:
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "unbreakablebrick1.png");
+                        break;
                     case 0:
                         Brick.getAllBrick()[counter2][counter] = null;
                         break;
@@ -70,13 +69,10 @@ public class Level {
                         Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 3, "brick3.png");
                         break;
                 }
-                x += Brick.getBrickWidth();
                 counter++;
             }
             counter = 0;
             counter2++;
-            x = Level.posDepX;
-            y += Brick.getBrickHeight();
         }
 
     }
@@ -122,13 +118,5 @@ public class Level {
         for(int i = 2; i < level.length; i++){
             level[i] = aleaLevel(i);
         }
-        //Afficher les niveaux
-        /*
-        for (int[][] elem : level) {
-            for(int[] r : elem){
-                System.out.print(Arrays.toString(r) + ", ");
-            }System.out.println();
-           
-        }*/
     }
 }

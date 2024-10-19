@@ -49,10 +49,17 @@ public class TestScore {
     }
 
     @Test
-    public void testFinDePartieMetAJourMeilleurScore() {
-        score.setScore(150);
-        score.onGameOver();
-        assertEquals(150, score.loadScore());
-    }
+public void testFinDePartieMetAJourMeilleurScore() {
+    // Réinitialiser le meilleur score avant de commencer
+    score.resetBestScore(); // Met le score sauvegardé à 0 pour le test
+
+    // Définir le score pour ce test
+    score.setScore(150);
+    score.onGameOver();
+
+    // Vérifier si le meilleur score a bien été mis à jour
+    assertEquals(150, score.loadScore());
+}
+
 
 }

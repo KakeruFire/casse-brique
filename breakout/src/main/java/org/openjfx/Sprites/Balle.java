@@ -1,12 +1,14 @@
 package org.openjfx.Sprites;
 
+import org.openjfx.BreakOut;
+
 import javafx.scene.canvas.GraphicsContext;
 
 //import javafx.scene.canvas.GraphicsContext;
 
 public class Balle{
-    private static final int largeur = 1024;
-	private static final int hauteur = 768;
+    private static final int largeur = BreakOut.getWidth();
+	private static final int hauteur = BreakOut.getHeight();
     private double posX;
     private double posY;
     private final double radius;
@@ -35,9 +37,9 @@ public class Balle{
         return false;
     }
 
-    public boolean checkCollisionWithBrique(Brick brique, double brickX, double brickY, double brickWidth, double brickHeight) {
+    public boolean checkCollisionWithBrique(Brick brique) {
         // Collision sur la brique
-        return this.posX + this.radius >= brickX && this.posX <= brickX + brickWidth && this.posY + this.radius >= brickY && this.posY <= brickY + brickHeight;
+        return this.posX + this.radius >= brique.getPosX() && this.posX <= brique.getPosX() + brique.getWidth() && this.posY + this.radius >= brique.getPosY() && this.posY <= brique.getPosY() + brique.getHeight();
     }
 
     public boolean checkCollisionBrickX(double brickX, double brickWidth){

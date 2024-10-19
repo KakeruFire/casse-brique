@@ -13,10 +13,12 @@ import javafx.scene.layout.StackPane;
 public class Brick extends Sprite{
     
     //Constante
-    private static final double brickWidth = 80; //80
-    private static final double brickHeight = 20; //20
-    private static final int gap = 6; //Espace qu'il y a entre les briques
+    private static final int brickWidth = 80; //80
+    private static final int brickHeight = 20; //20
+    private static final int gap = 5; //Espace qu'il y a entre les briques
     private static final String[] brickImage = {"brick1.png", "brick2.png", "brick3.png"};
+
+    private boolean invincible;
 
     private static Brick[][] allBrick = new Brick[Level.getBrickRows()][Level.getBrickCols()]; //Tableau contenant les briques
     //Attribut d'instance
@@ -25,19 +27,24 @@ public class Brick extends Sprite{
     public Brick(int posX, int posY, int resistance, String imageName){
         super(posX, posY, brickWidth, brickHeight, imageName);
         this.resistance = resistance;
+        if(resistance == -1) this.invincible = true;
     }
     public static int getGap(){
         return gap;
     }
+    public boolean isInvincible(){
+        return this.invincible;
+    }
+
 
     public static Brick[][] getAllBrick() {
         return allBrick;
     }
     
-    public static double getBrickHeight() {
+    public static int getBrickHeight() {
         return brickHeight;
     }
-    public static double getBrickWidth() {
+    public static int getBrickWidth() {
         return brickWidth;
     }
 
@@ -60,12 +67,7 @@ public class Brick extends Sprite{
                 for (int j = 0; j < Level.getBrickCols(); j++) {
                     
                     if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                        
-                        //Positionnement des briques
-                        double brickX = (j * (brickWidth + gap)) + 5;
-                        double brickY = (i * (brickHeight+ gap)) + brickHeight;
-                        
-                        gc.drawImage(allBrick[i][j].image, brickX, brickY, brickWidth, brickHeight); //Affichage de l'image de la brique
+                        gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth, brickHeight); //Affichage de l'image de la brique
                     }
                 }
             }
