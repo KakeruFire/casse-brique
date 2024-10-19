@@ -6,7 +6,8 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 /**
- * La classe Sound gère la lecture des fichiers audio dans une application JavaFX.
+ * La classe Sound gère la lecture des fichiers audio dans une application
+ * JavaFX.
  * 
  * <p>
  * Elle permet de jouer, boucler et arrêter des pistes audio.
@@ -23,12 +24,14 @@ import javafx.scene.media.MediaPlayer;
  * l'index donné, en arrêtant tout autre son en cours.</li>
  * <li><strong>loopMusic(int index)</strong> : joue la musique associée à
  * l'index donné en boucle.</li>
- * <li><strong>stopMusic()</strong> : arrête le son en cours de lecture (s'il y en a un).</li>
+ * <li><strong>stopMusic()</strong> : arrête le son en cours de lecture (s'il y
+ * en a un).</li>
  * </ul>
  * 
  * <p>
  * Pour que la lecture audio fonctionne correctement, les fichiers audio doivent
- * être situés dans le répertoire "audio" et les chemins doivent être correctement
+ * être situés dans le répertoire "audio" et les chemins doivent être
+ * correctement
  * configurés dans la liste des pistes et des sons.
  * </p>
  * 
@@ -57,6 +60,14 @@ public class Sound {
         // sounds.add("/path/to/sound.wav");
     }
 
+    public ArrayList<String> getTracks() {
+        return this.tracks;
+    }
+
+    public ArrayList<String> getSounds() {
+        return this.sounds;
+    }
+
     /**
      * Vérifie si l'index donné est valide pour la liste donnée.
      *
@@ -81,7 +92,8 @@ public class Sound {
 
     /**
      * Joue la piste audio associée à l'index donné.
-     * Si un autre son est en cours de lecture, il est arrêté avant de jouer la nouvelle piste.
+     * Si un autre son est en cours de lecture, il est arrêté avant de jouer la
+     * nouvelle piste.
      *
      * @param index L'index de la piste dans la liste des musiques.
      */

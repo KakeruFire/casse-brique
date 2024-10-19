@@ -1,29 +1,18 @@
 package org.openjfx;
-import static org.junit.jupiter.api.Assertions.fail;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
-import javafx.application.Platform;
+import java.io.File;
 
 public class TestSound {
 
     @Test
-    public void testJouerUnSon() {
-        // Vérifie si JavaFX est déjà initialisé
-        if (!Platform.isFxApplicationThread()) {
-            Platform.startup(() -> {
-                // JavaFX est maintenant initialisé
-                executerTestAudio();
-            });
-        } else {
-            executerTestAudio(); // Lance executerTestAudio
-        }
-    }
-
-    private void executerTestAudio() {
+    public void testCheminAudio() {
         Sound son = new Sound();
-        try {
-            son.playSound(0); // Indice de la musique à jouer
-        } catch (Exception e) {
-            fail("L'audio n'a pas été trouvé.\n" + e);
-        }
+        String path = son.getTracks().get(0); // Récupère le chemin de la première piste
+
+        // Vérifie si le fichier audio existe
+        File audioFile = new File(path);
+        assertTrue(audioFile.exists(), "Le fichier audio n'existe pas : " + path);
     }
 }
