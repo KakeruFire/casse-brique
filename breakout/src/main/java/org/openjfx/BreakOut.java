@@ -1,5 +1,9 @@
 package org.openjfx;
 
+import org.openjfx.Sprites.Brick;
+import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.Balle; //retravailler la class balle avant de réutiliser l'importation
+
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -19,12 +23,6 @@ public class BreakOut extends Application {
     private static final int width = 1024;
     private static final int height = 768;
 
-    private double ballXPos = width / 2; // ball at the center at game start
-    private double ballYPos = height / 2;
-    private int ballYSpeed = 1;
-    private int ballXSpeed = 1;
-    private int ballSize = 10;
-
     private boolean gameStarted = false;
     private boolean inMenu = true; // Pour permettre de commencer dans le menu
 
@@ -32,15 +30,18 @@ public class BreakOut extends Application {
 
     // Initialisation du menu
     Menu menu;
+    private Balle balle;
+    private double speedBall = 3;
 
-    private final int brickRows = 5;
-    private final int brickCols = 12;
-    private final double brickWidth = 80;
-    private final double brickHeight = 20;
-    private boolean[][] bricks = new boolean[brickRows][brickCols];
+    // Brick
+    int brickRows = Level.getBrickRows();
+    int brickCols = Level.getBrickCols();
+    double brickWidth = Brick.getBrickWidth();
+    double brickHeight = Brick.getBrickHeight();
+    Brick[][] allBrick = Brick.getAllBrick();
+    int gap = Brick.getGap();
 
     private Score sc = new Score();
-
     private Sound ost = new Sound();
 
     @Override
@@ -62,22 +63,24 @@ public class BreakOut extends Application {
 
         menu = new Menu(); // Affectation du menu
 
+        // ! Dispo dans la branche main mais n'est pas dans la branche balle, c'était pour le menu
         canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
-        canvas.setOnMouseMoved(e -> plateforme.setXPos(e.getX()));
+        canvas.setOnMouseMoved(e -> plateforme.setPosX(e.getX()));
 
+        // canvas.setOnMouseMoved(e -> plateforme.setPosX(e.getX()));
+        // canvas.setOnMouseClicked(e -> gameStarted = true);
         stage.setWidth(width);
         stage.setHeight(height);
-        stage.setTitle("Breakout Menu");
+        stage.setTitle("Cooking Brick");
         stage.setScene(new Scene(new StackPane(canvas)));
 
-        plateforme = new Plateforme(width / 2., height - 40, 100, 10); // les dimensions changent en fonction de la
-                                                                       // taille de l'ecran
+        plateforme = new Plateforme(width / 2., height - 40, "plateform.png"); // les dimensions changent en fonction de
+                                                                               // la taille de l'ecran
+        balle = new Balle(speedBall, 1, 4);
 
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                bricks[i][j] = true; // Toutes les briques sont présentes au début
-            }
-        }
+        // Brick init()
+        Level.allLevelInit();
+        Brick.brickInit(0);
 
         stage.show();
 
@@ -85,6 +88,7 @@ public class BreakOut extends Application {
 
     }
 
+    // Boucle du jeu?
     private void run(GraphicsContext gc) {
         if (inMenu) {
             menu.drawMenu(gc); // affiche le menu
@@ -98,56 +102,61 @@ public class BreakOut extends Application {
 
         if (gameStarted) {
             gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
-            ballXPos += ballXSpeed;
-            ballYPos += ballYSpeed;
-            gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
-            // collision mur
+
+            balle.updatePosition(2);
+            balle.drawball(gc);
+
+            Brick.display(gc);
+            // Collision des briques
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
-                    if (bricks[i][j]) {
-                        double brickX = j * (brickWidth + 5);
-                        double brickY = i * (brickHeight + 5);
-                        gc.setFill(Color.BLUE);
-                        gc.fillRect(brickX, brickY, brickWidth, brickHeight);
-                    }
-                }
-            }
-            for (int i = 0; i < brickRows; i++) {
-                for (int j = 0; j < brickCols; j++) {
-                    if (bricks[i][j]) {
-                        double brickX = j * (brickWidth + 5);
-                        double brickY = i * (brickHeight + 5);
+                    if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
+                        double brickX = j * (brickWidth + gap) + 5;
+                        double brickY = i * (brickHeight + gap) + brickHeight;
 
-                        if (ballXPos + ballSize >= brickX &&
-                                ballXPos <= brickX + brickWidth &&
-                                ballYPos + ballSize >= brickY &&
-                                ballYPos <= brickY + brickHeight) {
+                        if (balle.checkCollisionWithBrique(allBrick[i][j], brickX, brickY, brickWidth, brickHeight)) {
+                            // Vérifie si la collision provient du côté horizontal
+                            if (balle.checkCollisionBrickX(brickX, brickWidth)) {
+                                // ballXSpeed = -ballXSpeed; // Inverser la direction horizontale
+                                balle.reboundHorizontal();
+                            } else {
+                                // ballYSpeed = -ballYSpeed; // Inverser la direction verticale
+                                balle.reboundVertical();
+                            }
 
-                            ballYSpeed = -ballYSpeed;
-                            bricks[i][j] = false;
+                            // Sinon, la collision est verticale
+
+                            allBrick[i][j].dicrease();
+                            if (allBrick[i][j].getResistance() != 0)
+                                allBrick[i][j].morph();
+                            else
+                                allBrick[i][j] = null;// Casser la brique
                             sc.setScore(sc.getScore() + 10);
+                            ; // Augmenter le score
                         }
                     }
                 }
             }
 
-            if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) { // gere le rebond de la balle au moment de
-                                                                           // contact avec la plateforme
-                ballYSpeed = -ballYSpeed;
+            if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
+                // contact avec la plateforme
+                balle.reboundVertical();
             }
 
-            if (ballXPos <= 0 || ballXPos >= width - ballSize) {
-                ballXSpeed = -ballXSpeed;
+            if (balle.checkCollisionWithWallHori(width)) {
+                balle.reboundHorizontal();
             }
 
-            if (ballYPos <= 0) {
-                ballYSpeed = -ballYSpeed;
+            if (balle.checkCollisionWithWallVerti()) {
+                balle.reboundVertical(); // Rebond vertical en haut de l'écran
             }
 
-            if (ballYPos > height) { // echec du joueur quand la balle sort de la zone de jeu
+            if (balle.checkCollisionWiththeground(plateforme)) {
+
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
                 resetGame();
+
             }
 
         } else {
@@ -156,24 +165,21 @@ public class BreakOut extends Application {
             // ! Afficher le meilleur score
             gc.fillText("Meilleur Score: " + sc.loadScore(), 120, 60); // Afficher le meilleur score
             // ! Afficher le meilleur score
-            ballXPos = width / 2; // position de la balle au centre (a revoir si on change cela)
-            ballYPos = height / 2;
+            balle.resetPosition();
+            // reset aussi le sens du mouvement !!!!
         }
-
         // Dessiner la plateforme
         plateforme.draw(gc);
     }
 
     private void resetGame() {
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                bricks[i][j] = true;
-            }
-        }
+        Brick.brickInit(0);
         sc.resetScore();
         ost.playMusic(0);
         inMenu = true; // Quand le joueur perd, on retourne au menu
     }
+
+    
 
     private void handleMouseClick(MouseEvent event) {
         double mouseX = event.getX();
