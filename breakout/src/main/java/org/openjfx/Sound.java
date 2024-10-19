@@ -6,8 +6,7 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 /**
- * La classe Sound gère la lecture des fichiers audio dans une application
- * JavaFX.
+ * La classe Sound gère la lecture des fichiers audio dans une application JavaFX.
  * 
  * <p>
  * Elle permet de jouer, boucler et arrêter des pistes audio.
@@ -38,8 +37,8 @@ import javafx.scene.media.MediaPlayer;
  */
 public class Sound {
     private MediaPlayer mediaPlayer; // Instance de MediaPlayer pour gérer la lecture audio
-    private ArrayList<String> tracks; // Liste de String pour stocker les chemins des fichiers audio
-    private ArrayList<String> sounds; // Liste de String pour stocker les bruitages et les sons
+    private final ArrayList<String> tracks; // Liste pour les musiques
+    private final ArrayList<String> sounds; // Liste pour les bruitages
 
     /**
      * Constructeur de la classe Sound.
@@ -47,72 +46,64 @@ public class Sound {
      */
     public Sound() {
         tracks = new ArrayList<>(); // Liste pour les musiques
-        sounds = new ArrayList<>(); // Liste pour les bruitages et les sons
+        sounds = new ArrayList<>(); // Liste pour les bruitages
 
-        // Stocker les chemins des fichiers audio
-        tracks.add("audio/OurMoment.mp3");
-        tracks.add("audio/FullBloom.mp3");
-        tracks.add("audio/FarawayEternalHolyLand.wav");
+        // Ajouter des pistes musicales
+        tracks.add("src/main/resources/org/openjfx/audio/OurMoment.mp3");
+        tracks.add("src/main/resources/org/openjfx/audio/FullBloom.mp3");
+        tracks.add("src/main/resources/org/openjfx/audio/FarawayEternalHolyLand.wav");
 
-        // Exemple de chemin pour les bruitages
-        // *sounds.add("audio/");
-        // Ajoute d'autres bruitages ici si nécessaire
+        // Ajouter des bruitages si nécessaire
+        // sounds.add("/path/to/sound.wav");
     }
 
     /**
-     * Vérifie la validité de l'index.
+     * Vérifie si l'index donné est valide pour la liste donnée.
      *
      * @param index L'index à vérifier.
-     * @param size  La taille maximale autorisée.
-     * @throws IllegalArgumentException si l'index est invalide.
+     * @param size  La taille de la liste.
      */
-    private void verifyArgument(int index, int size) {
+    private void verifyIndex(int index, int size) {
         if (index < 0 || index >= size) {
-            throw new IllegalArgumentException("Argument non valable : " + index);
+            throw new IllegalArgumentException("Index invalide : " + index);
         }
     }
 
     /**
      * Joue le bruitage audio associé à l'index donné.
      *
-     * @param index Un entier indiquant la position de la piste dans la liste.
+     * @param index L'index du bruitage dans la liste des sons.
      */
     public void playSound(int index) {
-        verifyArgument(index, sounds.size());
-        String soundPath = this.sounds.get(index);
-        playMedia(soundPath);
+        verifyIndex(index, sounds.size());
+        playMedia(sounds.get(index));
     }
 
     /**
      * Joue la piste audio associée à l'index donné.
-     * Si un autre son est en cours de lecture, il est arrêté avant de jouer la
-     * nouvelle piste.
+     * Si un autre son est en cours de lecture, il est arrêté avant de jouer la nouvelle piste.
      *
-     * @param index Un entier indiquant la position de la piste dans la liste.
+     * @param index L'index de la piste dans la liste des musiques.
      */
     public void playMusic(int index) {
-        verifyArgument(index, tracks.size());
-        stopCurrentMusic(); // Arrête la piste en cours, le cas échéant
-        String trackPath = this.tracks.get(index);
-        playMedia(trackPath);
+        verifyIndex(index, tracks.size());
+        stopCurrentMusic();
+        playMedia(tracks.get(index));
     }
 
     /**
-     * Joue la musique associée à l'index donné en argument en boucle.
+     * Joue la musique associée à l'index donné en boucle.
      *
-     * @param index Un entier qui indique quelle position du tableau choisir.
+     * @param index L'index de la piste dans la liste des musiques.
      */
     public void loopMusic(int index) {
-        verifyArgument(index, tracks.size());
-        stopCurrentMusic(); // Arrête la piste en cours, le cas échéant
-        String trackPath = this.tracks.get(index);
-        playMedia(trackPath);
-        mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-        mediaPlayer.play();
+        verifyIndex(index, tracks.size());
+        stopCurrentMusic();
+        playMedia(tracks.get(index), true);
     }
 
     /**
-     * Arrête le son en cours de lecture.
+     * Arrête la musique en cours de lecture.
      */
     public void stopMusic() {
         stopCurrentMusic();
@@ -122,11 +113,24 @@ public class Sound {
      * Joue un fichier audio donné.
      *
      * @param path Le chemin du fichier audio à jouer.
+     * @param loop Si la musique doit être jouée en boucle.
      */
-    private void playMedia(String path) {
+    private void playMedia(String path, boolean loop) {
         Media media = new Media(Paths.get(path).toUri().toString());
         mediaPlayer = new MediaPlayer(media);
+        if (loop) {
+            mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        }
         mediaPlayer.play();
+    }
+
+    /**
+     * Joue un fichier audio sans boucle.
+     *
+     * @param path Le chemin du fichier audio à jouer.
+     */
+    private void playMedia(String path) {
+        playMedia(path, false);
     }
 
     /**
@@ -134,7 +138,7 @@ public class Sound {
      */
     private void stopCurrentMusic() {
         if (mediaPlayer != null && mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
-            mediaPlayer.stop(); // Arrête la piste en cours si elle est jouée
+            mediaPlayer.stop();
         }
     }
 }

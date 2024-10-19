@@ -1,6 +1,6 @@
+package org.openjfx;
 import static org.junit.jupiter.api.Assertions.fail;
 import org.junit.jupiter.api.Test;
-import org.openjfx.Sound;
 import javafx.application.Platform;
 
 public class TestSound {

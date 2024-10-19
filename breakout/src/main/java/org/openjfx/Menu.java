@@ -3,7 +3,6 @@ package org.openjfx;
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -27,6 +26,7 @@ public class Menu {
     private double btnYSettings = 350;
     private double btnYQuit = 450;
 
+    @SuppressWarnings("unused")
     private boolean gameStarted = false;
     private boolean inMenu = true;  // Pour permettre de commencer dans le menu
 
@@ -38,6 +38,7 @@ public class Menu {
     public void start(Stage stage) throws Exception {
 
         Canvas canvas = new Canvas(width, height);
+        @SuppressWarnings("unused")
         GraphicsContext gc = canvas.getGraphicsContext2D();
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10)));
 		tl.setCycleCount(Timeline.INDEFINITE);

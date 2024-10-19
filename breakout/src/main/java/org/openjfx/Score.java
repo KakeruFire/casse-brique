@@ -38,7 +38,6 @@ import java.io.IOException;
  * @author Ouahid Houat
  * @version 1.0
  */
-
 public class Score {
     private int score; // Le score actuel du joueur
     private int bestScore; // Le meilleur score enregistré
@@ -67,7 +66,7 @@ public class Score {
      * @return Le score actuel.
      */
     public int getScore() {
-        return this.score;
+        return score;
     }
 
     /**
@@ -76,7 +75,7 @@ public class Score {
      * @return Le meilleur score.
      */
     public int getBestScore() {
-        return this.bestScore;
+        return bestScore;
     }
 
     /**
@@ -85,20 +84,12 @@ public class Score {
      * @return La valeur du meilleur score, ou 0 si le fichier n'existe pas ou est vide.
      */
     public int loadScore() {
-        int score = 0; // Valeur par défaut
-
         try (BufferedReader reader = new BufferedReader(new FileReader("Score/highscore.txt"))) {
-            String line = reader.readLine(); // Lire la première ligne du fichier
-            if (line != null) {
-                score = Integer.parseInt(line); // Convertir la ligne en entier
-            }
-        } catch (IOException e) {
-            e.printStackTrace(); // Affiche l'erreur si le fichier n'est pas accessible
-        } catch (NumberFormatException e) {
-            System.err.println("Erreur: Le contenu du fichier n'est pas un nombre valide.");
+            return Integer.parseInt(reader.readLine());
+        } catch (IOException | NumberFormatException e) {
+            System.err.println("Erreur lors du chargement du score.");
         }
-
-        return score; // Retourner le meilleur score (ou 0 si le fichier n'existe pas ou est vide)
+        return 0;
     }
 
     /**
@@ -108,10 +99,9 @@ public class Score {
      */
     public void saveScore(int score) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("Score/highscore.txt"))) {
-            writer.write(String.valueOf(score)); // Écrire le score dans le fichier
-            writer.newLine(); // Nouvelle ligne
+            writer.write(String.valueOf(score));
         } catch (IOException e) {
-            e.printStackTrace(); // Afficher l'erreur si l'écriture échoue
+            System.err.println("Erreur lors de la sauvegarde du score.");
         }
     }
 
@@ -119,7 +109,7 @@ public class Score {
      * Réinitialise le score actuel à zéro.
      */
     public void resetScore() {
-        this.score = 0; // Réinitialiser le score
+        score = 0;
     }
 
     /**
@@ -127,9 +117,9 @@ public class Score {
      * Si c'est le cas, met à jour le meilleur score et le sauvegarde dans le fichier.
      */
     public void onGameOver() {
-        if (this.score > this.bestScore) {
-            this.bestScore = this.score; // Mettre à jour le meilleur score
-            this.saveScore(this.bestScore); // Sauvegarder le nouveau meilleur score
+        if (score > bestScore) {
+            bestScore = score;
+            saveScore(bestScore);
         }
     }
 }

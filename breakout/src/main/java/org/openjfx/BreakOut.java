@@ -54,6 +54,7 @@ public class BreakOut extends Application {
         tl.setCycleCount(Timeline.INDEFINITE);
 
         GraphicsContext score = canvas.getGraphicsContext2D();
+        @SuppressWarnings("unused")
         Timeline tlScore = new Timeline(new KeyFrame(Duration.millis(10), e -> run(score)));
 
         // Charger le meilleur score
@@ -153,7 +154,7 @@ public class BreakOut extends Application {
             gc.setStroke(Color.YELLOW);
             gc.setTextAlign(TextAlignment.CENTER);
             // ! Afficher le meilleur score
-            gc.fillText("Meilleur Score: " + sc.getBestScore(), 120, 60); // Afficher le meilleur score
+            gc.fillText("Meilleur Score: " + sc.loadScore(), 120, 60); // Afficher le meilleur score
             // ! Afficher le meilleur score
             ballXPos = width / 2; // position de la balle au centre (a revoir si on change cela)
             ballYPos = height / 2;

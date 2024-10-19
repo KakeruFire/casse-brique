@@ -1,16 +1,25 @@
+package org.openjfx;
+
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openjfx.Score;
-
 import java.io.IOException;
 
 public class TestScore {
     private Score score;
+    private int bestScoreBeforeTests;
 
     @BeforeEach
     public void setUp() {
         score = new Score();
+        bestScoreBeforeTests = score.loadScore();
+    }
+
+    @AfterEach
+    public void RemettreLeVraiMeilleurScore() {
+        score.saveScore(bestScoreBeforeTests);
     }
 
     @Test
@@ -23,7 +32,7 @@ public class TestScore {
         // Simuler l'écriture d'un score dans le fichier
         score.saveScore(100);
         Score nouveauScore = new Score();
-        assertEquals(100, nouveauScore.getBestScore());
+        assertEquals(100, nouveauScore.loadScore());
     }
 
     @Test
@@ -43,7 +52,7 @@ public class TestScore {
     public void testFinDePartieMetAJourMeilleurScore() {
         score.setScore(150);
         score.onGameOver();
-        assertEquals(150, score.getBestScore());
+        assertEquals(150, score.loadScore());
     }
 
 }
