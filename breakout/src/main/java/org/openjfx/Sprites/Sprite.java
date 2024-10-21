@@ -15,12 +15,12 @@ import javax.swing.text.html.ImageView;
 import com.sun.management.GcInfo;
 
 public class Sprite {
-        protected double posX, posY;
-        protected double width, height;
+        protected short posX, posY;
+        protected short width, height;
         protected Image image;
         protected ImageView imgV;
     
-        public Sprite(double posX, double posY, double width, double height, String imageName){
+        public Sprite(short posX, short posY, short width, short height, String imageName){
             this.posX = posX;
             this.posY = posY;
             this.width = width;
@@ -28,33 +28,33 @@ public class Sprite {
             this.setImage(imageName);
         }
         
-        public double getPosX() {
+        public short getPosX() {
             return posX;
         }
         public ImageView getImgvV(){
             return imgV;
         }
     
-        public double getPosY() {
+        public short getPosY() {
             return posY;
         }
     
-        public double getWidth() {
+        public short getWidth() {
             return width;
         }
-        public double getHeight() {
+        public short getHeight() {
             return height;
         }
-        public void setPosX(double posX) {
+        public void setPosX(short posX) {
             this.posX = posX;
         }
-        public void setPosY(double posY) {
+        public void setPosY(short posY) {
             this.posY = posY;
         }
-        public void setWidth(int width) {
+        public void setWidth(short width) {
             this.width = width;
         }
-        public void setHeight(int height) {
+        public void setHeight(short height) {
             this.height = height;
         }
         //Affiche le sprite
@@ -64,10 +64,10 @@ public class Sprite {
         public void setImage(String imageName){
             //Image
             try{
-                this.image = new Image(Files.newInputStream(Paths.get("Images/"+ imageName)));
+                this.image = new Image(Files.newInputStream(Paths.get("src\\main\\resources\\org\\openjfx\\Images\\"+ imageName)));
 
             }catch(Exception e){
-                System.out.println(e.getMessage());
+                
             }
         }
 }
