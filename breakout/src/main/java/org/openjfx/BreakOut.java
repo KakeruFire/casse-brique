@@ -43,8 +43,8 @@ public class BreakOut extends Application {
 
     private double ballXPos = width / 2; // ball at the center at game start
     private double ballYPos = height / 2;
-    private int ballYSpeed = 1;
-    private int ballXSpeed = 1;
+    private double ballYSpeed = 1;
+    private double ballXSpeed = 1;
     private int ballSize = 10;
 
     private boolean gameStarted = false;
@@ -201,6 +201,13 @@ public class BreakOut extends Application {
 
         if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) { // gere le rebond de la balle au moment de
                                                                        // contact avec la plateforme
+            
+            double maxBallSpeedX = 6;
+
+            double relativeIntersectX = (ballXPos + ballSize /2) - (plateforme.getXPos() + plateforme.getWidth() / 2);
+
+            double normalizedRelativeX = relativeIntersectX / (plateforme.getWidth() / 2);
+            ballXSpeed = normalizedRelativeX * maxBallSpeedX;
             ballYSpeed = -ballYSpeed;
         }
 
