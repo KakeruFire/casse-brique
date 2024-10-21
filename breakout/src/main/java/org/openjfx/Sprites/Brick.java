@@ -59,15 +59,17 @@ public class Brick extends Sprite{
     //Fonction qui rempli le tableau de briques
     public static void brickInit(int i){
         Level.generate(0);
+        
     }
     //Fonction qui affiche les briques
     public static void display(GraphicsContext gc){
+        double yOffset = 20;
 
         for (int i = 0; i < Level.getBrickRows(); i++) {
                 for (int j = 0; j < Level.getBrickCols(); j++) {
                     
                     if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                        gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth, brickHeight); //Affichage de l'image de la brique
+                        gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY + yOffset, brickWidth, brickHeight); //Affichage de l'image de la brique
                     }
                 }
             }

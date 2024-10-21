@@ -43,7 +43,9 @@ public class BreakOut extends Application {
 
     long loop = 0;
 
+    //Score
     private int score = 0;
+    private double scorbarHeight = 30 ;
 
 
     private Score sc = new Score();
@@ -116,12 +118,15 @@ public class BreakOut extends Application {
 
         if (gameStarted) {
             loop++;
-            gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
 
             balle.updatePosition(2);
-            balle.drawball(gc);
 
+            drawScorebar(gc);
+
+            // Dessiner de la balle, des briques et de la plateforme
+            balle.drawball(gc);
             Brick.display(gc);
+            plateforme.draw(gc);
 
             int checkNull = 0;
             // Collision des briques
@@ -152,7 +157,7 @@ public class BreakOut extends Application {
                         checkNull++;
                     }if(allBrick[i][j] != null && allBrick[i][j].getResistance() == -1) checkNull ++;
                 }
-            }if(checkNull == Level.getBrickRows() * Level.getBrickCols()){ //Si toutes les briques ont été supprimées
+            }if(checkNull == Level.getBrickRows() * Level.getBrickCols()){ // Si toutes les briques ont été supprimées
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
                 resetGame();
@@ -183,15 +188,35 @@ public class BreakOut extends Application {
         } else {
             gc.setStroke(Color.YELLOW);
             gc.setTextAlign(TextAlignment.CENTER);
-            // ! Afficher le meilleur score
-            gc.fillText("Meilleur Score: " + sc.loadScore(), 120, 60); // Afficher le meilleur score
-            // ! Afficher le meilleur score
             balle.resetPosition();
             // reset aussi le sens du mouvement !!!!
         }
-        // Dessiner la plateforme
-        plateforme.draw(gc);
     }
+
+    private void drawScorebar(GraphicsContext gc) {
+        // Modifie la hauteur de la barre de score (ici, 30 pixels de hauteur)
+        double scorebarY = 20;
+    
+        // Dessine une barre grise plus basse
+        gc.setFill(Color.GRAY);
+        gc.fillRect(0, scorebarY, width, scorbarHeight);
+    
+        // Affiche le meilleur score à gauche
+        gc.setFill(Color.WHITE);
+        gc.setFont(Font.font(20));
+        gc.setTextAlign(TextAlignment.LEFT);
+        gc.fillText("Best Score: " + sc.getBestScore(), 10, scorebarY + 20); // Décale aussi le texte
+    
+        // Affiche le score actuel au centre
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.fillText("Score: " + sc.getScore(), width / 2, scorebarY + 20);
+    
+        // Affiche "Pause" à droite
+        gc.setTextAlign(TextAlignment.RIGHT);
+        gc.fillText("Pause", width - 10, scorebarY + 20);
+    }
+    
+    
 
     private void resetGame() {
         Brick.brickInit(0);
