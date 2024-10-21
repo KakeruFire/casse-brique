@@ -39,11 +39,11 @@ public class Plateforme extends Sprite {
                 balle.reboundVertical(); // Utilise la méthode existante de la classe Balle
             } 
             // Si la balle touche les côtés de la plateforme, on inverse la vitesse horizontale
-            else if (balleGauche < posX || balleDroite > posX + width) {
-                balle.reboundHorizontal();
+            else if (balleGauche < posX) {
+                balle.reboundHorizontalGauche();
             }
             else if ( balleDroite > posX + width) {
-                balle.reboundHorizontal();
+                balle.reboundHorizontalDroite();
             }
             return true;
         }

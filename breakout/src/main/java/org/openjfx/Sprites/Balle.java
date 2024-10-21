@@ -14,7 +14,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
 
     // Constructeur de la classe Balle
     public Balle(int speed, int vmin, int vmax) {
-        super((largeur / 2), (hauteur / 2), 20, 20, ""); // Appel du constructeur de la classe parente (Sprite) pour initialiser la position et la taille de la balle
+        super((largeur / 2), (hauteur / 2), 20, 20, ""); // Appel du constructeur de la classe parente (Sprite) pour
+                                                         // initialiser la position et la taille de la balle
         this.vx = speed; // Initialisation de la vitesse horizontale
         this.vy = speed; // Initialisation de la vitesse verticale
         this.vmin = vmin; // Initialisation de la vitesse minimale
@@ -29,37 +30,43 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         double raquettePosY = plateform.getPosY(); // Position verticale de la raquette
         double raquetteWidth = plateform.getWidth(); // Largeur de la raquette
         double raquetteHeight = plateform.getHeight(); // Hauteur de la raquette
-    
+
         boolean toucheDroite = this.posX + radius >= raquettePosX; // Vérifie si la balle est à droite de la raquette
-        boolean toucheGauche = this.posX - radius <= raquettePosX + raquetteWidth; // Vérifie si la balle est à gauche de la raquette
+        boolean toucheGauche = this.posX - radius <= raquettePosX + raquetteWidth; // Vérifie si la balle est à gauche
+                                                                                   // de la raquette
         boolean toucheDessus = this.posY + radius >= raquettePosY; // Vérifie si la balle est au-dessus de la raquette
-        boolean toucheDessous = this.posY - radius <= raquettePosY + raquetteHeight; // Vérifie si la balle est en-dessous de la raquette
-    
-        return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions de collision sont remplies
+        boolean toucheDessous = this.posY - radius <= raquettePosY + raquetteHeight; // Vérifie si la balle est
+                                                                                     // en-dessous de la raquette
+
+        return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
+                                                                              // de collision sont remplies
     }
-    
 
     // Méthode pour vérifier la collision avec une brique
-public boolean checkCollisionWithBrique(Brick brique) {
-    // Vérifie si la balle touche la brique
-    double briquePosX = brique.getPosX(); // Position horizontale de la brique
-    double briquePosY = brique.getPosY(); // Position verticale de la brique
-    double briqueWidth = brique.getWidth(); // Largeur de la brique
-    double briqueHeight = brique.getHeight(); // Hauteur de la brique
+    public boolean checkCollisionWithBrique(Brick brique) {
+        // Vérifie si la balle touche la brique
+        double briquePosX = brique.getPosX(); // Position horizontale de la brique
+        double briquePosY = brique.getPosY(); // Position verticale de la brique
+        double briqueWidth = brique.getWidth(); // Largeur de la brique
+        double briqueHeight = brique.getHeight(); // Hauteur de la brique
 
-    boolean toucheDroite = this.posX + this.radius >= briquePosX; // Vérifie si la balle est à droite de la brique
-    boolean toucheGauche = this.posX <= briquePosX + briqueWidth; // Vérifie si la balle est à gauche de la brique
-    boolean toucheDessus = this.posY + this.radius >= briquePosY; // Vérifie si la balle est au-dessus de la brique
-    boolean toucheDessous = this.posY <= briquePosY + briqueHeight; // Vérifie si la balle est en-dessous de la brique
+        boolean toucheDroite = this.posX + this.radius >= briquePosX; // Vérifie si la balle est à droite de la brique
+        boolean toucheGauche = this.posX <= briquePosX + briqueWidth; // Vérifie si la balle est à gauche de la brique
+        boolean toucheDessus = this.posY + this.radius >= briquePosY; // Vérifie si la balle est au-dessus de la brique
+        boolean toucheDessous = this.posY <= briquePosY + briqueHeight; // Vérifie si la balle est en-dessous de la
+                                                                        // brique
 
-    return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions de collision sont remplies
-}
-
+        return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
+                                                                              // de collision sont remplies
+    }
 
     // Méthode pour vérifier la collision de la balle avec la largeur de la brique
     public boolean checkCollisionBrickX(int brickX, int brickWidth) {
         // Vérifie si la balle touche les bords gauche ou droit de la brique
-        return this.posX + this.radius - this.vx < brickX || this.posX - this.vx > brickX + brickWidth; // Retourne vrai si la balle sort de la brique
+        return this.posX + this.radius - this.vx < brickX || this.posX - this.vx > brickX + brickWidth; // Retourne vrai
+                                                                                                        // si la balle
+                                                                                                        // sort de la
+                                                                                                        // brique
     }
 
     // Méthode pour vérifier la collision avec les murs
@@ -86,9 +93,18 @@ public boolean checkCollisionWithBrique(Brick brique) {
         return false; // Retourne faux si aucune collision n'est détectée
     }
 
-    // Méthode pour inverser la direction horizontale de la balle
     public void reboundHorizontal() {
         this.vx = -vx; // Inverse la vitesse horizontale de la balle
+    }
+
+    // Méthode pour inverser la direction horizontale de la balle (gauche)
+    public void reboundHorizontalGauche() {
+        this.vx = -Math.abs(vx); // Assure que la vitesse horizontale est positive (vers la gauche)
+    }
+
+    // Méthode pour inverser la direction horizontale de la balle (droite)
+    public void reboundHorizontalDroite() {
+        this.vx = Math.abs(vx); // Assure que la vitesse horizontale est négative (vers la droite)
     }
 
     // Méthode pour inverser la direction verticale de la balle
@@ -98,7 +114,8 @@ public boolean checkCollisionWithBrique(Brick brique) {
 
     // Méthode pour mettre à jour la position de la balle
     public void updatePosition(int deltaTime) {
-        // Met à jour la position de la balle en fonction de sa vitesse et du temps écoulé
+        // Met à jour la position de la balle en fonction de sa vitesse et du temps
+        // écoulé
         this.posX += vx * deltaTime; // Mise à jour de la position horizontale
         this.posY += vy * deltaTime; // Mise à jour de la position verticale
     }
