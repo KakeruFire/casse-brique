@@ -1,53 +1,52 @@
 package org.openjfx.Sprites;
-import java.awt.Image;
-
-import javafx.scene.paint.Color;
-
-import org.openjfx.Sprites.Sprite;
 
 import org.openjfx.Level;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.layout.StackPane;
 
-public class Brick extends Sprite{
-    
-    //Constante
-    private static final byte brickWidth = 80; //80
-    private static final byte brickHeight = 20; //20
-    private static final byte gap = 5; //Espace qu'il y a entre les briques
-    private static final String[] brickImage = {"brick1.png", "brick2.png", "brick3.png"};
+public class Brick extends Sprite {
 
-    private static Brick[][] allBrick = new Brick[Level.getBrickRows()][Level.getBrickCols()]; //Tableau contenant les briques
-    
-    //Attribut d'instance
-    private byte resistance;
+    // Constante
+    private static final int brickWidth = 80; // 80
+    private static final int brickHeight = 20; // 20
+    private static final int gap = 5; // Espace qu'il y a entre les briques
+    private static final String[] brickImage = { "brick1.png", "brick2.png", "brick3.png" };
+
+    private static Brick[][] allBrick = new Brick[Level.getBrickRows()][Level.getBrickCols()]; // Tableau contenant les
+                                                                                               // briques
+
+    // Attribut d'instance
+    private int resistance;
     private boolean invincible;
 
-    public Brick(short posX, short posY, byte resistance, String imageName){
+    public Brick(short posX, short posY, int resistance, String imageName) {
         super(posX, posY, brickWidth, brickHeight, imageName);
         this.resistance = resistance;
-        if(resistance == -1) this.invincible = true;
+        if (resistance == -1)
+            this.invincible = true;
     }
-    public static byte getGap(){
+
+    public static int getGap() {
         return gap;
     }
-    public boolean isInvincible(){
+
+    public boolean isInvincible() {
         return this.invincible;
     }
 
     public static Brick[][] getAllBrick() {
         return allBrick;
     }
-    
-    public static byte getBrickHeight() {
+
+    public static int getBrickHeight() {
         return brickHeight;
     }
-    public static byte getBrickWidth() {
+
+    public static int getBrickWidth() {
         return brickWidth;
     }
 
-    public byte getResistance() {
+    public int getResistance() {
         return resistance;
     }
 
@@ -55,33 +54,36 @@ public class Brick extends Sprite{
         Brick.allBrick = allBrick;
     }
 
-    //Fonction qui rempli le tableau de briques
-    public static void brickInit(byte i){
-        Level.generate((byte) 0);
+    // Fonction qui rempli le tableau de briques
+    public static void brickInit(int i) {
+        Level.generate( 0);
     }
-    //Fonction qui affiche les briques
-    public static void display(GraphicsContext gc){
 
-        for (byte i = 0; i < Level.getBrickRows(); i++) {
-                for (byte j = 0; j < Level.getBrickCols(); j++) {
-                    
-                    if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                        gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth, brickHeight); //Affichage de l'image de la brique
-                    }
+    // Fonction qui affiche les briques
+    public static void display(GraphicsContext gc) {
+
+        for (int i = 0; i < Level.getBrickRows(); i++) {
+            for (int j = 0; j < Level.getBrickCols(); j++) {
+
+                if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
+                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth,
+                            brickHeight); // Affichage de l'image de la brique
                 }
             }
+        }
     }
 
-    public boolean isDead(){
+    public boolean isDead() {
         return this.resistance == 0;
     }
 
-    public void dicrease(){
+    public void dicrease() {
         this.resistance--;
-        if(this.resistance < 0) resistance = 0;
+        if (this.resistance < 0)
+            resistance = 0;
     }
-    
-    public void morph(){
+
+    public void morph() {
         this.setImage(brickImage[this.resistance - 1]);
     }
 }
