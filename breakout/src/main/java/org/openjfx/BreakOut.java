@@ -79,26 +79,8 @@ public class BreakOut extends Application {
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
-       /*  //Affichage du score sur la barre
-        Text scoreText = new Text("Score: " + sc.getScore()) ;
-        scoreText.setFont(Font.font(20));
-        scoreText.setFill(Color.WHITE);
-
-        //Barre de Score
-        VBox scoreBox = new VBox(scoreText) ;
-        scoreBox.setStyle("-fx-background-color: gray;"); // Couleur de fond de la barre
-        scoreBox.setMinHeight(30); // Hauteur de la barre
-        scoreBox.setAlignment(Pos.CENTER); // Centre le texte dans la barre
-        */
-
         //Zone du jeu
         StackPane gamePane = new StackPane(canvas) ;
-
-        //Saparation entre la zone de jeu 
-
-        /*BorderPane root = new BorderPane() ;
-        root.setTop (scoreBox) ;
-        root.setCenter(gamePane);*/
 
         Scene scene = new Scene (gamePane, width, height) ;
         stage.setTitle("Breakout Menu");
@@ -184,7 +166,7 @@ public class BreakOut extends Application {
             for (int j = 0; j < brickCols; j++) {
                 if (bricks[i][j]) {
                     double brickX = j * (brickWidth + 5);
-                    double brickY = i * (brickHeight + 5);
+                    double brickY = i * (brickHeight + 5) + scorbarHeight;
 
                     if (ballXPos + ballSize >= brickX &&
                             ballXPos <= brickX + brickWidth &&
@@ -194,6 +176,7 @@ public class BreakOut extends Application {
                         ballYSpeed = -ballYSpeed;
                         bricks[i][j] = false; //brique detruite
                         sc.setScore(sc.getScore() + 10); // le score se met a jours
+                        break; // arrêter après avoir détruit une brique
                     }
                 }
             }
@@ -202,13 +185,12 @@ public class BreakOut extends Application {
         if (plateforme.checkCollision(ballXPos, ballYPos, ballSize)) { // gere le rebond de la balle au moment de
                                                                        // contact avec la plateforme
             
+            double relativeImpact = (ballXPos - (plateforme.getXPos() + plateforme.getWidth()/2)) / (plateforme.getWidth()/2);
             double maxBallSpeedX = 6;
 
-            double relativeIntersectX = (ballXPos + ballSize /2) - (plateforme.getXPos() + plateforme.getWidth() / 2);
-
-            double normalizedRelativeX = relativeIntersectX / (plateforme.getWidth() / 2);
-            ballXSpeed = normalizedRelativeX * maxBallSpeedX;
+            ballXSpeed = relativeImpact * maxBallSpeedX;
             ballYSpeed = -ballYSpeed;
+            ballXSpeed = Math.max(-maxBallSpeedX, Math.min(ballXSpeed, maxBallSpeedX));
         }
 
         if (ballXPos <= 0 || ballXPos >= width - ballSize) {
@@ -253,6 +235,13 @@ public class BreakOut extends Application {
         ost1.stopSound();
         intro.playSound(0);
         inMenu = true; // Quand le joueur perd, on retourne au menu
+
+        ballXPos = width/2 ; //repositionner la balle au centre
+        ballYPos = height/2 ; // repositionner la balle au centre
+        ballXSpeed = 1 ;
+        ballYSpeed = 1 ; 
+
+        gameStarted = false; 
     }
 
     private void handleMouseClick(MouseEvent event) {
