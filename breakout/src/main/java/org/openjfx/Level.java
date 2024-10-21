@@ -5,29 +5,18 @@ import org.openjfx.Sprites.Brick;
 import java.util.Random;
 
 public class Level {
-    private static final int brickRows = 5;
-    private static final int brickCols = 12;
+    private static final byte brickRows = 5;
+    private static final byte brickCols = 12;
 
-    private static int[][][] level;
-    //Coordonnées qui détermine ou les bricks commencent à s'afficher sur l'écran
-    private static int posDepX = 0;
-    private static int posDepY = 0;
+    private static byte[][][] level;
 
-    public static int getPosDepX() {
-        return posDepX;
-    }
-
-    public static int getPosDepY() {
-        return posDepY;
-    }
-
-    public static int[][][] getLevel() {
+    public static byte[][][] getLevel() {
         return level;
     }
-    public static int getBrickCols() {
+    public static byte getBrickCols() {
         return brickCols;
     }
-    public static int getBrickRows() {
+    public static byte getBrickRows() {
         return brickRows;
     }
 
@@ -38,35 +27,35 @@ public class Level {
 
      */
     
-     public static void generate(int i){
+     public static void generate(byte i){
 
-        int counter = 0;
-        int counter2 = 0;
+        byte counter = 0;
+        byte counter2 = 0;
 
-        for (int j = 0; j < brickRows; j++) {
+        for (byte j = 0; j < brickRows; j++) {
            
-            for (int k = 0; k < brickCols; k++) {
-                int x = (k * (Brick.getBrickWidth() + Brick.getGap())) + 5;
-                int y = (j * (Brick.getBrickHeight()+ Brick.getGap())) + Brick.getBrickHeight();
+            for (byte k = 0; k < brickCols; k++) {
+                short x = (short) (k * (short) ((byte) Brick.getBrickWidth() + (byte) Brick.getGap()) + (byte) 5);
+                short y = (short) (j * (short) (((byte) Brick.getBrickHeight()+ (byte) Brick.getGap())) + Brick.getBrickHeight());
 
                 switch (level[i][j][k]){
                     case -1:
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "unbreakablebrick1.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, (byte) -1, "unbreakablebrick1.png");
                         break;
                     case 0:
                         Brick.getAllBrick()[counter2][counter] = null;
                         break;
                     case 1:
                         //Brique classique à 1 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 1, "brick1.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, (byte) 1, "brick1.png");
                         break;
                     case 2:
                         //Brique classique à 2 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 2, "brick2.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, (byte) 2, "brick2.png");
                         break;
                     case 3:
                         //Brique classique à 3 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 3, "brick3.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, (byte) 3, "brick3.png");
                         break;
                 }
                 counter++;
@@ -77,15 +66,15 @@ public class Level {
 
     }
     //Methode qui génère un niveau aléatoirement selon son niveau de difficulté et le renvoie.
-    public static int[][] aleaLevel(int difficulty){
-        int[][] lvl = new int[brickRows][brickCols];
+    public static byte[][] aleaLevel(byte difficulty){
+        byte[][] lvl = new byte[brickRows][brickCols];
         Random r = new Random();
-        int a = 0;
-        int b = 0;
+        byte a = 0;
+        byte b = 0;
         for(int i = 0; i < brickRows; i++){
             for(int j = 0; j < brickCols; j++){
                 for(int k = 0; k < difficulty; k++){
-                    a = r.nextInt(3);
+                    a = (byte) r.nextInt( 3);
                     if(a == 0){
                         b++;
                     }
@@ -96,17 +85,17 @@ public class Level {
         }return lvl;
     }
     public static void allLevelInit(){
-        level = new int[10][brickRows][brickCols]; //Le chiffre dans le premier crochet est le nombre de niveaux;
+        level = new byte[10][brickRows][brickCols]; //Le chiffre dans le premier crochet est le nombre de niveaux;
 
         //Génération des niveaux prédéfinies
-        level[0] = new int[][]{
+        level[0] = new byte[][]{
             {0,3,0,0,0,0,2,0,0,0,0,0},
             {1,0,1,0,1,0,1,0,2,0,0,0},
             {0,1,0,0,3,0,0,0,0,0,0,1},
             {0,1,0,1,0,0,1,3,0,0,0,0},
             {0,0,1,0,1,0,0,0,2,0,0,0}
         };
-        level[1] = new int[][]{
+        level[1] = new byte[][]{
             {1,3,1,0,1,0,1,0,0,1,0,1},
             {0,2,1,0,1,0,1,0,2,1,0,1},
             {1,1,1,0,1,0,1,0,0,1,0,1},
@@ -115,7 +104,7 @@ public class Level {
         };
         
         //Génération des niveaux aléatoires
-        for(int i = 2; i < level.length; i++){
+        for(byte i = 2; i < level.length; i++){
             level[i] = aleaLevel(i);
         }
     }

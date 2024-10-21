@@ -13,42 +13,41 @@ import javafx.scene.layout.StackPane;
 public class Brick extends Sprite{
     
     //Constante
-    private static final int brickWidth = 80; //80
-    private static final int brickHeight = 20; //20
-    private static final int gap = 5; //Espace qu'il y a entre les briques
+    private static final byte brickWidth = 80; //80
+    private static final byte brickHeight = 20; //20
+    private static final byte gap = 5; //Espace qu'il y a entre les briques
     private static final String[] brickImage = {"brick1.png", "brick2.png", "brick3.png"};
 
+    private static Brick[][] allBrick = new Brick[Level.getBrickRows()][Level.getBrickCols()]; //Tableau contenant les briques
+    
+    //Attribut d'instance
+    private byte resistance;
     private boolean invincible;
 
-    private static Brick[][] allBrick = new Brick[Level.getBrickRows()][Level.getBrickCols()]; //Tableau contenant les briques
-    //Attribut d'instance
-    private int resistance;
-
-    public Brick(int posX, int posY, int resistance, String imageName){
+    public Brick(short posX, short posY, byte resistance, String imageName){
         super(posX, posY, brickWidth, brickHeight, imageName);
         this.resistance = resistance;
         if(resistance == -1) this.invincible = true;
     }
-    public static int getGap(){
+    public static byte getGap(){
         return gap;
     }
     public boolean isInvincible(){
         return this.invincible;
     }
 
-
     public static Brick[][] getAllBrick() {
         return allBrick;
     }
     
-    public static int getBrickHeight() {
+    public static byte getBrickHeight() {
         return brickHeight;
     }
-    public static int getBrickWidth() {
+    public static byte getBrickWidth() {
         return brickWidth;
     }
 
-    public int getResistance() {
+    public byte getResistance() {
         return resistance;
     }
 
@@ -57,14 +56,14 @@ public class Brick extends Sprite{
     }
 
     //Fonction qui rempli le tableau de briques
-    public static void brickInit(int i){
-        Level.generate(0);
+    public static void brickInit(byte i){
+        Level.generate((byte) 0);
     }
     //Fonction qui affiche les briques
     public static void display(GraphicsContext gc){
 
-        for (int i = 0; i < Level.getBrickRows(); i++) {
-                for (int j = 0; j < Level.getBrickCols(); j++) {
+        for (byte i = 0; i < Level.getBrickRows(); i++) {
+                for (byte j = 0; j < Level.getBrickCols(); j++) {
                     
                     if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
                         gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth, brickHeight); //Affichage de l'image de la brique

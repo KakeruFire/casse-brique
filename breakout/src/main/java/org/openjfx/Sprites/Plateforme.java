@@ -4,10 +4,10 @@ import javafx.scene.canvas.GraphicsContext; //permet de dessiner des formes ici 
 
 public class Plateforme extends Sprite {
 
-    private static double Pwidth = 100.;
-    private static double Pheight = 10.;
+    private static short Pwidth = 100;
+    private static short Pheight = 10;
 
-    public Plateforme(double posX, double posY, String imageName) {
+    public Plateforme(short posX, short posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
     }
 
