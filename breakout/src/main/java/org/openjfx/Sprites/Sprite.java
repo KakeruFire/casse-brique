@@ -20,7 +20,7 @@ public class Sprite {
         protected Image image;
         protected ImageView imgV;
     
-        public Sprite(short posX, short posY, short width, short height, String imageName){
+        public Sprite(int posX, int posY, short width, short height, String imageName){
             this.posX = posX;
             this.posY = posY;
             this.width = width;

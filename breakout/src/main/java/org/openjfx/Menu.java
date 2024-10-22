@@ -19,58 +19,15 @@ public class Menu {
 	private static final int height = 768;
 
     // Position et dimensions des boutons du menu
-    private double btnWidth = 300;
-    private double btnHeight = 60;
-    private double btnX;
-    private double btnYPlay = 250;
-    private double btnYQuit = 450;
+    Button btnPlay = new Button(width/2, 250, 300, 60, "brick1.png");
 
     @SuppressWarnings("unused")
     private boolean gameStarted = false;
     private boolean inMenu = true;  // Pour permettre de commencer dans le menu
 
-
     public Menu() {
         this.btnX = (width - btnWidth) / 2;
     }
-
-    public void start(Stage stage) throws Exception {
-
-        Canvas canvas = new Canvas(width, height);
-        @SuppressWarnings("unused")
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10)));
-		tl.setCycleCount(Timeline.INDEFINITE);
-
-        // Gère les clics dans le menu
-        canvas.setOnMouseClicked(this::handleMouseClick);
-
-        stage.setWidth(width);
-        stage.setHeight(height);
-        stage.setTitle("Menu du Cooking-Bricks");
-        stage.setScene(new Scene(new StackPane(canvas)));
-
-        stage.show();
-        tl.play();
-    }
-
-    private void handleMouseClick(MouseEvent event) {
-        if (inMenu) {
-            double mouseX = event.getX();
-            double mouseY = event.getY();
-
-            //JOUER
-            if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYPlay && mouseY <= btnYPlay + btnHeight) {
-                inMenu = false;  //ça quitte le menu
-                gameStarted = true; // et lance le jeu
-            }
-            //QUITTER
-            else if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYQuit && mouseY <= btnYQuit + btnHeight) {
-                System.exit(0);  // Quitter l'application
-            }
-        }
-    }
-
     public void drawMenu(GraphicsContext gc) {
         // Fond noir pour le menu
         gc.setFill(Color.BLACK);
@@ -78,8 +35,7 @@ public class Menu {
 
         // Dessiner les boutons
         gc.setFill(Color.LIGHTBLUE);
-        gc.fillRect(btnX, btnYPlay, btnWidth, btnHeight);
-        gc.fillRect(btnX, btnYSettings, btnWidth, btnHeight);
+       
         gc.fillRect(btnX, btnYQuit, btnWidth, btnHeight);
 
         // Texte des boutons
