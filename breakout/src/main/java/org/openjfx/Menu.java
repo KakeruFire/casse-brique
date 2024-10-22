@@ -19,7 +19,7 @@ public class Menu {
 	private static final int height = BreakOut.getScreenHeight();
 
     // Position et dimensions des boutons du menu
-    Button btnPlay = new Button((width-20)/2, 250, 30);
+    Button btnPlay = new Button((width-150)/2, 250, 30);
 
     public void drawMenu(GraphicsContext gc) {
         // Fond noir pour le menu
