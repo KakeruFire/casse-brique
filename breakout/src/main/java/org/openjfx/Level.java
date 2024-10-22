@@ -4,9 +4,22 @@ import org.openjfx.Sprites.Brick;
 
 import java.util.Random;
 
+/**
+     * La classe Level encapsule tout ce qui concerne les niveaux du jeu
+     * 
+     * <h4>Voici les principales méthodes de la classe: </h4>
+     * <ul>
+     * <li><strong>generate(byte i)</strong> :  Méthode qui génère le niveau d'index i et met les briques ainsi créer dans le tableau allBrick de Brick</li>
+     * <li><strong>byte[][] aleaLevel(byte difficulty)</strong> : Methode qui génère un niveau aléatoirement selon son niveau de difficulté et le renvoie.</li>
+     * <li><strong> void allLevelInit()</strong> : Méthode qui génère tous les niveaux dont ceux aléatoires</li>
+     * </ul>
+     * 
+     * @author Elias Dai
+     * @version 2.2
+*/
 public class Level {
-    private static final byte brickRows = 5;
-    private static final byte brickCols = 12;
+    private static final byte brickRows = 5; //nombre de brique sur les lignes de tous les niveaux
+    private static final byte brickCols = 12; //nombre de brique sur les colonnes de tous les niveaux
 
     private static byte[][][] level;
 
@@ -20,13 +33,13 @@ public class Level {
         return brickRows;
     }
 
-    /*
-    Entrée: un entier i qui est l'indice du Level
-    Cette fonction génère le Level correspondant à l'entier
-    et met les briques ainsi créer dans le tableau allBrick de Brick
-
+    /**
+     *Méthode qui génère le niveau d'index i
+    *et met les briques ainsi créer dans le tableau allBrick de Brick
+    *@param i un entier qui est l'indice du Level
+    *
+    *
      */
-    
      public static void generate(byte i){
 
         byte counter = 0;
@@ -40,6 +53,7 @@ public class Level {
 
                 switch (level[i][j][k]){
                     case -1:
+                        //Brique incassable
                         Brick.getAllBrick()[counter2][counter] = new Brick(x, y, (byte) -1, "unbreakablebrick1.png");
                         break;
                     case 0:
@@ -65,7 +79,11 @@ public class Level {
         }
 
     }
-    //Methode qui génère un niveau aléatoirement selon son niveau de difficulté et le renvoie.
+    /**
+     * Methode qui génère un niveau aléatoirement selon son niveau de difficulté et le renvoie.
+     * @param difficulty
+     * @return un double tableau d'entiers représentant le niveau ainsi généré
+     */
     public static byte[][] aleaLevel(byte difficulty){
         byte[][] lvl = new byte[brickRows][brickCols];
         Random r = new Random();
@@ -84,6 +102,9 @@ public class Level {
             }
         }return lvl;
     }
+    /**
+     * Méthode qui génère tous les niveaux dont ceux aléatoires
+     */
     public static void allLevelInit(){
         level = new byte[10][brickRows][brickCols]; //Le chiffre dans le premier crochet est le nombre de niveaux;
 

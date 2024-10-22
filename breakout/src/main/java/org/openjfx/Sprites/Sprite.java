@@ -10,15 +10,21 @@ import java.nio.file.Paths;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
-import javax.swing.text.html.ImageView;
-
-import com.sun.management.GcInfo;
-
+/**
+     * La classe Sprite représente un Sprite du jeu
+     * 
+     * <h4>Voici les principales méthodes de la classe: </h4>
+     * <ul>
+     * <li><strong>draw(GraphicsContext</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
+     * </ul>
+     * 
+     * @author Elias Dai
+     * @version 1.2
+*/
 public class Sprite {
         protected short posX, posY;
         protected short width, height;
         protected Image image;
-        protected ImageView imgV;
     
         public Sprite(short posX, short posY, short width, short height, String imageName){
             this.posX = posX;
@@ -31,14 +37,9 @@ public class Sprite {
         public short getPosX() {
             return posX;
         }
-        public ImageView getImgvV(){
-            return imgV;
-        }
-    
         public short getPosY() {
             return posY;
         }
-    
         public short getWidth() {
             return width;
         }
@@ -57,10 +58,6 @@ public class Sprite {
         public void setHeight(short height) {
             this.height = height;
         }
-        //Affiche le sprite
-        public void draw(GraphicsContext gc){
-            gc.drawImage(image, posX, posY, width, height);
-        }
         public void setImage(String imageName){
             //Image
             try{
@@ -69,5 +66,13 @@ public class Sprite {
             }catch(Exception e){
                 
             }
+        }
+        
+        /**
+         * Méthode qui affiche le sprite selon ses attributs
+         * @param gc le GraphicsContext ou le sprite sera affiché
+         */
+        public void draw(GraphicsContext gc){
+            gc.drawImage(image, posX, posY, width, height);
         }
 }
