@@ -11,10 +11,10 @@ import javafx.scene.text.TextAlignment;
 
 public class Button extends Sprite{
     
-    public static int ratio = 16/10;
+    public static int ratio = 16/9;
     public int dim;
     public Button(int posX, int posY, int dim, String imgName){
-        super(posX, posY, (dim + 40)*ratio, dim*ratio, imgName);
+        super(posX, posY, (dim + 100)*ratio, dim*ratio, imgName);
         this.dim = dim;
     }
     public Button(int posX, int posY, int dim){
@@ -28,8 +28,8 @@ public class Button extends Sprite{
         }else super.draw(gc);
         gc.setFill(Color.RED);
         gc.setFont(Font.font(ratio*dim/2));
-        gc.setText(TextAlignment.CENTER)
         gc.fillText(text, this.posX + this.width/2, this.posY + this.height/2);
+        gc.setTextAlign(TextAlignment.CENTER);
         
     }
 
