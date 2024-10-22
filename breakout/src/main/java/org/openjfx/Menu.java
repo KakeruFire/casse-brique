@@ -18,12 +18,12 @@ public class Menu {
     private static final int width = BreakOut.getScreenWidth();
 	private static final int height = BreakOut.getScreenHeight();
 
-    //int inWhichMenu = 0; // ?  0 = dans le menu du début; 1 = dans le menu des mondes; 2 = dans le menu des niveaux; 3=Game Over
+    //int inWhichMenu = 0;  0 = dans le menu du début; 1 = dans le menu des mondes; 2 = dans le menu des niveaux; 3=Game Over
 
     // Création des boutons nécessaires
-    Button btnHaut = new Button((width-150)/2, 250, 30); 
-    Button btnBas = new Button((width-150)/2, 450, 30);
-    Button btnMid = new Button((width-150)/2, 350, 30);
+    Button btnPlay = new Button((width-150)/2, 250, 30); 
+    Button btnQuit = new Button((width-150)/2, 450, 30);
+    //Button btnMid = new Button((width-150)/2, 350, 30);
 
     
 
