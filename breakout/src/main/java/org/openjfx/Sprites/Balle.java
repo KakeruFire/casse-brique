@@ -43,30 +43,19 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     }
 
     // Méthode pour vérifier la collision avec une brique
-    public boolean checkCollisionWithBrique(Brick brique) {
-        // Vérifie si la balle touche la brique
-        int briquePosX = brique.getPosX(); // Position horizontale de la brique
-        int briquePosY = brique.getPosY(); // Position verticale de la brique
-        int briqueWidth = brique.getWidth(); // Largeur de la brique
-        int briqueHeight = brique.getHeight(); // Hauteur de la brique
-
-        boolean toucheDroite = this.posX + this.radius >= briquePosX; // Vérifie si la balle est à droite de la brique
-        boolean toucheGauche = this.posX <= briquePosX + briqueWidth; // Vérifie si la balle est à gauche de la brique
-        boolean toucheDessus = this.posY + this.radius >= briquePosY; // Vérifie si la balle est au-dessus de la brique
-        boolean toucheDessous = this.posY <= briquePosY + briqueHeight; // Vérifie si la balle est en-dessous de la
-                                                                        // brique
-
-        return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
-                                                                              // de collision sont remplies
+    public boolean isCollideWithBrick(Brick brique) {
+        return this.posX + radius > brique.getPosX() && this.posX - radius < brique.getPosX() + brique.getWidth() &&
+                this.posY + radius/2 > brique.getPosY() && this.posY - radius/2 < brique.getPosY() + brique.getHeight();
     }
 
-    // Méthode pour vérifier la collision de la balle avec la largeur de la brique
-    public boolean checkCollisionBrickX(int brickX, int brickWidth) {
-        // Vérifie si la balle touche les bords gauche ou droit de la brique
-        return this.posX + this.radius - this.vx < brickX || this.posX - this.vx > brickX + brickWidth; // Retourne vrai
-                                                                                                        // si la balle
-                                                                                                        // sort de la
-                                                                                                        // brique
+    public void changeTrajectory(Brick brique) {
+        // TODO:  Implémenter la logique pour changer la trajectoire de la balle lorsqu'elle touche les côtés de la brique
+
+        if (this.vy > 0) {
+            this.vy = -Math.abs(this.vy);
+        } else if (this.vy < 0) {
+            this.vy = Math.abs(this.vy);
+        }
     }
 
     // Méthode pour vérifier la collision avec les murs

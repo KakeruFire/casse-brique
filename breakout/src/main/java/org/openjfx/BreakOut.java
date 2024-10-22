@@ -105,7 +105,7 @@ public class BreakOut extends Application {
         if (inMenu) {
             menu.drawMenu(gc); // affiche le menu
         } else if (gameStarted) {
-            gc.setFill(Color.BLACK);
+            gc.setFill(Color.PINK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
@@ -127,16 +127,8 @@ public class BreakOut extends Application {
                 for (int j = 0; j < brickCols; j++) {
                     if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
 
-                        if (balle.checkCollisionWithBrique(allBrick[i][j])) {
-                            // Vérifie si la collision provient du côté horizontal
-                            if (balle.checkCollisionBrickX(allBrick[i][j].getPosX(), allBrick[i][j].getPosY())) {
-                                // ballXSpeed = -ballXSpeed; // Inverser la direction horizontale
-                                balle.reboundHorizontal();
-                            } else {
-                                // ballYSpeed = -ballYSpeed; // Inverser la direction verticale
-                                balle.reboundVertical();
-                            }
-
+                        if (balle.isCollideWithBrick(allBrick[i][j])) {
+                            balle.changeTrajectory(allBrick[i][j]);
                             // Sinon, la collision est verticale
                             if (!allBrick[i][j].isInvincible()) {
                                 allBrick[i][j].dicrease();

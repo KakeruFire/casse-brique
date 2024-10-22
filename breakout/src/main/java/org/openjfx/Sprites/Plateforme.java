@@ -47,15 +47,10 @@ public class Plateforme extends Sprite {
             // horizontale
             if (b > partieGauche && b < milieu) {
                 balle.reboundHorizontalGauche();
-                System.out.println(1);
             } else if (b > partieGauche && b > partieDroite) {
                 balle.reboundHorizontalDroite();
-                System.out.println(2);
-
             } else if (b > milieu && b < partieDroite) {
                 balle.reboundMilieu();
-                System.out.println(3);
-
             }
             return true;
         }
