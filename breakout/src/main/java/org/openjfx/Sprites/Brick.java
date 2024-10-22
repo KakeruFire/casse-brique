@@ -63,7 +63,7 @@ public class Brick extends Sprite{
     }
     //Fonction qui affiche les briques
     public static void display(GraphicsContext gc){
-        double yOffset = 20;
+        double yOffset = 50;
 
         for (int i = 0; i < Level.getBrickRows(); i++) {
                 for (int j = 0; j < Level.getBrickCols(); j++) {

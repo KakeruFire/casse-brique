@@ -45,7 +45,7 @@ public class BreakOut extends Application {
 
     //Score
     private int score = 0;
-    private double scorbarHeight = 30 ;
+    private double scorbarHeight = 50 ;
 
 
     private Score sc = new Score();
@@ -136,7 +136,7 @@ public class BreakOut extends Application {
 
                         if (balle.checkCollisionWithBrique(allBrick[i][j])) {
                             // Vérifie si la collision provient du côté horizontal
-                            if (balle.checkCollisionBrickX(allBrick[i][j].getPosX(), allBrick[i][j].getPosY())) {
+                            if (balle.checkCollisionBrickX(allBrick[i][j].getPosX(), allBrick[i][j].getPosY()+50)) {
                                 // ballXSpeed = -ballXSpeed; // Inverser la direction horizontale
                                 balle.reboundHorizontal();
                             } else {
@@ -174,7 +174,7 @@ public class BreakOut extends Application {
             }
 
             if (balle.checkCollisionWithWallVerti()) {
-                balle.reboundVertical(); // Rebond vertical en haut de l'écran
+                balle.reboundVertical(); // Rbaebond vertical en haut de l'écran
             }
 
             if (balle.checkCollisionWiththeground(plateforme)) {
@@ -193,9 +193,9 @@ public class BreakOut extends Application {
         }
     }
 
-    private void drawScorebar(GraphicsContext gc) {
-        // Modifie la hauteur de la barre de score (ici, 30 pixels de hauteur)
-        double scorebarY = 20;
+    /*private void drawScorebar(GraphicsContext gc) {
+        // Modifie la hauteur de la barre de score (ici, 20 pixels de hauteur)
+        double scorebarY = 19;
     
         // Dessine une barre grise plus basse
         gc.setFill(Color.GRAY);
@@ -214,7 +214,34 @@ public class BreakOut extends Application {
         // Affiche "Pause" à droite
         gc.setTextAlign(TextAlignment.RIGHT);
         gc.fillText("Pause", width - 10, scorebarY + 20);
+    }*/
+
+    private void drawScorebar(GraphicsContext gc) {
+        // Modifie la hauteur de la barre de score (ici, 20 pixels de hauteur)
+        double scorebarY = 20;
+    
+        // Dessine une barre grise plus basse
+        gc.setFill(Color.GRAY);
+        gc.fillRect(0, scorebarY, width, scorbarHeight);
+    
+        // Détermine la position verticale pour centrer le texte dans la barre de score
+        double textY = scorebarY + (scorbarHeight / 2) + 5; // Ajuste 5 pour centrer verticalement
+    
+        // Affiche le meilleur score à gauche
+        gc.setFill(Color.WHITE);
+        gc.setFont(Font.font(20));
+        gc.setTextAlign(TextAlignment.LEFT);
+        gc.fillText("Best Score: " + sc.getBestScore(), 10, textY); // Décale aussi le texte
+    
+        // Affiche le score actuel au centre
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.fillText("Score: " + sc.getScore(), width / 2, textY);
+    
+        // Affiche "Pause" à droite
+        gc.setTextAlign(TextAlignment.RIGHT);
+        gc.fillText("Pause", width - 10, textY);
     }
+    
     
     
 

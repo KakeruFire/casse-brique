@@ -37,10 +37,18 @@ public class Balle{
         return false;
     }
 
+
     public boolean checkCollisionWithBrique(Brick brique) {
-        // Collision sur la brique
-        return this.posX + this.radius >= brique.getPosX() && this.posX <= brique.getPosX() + brique.getWidth() && this.posY + this.radius >= brique.getPosY() && this.posY <= brique.getPosY() + brique.getHeight();
+        double briqueX = brique.getPosX();
+        double briqueY = brique.getPosY() + 40; // Ajustement pour le décalage
+        double briqueWidth = brique.getWidth();
+        double briqueHeight = brique.getHeight();
+    
+        // Vérifie si la balle entre en collision avec la brique sur les axes X et Y
+        return (this.posX + this.radius > briqueX && this.posX - this.radius < briqueX + briqueWidth)
+                && (this.posY + this.radius > briqueY && this.posY - this.radius < briqueY + briqueHeight);
     }
+    
 
     public boolean checkCollisionBrickX(double brickX, double brickWidth){
         //Vérifie la collision de la balle sur la largeur de la brique
@@ -58,7 +66,7 @@ public class Balle{
     // Méthode pour gérer la collision avec le plafond
     public boolean checkCollisionWithWallVerti() {
         // Collision avec les bords supérieur
-        if (this.posY - radius <= 0) return true;
+        if (this.posY - radius <= 60) return true;
         return false;
     }
 
