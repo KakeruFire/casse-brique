@@ -23,7 +23,6 @@ public class Menu {
     private double btnHeight = 60;
     private double btnX;
     private double btnYPlay = 250;
-    private double btnYSettings = 350;
     private double btnYQuit = 450;
 
     @SuppressWarnings("unused")
@@ -69,10 +68,6 @@ public class Menu {
             else if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYQuit && mouseY <= btnYQuit + btnHeight) {
                 System.exit(0);  // Quitter l'application
             }
-            //PARAMETRES (jsp quoi mettre dedans, on se mettra d'accord)
-            else if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYSettings && mouseY <= btnYSettings + btnHeight) {
-                System.out.println("qqch");
-            }
         }
     }
 
@@ -92,17 +87,12 @@ public class Menu {
         gc.setFont(Font.font(30));
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText("Jouer", width / 2, btnYPlay + 40);
-        gc.fillText("Paramètres", width / 2, btnYSettings + 40);
         gc.fillText("Quitter", width / 2, btnYQuit + 40);
     }
 
     // Méthodes pour vérifier si un bouton a été cliqué
     public boolean isPlayButtonClicked(double mouseX, double mouseY) {
         return mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYPlay && mouseY <= btnYPlay + btnHeight;
-    }
-
-    public boolean isSettingsButtonClicked(double mouseX, double mouseY) {
-        return mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnYSettings && mouseY <= btnYSettings + btnHeight;
     }
 
     public boolean isQuitButtonClicked(double mouseX, double mouseY) {

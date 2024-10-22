@@ -219,10 +219,6 @@ public class BreakOut extends Application {
             else if (menu.isQuitButtonClicked(mouseX, mouseY)) {
                 System.exit(0); // Quitter l'application
             }
-            // PARAMETRES (jsp quoi mettre dedans, on se mettra d'accord)
-            else if (menu.isSettingsButtonClicked(mouseX, mouseY)) {
-                System.out.println("qqch");
-            }
         } else if (!gameStarted) {
             gameStarted = true;
         }
