@@ -32,8 +32,8 @@ public class Menu {
         // Fond noir pour le menu
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, width, height);
-        btnHaut.draw(gc, "Play");
-        btnBas.draw(gc, "Quit");
+        btnPlay.draw(gc, "Play");
+        btnQuit.draw(gc, "Quit");
     }
 
     /*public void drawWorldMenu(GraphicsContext gc){
