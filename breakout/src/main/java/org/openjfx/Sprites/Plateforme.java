@@ -1,38 +1,53 @@
 package org.openjfx.Sprites;
 
-import javafx.scene.canvas.GraphicsContext; //permet de dessiner des formes ici la plateforme
-
 public class Plateforme extends Sprite {
 
-    private static short Pwidth = 100;
-    private static short Pheight = 10;
+    private static final int Pwidth = 100;
+    private static final int Pheight = 10;
 
-    public Plateforme(short posX, short posY, String imageName) {
+    public Plateforme(int posX, int posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
     }
 
-    public static double getPWidth() {
-        return Plateforme.Pwidth;
+    public static int getPWidth() {
+        return Pwidth;
     }
 
-    public static double getPHeight() {
-        return Plateforme.Pheight;
+    public static int getPHeight() {
+        return Pheight;
     }
 
-    public boolean Endgame(Balle balle) {
-        return balle.getPosY() - balle.getrad() >= posY + height || balle.getPosX() + balle.getrad() - balle.getvx() < this.posX || balle.getPosX() - balle.getvx() >= this.posX + this.width;
+    // Vérifie si la balle est sortie du jeu (descend sous la raquette)
+    public boolean endgame(Balle balle) {
+        return balle.getPosY() - balle.getRad() >= posY + height;
     }
 
+    // Gère la collision avec la plateforme
     public boolean checkCollision(Balle balle) {
-        if (balle.getPosX() + balle.getrad() >= posX && balle.getPosX() -
-                balle.getrad() <= posX + width &&
-                balle.getPosY() + balle.getrad() >= posY && balle.getPosY() - balle.getrad() <= posY + height)
+        double balleGauche = balle.getPosX() - balle.getRad();
+        double balleDroite = balle.getPosX() + balle.getRad();
+        double balleHaut = balle.getPosY() - balle.getRad();
+        double balleBas = balle.getPosY() + balle.getRad();
+
+        // Vérifie si la balle touche la plateforme
+        boolean collisionHorizontale = balleDroite >= posX && balleGauche <= posX + width;
+        boolean collisionVerticale = balleBas >= posY && balleHaut <= posY + height;
+
+        if (collisionHorizontale && collisionVerticale) {
+            // Si la balle vient du haut, on inverse la vitesse verticale
+            if (balle.getPosY() < posY) {
+                balle.reboundVertical(); // Utilise la méthode existante de la classe Balle
+            } 
+            // Si la balle touche les côtés de la plateforme, on inverse la vitesse horizontale
+            else if (balleGauche < posX) {
+                balle.reboundHorizontalGauche();
+            }
+            else if ( balleDroite > posX + width) {
+                balle.reboundHorizontalDroite();
+            }
             return true;
+        }
+
         return false;
     }
-
-    public boolean checkCollisionHeight(Balle balle){
-        return balle.getPosX() + balle.getrad() - balle.getvx() <= this.posX || balle.getPosX() - balle.getvx() >= this.posX + this.width;
-    }
-
 }
