@@ -36,7 +36,7 @@ public class BreakOut extends Application {
 
     // Initialisation de la balle
     private Balle balle;
-    private int speedBall = 3;
+    private int speedBall = 2;
 
     // Initialisation des briques
     int brickRows = Level.getBrickRows();
@@ -79,7 +79,7 @@ public class BreakOut extends Application {
         menu = new Menu(); // Affectation du menu
 
         canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
-        canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX()));
+        canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth()/2));
 
         stage.setWidth(width);
         stage.setHeight(height);
@@ -87,9 +87,9 @@ public class BreakOut extends Application {
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 
-        plateforme = new Plateforme((width / 2), (height - 40), "plateform.png"); // les dimensions changent en fonction
+        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction
                                                                                   // de la taille de l'ecran
-        balle = new Balle(speedBall, 1, 4);
+        balle = new Balle(speedBall);
 
         // Brick init()
         Level.allLevelInit();
@@ -105,7 +105,7 @@ public class BreakOut extends Application {
         if (inMenu) {
             menu.drawMenu(gc); // affiche le menu
         } else if (gameStarted) {
-            gc.setFill(Color.BLACK);
+            gc.setFill(Color.PINK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
@@ -116,7 +116,7 @@ public class BreakOut extends Application {
             loop++;
             gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
 
-            balle.updatePosition(2);
+            balle.updatePosition();
             balle.drawball(gc);
 
             Brick.display(gc);
@@ -127,16 +127,8 @@ public class BreakOut extends Application {
                 for (int j = 0; j < brickCols; j++) {
                     if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
 
-                        if (balle.checkCollisionWithBrique(allBrick[i][j])) {
-                            // Vérifie si la collision provient du côté horizontal
-                            if (balle.checkCollisionBrickX(allBrick[i][j].getPosX(), allBrick[i][j].getPosY())) {
-                                // ballXSpeed = -ballXSpeed; // Inverser la direction horizontale
-                                balle.reboundHorizontal();
-                            } else {
-                                // ballYSpeed = -ballYSpeed; // Inverser la direction verticale
-                                balle.reboundVertical();
-                            }
-
+                        if (balle.isCollideWithBrick(allBrick[i][j])) {
+                            balle.changeTrajectory(allBrick[i][j]);
                             // Sinon, la collision est verticale
                             if (!allBrick[i][j].isInvincible()) {
                                 allBrick[i][j].dicrease();
@@ -153,7 +145,7 @@ public class BreakOut extends Application {
                         checkNull++;
                 }
             }
-            if (checkNull == Level.getBrickRows() * Level.getBrickCols()) { // Si toutes les briques ont été supprimées
+            if (checkNull == Level.getBrickRows() * Level.getBrickCols() || plateforme.endgame(balle)) { // Si toutes les briques ont été supprimées
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
                 resetGame();

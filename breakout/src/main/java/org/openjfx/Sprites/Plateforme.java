@@ -19,31 +19,38 @@ public class Plateforme extends Sprite {
 
     // Vérifie si la balle est sortie du jeu (descend sous la raquette)
     public boolean endgame(Balle balle) {
-        return balle.getPosY() - balle.getRad() >= posY + height;
+        return balle.getPosY() + balle.getRad() >= posY + height / 2;
     }
 
     // Gère la collision avec la plateforme
     public boolean checkCollision(Balle balle) {
-        double balleGauche = balle.getPosX() - balle.getRad();
-        double balleDroite = balle.getPosX() + balle.getRad();
-        double balleHaut = balle.getPosY() - balle.getRad();
-        double balleBas = balle.getPosY() + balle.getRad();
+        int balleGauche = balle.getPosX() - balle.getRad();
+        int balleDroite = balle.getPosX() + balle.getRad();
+        int balleHaut = balle.getPosY() - balle.getRad();
+        int balleBas = balle.getPosY() + balle.getRad();
 
+        int b = balle.getPosX();
+
+        int partieGauche = this.posX;
+        int milieu = this.posX + this.width / 3;
+        int partieDroite = this.posX + (2 * this.width) / 3;
         // Vérifie si la balle touche la plateforme
         boolean collisionHorizontale = balleDroite >= posX && balleGauche <= posX + width;
         boolean collisionVerticale = balleBas >= posY && balleHaut <= posY + height;
 
         if (collisionHorizontale && collisionVerticale) {
             // Si la balle vient du haut, on inverse la vitesse verticale
-            if (balle.getPosY() < posY) {
+            if (balle.getPosY() + balle.getRad() < posY) {
                 balle.reboundVertical(); // Utilise la méthode existante de la classe Balle
-            } 
-            // Si la balle touche les côtés de la plateforme, on inverse la vitesse horizontale
-            else if (balleGauche < posX) {
-                balle.reboundHorizontalGauche();
             }
-            else if ( balleDroite > posX + width) {
+            // Si la balle touche les côtés de la plateforme, on inverse la vitesse
+            // horizontale
+            if (b > partieGauche && b < milieu) {
+                balle.reboundHorizontalGauche();
+            } else if (b > partieGauche && b > partieDroite) {
                 balle.reboundHorizontalDroite();
+            } else if (b > milieu && b < partieDroite) {
+                balle.reboundMilieu();
             }
             return true;
         }
