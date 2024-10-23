@@ -18,17 +18,14 @@ public class Menu {
     private static final int width = BreakOut.getScreenWidth();
 	private static final int height = BreakOut.getScreenHeight();
 
-    int inWhichMenu = 0; // ? 0 = dans le menu du début; 1 = dans le menu des mondes; 2 = dans le menu des niveaux; 3=Game Over
-
     // Création des boutons nécessaires
     Button btnPlay = new Button((width-150)/2, 250, 30); 
     Button btnQuit = new Button((width-150)/2, 450, 30);
 
     Button btnMUn = new Button((width-150)/2, 250, 30);
-    Button btnMDeux = new Button((width-150)/2, 350, 30);
-    Button btnMTrois = new Button((width-150)/2, 450, 30);
-
-
+    //Button btnMDeux = new Button((width-150)/2, 350, 30);
+    //Button btnMTrois = new Button((width-150)/2, 450, 30);
+    Button btnRetour = new Button(50, 150, 20);
 
     public void drawMenu(GraphicsContext gc) {
         // Fond noir pour le menu
@@ -39,12 +36,12 @@ public class Menu {
     }
 
     public void drawWorldMenu(GraphicsContext gc){
-        inWhichMenu = 1;
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, width, height);
         btnMUn.draw(gc, "Monde 1"); // Pr les noms des mondes jvous laisse trouver des idées
-        btnMDeux.draw(gc, "Monde 2"); // C'est pas que je n'ai pas d'idées mais je pref vous laisser choisir
-        btnMTrois.draw(gc, "Monde 3"); // Pr être dans un thème correct
+        //btnMDeux.draw(gc, "Monde 2"); // C'est pas que je n'ai pas d'idées mais je pref vous laisser choisir
+        //btnMTrois.draw(gc, "Monde 3"); // Pr être dans un thème correct
+        btnRetour.draw(gc, "Retour"); // Si on veut revenir en arrière
     }
 
     

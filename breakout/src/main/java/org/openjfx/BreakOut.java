@@ -32,6 +32,7 @@ public class BreakOut extends Application {
     // Initialisation du menu
     Menu menu;
     private boolean gameStarted = false;
+    private boolean inMenu = true; // On est dans le menu au début
     private int inWhichMenu = 0; // Pour permettre de commencer dans le menu (0:menu du début, 1: menu des mondes)
 
     // Initialisation de la balle
@@ -102,9 +103,9 @@ public class BreakOut extends Application {
     }
 
     private void run(GraphicsContext gc) {
-        if (inWhichMenu == 0) {
+        if (inMenu && inWhichMenu == 0) {
             menu.drawMenu(gc); // affiche le menu au début
-        } else if (inWhichMenu == 1 ) {
+        } else if (inMenu && inWhichMenu == 1) {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         }else if(gameStarted) {
             gc.setFill(Color.BLACK);
@@ -200,22 +201,37 @@ public class BreakOut extends Application {
         sc.resetScore();
         ost.playMusic(0);
         inWhichMenu = 1; // Quand le joueur perd, on retourne au menu des mondes
+        inMenu = true;
     }
 
     private void handleMouseClick(MouseEvent event) {
         double mouseX = event.getX();
         double mouseY = event.getY();
 
-        if (inWhichMenu == 0) {
+        if (inMenu && inWhichMenu == 0) {
             // JOUER
             if (menu.btnPlay.isButtonClicked(mouseX, mouseY)) {
                 inWhichMenu = 1; // ça quitte le menu et va dans le menu des mondes
-                gameStarted = true; // et lance le jeu
-                ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
             }
             // QUITTER
             else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {
                 System.exit(0); // Quitter l'application
+            }
+        }else if (inMenu && inWhichMenu == 1){ // ? On est dans le menu des mondes ici
+            if (menu.btnMUn.isButtonClicked(mouseX, mouseY)) {
+                gameStarted = true; // lance le niv 1 du monde 1
+                inMenu = false;
+                ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
+            }/*else if (menu.btnMDeux.isButtonClicked(mouseX, mouseY)) {
+                gameStarted = true; // lance le niv 1 du monde 2
+                inMenu = false;
+                ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
+            }else if (menu.btnMTrois.isButtonClicked(mouseX, mouseY)) {
+                gameStarted = true; // lance le niv 1 du monde 3
+                inMenu = false;
+                ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
+            }*/else if (menu.btnRetour.isButtonClicked(mouseX, mouseY)) {
+                inWhichMenu = 0;
             }
         } else if (!gameStarted) {
             gameStarted = true;

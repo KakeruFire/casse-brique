@@ -37,6 +37,4 @@ public class Button extends Sprite{
     public boolean isButtonClicked(double mouseX, double mouseY) {
         return mouseX >= this.posX && mouseX <= this.posX + this.width && mouseY >= this.posY && mouseY <= this.posY + this.height;
     }
-
-    /* Prochaine idée : Mettre un entier qui désignera l'endroit où le joueur sera quand il se baladera dans les menus */
 }
