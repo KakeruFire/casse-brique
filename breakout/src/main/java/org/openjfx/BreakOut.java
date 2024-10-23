@@ -214,7 +214,7 @@ public class BreakOut extends Application {
 
             }
             // QUITTER
-            else if (menu.btnPlay.isButtonClicked(mouseX, mouseY)) {
+            else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {
                 System.exit(0); // Quitter l'application
             }
         } else if (!gameStarted) {
