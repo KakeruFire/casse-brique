@@ -200,7 +200,7 @@ public class BreakOut extends Application {
         Brick.brickInit(0);
         sc.resetScore();
         ost.playMusic(0);
-        inWhichMenu = 1; // Quand le joueur perd, on retourne au menu des mondes
+        inWhichMenu = 1; // Quand le joueur perd, on retourne au menu des mondes, puis on changera avec ce que Elias aura fait
         inMenu = true;
     }
 
@@ -222,15 +222,15 @@ public class BreakOut extends Application {
                 gameStarted = true; // lance le niv 1 du monde 1
                 inMenu = false;
                 ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
-            }/*else if (menu.btnMDeux.isButtonClicked(mouseX, mouseY)) {
-                gameStarted = true; // lance le niv 1 du monde 2
+            }else if (menu.btnMDeux.isButtonClicked(mouseX, mouseY)) {
+                gameStarted = true; 
                 inMenu = false;
                 ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
             }else if (menu.btnMTrois.isButtonClicked(mouseX, mouseY)) {
-                gameStarted = true; // lance le niv 1 du monde 3
+                gameStarted = true; 
                 inMenu = false;
                 ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
-            }*/else if (menu.btnRetour.isButtonClicked(mouseX, mouseY)) {
+            }else if (menu.btnRetour.isButtonClicked(mouseX, mouseY)) {
                 inWhichMenu = 0;
             }
         } else if (!gameStarted) {

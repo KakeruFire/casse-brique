@@ -10,26 +10,23 @@ import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 
 public class Button extends Sprite{
-    
-    public static int ratio = 16/7;
-    public int dim;
-    public Button(int posX, int posY, int dim, String imgName){
-        super(posX, posY, (dim + 40)*ratio, dim*ratio, imgName);
-        this.dim = dim;
+
+    public Button(int posX, int posY, int width, int height, String imgName){
+        super(posX, posY, width, height, imgName);
     }
-    public Button(int posX, int posY, int dim){
-        this(posX, posY, dim,"");
+    public Button(int posX, int posY, int width, int height){
+        this(posX, posY, width, height,"");
     }
 
     public void draw(GraphicsContext gc, String text){
         if(this.image == null){
-            gc.setFill(Color.YELLOW);
+            gc.setFill(Color.web("#F6D4B4"));
             gc.fillRect(this.posX, this.posY, this.width, this.height);
         }else super.draw(gc);
-        gc.setFill(Color.RED);
-        gc.setFont(Font.font(ratio*dim/2));
+        gc.setFill(Color.web("#402E2A"));
+        gc.setFont(Font.font());
         gc.setTextAlign(TextAlignment.CENTER);
-        gc.fillText(text, this.posX + this.width/2, this.posY + 9 + this.height/2); // ? Ici je ne sais pas pk le texte ne se met pas complètement au milieu même en hauteur
+        gc.fillText(text, this.posX + this.width/2, this.posY + ( + this.height)/2); // ? Ici je ne sais pas pk le texte ne se met pas complètement au milieu même en hauteur
         
     }
 

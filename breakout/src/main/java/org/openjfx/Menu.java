@@ -23,24 +23,24 @@ public class Menu {
     Button btnQuit = new Button((width-150)/2, 450, 30);
 
     Button btnMUn = new Button((width-150)/2, 250, 30);
-    //Button btnMDeux = new Button((width-150)/2, 350, 30);
-    //Button btnMTrois = new Button((width-150)/2, 450, 30);
+    Button btnMDeux = new Button((width-150)/2, 350, 30);
+    Button btnMTrois = new Button((width-150)/2, 450, 30);
     Button btnRetour = new Button(50, 150, 20);
 
     public void drawMenu(GraphicsContext gc) {
         // Fond noir pour le menu
-        gc.setFill(Color.BLACK);
+        gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
         btnPlay.draw(gc, "Play");
         btnQuit.draw(gc, "Quit");
     }
 
     public void drawWorldMenu(GraphicsContext gc){
-        gc.setFill(Color.BLACK);
+        gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
         btnMUn.draw(gc, "Monde 1"); // Pr les noms des mondes jvous laisse trouver des idées
-        //btnMDeux.draw(gc, "Monde 2"); // C'est pas que je n'ai pas d'idées mais je pref vous laisser choisir
-        //btnMTrois.draw(gc, "Monde 3"); // Pr être dans un thème correct
+        btnMDeux.draw(gc, "Monde 2"); // C'est pas que je n'ai pas d'idées mais je pref vous laisser choisir
+        btnMTrois.draw(gc, "Monde 3"); // Pr être dans un thème correct
         btnRetour.draw(gc, "Retour"); // Si on veut revenir en arrière
     }
 
