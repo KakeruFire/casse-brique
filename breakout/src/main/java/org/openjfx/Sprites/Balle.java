@@ -44,17 +44,59 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
 
     // Méthode pour vérifier la collision avec une brique
     public boolean isCollideWithBrick(Brick brique) {
-        return this.posX + radius > brique.getPosX() && this.posX - radius < brique.getPosX() + brique.getWidth() &&
-                this.posY + radius/2 > brique.getPosY() && this.posY - radius/2 < brique.getPosY() + brique.getHeight();
+        return this.posX + radius / 2 > brique.getPosX()
+                && this.posX - radius / 2 < brique.getPosX() + brique.getWidth() &&
+                this.posY + radius / 2 > brique.getPosY()
+                && this.posY - radius / 2 < brique.getPosY() + brique.getHeight();
     }
 
     public void changeTrajectory(Brick brique) {
-        // TODO:  Implémenter la logique pour changer la trajectoire de la balle lorsqu'elle touche les côtés de la brique
+        // Calculer les points de contact
+        int ballCenterX = this.posX + radius / 2;
+        int ballCenterY = this.posY + radius / 2;
 
-        if (this.vy > 0) {
-            this.vy = -Math.abs(this.vy);
-        } else if (this.vy < 0) {
-            this.vy = Math.abs(this.vy);
+        // Calculer les bords de la brique
+        int briqueGauche = brique.getPosX();
+        int briqueDroite = brique.getPosX() + brique.getWidth();
+        int briqueHaut = brique.getPosY();
+        int briqueBas = brique.getPosY() + brique.getHeight();
+
+        // Calculer les distances entre le centre de la balle et les bords de la brique
+        double distanceGauche = Math.abs(ballCenterX - briqueGauche);
+        double distanceDroite = Math.abs(ballCenterX - briqueDroite);
+        double distanceHaut = Math.abs(ballCenterY - briqueHaut);
+        double distanceBas = Math.abs(ballCenterY - briqueBas);
+
+        // Trouver la plus petite distance pour déterminer le côté de collision
+        double minDistance = Math.min(Math.min(distanceGauche, distanceDroite),
+                Math.min(distanceHaut, distanceBas));
+
+        // Changer la trajectoire en fonction du côté de collision
+        if (minDistance == distanceGauche || minDistance == distanceDroite) {
+            // Collision sur les côtés - inverser la vitesse horizontale
+            this.vx = -this.vx;
+
+            // Ajuster la position de la balle selon la direction
+            if (minDistance == distanceGauche) {
+                // Si la balle touche le coin gauche
+                this.posX = briqueGauche - radius; // Déplace la balle à gauche de la brique
+            } else {
+                // Si la balle touche le coin droit
+                this.posX = briqueDroite; // Déplace la balle à droite de la brique
+            }
+        } else if (minDistance == distanceHaut || minDistance == distanceBas) {
+            // Collision sur le haut/bas - inverser la vitesse verticale
+            if (minDistance == distanceHaut) {
+                // Si la collision est en haut, inverser la vitesse verticale
+                this.vy = -this.vy;
+                // Ajuster la position pour rester au-dessus de la brique
+                this.posY = briqueHaut - radius; // Déplace la balle au-dessus de la brique
+            } else {
+                // Si la collision est en bas, inverser la vitesse verticale
+                this.vy = -this.vy;
+                // Ajuster la position pour rester en dessous de la brique
+                this.posY = briqueBas; // Déplace la balle en dessous de la brique
+            }
         }
     }
 

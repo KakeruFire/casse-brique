@@ -19,7 +19,7 @@ public class Brick extends Sprite {
     private int resistance;
     private boolean invincible;
 
-    public Brick(short posX, short posY, int resistance, String imageName) {
+    public Brick(int posX, int posY, int resistance, String imageName) {
         super(posX, posY, brickWidth, brickHeight, imageName);
         this.resistance = resistance;
         if (resistance == -1)
@@ -56,7 +56,7 @@ public class Brick extends Sprite {
 
     // Fonction qui rempli le tableau de briques
     public static void brickInit(int i) {
-        Level.generate( 0);
+        Level.generate( i);
     }
 
     // Fonction qui affiche les briques

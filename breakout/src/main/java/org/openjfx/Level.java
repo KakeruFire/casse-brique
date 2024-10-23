@@ -22,13 +22,12 @@ public class Level {
         return brickRows;
     }
 
-    /*
-     * Entrée: un entier i qui est l'indice du Level
+    /**
      * Cette fonction génère le Level correspondant à l'entier
      * et met les briques ainsi créer dans le tableau allBrick de Brick
      * 
+     * @param i Entrée: un entier i qui est l'indice du Level
      */
-
     public static void generate(int i) {
 
         int counter = 0;
@@ -37,8 +36,8 @@ public class Level {
         for (int j = 0; j < brickRows; j++) {
 
             for (int k = 0; k < brickCols; k++) {
-                short x = (short) (k * (short) (Brick.getBrickWidth() + Brick.getGap()) + 5);
-                short y = (short) (j * (short) ((Brick.getBrickHeight() + Brick.getGap())) + Brick.getBrickHeight());
+                int x = (k * (Brick.getBrickWidth() + Brick.getGap()) + 5);
+                int y = (j * ((Brick.getBrickHeight() + Brick.getGap())) + Brick.getBrickHeight());
 
                 switch (level[i][j][k]) {
                     case -1:
@@ -110,9 +109,16 @@ public class Level {
                 { 0, 1, 1, 1, 0, 0, 1, 3, 0, 1, 0, 1 },
                 { 0, 1, 1, 0, 1, 0, 1, 0, 2, 1, 0, 1 }
         };
+        level[2] = new int[][] {
+                { -1, 3, -1, 0, -1, 0, -1, 0, 0, -1, 0, -1 },
+                { 0, 2, -1, 0, -1, 0, -1, 0, 2, -1, 0, -1 },
+                { -1, -1, -1, 0, -1, 0, -1, 0, 0, -1, 0, -1 },
+                { 0, -1, -1, 1, 0, 0, -1, 3, 0, -1, 0, -1 },
+                { 0, -1, -1, 0, -1, 0, -1, 0, 2, -1, 0, -1 }
+        };
 
         // Génération des niveaux aléatoires
-        for (int i = 2; i < level.length; i++) {
+        for (int i = 3; i < level.length; i++) {
             level[i] = aleaLevel(i);
         }
     }
