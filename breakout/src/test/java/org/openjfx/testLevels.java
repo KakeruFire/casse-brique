@@ -21,8 +21,10 @@ public class testLevels {
             for(int i = 0; i < Levels.getBrickRows(); i++){
                 for(int j = 0; j < Levels.getBrickCols(); j++) {
                     if(Brick.getAllBrick()[i][j] != null){
-                        assertEquals(Brick.getAllBrick()[i][j].getResistance(), Levels.getLevel()[n][i][j]);
-                    }else assertEquals(Levels.getLevel()[0][i][j], 0);
+                        assertEquals(Brick.getAllBrick()[i][j].getResistance(), Levels.getLevel()[n][i][j]);//On teste par la resistance car c'est un élément simple qui permet de distingué les briques
+                    }else{
+                        assertEquals(Levels.getLevel()[n][i][j], 0);
+                    }
                 
                 }
             }
