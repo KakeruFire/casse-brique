@@ -28,7 +28,7 @@ import javafx.scene.text.TextAlignment;
  * Cette classe étend la classe Sprite, ce qui permet de gérer la position, la taille et l'image du bouton.
  * </p>
  * 
- * @author Catherine Lin
+ * @author Catherine Lin 
  * @version 1.0
  */
 public class Button extends Sprite{

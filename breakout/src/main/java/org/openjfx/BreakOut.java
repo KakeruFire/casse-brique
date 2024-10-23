@@ -223,13 +223,13 @@ public class BreakOut extends Application {
                 inMenu = false;
                 ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
             }else if (menu.btnMDeux.isButtonClicked(mouseX, mouseY)) {
-                gameStarted = true; // ! ça affiche le même niveau peu importe le monde qu'on choisit
+                gameStarted = true; // ! ça affiche le même niveau peu importe le monde qu'on choisit pour l'instant
                 inMenu = false;
-                ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
+                ost.loopMusic(2); // TODO : à changer par rapport aux niveaux
             }else if (menu.btnMTrois.isButtonClicked(mouseX, mouseY)) {
                 gameStarted = true; 
                 inMenu = false;
-                ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
+                ost.loopMusic(0); // TODO : à changer par rapport aux niveaux
             }else if (menu.btnRetour.isButtonClicked(mouseX, mouseY)) {
                 inWhichMenu = 0;
             }

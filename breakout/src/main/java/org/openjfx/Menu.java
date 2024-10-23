@@ -37,28 +37,28 @@ public class Menu {
     private static final int width = BreakOut.getScreenWidth();
 	private static final int height = BreakOut.getScreenHeight();
 
-    int btnWidth = 200;
-    int btnHeight = 50;
+    int btnWidth = width / 5;
+    int btnHeight = height / 10;
 
     // Création des boutons nécessaires
     Button btnPlay = new Button((width-btnWidth)/2, 300, btnWidth, btnHeight); 
     Button btnQuit = new Button((width-btnWidth)/2, 400, btnWidth, btnHeight);
 
-    Button btnMUn = new Button((width-150)/2, 250, btnWidth, btnHeight);
-    Button btnMDeux = new Button((width-150)/2, 350, btnWidth, btnHeight);
-    Button btnMTrois = new Button((width-150)/2, 450, btnWidth, btnHeight);
-    Button btnRetour = new Button(50, 150, btnWidth - 50, btnHeight - 25);
+    Button btnMUn = new Button((width-btnWidth)/2, 250, btnWidth, btnHeight);
+    Button btnMDeux = new Button((width-btnWidth)/2, 350, btnWidth, btnHeight);
+    Button btnMTrois = new Button((width-btnWidth)/2, 450, btnWidth, btnHeight);
+    Button btnRetour = new Button(10, 150, btnWidth - 50, btnHeight - 20);
 
     /**
-     * Affiche le menu principal avec les boutons "Play" et "Quit".
+     * Affiche le menu principal avec les boutons "Jouer" et "Quitter".
      *
      * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
      */
     public void drawMenu(GraphicsContext gc) {
         gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
-        btnPlay.draw(gc, "Play");
-        btnQuit.draw(gc, "Quit");
+        btnPlay.draw(gc, "Jouer");
+        btnQuit.draw(gc, "Quitter");
     }
 
     /**
