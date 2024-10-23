@@ -1,14 +1,9 @@
 package org.openjfx.Sprites;
-import java.io.File;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-
-import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 
 /**
      * La classe Sprite représente un Sprite du jeu
@@ -21,58 +16,70 @@ import java.io.FileNotFoundException;
      * @author Elias Dai
      * @version 1.2
 */
-public class Sprite {
-        protected short posX, posY;
-        protected short width, height;
-        protected Image image;
-    
-        public Sprite(short posX, short posY, short width, short height, String imageName){
-            this.posX = posX;
-            this.posY = posY;
-            this.width = width;
-            this.height = height;
-            this.setImage(imageName);
-        }
-        
-        public short getPosX() {
-            return posX;
-        }
-        public short getPosY() {
-            return posY;
-        }
-        public short getWidth() {
-            return width;
-        }
-        public short getHeight() {
-            return height;
-        }
-        public void setPosX(short posX) {
-            this.posX = posX;
-        }
-        public void setPosY(short posY) {
-            this.posY = posY;
-        }
-        public void setWidth(short width) {
-            this.width = width;
-        }
-        public void setHeight(short height) {
-            this.height = height;
-        }
-        public void setImage(String imageName){
-            //Image
-            try{
-                this.image = new Image(Files.newInputStream(Paths.get("src\\main\\resources\\org\\openjfx\\Images\\"+ imageName)));
 
-            }catch(Exception e){
-                
-            }
+public class Sprite {
+    protected int posX, posY;//position en x et en y
+    protected int width, height;//largeur et hauteur du sprite
+    protected Image image;//Son image
+
+    /**
+     * Constructeur de la classe Brick.
+     * Initialise tous les attributs d'instance de Sprite.
+     */
+    public Sprite(int posX, int posY, int width, int height, String imageName) {
+        this.posX = posX;
+        this.posY = posY;
+        this.width = width;
+        this.height = height;
+        this.setImage(imageName);
+    }
+
+    public int getPosX() {
+        return posX;
+    }
+
+    public int getPosY() {
+        return posY;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public void setPosX(int posX) {
+        this.posX = posX;
+    }
+
+    public void setPosY(int posY) {
+        this.posY = posY;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
+    }
+
+    public void setHeight(int height) {
+        this.height = height;
+    }
+
+    /**
+    * Méthode qui affiche le sprite selon ses attributs
+    * @param gc le GraphicsContext ou le sprite sera affiché
+    */
+    public void draw(GraphicsContext gc) {
+        gc.drawImage(image, posX, posY, width, height);
+    }
+
+    public void setImage(String imageName) {
+        try {
+            this.image = new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imageName)));
+
+        } catch (Exception e) {
+            
         }
-        
-        /**
-         * Méthode qui affiche le sprite selon ses attributs
-         * @param gc le GraphicsContext ou le sprite sera affiché
-         */
-        public void draw(GraphicsContext gc){
-            gc.drawImage(image, posX, posY, width, height);
-        }
+    }
 }
