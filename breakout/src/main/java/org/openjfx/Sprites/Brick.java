@@ -22,10 +22,10 @@ import javafx.scene.canvas.GraphicsContext;
      * </ul>
      * <h5>Méthode qui empêche une brique de se faire anhiler en un coup si c'est le cas</h5>
      * <ul>
-     * <li><strong>setLoopStart(long loop)</strong>Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible</li>
-     * <li><strong>setLoopStop(long loop)</strong>Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible</li>
-     * <li><strong>resetInvincible()</strong>Methode qui rend la brique vincible en renitialisant invincible, loopStart et loopStop par leur valeur par défaut</li>
-     * <li><strong>isMoment()</strong>Methode qui calcul le moment ou la brique doit redevenir vincible. Et si ce moment est venu alors la brique redevenient vincible</li>
+     * <li><strong>setLoopStart(long loop)</strong> : Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible</li>
+     * <li><strong>setLoopStop(long loop)</strong> : Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible</li>
+     * <li><strong>resetInvincible()</strong> : Methode qui rend la brique vincible en renitialisant invincible, loopStart et loopStop par leur valeur par défaut</li>
+     * <li><strong>isMoment()</strong> : Methode qui calcul le moment ou la brique doit redevenir vincible. Et si ce moment est venu alors la brique redevenient vincible</li>
      * </ul>
      * 
      * @author Elias Dai
@@ -57,6 +57,7 @@ public class Brick extends Sprite {
      */
     public Brick(int posX, int posY, int resistance, String imageName) {
         super(posX, posY, brickWidth, brickHeight, imageName);
+        if(resistance < -1) resistance = -1;
         this.resistance = resistance;
         if (resistance == -1)
             this.invincible = true;
@@ -110,6 +111,9 @@ public class Brick extends Sprite {
 
     public int getResistance() {
         return resistance;
+    }
+    public void setResistance(int resistance) {
+        this.resistance = resistance;
     }
 
     public static void setAllBrick(Brick[][] allBrick) {
