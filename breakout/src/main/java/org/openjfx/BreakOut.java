@@ -32,7 +32,7 @@ public class BreakOut extends Application {
     // Initialisation du menu
     Menu menu;
     private boolean gameStarted = false;
-    private boolean inMenu = true; // Pour permettre de commencer dans le menu
+    private int inWhichMenu = 0; // Pour permettre de commencer dans le menu (0:menu du début, 1: menu des mondes)
 
     // Initialisation de la balle
     private Balle balle;
@@ -102,9 +102,11 @@ public class BreakOut extends Application {
     }
 
     private void run(GraphicsContext gc) {
-        if (inMenu) {
-            menu.drawMenu(gc); // affiche le menu
-        } else if (gameStarted) {
+        if (inWhichMenu == 0) {
+            menu.drawMenu(gc); // affiche le menu au début
+        } else if (inWhichMenu == 1 ) {
+            menu.drawWorldMenu(gc); // affiche le menu des mondes
+        }else if(gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -197,21 +199,19 @@ public class BreakOut extends Application {
         Brick.brickInit(0);
         sc.resetScore();
         ost.playMusic(0);
-        inMenu = true; // Quand le joueur perd, on retourne au menu
+        inWhichMenu = 1; // Quand le joueur perd, on retourne au menu des mondes
     }
 
     private void handleMouseClick(MouseEvent event) {
         double mouseX = event.getX();
         double mouseY = event.getY();
 
-        if (inMenu) {
-
+        if (inWhichMenu == 0) {
             // JOUER
             if (menu.btnPlay.isButtonClicked(mouseX, mouseY)) {
-                inMenu = false; // ça quitte le menu
+                inWhichMenu = 1; // ça quitte le menu et va dans le menu des mondes
                 gameStarted = true; // et lance le jeu
                 ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
-
             }
             // QUITTER
             else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {

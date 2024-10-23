@@ -29,7 +29,7 @@ public class Button extends Sprite{
         gc.setFill(Color.RED);
         gc.setFont(Font.font(ratio*dim/2));
         gc.setTextAlign(TextAlignment.CENTER);
-        gc.fillText(text, this.posX + this.width/2, this.posY + 6 + this.height/2); // ? Ici je ne sais pas pk le texte ne se met pas complètement au milieu même en hauteur
+        gc.fillText(text, this.posX + this.width/2, this.posY + 9 + this.height/2); // ? Ici je ne sais pas pk le texte ne se met pas complètement au milieu même en hauteur
         
     }
 
