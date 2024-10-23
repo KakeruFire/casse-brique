@@ -1,6 +1,6 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.Level;
+import org.openjfx.Levels;
 
 import javafx.scene.canvas.GraphicsContext;
 
@@ -40,7 +40,7 @@ public class Brick extends Sprite {
     private static final int gap = 5;//Espace qu'il y a entre les briques
     private static final String[] brickImage = { "brick1.png", "brick2.png", "brick3.png" };//Images des briques classiques
 
-    private static Brick[][] allBrick = new Brick[Level.getBrickRows()][Level.getBrickCols()]; // Tableau contenant les
+    private static Brick[][] allBrick = new Brick[Levels.getBrickRows()][Levels.getBrickCols()]; // Tableau contenant les
                                                                                                // briques
 
     // Attribut d'instance
@@ -125,7 +125,7 @@ public class Brick extends Sprite {
      * @param i un entier étant l'index du niveau compris entre 0 et le nombre total de niveau existant - 1
      */
     public static void brickInit(int i) {
-        Level.generate( 0);
+        Levels.generate(i);
     }
 
     /**
@@ -134,8 +134,8 @@ public class Brick extends Sprite {
      */
     public static void display(GraphicsContext gc) {
 
-        for (int i = 0; i < Level.getBrickRows(); i++) {
-            for (int j = 0; j < Level.getBrickCols(); j++) {
+        for (int i = 0; i < Levels.getBrickRows(); i++) {
+            for (int j = 0; j < Levels.getBrickCols(); j++) {
 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
                     allBrick[i][j].draw(gc);// Affichage de l'image de la brique

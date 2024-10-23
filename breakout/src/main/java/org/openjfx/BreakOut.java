@@ -39,8 +39,8 @@ public class BreakOut extends Application {
     private int speedBall = 2;
 
     // Initialisation des briques
-    int brickRows = Level.getBrickRows();
-    int brickCols = Level.getBrickCols();
+    int brickRows = Levels.getBrickRows();
+    int brickCols = Levels.getBrickCols();
     double brickWidth = Brick.getBrickWidth();
     double brickHeight = Brick.getBrickHeight();
     Brick[][] allBrick = Brick.getAllBrick();
@@ -92,7 +92,7 @@ public class BreakOut extends Application {
         balle = new Balle(speedBall);
 
         // Brick init()
-        Level.allLevelInit();
+        Levels.allLevelInit();
         Brick.brickInit(0);
 
         stage.show();
@@ -151,7 +151,7 @@ public class BreakOut extends Application {
                         checkNull++;
                 }
             }
-            if (checkNull == Level.getBrickRows() * Level.getBrickCols() || plateforme.endgame(balle)) { // Si toutes les briques ont été supprimées
+            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols() || plateforme.endgame(balle)) { // Si toutes les briques ont été supprimées
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
                 resetGame();

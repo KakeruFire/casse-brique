@@ -72,6 +72,9 @@ public class Sprite {
     public void setHeight(int height) {
         this.height = height;
     }
+    public Image getImage(){
+        return this.image;
+    }
 
     /**
     * Méthode qui affiche le sprite selon ses attributs

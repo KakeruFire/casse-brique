@@ -5,19 +5,19 @@ import org.openjfx.Sprites.Brick;
 import java.util.Random;
 
 /**
-     * La classe Level encapsule tout ce qui concerne les niveaux du jeu
+     * La classe Levels encapsule tout ce qui concerne les niveaux du jeu
      * 
      * <h4>Voici les principales méthodes de la classe: </h4>
      * <ul>
      * <li><strong>generate(int i)</strong> :  Méthode qui génère le niveau d'index i et met les briques ainsi créer dans le tableau allBrick de Brick</li>
-     * <li><strong>byte[][] aleaLevel(int difficulty)</strong> : Methode qui génère un niveau aléatoirement selon son niveau de difficulté et le renvoie.</li>
+     * <li><strong>int[][] aleaLevel(int difficulty)</strong> : Methode qui génère un niveau aléatoirement selon son niveau de difficulté et le renvoie.</li>
      * <li><strong> void allLevelInit()</strong> : Méthode qui génère tous les niveaux dont ceux aléatoires</li>
      * </ul>
      * 
      * @author Elias Dai
      * @version 2.2
 */
-public class Level {
+public class Levels {
     private static final int brickRows = 5;//nombre de brique sur les lignes de tous les niveaux
     private static final int brickCols = 12;//nombre de brique sur les colonnes de tous les niveaux
 
@@ -36,8 +36,8 @@ public class Level {
     }
 
     /*
-     * Entrée: un entier i qui est l'indice du Level
-     * Cette fonction génère le Level correspondant à l'entier
+     * Entrée: un entier i qui est l'indice du Levels
+     * Cette fonction génère le Levels correspondant à l'entier
      * et met les briques ainsi créer dans le tableau allBrick de Brick
      * 
      */
