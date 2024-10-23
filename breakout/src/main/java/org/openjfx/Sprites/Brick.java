@@ -20,6 +20,13 @@ import javafx.scene.canvas.GraphicsContext;
      * <li><strong>dicrease()</strong> : diminue la résistance de la brique</li>
      * <li><strong>morph()</strong> : change l'apparence de la brique selon son niveau de résistance</li>
      * </ul>
+     * <h5>Méthode qui empêche une brique de se faire anhiler en un coup si c'est le cas</h5>
+     * <ul>
+     * <li><strong>setLoopStart(long loop)</strong>Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible</li>
+     * <li><strong>setLoopStop(long loop)</strong>Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible</li>
+     * <li><strong>resetInvincible()</strong>Methode qui rend la brique vincible en renitialisant invincible, loopStart et loopStop par leur valeur par défaut</li>
+     * <li><strong>isMoment()</strong>Methode qui calcul le moment ou la brique doit redevenir vincible. Et si ce moment est venu alors la brique redevenient vincible</li>
+     * </ul>
      * 
      * @author Elias Dai
      * @version 2.2
@@ -63,21 +70,29 @@ public class Brick extends Sprite {
     public long getLoopStart(){
         return this.loopStart;
     }
-    public void setLoopStart(long loop){
-        this.loopStart = loop;
-        this.setInvincible(true);
-    }
     public long getLoopStop(){
         return this.loopStop;
-    }
-    public void setLoopStop(long loop){
-        this.loopStop = loop + 25;
     }
     public boolean isInvincible(){
         return this.invincible;
     }
     public void setInvincible(boolean b){
         this.invincible = b;
+    }
+    /**
+     *  Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible
+     * @param loop un entier étant le tour de boucle actuel
+     */
+    public void setLoopStop(long loop){
+        this.loopStop = loop + 15;
+    }
+    /**
+     * Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible
+     * @param loop un entier étant le tour de boucle actuel
+     */
+    public void setLoopStart(long loop){
+        this.loopStart = loop;
+        this.setInvincible(true);
     }
 
 
@@ -103,7 +118,7 @@ public class Brick extends Sprite {
 
     /**
      * Fonction qui rempli le tableau de briques allBrick selon l'index du niveau souhaité
-     * @param i l'index du niveau compris entre 0 et le nombre total de niveau existant - 1
+     * @param i un entier étant l'index du niveau compris entre 0 et le nombre total de niveau existant - 1
      */
     public static void brickInit(int i) {
         Level.generate( 0);
@@ -145,16 +160,24 @@ public class Brick extends Sprite {
     public void morph() {
         this.setImage(brickImage[this.resistance - 1]);
     }
-    //Methode qui rend la balle vincible et renitialise loopStart et loopStop
+    /**
+     * Methode qui rend la brique vincible
+     * 
+    */
     public void resetInvincible(){
         loopStart = -1;
         loopStop = -2;
         invincible = false;
     }
-    public void STIncrement(){
+    private void STIncrement(){
         this.loopStart++;
     }
+    /**
+     * Methode qui calcul le moment ou la brique doit redevenir vincible
+     * Et si ce moment est venu alors la brique redevenient vincible
+    */
     public void isMoment(){
+        this.STIncrement();
         if(this.loopStart == this.loopStop){
             this.resetInvincible();
         }

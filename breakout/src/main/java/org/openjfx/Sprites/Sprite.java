@@ -31,7 +31,14 @@ public class Sprite {
         this.posY = posY;
         this.width = width;
         this.height = height;
-        this.setImage(imageName);
+        if(imageName != "") this.setImage(imageName);
+    }
+    /**
+     * Constructeur de la classe Brick si il n'y a pas d'image.
+     * Initialise tous les attributs d'instance de Sprite.
+     */
+    public Sprite(int posX, int posY, int width, int height){
+        this(posX, posY, width, height, "");
     }
 
     public int getPosX() {
@@ -71,7 +78,7 @@ public class Sprite {
     * @param gc le GraphicsContext ou le sprite sera affiché
     */
     public void draw(GraphicsContext gc) {
-        gc.drawImage(image, posX, posY, width, height);
+        if(this.image != null) gc.drawImage(image, posX, posY, width, height);
     }
 
     public void setImage(String imageName) {

@@ -42,7 +42,9 @@ public class Level {
      * 
      */
     public static void generate(int i) {
-
+        if(i < 0) i = 0;
+        if(i > level.length) i = level.length - 1;
+        
         int counter = 0;
         int counter2 = 0;
 
@@ -87,6 +89,8 @@ public class Level {
      * @return un double tableau d'entiers représentant le niveau ainsi généré
      */
     public static int[][] aleaLevel(int difficulty) {
+        if(difficulty <= 0) difficulty = 1;
+
         int[][] lvl = new int[brickRows][brickCols];
         Random r = new Random();
         int a = 0;
@@ -122,11 +126,11 @@ public class Level {
                 { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 }
         };
         level[1] = new int[][] {
-                { 1, 3, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1 },
-                { 0, 2, 1, 0, 1, 0, 1, 0, 2, 1, 0, 1 },
-                { 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1 },
-                { 0, 1, 1, 1, 0, 0, 1, 3, 0, 1, 0, 1 },
-                { 0, 1, 1, 0, 1, 0, 1, 0, 2, 1, 0, 1 }
+                { -1, 3,-1, 0,-1, 0,-1, 0, 0,-1, 0,-1 },
+                { 0, 2,-1, 0,-1, 0,-1, 0, 2,-1, 0,-1 },
+                {-1,-1,-1, 0,-1, 0,-1, 0, 0,-1, 0,-1 },
+                { 0,-1,-1,-1, 0, 0,-1, 3, 0,-1, 0,-1 },
+                { 0,-1, -1, 0,-1, 0, -1, 0, 2,-1, 0,-1 }
         };
 
         // Génération des niveaux aléatoires

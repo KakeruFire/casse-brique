@@ -111,7 +111,6 @@ public class BreakOut extends Application {
             gc.setFont(Font.font(25));
             gc.setFill(Color.WHITE); // affiche le jeu
         }
-
         if (gameStarted) {
             loop++;
             gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
@@ -125,23 +124,30 @@ public class BreakOut extends Application {
             // Collision des briques
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
-                    if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
+                    Brick brick = allBrick[i][j];
+                    if (brick != null && !brick.isDead()) {
 
-                        if (balle.isCollideWithBrick(allBrick[i][j])) {
-                            balle.changeTrajectory(allBrick[i][j]);
+                        if (balle.isCollideWithBrick(brick)) {
+                            balle.changeTrajectory(brick);
                             // Sinon, la collision est verticale
-                            if (!allBrick[i][j].isInvincible()) {
-                                allBrick[i][j].dicrease();
-                                if (allBrick[i][j].getResistance() != 0)
-                                    allBrick[i][j].morph();
+                            if (!brick.isInvincible()) {
+                                brick.dicrease();
+                                if (brick.getResistance() != 0){
+                                    brick.morph();
+                                }
+                                brick.setLoopStart(loop);
+                                brick.setLoopStop(loop);
+
                                 sc.setScore(sc.getScore() + 10);
                                 ; // Augmenter le score
                             }
+                        }else{
+                            brick.isMoment();
                         }
                     } else {
                         checkNull++;
                     }
-                    if (allBrick[i][j] != null && allBrick[i][j].getResistance() == -1)
+                    if (brick != null && brick.getResistance() == -1)
                         checkNull++;
                 }
             }
@@ -188,6 +194,7 @@ public class BreakOut extends Application {
     private void resetGame() {
         Brick.brickInit(0);
         sc.resetScore();
+        loop = 0;
         ost.playMusic(0);
         inMenu = true; // Quand le joueur perd, on retourne au menu
     }
