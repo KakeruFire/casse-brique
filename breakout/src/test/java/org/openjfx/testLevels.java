@@ -1,6 +1,7 @@
 package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,6 +29,39 @@ public class testLevels {
                 
                 }
             }
+        }
+    }
+    @Test
+    public void testAleaLevel(){
+        //On teste si les niveaux généré aléatoirement ne sont pas constitué que de 0.
+        int c = 0;
+        for (int i = 0; i < 10; i++) {
+            int[][] l = Levels.aleaLevel(i);
+            for(int[] t : l){
+                for(int e : t){
+                    if(e == 0){
+                        c++;
+                    }
+                }
+            }assertTrue(c != (Levels.getBrickCols()*Levels.getBrickRows()));
+            c = 0;
+        }
+    }
+    @Test
+    public void testAllLevelInit(){
+         //On teste si les niveaux généré ne sont pas constitué que de 0.
+        assertTrue(Levels.getLevel() != null);
+        int c = 0;
+        for (int i = 0; i < 10; i++) {
+            int[][] l = Levels.getLevel()[i];
+            for(int[] t : l){
+                for(int e : t){
+                    if(e == 0){
+                        c++;
+                    }
+                }
+            }assertTrue(c != (Levels.getBrickCols()*Levels.getBrickRows()));
+            c = 0;
         }
     }
 

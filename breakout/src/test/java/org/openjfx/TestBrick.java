@@ -7,7 +7,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openjfx.Sprites.Brick;
 import javafx.scene.image.Image;
-import javafx.scene.image.PixelReader;
 
 import java.io.IOException;
 
@@ -71,9 +70,12 @@ public class TestBrick{
     }
     @Test
     public void testMorph(){
-        String img = brick.getImage().getUrl();
+        //On test si la methode morph change bien l'apparence de la brique selon sa résistance
+        Image img = brick.getImage();
+        brick.setResistance(2);
+        brick.dicrease();
         brick.morph();
-        assertEquals(brick.getImage().getUrl(), img);
+        assertFalse(brick.getImage() == img);
     }
     //TODO Tester pour display
 

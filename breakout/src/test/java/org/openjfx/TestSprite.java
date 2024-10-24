@@ -7,6 +7,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openjfx.Sprites.Sprite;
 
+import javafx.scene.canvas.GraphicsContext;
+
 public class TestSprite {
     Sprite sprite = new Sprite(0,0, 1, 1, "brick1.png");
     Sprite sprite2 = new Sprite(0,0, 1, 1);
