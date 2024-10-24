@@ -219,7 +219,7 @@ public class BreakOut extends Application {
             }
         }else if (inMenu && inWhichMenu == 1){ // ? On est dans le menu des mondes ici
             if (menu.btnMUn.isButtonClicked(mouseX, mouseY)) {
-                gameStarted = true; // lance le niv 1 du monde 1
+                gameStarted = true; // lance le jeu
                 inMenu = false;
                 ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
             }else if (menu.btnMDeux.isButtonClicked(mouseX, mouseY)) {
@@ -231,7 +231,7 @@ public class BreakOut extends Application {
                 inMenu = false;
                 ost.loopMusic(0); // TODO : à changer par rapport aux niveaux
             }else if (menu.btnRetour.isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu = 0;
+                inWhichMenu -= (menu.retour(mouseX, mouseY)); // Permettre au bouton Retour de revenir en arrière même si on est dans un monde différent
             }
         } else if (!gameStarted) {
             gameStarted = true;

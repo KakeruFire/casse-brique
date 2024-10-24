@@ -57,8 +57,8 @@ public class Menu {
     public void drawMenu(GraphicsContext gc) {
         gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
-        btnPlay.draw(gc, "Jouer");
-        btnQuit.draw(gc, "Quitter");
+        btnPlay.draw(gc, "Jouer", "#402E2A");
+        btnQuit.draw(gc, "Quitter", "#402E2A");
     }
 
     /**
@@ -70,9 +70,37 @@ public class Menu {
     public void drawWorldMenu(GraphicsContext gc){
         gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
-        btnMUn.draw(gc, "Monde 1");
-        btnMDeux.draw(gc, "Monde 2");
-        btnMTrois.draw(gc, "Monde 3");
-        btnRetour.draw(gc, "Retour");
+        btnMUn.draw(gc, "Monde 1", "#402E2A");
+        btnMDeux.draw(gc, "Monde 2", "#402E2A");
+        btnMTrois.draw(gc, "Monde 3", "#402E2A"); 
+        btnRetour.draw(gc, "Retour","#402E2A");
     }
+
+    /**
+     * Affiche le menu de sélection des niveaux avec les boutons pour chaque niveau et
+     * un bouton de retour.
+     *
+     * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
+     */
+    public void drawLvlMenu(GraphicsContext gc){
+        gc.setFill(Color.web("#F3B391"));
+        gc.fillRect(0, 0, width, height);
+        // * Je vais rajouter les boutons pas la suite comme il y en a 10...
+        btnRetour.draw(gc, "Retour", "#402E2A");
+    }
+
+    /**
+     * Vérifie si le bouton "Retour" a été cliqué en fonction des coordonnées de la souris.
+     * 
+     * @param mouseX La position X de la souris lors du clic.
+     * @param mouseY La position Y de la souris lors du clic.
+     * @return `1` si le bouton "Retour" a été cliqué, `0` sinon.
+     */
+    public int retour(double mouseX, double mouseY) {
+        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
+            return 1; // y'a des chances qu'il y aura plus de if
+        }
+        return 0;
+    }
+
 }

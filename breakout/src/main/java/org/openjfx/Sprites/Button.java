@@ -65,14 +65,14 @@ public class Button extends Sprite{
      * @param gc   Le contexte graphique utilisé pour dessiner.
      * @param text Le texte à afficher sur le bouton.
      */
-    public void draw(GraphicsContext gc, String text){
+    public void draw(GraphicsContext gc, String text, String hexa){
         if(this.image == null){
-            gc.setFill(Color.web("#F6D4B4"));
+            gc.setFill(Color.web(hexa));
             gc.fillRect(this.posX, this.posY, this.width, this.height);
         } else {
             super.draw(gc);
         }
-        gc.setFill(Color.web("#402E2A"));
+        gc.setFill(Color.BLACK);
         gc.setFont(Font.font(this.height * 0.5));
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText(text, this.posX + this.width / 2, this.posY + this.height / 2 + (this.height * 0.2));
