@@ -93,7 +93,7 @@ public class BreakOut extends Application {
 
         // Brick init()
         Level.allLevelInit();
-        Brick.brickInit(2);
+        Brick.brickInit(1);
 
         stage.show();
 
@@ -186,7 +186,7 @@ public class BreakOut extends Application {
     }
 
     private void resetGame() {
-        Brick.brickInit(2);
+        Brick.brickInit(1);
         sc.resetScore();
         ost.playMusic(0);
         inMenu = true; // Quand le joueur perd, on retourne au menu

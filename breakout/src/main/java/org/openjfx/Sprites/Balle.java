@@ -82,46 +82,60 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
 
         // Gestion des coins
         if (distanceGauche < radius && distanceHaut < radius) {
-            // TODO: Coin supérieur gauche 
-            if (this.vy > 0 ) {
-                this.vy = -this.vy;
-                System.out.println("gaucheSupUp");
+            // TODO: Coin supérieur gauche
+            if (this.vy > 0) {
+                if (this.vx < 0) {
+                    this.vy = -Math.abs(this.vy);
+                    System.out.println("BLEU");
+                }
+                this.vx = -Math.abs(this.vx);
+                System.out.println("Collision gaucheSup vers les cotés");
             } else {
                 this.vx = -Math.abs(this.vx);
-                System.out.println("GaucheSupDown");
+                System.out.println("Collision droiteSup vers haut");
             }
+
         } else if (distanceDroite < radius && distanceHaut < radius) {
-            // TODO: Coin supérieur droit 
-            if (this.vx > 0) {
-                this.vx = -Math.abs(this.vx);
-                System.out.println("DroiteSupUp");
+            // TODO: Coin supérieur droit
+            if (this.vx < 0) {
+                this.vx = Math.abs(this.vx);
+                if (this.vy < 0) {
+                    this.vy = Math.abs(this.vy);
+                    System.out.println("ROUGE");
+                }
+                System.out.println("Collision droiteSup vers les cotés");
             } else {
                 this.vy = -Math.abs(this.vy);
-                System.out.println("DroiteSupDown");
+                System.out.println("Collision droiteSup vers haut");
             }
-    
+
         } else if (distanceGauche < radius && distanceBas < radius) {
-            // TODO: Coin inférieur gauche 
+            // TODO: Coin inférieur gauche
             if (this.vx < 0) {
-                this.vx = -this.vx;
-                System.out.println("gaucheInfUp");
+                this.vy = -Math.abs(this.vy);
+                System.out.println("GaucheInfUp");
             } else {
-                this.vy = -this.vy;
+                this.vx = -Math.abs(this.vx);
+                this.vy = Math.abs(this.vy);
                 System.out.println("GaucheInfDown");
             }
             
+
         } else if (distanceDroite < radius && distanceBas < radius) {
-            // TODO: Coin inférieur droit 
-            if (this.vx > 0) {
+            // TODO: Coin inférieur droit
+            if (this.vx < 0) {
                 this.vx = Math.abs(this.vx);
-                this.vy = -Math.abs(this.vy);
+                if (this.vy > 0) {
+                    this.vy = -Math.abs(this.vy);
+                    System.out.println("TEST");
+                }
                 System.out.println("DroiteInfUp");
             } else {
-                this.vy = Math.abs(this.vy);
+                this.vy = -Math.abs(this.vy);
                 System.out.println("DroiteInfDown");
 
             }
-            
+
         }
     }
 
