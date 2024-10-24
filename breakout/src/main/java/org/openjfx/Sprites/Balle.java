@@ -50,6 +50,9 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
                 && this.posY - radius / 2 < brique.getPosY() + brique.getHeight();
     }
 
+    /**
+     * Méthode qui modifie la trajectoire de la balle selon l'endroit d'impact et la trajectoire initiale;
+     */
     public void changeTrajectory(Brick brique) {
         // Calculer les points de contact
         int ballCenterX = this.posX + radius / 2;
@@ -139,15 +142,17 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         }
     }
 
-    // Méthode pour vérifier la collision avec les murs
+    /* Méthode pour vérifier la collision avec les murs 
+    */
     public boolean checkCollisionWithWallHori(int largeur) {
         // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        if (posX <= 0 || posX >= largeur - radius * 2) // Si la balle est à gauche ou à droite de l'écran
+        if (posX <= 0 || posX >= largeur - radius * 2){ // Si la balle est à gauche ou à droite de l'écran
             return true; // Retourne vrai si collision
+        } 
         return false; // Retourne faux si aucune collision n'est détectée
     }
 
-    // Méthode pour vérifier la collision avec le plafond
+    /* Méthode pour vérifier la collision avec le plafond */
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
         if (this.posY - radius * 2 <= 0) // Si la balle est au-dessus du plafond
@@ -155,7 +160,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         return false; // Retourne faux si aucune collision n'est détectée
     }
 
-    // Méthode pour vérifier la collision avec le sol
+    /* Méthode pour vérifier la collision avec le sol */
     public boolean checkCollisionWiththeground(Plateforme plateforme) {
         // Vérifie si la balle touche le sol
         if (this.posY > plateforme.getPosY()) // Si la balle est en dessous de la plateforme
@@ -163,7 +168,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         return false; // Retourne faux si aucune collision n'est détectée
     }
 
-    // Pour les murs
+    /* Méthode pour vérifier la collision avec les murs */
     public void reboundHorizontal() {
         if (this.vx == 0) {
             this.vx = speed;
