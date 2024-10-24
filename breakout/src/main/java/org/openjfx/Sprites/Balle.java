@@ -51,61 +51,79 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     }
 
     public void changeTrajectory(Brick brique) {
-    // Calculer les points de contact
-    int ballCenterX = this.posX + radius / 2;
-    int ballCenterY = this.posY + radius / 2;
+        // Calculer les points de contact
+        int ballCenterX = this.posX + radius / 2;
+        int ballCenterY = this.posY + radius / 2;
 
-    // Calculer les bords de la brique
-    int briqueGauche = brique.getPosX();
-    int briqueDroite = brique.getPosX() + brique.getWidth();
-    int briqueHaut = brique.getPosY();
-    int briqueBas = brique.getPosY() + brique.getHeight();
+        // Calculer les bords de la brique
+        int briqueGauche = brique.getPosX();
+        int briqueDroite = brique.getPosX() + brique.getWidth();
+        int briqueHaut = brique.getPosY();
+        int briqueBas = brique.getPosY() + brique.getHeight();
 
-    // Calculer les distances entre le centre de la balle et les bords de la brique
-    double distanceGauche = Math.abs(ballCenterX - briqueGauche);
-    double distanceDroite = Math.abs(ballCenterX - briqueDroite);
-    double distanceHaut = Math.abs(ballCenterY - briqueHaut);
-    double distanceBas = Math.abs(ballCenterY - briqueBas);
+        // Calculer les distances entre le centre de la balle et les bords de la brique
+        double distanceGauche = Math.abs(ballCenterX - briqueGauche);
+        double distanceDroite = Math.abs(ballCenterX - briqueDroite);
+        double distanceHaut = Math.abs(ballCenterY - briqueHaut);
+        double distanceBas = Math.abs(ballCenterY - briqueBas);
 
-    // Trouver la plus petite distance pour déterminer le côté de collision
-    double minDistance = Math.min(Math.min(distanceGauche, distanceDroite),
-            Math.min(distanceHaut, distanceBas));
+        // Trouver la plus petite distance pour déterminer le côté de collision
+        double minDistance = Math.min(Math.min(distanceGauche, distanceDroite),
+                Math.min(distanceHaut, distanceBas));
 
-    // Changer la trajectoire en fonction du côté de collision
-    if (minDistance == distanceGauche || minDistance == distanceDroite) {
-        // Collision sur les côtés - inverser la vitesse horizontale
-        this.vx = -this.vx;
-        System.out.println("côtés");
-    } else if (minDistance == distanceHaut || minDistance == distanceBas) {
-        // Collision sur le haut/bas - inverser la vitesse verticale
-        this.vy = -this.vy;
-        System.out.println("basHaut");
+        // Changer la trajectoire en fonction du côté de collision
+        if (minDistance == distanceGauche || minDistance == distanceDroite) {
+            // Collision sur les côtés - inverser la vitesse horizontale
+            this.vx = -this.vx;
+        } else if (minDistance == distanceHaut || minDistance == distanceBas) {
+            // Collision sur le haut/bas - inverser la vitesse verticale
+            this.vy = -this.vy;
+        }
+
+        // Gestion des coins
+        if (distanceGauche < radius && distanceHaut < radius) {
+            // TODO: Coin supérieur gauche 
+            if (this.vy > 0 ) {
+                this.vy = -this.vy;
+                System.out.println("gaucheSupUp");
+            } else {
+                this.vx = -Math.abs(this.vx);
+                System.out.println("GaucheSupDown");
+            }
+        } else if (distanceDroite < radius && distanceHaut < radius) {
+            // TODO: Coin supérieur droit 
+            if (this.vx > 0) {
+                this.vx = -Math.abs(this.vx);
+                System.out.println("DroiteSupUp");
+            } else {
+                this.vy = -Math.abs(this.vy);
+                System.out.println("DroiteSupDown");
+            }
+    
+        } else if (distanceGauche < radius && distanceBas < radius) {
+            // TODO: Coin inférieur gauche 
+            if (this.vx < 0) {
+                this.vx = -this.vx;
+                System.out.println("gaucheInfUp");
+            } else {
+                this.vy = -this.vy;
+                System.out.println("GaucheInfDown");
+            }
+            
+        } else if (distanceDroite < radius && distanceBas < radius) {
+            // TODO: Coin inférieur droit 
+            if (this.vx > 0) {
+                this.vx = Math.abs(this.vx);
+                this.vy = -Math.abs(this.vy);
+                System.out.println("DroiteInfUp");
+            } else {
+                this.vy = Math.abs(this.vy);
+                System.out.println("DroiteInfDown");
+
+            }
+            
+        }
     }
-
-    // Gestion des coins
-    if (distanceGauche < radius && distanceHaut < radius) {
-        // Coin supérieur gauche
-        this.vx = -this.vx;
-        this.vy = -this.vy;
-        System.out.println("coin supérieur gauche");
-    } else if (distanceDroite < radius && distanceHaut < radius) {
-        // Coin supérieur droit
-        this.vx = -this.vx;
-        this.vy = -this.vy;
-        System.out.println("coin supérieur droit");
-    } else if (distanceGauche < radius && distanceBas < radius) {
-        // Coin inférieur gauche
-        this.vx = -this.vx;
-        this.vy = -this.vy;
-        System.out.println("coin inférieur gauche");
-    } else if (distanceDroite < radius && distanceBas < radius) {
-        // Coin inférieur droit
-        this.vx = -this.vx;
-        this.vy = -this.vy;
-        System.out.println("coin inférieur droit");
-    }
-}
-
 
     // Méthode pour vérifier la collision avec les murs
     public boolean checkCollisionWithWallHori(int largeur) {
@@ -131,6 +149,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         return false; // Retourne faux si aucune collision n'est détectée
     }
 
+    // Pour les murs
     public void reboundHorizontal() {
         if (this.vx == 0) {
             this.vx = speed;
