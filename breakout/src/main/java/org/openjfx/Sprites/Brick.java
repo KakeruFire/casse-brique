@@ -50,6 +50,13 @@ public class Brick extends Sprite {
     private long loopStart = -1; //tour de boucle quand la balle est devenu invincible
     private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
 
+    //Hitboxs de la Brique
+    private Hitbox up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
+    private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
+    private Hitbox left = new Hitbox(this.posX, this.posY, this.width/8, this.height);
+    private Hitbox right = new Hitbox(this.posX + 7*this.width/8, this.posY, this.width/8, this.height);
+
+
 
     /**
      * Constructeur de la classe Brick.
@@ -119,13 +126,25 @@ public class Brick extends Sprite {
     public static void setAllBrick(Brick[][] allBrick) {
         Brick.allBrick = allBrick;
     }
+    public Hitbox getUp(){
+        return this.up;
+    }
+    public Hitbox getDown(){
+        return this.down;
+    }
+    public Hitbox getLeft(){
+        return this.left;
+    }
+    public Hitbox getRight(){
+        return this.right;
+    }
 
     /**
      * Fonction qui rempli le tableau de briques allBrick selon l'index du niveau souhaité
      * @param i un entier étant l'index du niveau compris entre 0 et le nombre total de niveau existant - 1
      */
     public static void brickInit(int i) {
-        Levels.generate(i);
+        Levels.generate(1);
     }
 
     /**

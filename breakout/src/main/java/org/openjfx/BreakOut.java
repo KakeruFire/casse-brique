@@ -127,7 +127,7 @@ public class BreakOut extends Application {
                     Brick brick = allBrick[i][j];
                     if (brick != null && !brick.isDead()) {
 
-                        if (balle.isCollideWithBrick(brick)) {
+                        if (balle.isCollideWithSprite(brick)) {
                             balle.changeTrajectory(brick);
                             // Sinon, la collision est verticale
                             if (!brick.isInvincible()) {
