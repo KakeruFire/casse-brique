@@ -73,7 +73,7 @@ public class Menu {
         btnMUn.draw(gc, "Monde 1", "#402E2A");
         btnMDeux.draw(gc, "Monde 2", "#402E2A");
         btnMTrois.draw(gc, "Monde 3", "#402E2A"); 
-        btnRetour.draw(gc, "Retour","#402E2A");
+        btnRetour.draw(gc, "Retour","#402E2B");
     }
 
     /**
@@ -98,7 +98,7 @@ public class Menu {
      */
     public int retour(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            return 1; // y'a des chances qu'il y aura plus de if
+            return 1; // y'a des chances qu'il y aura plus de if pour permettre le changement de menu dans les différents menus de niveaux de monde diff
         }
         return 0;
     }
