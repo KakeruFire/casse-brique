@@ -155,8 +155,9 @@ public class Brick extends Sprite {
      */
     public void dicrease() {
         this.resistance--;
-        if (this.resistance < 0)
+        if (this.resistance < 0){
             resistance = 0;
+        }
     }
     /**
      * change l'apparence de la brique selon son niveau de résistance

@@ -51,6 +51,9 @@ public class TestBrick{
     }
     @Test
     public void testResetInvincible(){
+        int loop = 1;
+        brick.setLoopStart(loop);
+        brick.setLoopStop(loop);
         brick.resetInvincible();
         assertFalse(brick.isInvincible());
         assertEquals(brick.getLoopStart(), -1);
