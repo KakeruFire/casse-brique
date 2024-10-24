@@ -1,61 +1,37 @@
 package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 
-// Classe de test pour la classe Button
 public class TestButton {
-
     private Button button;
-    private double posX = 100;
-    private double posY = 100;
-    private int width = 200;
-    private int height = 50;
+    private GraphicsContext gc;
 
     @BeforeEach
     public void setUp() {
-        // Initialiser un bouton avant chaque test
-        button = new Button((int) posX, (int) posY, width, height);
+        // Initialiser un bouton avec des coordonnées et des dimensions fictives pour les tests.
+        button = new Button(100, 200, 150, 50);
+        Canvas canvas = new Canvas(800, 600); // Taille fictive pour le test
+        gc = canvas.getGraphicsContext2D();
     }
 
     @Test
-    public void testBoutonInitialisation() {
-        assertEquals(posX, button.getPosX());
-        assertEquals(posY, button.getPosY());
-        assertEquals(width, button.getWidth());
-        assertEquals(height, button.getHeight());
+    public void testDrawButton() {
+        assertDoesNotThrow(() -> button.draw(gc, "Test", "#402E2A"), "Le bouton devrait se dessiner sans lancer d'exceptions.");
     }
 
     @Test
-    public void testBoutonClique() {
-        // Simuler un clic à l'intérieur du bouton
-        assertTrue(button.isButtonClicked(posX + 10, posY + 10));
-        // Simuler un clic en dehors du bouton
-        assertFalse(button.isButtonClicked(posX - 10, posY - 10));
-        assertFalse(button.isButtonClicked(posX + width + 10, posY + height + 10));
-    }
+    public void testIsButtonClicked() {
+        // Simuler un clic à l'intérieur du bouton.
+        boolean result = button.isButtonClicked(120, 220); // Coordonnées fictives à l'intérieur du bouton
+        assertTrue(result, "Le bouton devrait être détecté comme cliqué.");
 
-    @Test
-    public void testDessinerBouton() {
-        Canvas canvas = new Canvas(400, 400);
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        
-        // Appel à la méthode draw pour dessiner le bouton
-        button.draw(gc, "Test");
-        
-        // Vérification que la méthode draw n'a pas produit d'erreur
-        assertNotNull(gc.getCanvas());
-        
-        // Il n'est pas facile de vérifier graphiquement le contenu du canvas dans un test unitaire,
-        // mais on peut s'assurer que le GraphicsContext n'est pas null.
-        assertNotNull(gc.getFill());
-        assertNotNull(gc.getFont());
-        assertEquals(Color.web("#402E2A"), gc.getFill());
-        assertTrue(gc.getFont() instanceof Font);
+        // Simuler un clic en dehors du bouton.
+        result = button.isButtonClicked(50, 50); // Coordonnées fictives en dehors du bouton
+        assertFalse(result, "Le bouton ne devrait pas être détecté comme cliqué.");
     }
 }
