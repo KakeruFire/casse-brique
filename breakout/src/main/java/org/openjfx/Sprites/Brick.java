@@ -55,6 +55,8 @@ public class Brick extends Sprite {
     private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
     private Hitbox left = new Hitbox(this.posX, this.posY, this.width/8, this.height);
     private Hitbox right = new Hitbox(this.posX + 7*this.width/8, this.posY, this.width/8, this.height);
+    private Hitbox mid = new Hitbox(this.posX + this.width/8, this.posY, this.width - this.width/4, this.height);
+
 
 
 
@@ -137,6 +139,9 @@ public class Brick extends Sprite {
     }
     public Hitbox getRight(){
         return this.right;
+    }
+    public Hitbox getMid(){
+        return this.mid;
     }
 
     /**
