@@ -45,21 +45,18 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     // Méthode pour vérifier la collision avec une brique
     public boolean isCollideWithSprite(Sprite sprite) {
         return this.posX + radius/2 > sprite.getPosX() && this.posX - radius/2 < sprite.getPosX() + sprite.getWidth() &&
-                this.posY + radius/2 > sprite.getPosY() && this.posY - radius/2 < sprite.getPosY() + sprite.getHeight();
+                this.posY + radius > sprite.getPosY() && this.posY - radius/2 < sprite.getPosY() + sprite.getHeight();
     }
 
     public void changeTrajectory(Brick brique) {
         if(this.isCollideWithSprite(brique)){
-            //Collision avec le haut et le bas
-            if(this.isCollideWithSprite(brique.getMid())){
-                this.vy = -this.vy;
-                return;
-            }
-            //Les côtés
-            if(this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())){
-                this.vy = -this.vy;
-            }if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
+            //Collision avec les côté
+            if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
                 this.vx = -this.vx;
+            }
+            //Collision avec le haut et le bas
+            else if(this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())){
+                this.vy = -this.vy;
             }
         }
     }
@@ -67,7 +64,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     // Méthode pour vérifier la collision avec les murs
     public boolean checkCollisionWithWallHori(int largeur) {
         // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        if (posX <= 0 || posX >= largeur - radius * 2) // Si la balle est à gauche ou à droite de l'écran
+        if (this.posX <= 0 || this.posX >= largeur - this.radius * 2) // Si la balle est à gauche ou à droite de l'écran
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
     }
@@ -75,7 +72,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     // Méthode pour vérifier la collision avec le plafond
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY - radius * 2 <= 0) // Si la balle est au-dessus du plafond
+        if (this.posY - this.radius * 2 <= 0) // Si la balle est au-dessus du plafond
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
     }

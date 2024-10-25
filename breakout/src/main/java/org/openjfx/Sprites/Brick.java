@@ -35,7 +35,7 @@ import javafx.scene.canvas.GraphicsContext;
 public class Brick extends Sprite {
 
     // Constante
-    private static final int brickWidth = 60;//Longueur d'une brique 80
+    private static final int brickWidth = 80;//Longueur d'une brique 80
     private static final int brickHeight = 20;//Hauteur d'une brique
     private static final int gap = 0;//Espace qu'il y a entre les briques
     private static final String[] brickImage = { "brick1.png", "brick2.png", "brick3.png" };//Images des briques classiques
@@ -51,13 +51,15 @@ public class Brick extends Sprite {
     private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
 
     //Hitboxs de la Brique
+    //réglages des dimensions
+    private int lRWidth = this.width/16;
+    private int lRHeight = this.height/8;
+
     private Hitbox up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
     private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
 
-    private Hitbox left = new Hitbox(this.posX, this.posY, this.width/8, this.height);
-    private Hitbox right = new Hitbox(this.posX + 7*this.width/8, this.posY, this.width/8, this.height);
-    
-    private Hitbox mid = new Hitbox(this.posX + this.width/8, this.posY, this.width - this.width/4, this.height);
+    private Hitbox left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
+    private Hitbox right = new Hitbox(this.posX + 15*this.lRWidth, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
 
 
 
@@ -141,9 +143,6 @@ public class Brick extends Sprite {
     }
     public Hitbox getRight(){
         return this.right;
-    }
-    public Hitbox getMid(){
-        return this.mid;
     }
 
     /**
