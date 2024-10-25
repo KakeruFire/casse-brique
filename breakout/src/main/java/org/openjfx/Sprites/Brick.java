@@ -53,7 +53,7 @@ public class Brick extends Sprite {
     //Hitboxs de la Brique
     //réglages des dimensions
     private int lRWidth = this.width/8;
-    private int lRHeight = this.height/8;
+    private int lRHeight = this.height/6;
 
     private Hitbox up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
     private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
