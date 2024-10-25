@@ -45,19 +45,22 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     // Méthode pour vérifier la collision avec une brique
     public boolean isCollideWithSprite(Sprite sprite) {
         return this.posX + radius/2 > sprite.getPosX() && this.posX - radius/2 < sprite.getPosX() + sprite.getWidth() &&
-                this.posY + radius > sprite.getPosY() && this.posY - radius/2 < sprite.getPosY() + sprite.getHeight();
+                this.posY + radius/2 > sprite.getPosY() && this.posY - radius/2 < sprite.getPosY() + sprite.getHeight();
     }
 
     public void changeTrajectory(Brick brique) {
         if(this.isCollideWithSprite(brique)){
+            //Collision avec le haut et le bas
             if(this.isCollideWithSprite(brique.getMid())){
                 this.vy = -this.vy;
-            }else{
-                //Collision avec le haut et le bas
-                if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
-                    this.vx = -this.vx;
-                }
+                return;
             }
+            //Les côtés
+            if(this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())){
+                this.vy = -this.vy;
+            }if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
+                this.vx = -this.vx;
+            }//TODO avec les coins
         }
     }
 
