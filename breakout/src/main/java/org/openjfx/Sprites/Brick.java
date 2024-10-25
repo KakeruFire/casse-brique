@@ -35,9 +35,9 @@ import javafx.scene.canvas.GraphicsContext;
 public class Brick extends Sprite {
 
     // Constante
-    private static final int brickWidth = 80;//Longueur d'une brique
+    private static final int brickWidth = 60;//Longueur d'une brique 80
     private static final int brickHeight = 20;//Hauteur d'une brique
-    private static final int gap = 5;//Espace qu'il y a entre les briques
+    private static final int gap = 0;//Espace qu'il y a entre les briques
     private static final String[] brickImage = { "brick1.png", "brick2.png", "brick3.png" };//Images des briques classiques
 
     private static Brick[][] allBrick = new Brick[Levels.getBrickRows()][Levels.getBrickCols()]; // Tableau contenant les
@@ -51,8 +51,8 @@ public class Brick extends Sprite {
     private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
 
     //Hitboxs de la Brique
-    private Hitbox up = new Hitbox(this.posX + this.width/8, this.posY, this.width - this.width/4, this.height/2);
-    private Hitbox down = new Hitbox(this.posX + this.width/8, this.posY + this.height/2, this.width - this.width/4, this.height/2);
+    private Hitbox up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
+    private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
 
     private Hitbox left = new Hitbox(this.posX, this.posY, this.width/8, this.height);
     private Hitbox right = new Hitbox(this.posX + 7*this.width/8, this.posY, this.width/8, this.height);

@@ -60,7 +60,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
                 this.vy = -this.vy;
             }if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
                 this.vx = -this.vx;
-            }//TODO avec les coins
+            }
         }
     }
 
