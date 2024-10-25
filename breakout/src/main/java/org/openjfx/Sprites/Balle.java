@@ -50,13 +50,13 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
 
     public void changeTrajectory(Brick brique) {
         if(this.isCollideWithSprite(brique)){
-            //Collision avec le haut et le bas
-            if(this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())){
+            if(this.isCollideWithSprite(brique.getMid())){
                 this.vy = -this.vy;
-            }if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
-                if(!this.isCollideWithSprite(brique.getMid())){
-                    this.vy = -this.vy;
-                }this.vx = -this.vx;
+            }else{
+                //Collision avec le haut et le bas
+                if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
+                    this.vx = -this.vx;
+                }
             }
         }
     }
