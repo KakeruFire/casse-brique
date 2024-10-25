@@ -116,7 +116,8 @@ public class BreakOut extends Application {
             loop++;
             gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
 
-            balle.updatePosition();
+             //if(){}
+            balle.updatePosition(plateforme);
             balle.drawball(gc);
 
             Brick.display(gc);

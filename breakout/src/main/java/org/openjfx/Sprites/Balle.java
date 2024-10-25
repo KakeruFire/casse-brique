@@ -12,6 +12,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     private int speed;
     private int vmin; // Vitesse minimale de la balle
     private int vmax; // Vitesse maximale de la balle
+    private static boolean isStuck = true;
 
     // Constructeur de la classe Balle
     public Balle(int speed) {
@@ -51,7 +52,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     }
 
     /**
-     * Méthode qui modifie la trajectoire de la balle selon l'endroit d'impact et la trajectoire initiale;
+     * Méthode qui modifie la trajectoire de la balle selon l'endroit d'impact et la
+     * trajectoire initiale;
      */
     public void changeTrajectory(Brick brique) {
         // Calculer les points de contact
@@ -122,7 +124,6 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
                 this.vy = Math.abs(this.vy);
                 System.out.println("GaucheInfDown");
             }
-            
 
         } else if (distanceDroite < radius && distanceBas < radius) {
             // TODO: Coin inférieur droit
@@ -142,13 +143,14 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         }
     }
 
-    /* Méthode pour vérifier la collision avec les murs 
-    */
+    /*
+     * Méthode pour vérifier la collision avec les murs
+     */
     public boolean checkCollisionWithWallHori(int largeur) {
         // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        if (posX <= 0 || posX >= largeur - radius * 2){ // Si la balle est à gauche ou à droite de l'écran
+        if (posX <= 0 || posX >= largeur - radius * 2) { // Si la balle est à gauche ou à droite de l'écran
             return true; // Retourne vrai si collision
-        } 
+        }
         return false; // Retourne faux si aucune collision n'est détectée
     }
 
@@ -204,11 +206,21 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     }
 
     // Méthode pour mettre à jour la position de la balle
-    public void updatePosition() {
-        // Met à jour la position de la balle en fonction de sa vitesse et du temps
-        // écoulé
-        this.posX += vx; // Mise à jour de la position horizontale
-        this.posY += vy; // Mise à jour de la position verticale
+    public void updatePosition(Plateforme plateforme) {
+        if (!isStuck) {
+            // Met à jour la position de la balle en fonction de sa vitesse et du temps
+            // écoulé
+            this.posX += vx; // Mise à jour de la position horizontale
+            this.posY += vy; // Mise à jour de la position verticale
+        } else {
+            // Positionnez la balle au centre de la plateforme
+            this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2) - (this.width / 2);
+            this.posY = plateforme.getPosY() - this.height; // Juste au-dessus de la plateforme
+        }
+    }
+
+    public void release() {
+        isStuck = false; // Méthode pour libérer la balle
     }
 
     // Méthodes d'accès pour récupérer la vitesse verticale

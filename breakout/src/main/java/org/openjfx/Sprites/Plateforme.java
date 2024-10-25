@@ -4,9 +4,11 @@ public class Plateforme extends Sprite {
 
     private static final int Pwidth = 100;
     private static final int Pheight = 10;
+    private boolean magnet;
 
     public Plateforme(int posX, int posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
+        this.magnet = true;
     }
 
     public static int getPWidth() {
