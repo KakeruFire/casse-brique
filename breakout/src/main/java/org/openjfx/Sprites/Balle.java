@@ -15,7 +15,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
 
     // Constructeur de la classe Balle
     public Balle(int speed) {
-        super((largeur / 2), (hauteur / 2), 20, 20, ""); // Appel du constructeur de la classe parente (Sprite) pour
+        super((largeur / 2), (hauteur / 2), 16, 16, ""); // Appel du constructeur de la classe parente (Sprite) pour
                                                          // initialiser la position et la taille de la balle
         this.vx = speed; // Initialisation de la vitesse horizontale
         this.vy = speed; // Initialisation de la vitesse verticale
@@ -42,23 +42,24 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
                                                                               // de collision sont remplies
     }
 
-    // Méthode pour vérifier la collision avec une brique
+    // Méthode pour vérifier la collision avec un sprite
     public boolean isCollideWithSprite(Sprite sprite) {
         return this.posX + radius/2 > sprite.getPosX() && this.posX - radius/2 < sprite.getPosX() + sprite.getWidth() &&
                 this.posY + radius > sprite.getPosY() && this.posY - radius/2 < sprite.getPosY() + sprite.getHeight();
     }
-
+    //Méthode pour faire changer de trajectoire la balle quand elle heurte une brique
     public void changeTrajectory(Brick brique) {
         if(this.isCollideWithSprite(brique)){
             //Collision avec le haut et le bas
+            boolean b = false;
             if(this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())){
                 this.vy = -this.vy;
-                System.out.println("haut");
+                b = true;
             }
             //Collision avec les côté
-            else if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
+            if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
                 this.vx = -this.vx;
-                System.out.println("cote");
+                if(b) this.vy = -this.vy;
             }
             
         }
