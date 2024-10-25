@@ -4,10 +4,12 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle; //retravailler la class balle avant de réutiliser l'importation
 
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
+import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -48,10 +50,10 @@ public class BreakOut extends Application {
 
     long loop = 0;
 
-    //Initialisation du score
+    // Initialisation du score
     private Score sc = new Score();
 
-    //Initialisation du son
+    // Initialisation du son
     private Sound ost = new Sound();
 
     // ? POURQUOI CES GETTERS?
@@ -79,7 +81,7 @@ public class BreakOut extends Application {
         menu = new Menu(); // Affectation du menu
 
         canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
-        canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth()/2));
+        canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
 
         stage.setWidth(width);
         stage.setHeight(height);
@@ -87,8 +89,15 @@ public class BreakOut extends Application {
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 
+        // Instanciation de Key avec la balle
+        canvas.setOnKeyPressed(e -> balle.keyPressed(e));
+        canvas.setOnKeyReleased(e -> balle.keyReleased(e));
+
+        stage.setScene(new Scene(new StackPane(canvas)));
+        canvas.requestFocus(); // Force le focus sur le canvas
+
         plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction
-                                                                                  // de la taille de l'ecran
+                                                                                // de la taille de l'ecran
         balle = new Balle(speedBall);
 
         // Brick init()
@@ -98,7 +107,6 @@ public class BreakOut extends Application {
         stage.show();
 
         tl.play();
-
     }
 
     private void run(GraphicsContext gc) {
@@ -116,7 +124,7 @@ public class BreakOut extends Application {
             loop++;
             gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
 
-             //if(){}
+            
             balle.updatePosition(plateforme);
             balle.drawball(gc);
 
@@ -146,7 +154,10 @@ public class BreakOut extends Application {
                         checkNull++;
                 }
             }
-            if (checkNull == Level.getBrickRows() * Level.getBrickCols() || plateforme.endgame(balle)) { // Si toutes les briques ont été supprimées
+            if (checkNull == Level.getBrickRows() * Level.getBrickCols() || plateforme.endgame(balle)) { // Si toutes
+                                                                                                         // les briques
+                                                                                                         // ont été
+                                                                                                         // supprimées
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
                 resetGame();
