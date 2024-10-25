@@ -40,6 +40,8 @@ public class BreakOut extends Application {
     private Balle balle;
     private int speedBall = 2;
 
+
+
     // Initialisation des briques
     int brickRows = Level.getBrickRows();
     int brickCols = Level.getBrickCols();
@@ -192,6 +194,7 @@ public class BreakOut extends Application {
             // ! Afficher le meilleur score
             balle.resetPosition();
             // reset aussi le sens du mouvement !!!!
+            balle.setIsstuck(true);
         }
         // Dessiner la plateforme
         plateforme.draw(gc);

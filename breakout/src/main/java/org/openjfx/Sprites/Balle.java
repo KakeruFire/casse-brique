@@ -217,13 +217,17 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
             this.posY += vy; // Mise à jour de la position verticale
         }else {
             // Positionnez la balle au centre de la plateforme
-            this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2) - (this.width / 2);
-            this.posY = plateforme.getPosY() - this.height; // Juste au-dessus de la plateforme
+            this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
+            this.posY = plateforme.getPosY() - this.radius-2; // Juste au-dessus de la plateforme
         }
     }
 
     public void release() {
         isStuck = false; // Méthode pour libérer la balle
+    }
+
+    public static void setIsstuck(boolean a){
+        isStuck = a;
     }
 
     // Méthodes d'accès pour récupérer la vitesse verticale
@@ -267,7 +271,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     // Méthode pour gérer les événements de touche pressée
     public void keyPressed(KeyEvent e) {
         if (e.getCode() == javafx.scene.input.KeyCode.SPACE) {
-            System.out.println("Espace pressé !");
+            System.out.println("espace");
             pressed = true;
             this.release(); // Libérer la balle
         } else {
@@ -278,7 +282,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
 
     // Méthode pour gérer les événements de touche relâchée
     public void keyReleased(KeyEvent e) {
-        if (e.getCode() == javafx.scene.input.KeyCode.LEFT) {
+        if (e.getCode() == javafx.scene.input.KeyCode.SPACE) {
             pressed = false;
         }
         // Gérer d'autres touches si besoin
