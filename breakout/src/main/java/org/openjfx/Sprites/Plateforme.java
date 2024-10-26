@@ -115,7 +115,7 @@ public class Plateforme extends Sprite {
      * @return true si la balle est en dehors de la plateforme horizontalement, false sinon.
      */
     public boolean checkCollisionHeight(Balle balle){
-        return balle.getPosX() + balle.getRad() - balle.getvx() <= this.posX || balle.getPosX() - balle.getvx() >= this.posX + this.width;
+        return balle.getPosX() + balle.getRad() - balle.getVx() <= this.posX || balle.getPosX() - balle.getVx() >= this.posX + this.width;
     }
 
 }

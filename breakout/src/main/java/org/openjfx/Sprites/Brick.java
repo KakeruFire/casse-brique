@@ -160,8 +160,8 @@ public class Brick extends Sprite {
      */
     public static void display(GraphicsContext gc) {
         double yOffset = 50;
-        for (int i = 0; i < Level.getBrickRows(); i++) {
-            for (int j = 0; j < Level.getBrickCols(); j++) {
+        for (int i = 0; i < Levels.getBrickRows(); i++) {
+            for (int j = 0; j < Levels.getBrickCols(); j++) {
                 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
                     gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY + yOffset, brickWidth, brickHeight); //Affichage de l'image de la brique
