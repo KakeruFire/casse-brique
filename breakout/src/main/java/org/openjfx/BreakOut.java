@@ -20,22 +20,27 @@ import javafx.util.Duration;
 
 public class BreakOut extends Application {
 
-    private static final short width = 1024;
-    private static final short height = 768;
+    // * INITIALISATION DE TOUTES LES VARIABLES
 
-    private boolean gameStarted = false;
-    private boolean inMenu = true; // Pour permettre de commencer dans le menu
+    // Initialisation de l'écran
+    private static final int width = 1024;
+    private static final int height = 768;
 
+    // Initialisation de la plateforme
     private Plateforme plateforme;
 
     // Initialisation du menu
     Menu menu;
-    private Balle balle;
-    private byte speedBall = 3;
+    private boolean gameStarted = false;
+    private boolean inMenu = true; // Pour permettre de commencer dans le menu
 
-    // Brick
-    int brickRows = Level.getBrickRows();
-    int brickCols = Level.getBrickCols();
+    // Initialisation de la balle
+    private Balle balle;
+    private int speedBall = 2;
+
+    // Initialisation des briques
+    int brickRows = Levels.getBrickRows();
+    int brickCols = Levels.getBrickCols();
     double brickWidth = Brick.getBrickWidth();
     double brickHeight = Brick.getBrickHeight();
     Brick[][] allBrick = Brick.getAllBrick();
@@ -43,19 +48,20 @@ public class BreakOut extends Application {
 
     long loop = 0;
 
-    private int score = 0;
-
-
+    //Initialisation du score
     private Score sc = new Score();
+
+    //Initialisation du son
     private Sound ost = new Sound();
 
-    public static short getWidth(){
+    // ? POURQUOI CES GETTERS?
+    public static int getScreenWidth() {
         return width;
     }
-    public static short getHeight(){
+
+    public static int getScreenHeight() {
         return height;
     }
-
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -67,34 +73,27 @@ public class BreakOut extends Application {
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
-        GraphicsContext score = canvas.getGraphicsContext2D();
-        @SuppressWarnings("unused")
-        Timeline tlScore = new Timeline(new KeyFrame(Duration.millis(10), e -> run(score)));
-
         // Charger le meilleur score
         System.out.println("Meilleur score chargé: " + sc.loadScore());
 
         menu = new Menu(); // Affectation du menu
 
-        // ! Dispo dans la branche main mais n'est pas dans la branche balle, c'était pour le menu
         canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
-        canvas.setOnMouseMoved(e -> plateforme.setPosX((short) e.getX()));
+        canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth()/2));
 
-        // canvas.setOnMouseMoved(e -> plateforme.setPosX(e.getX()));
-        // canvas.setOnMouseClicked(e -> gameStarted = true);
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Cooking Brick");
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 
-        plateforme = new Plateforme((short)( width / (short) 2), (short) (height - 40), "plateform.png"); // les dimensions changent en fonction de
-                                                                               // la taille de l'ecran
-        balle = new Balle((byte) speedBall, (byte) 1, (byte) 4);
+        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction
+                                                                                  // de la taille de l'ecran
+        balle = new Balle(speedBall);
 
         // Brick init()
-        Level.allLevelInit();
-        Brick.brickInit((byte) 0);
+        Levels.allLevelInit();
+        Brick.brickInit(0);
 
         stage.show();
 
@@ -102,62 +101,61 @@ public class BreakOut extends Application {
 
     }
 
-    // Boucle du jeu?
     private void run(GraphicsContext gc) {
         if (inMenu) {
             menu.drawMenu(gc); // affiche le menu
         } else if (gameStarted) {
-            gc.setFill(Color.BLACK);
+            gc.setFill(Color.PINK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
             gc.setFill(Color.WHITE); // affiche le jeu
         }
-
         if (gameStarted) {
             loop++;
             gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
 
-            balle.updatePosition((byte) 2);
+            balle.updatePosition();
             balle.drawball(gc);
 
             Brick.display(gc);
 
-            byte checkNull = 0;
+            int checkNull = 0;
             // Collision des briques
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
-                    if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
+                    Brick brick = allBrick[i][j];
+                    if (brick != null && !brick.isDead()) {
 
-                        if (balle.checkCollisionWithBrique(allBrick[i][j])) {
-                            // Vérifie si la collision provient du côté horizontal
-                            if (balle.checkCollisionBrickX(allBrick[i][j].getPosX(), allBrick[i][j].getPosY())) {
-                                // ballXSpeed = -ballXSpeed; // Inverser la direction horizontale
-                                balle.reboundHorizontal();
-                            } else {
-                                // ballYSpeed = -ballYSpeed; // Inverser la direction verticale
-                                balle.reboundVertical();
-                            }
-
+                        if (balle.isCollideWithSprite(brick)) {
+                            balle.changeTrajectory(brick);
                             // Sinon, la collision est verticale
-                            if(!allBrick[i][j].isInvincible()){
-                                allBrick[i][j].dicrease();
-                                if (allBrick[i][j].getResistance() != 0)
-                                    allBrick[i][j].morph();
+                            if (!brick.isInvincible()) {
+                                brick.dicrease();
+                                if (brick.getResistance() != 0){
+                                    brick.morph();
+                                }
+                                brick.setLoopStart(loop);
+                                brick.setLoopStop(loop);
+
                                 sc.setScore(sc.getScore() + 10);
                                 ; // Augmenter le score
                             }
+                        }else{
+                            brick.isMoment();
                         }
-                    }else{
+                    } else {
                         checkNull++;
-                    }if(allBrick[i][j] != null && allBrick[i][j].getResistance() == -1) checkNull ++;
+                    }
+                    if (brick != null && brick.getResistance() == -1)
+                        checkNull++;
                 }
-            }if(checkNull == Level.getBrickRows() * Level.getBrickCols()){ //Si toutes les briques ont été supprimées
+            }
+            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols() || plateforme.endgame(balle)) { // Si toutes les briques ont été supprimées
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
                 resetGame();
             }
-
 
             if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
                 // contact avec la plateforme
@@ -194,13 +192,12 @@ public class BreakOut extends Application {
     }
 
     private void resetGame() {
-        Brick.brickInit((byte) 0);
+        Brick.brickInit(0);
         sc.resetScore();
+        loop = 0;
         ost.playMusic(0);
         inMenu = true; // Quand le joueur perd, on retourne au menu
     }
-
-    
 
     private void handleMouseClick(MouseEvent event) {
         double mouseX = event.getX();
