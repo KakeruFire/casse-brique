@@ -15,7 +15,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
 
     // Constructeur de la classe Balle
     public Balle(int speed) {
-        super((largeur / 2), (hauteur / 2), 20, 20, ""); // Appel du constructeur de la classe parente (Sprite) pour
+        super((largeur / 2), (hauteur / 2), 16, 16, ""); // Appel du constructeur de la classe parente (Sprite) pour
                                                          // initialiser la position et la taille de la balle
         this.vx = speed; // Initialisation de la vitesse horizontale
         this.vy = speed; // Initialisation de la vitesse verticale
