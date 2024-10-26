@@ -57,22 +57,22 @@ public class Levels {
                 switch (level[i][j][k]) {
                     case -1:
                         //Brique incassable
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "unbreakablebrick1.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "unbreakableBrick.png");
                         break;
                     case 0:
                         Brick.getAllBrick()[counter2][counter] = null;
                         break;
                     case 1:
                         // Brique classique à 1 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 1, "brick1.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 1, "redHeavyDamagedBrick.png");
                         break;
                     case 2:
                         // Brique classique à 2 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 2, "brick2.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 2, "redDamagedBrick.png");
                         break;
                     case 3:
                         // Brique classique à 3 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 3, "brick3.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 3, "redBrick.png");
                         break;
                 }
                 counter++;
