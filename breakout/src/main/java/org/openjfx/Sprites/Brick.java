@@ -159,7 +159,6 @@ public class Brick extends Sprite {
      * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les briques
      */
     public static void display(GraphicsContext gc) {
-        double yOffset = 50;
         for (int i = 0; i < Levels.getBrickRows(); i++) {
             for (int j = 0; j < Levels.getBrickCols(); j++) {
                 

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openjfx.Sprites.Brick;
 
-public class testLevels {
+public class TestLevels {
     
     @BeforeEach
     public void reset(){
