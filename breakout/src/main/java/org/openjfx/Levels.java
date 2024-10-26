@@ -57,7 +57,7 @@ public class Levels {
                 switch (level[i][j][k]) {
                     case -1:
                         //Brique incassable
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "unbreakablebrick1.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "unbreakableBrick.png");
                         break;
                     case 0:
                         Brick.getAllBrick()[counter2][counter] = null;
