@@ -15,7 +15,6 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     private int vmin; // Vitesse minimale de la balle
     private int vmax; // Vitesse maximale de la balle
     private static boolean isStuck = true;
-    private static boolean pressed;
 
     // Constructeur de la classe Balle
     public Balle(int speed) {
@@ -268,24 +267,10 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         gc.fillOval(posX, posY, radius, radius); // Dessine un ovale représentant la balle
     }
 
-    // Méthode pour gérer les événements de touche pressée
-    public void keyPressed(KeyEvent e) {
-        if (e.getCode() == javafx.scene.input.KeyCode.SPACE) {
-            System.out.println("espace");
-            pressed = true;
-            this.release(); // Libérer la balle
-        } else {
-            pressed = false;
+    public void startingball(boolean a){
+        if(a == true){
+            this.release();
         }
-        // Ajoutez d'autres touches si besoin
-    }
-
-    // Méthode pour gérer les événements de touche relâchée
-    public void keyReleased(KeyEvent e) {
-        if (e.getCode() == javafx.scene.input.KeyCode.SPACE) {
-            pressed = false;
-        }
-        // Gérer d'autres touches si besoin
     }
 
 }

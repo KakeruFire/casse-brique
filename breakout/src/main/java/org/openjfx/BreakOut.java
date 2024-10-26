@@ -2,7 +2,8 @@ package org.openjfx;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
-import org.openjfx.Sprites.Balle; //retravailler la class balle avant de réutiliser l'importation
+import org.openjfx.Sprites.Balle;
+import org.openjfx.Sprites.StartWithBalle ;
 
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -38,6 +39,7 @@ public class BreakOut extends Application {
 
     // Initialisation de la balle
     private Balle balle;
+    private StartWithBalle startballe;
     private int speedBall = 2;
 
 
@@ -82,6 +84,11 @@ public class BreakOut extends Application {
 
         menu = new Menu(); // Affectation du menu
 
+        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction de la taille de l'ecran
+        balle = new Balle(speedBall);
+        startballe = new StartWithBalle(balle);
+
+
         canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
         canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
 
@@ -92,16 +99,11 @@ public class BreakOut extends Application {
         stage.setResizable(false);
 
         // Instanciation de Key avec la balle
-        canvas.setOnKeyPressed(e -> balle.keyPressed(e));
-        canvas.setOnKeyReleased(e -> balle.keyReleased(e));
-
+        canvas.setOnKeyPressed(e -> startballe.keyPressed(e));
+        
         stage.setScene(new Scene(new StackPane(canvas)));
         canvas.requestFocus(); // Force le focus sur le canvas
-
-        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction
-                                                                                // de la taille de l'ecran
-        balle = new Balle(speedBall);
-
+        
         // Brick init()
         Level.allLevelInit();
         Brick.brickInit(1);
