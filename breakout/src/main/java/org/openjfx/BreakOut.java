@@ -50,6 +50,7 @@ public class BreakOut extends Application {
 
     //Initialisation du score
     private Score sc = new Score();
+    private int scorbarHeight = 50 ;
 
     //Initialisation du son
     private Sound ost = new Sound();
@@ -113,12 +114,15 @@ public class BreakOut extends Application {
         }
         if (gameStarted) {
             loop++;
-            gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
 
             balle.updatePosition();
-            balle.drawball(gc);
 
+            drawScorebar(gc);
+
+            // Dessiner de la balle, des briques et de la plateforme
+            balle.drawball(gc);
             Brick.display(gc);
+            plateforme.draw(gc);
 
             int checkNull = 0;
             // Collision des briques
@@ -126,7 +130,7 @@ public class BreakOut extends Application {
                 for (int j = 0; j < brickCols; j++) {
                     Brick brick = allBrick[i][j];
                     if (brick != null && !brick.isDead()) {
-
+                        //! Vers ici à peu près il y avait le +50 de la barre de score
                         if (balle.isCollideWithSprite(brick)) {
                             balle.changeTrajectory(brick);
                             // Sinon, la collision est verticale
@@ -167,7 +171,7 @@ public class BreakOut extends Application {
             }
 
             if (balle.checkCollisionWithWallVerti()) {
-                balle.reboundVertical(); // Rebond vertical en haut de l'écran
+                balle.reboundVertical(); // Rbaebond vertical en haut de l'écran
             }
 
             if (balle.checkCollisionWiththeground(plateforme)) {
@@ -181,15 +185,39 @@ public class BreakOut extends Application {
         } else {
             gc.setStroke(Color.YELLOW);
             gc.setTextAlign(TextAlignment.CENTER);
-            // ! Afficher le meilleur score
-            gc.fillText("Meilleur Score: " + sc.loadScore(), 120, 60); // Afficher le meilleur score
-            // ! Afficher le meilleur score
             balle.resetPosition();
             // reset aussi le sens du mouvement !!!!
         }
-        // Dessiner la plateforme
-        plateforme.draw(gc);
     }
+
+    private void drawScorebar(GraphicsContext gc) {
+        // Modifie la hauteur de la barre de score (ici, 20 pixels de hauteur)
+        double scorebarY = 20;
+    
+        // Dessine une barre grise plus basse
+        gc.setFill(Color.GRAY);
+        gc.fillRect(0, scorebarY, width, scorbarHeight);
+    
+        // Détermine la position verticale pour centrer le texte dans la barre de score
+        double textY = scorebarY + (scorbarHeight / 2) + 5; // Ajuste 5 pour centrer verticalement
+    
+        // Affiche le meilleur score à gauche
+        gc.setFill(Color.WHITE);
+        gc.setFont(Font.font(20));
+        gc.setTextAlign(TextAlignment.LEFT);
+        gc.fillText("Best Score: " + sc.getBestScore(), 10, textY); // Décale aussi le texte
+    
+        // Affiche le score actuel au centre
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.fillText("Score: " + sc.getScore(), width / 2, textY);
+    
+        // Affiche "Pause" à droite
+        gc.setTextAlign(TextAlignment.RIGHT);
+        gc.fillText("Pause", width - 10, textY);
+    }
+    
+    
+    
 
     private void resetGame() {
         Brick.brickInit(0);

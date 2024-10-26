@@ -1,5 +1,33 @@
 package org.openjfx.Sprites;
 
+/**
+ * La classe Plateforme représente une plateforme dans le jeu
+ * <p>
+ * Elle permet de gérer la position, la taille et les interactions
+ * de la plateforme avec d'autres objets, notamment la balle.
+ * La classe Plateforme étend la classe Sprite pour hériter des propriétés
+ * et des méthodes nécessaires à la gestion graphique et à la détection
+ * de collisions, facilitant ainsi la création d'objets de jeu.
+ * </p>
+ * 
+ * <p>
+ * Les principales méthodes de cette classe incluent :
+ * </p>
+ * 
+ * <ul>
+ * <li><strong>getPWidth()</strong> : retourne la largeur de la plateforme.</li>
+ * <li><strong>getPHeight()</strong> : retourne la hauteur de la plateforme.</li>
+ * <li><strong>Endgame(Balle balle)</strong> : vérifie si la balle est tombée
+ * en dessous de la plateforme, ce qui indique la fin du jeu.</li>
+ * <li><strong>checkCollision(Balle balle)</strong> : vérifie si la balle entre
+ * en collision avec la plateforme.</li>
+ * <li><strong>checkCollisionHeight(Balle balle)</strong> : vérifie si la
+ * balle est en dehors des limites horizontales de la plateforme.</li>
+ * </ul>
+ * 
+ * @author Marc Younan
+ * @version 2.0
+ */
 public class Plateforme extends Sprite {
 
     private static final int Pwidth = 100;
@@ -9,19 +37,41 @@ public class Plateforme extends Sprite {
         super(posX, posY, Pwidth, Pheight, imageName);
     }
 
+    /**
+     * Retourne la largeur de la plateforme.
+     * 
+     * @return La largeur de la plateforme.
+     */
     public static int getPWidth() {
         return Pwidth;
     }
 
+    /**
+     * Retourne la hauteur de la plateforme.
+     * 
+     * @return La hauteur de la plateforme.
+     */
     public static int getPHeight() {
         return Pheight;
     }
 
+    /**
+     * Vérifie si le jeu est terminé en fonction de la position de la balle.
+     * 
+     * @param balle La balle à vérifier.
+     * @return true si la balle est en dessous de la plateforme, false sinon.
+     */
     // Vérifie si la balle est sortie du jeu (descend sous la raquette)
     public boolean endgame(Balle balle) {
         return balle.getPosY() + balle.getRad() >= posY + height / 2;
     }
 
+     /**
+     * Vérifie si la balle entre en collision avec la plateforme.
+     * 
+     * @param balle La balle à vérifier.
+     * @return true si la balle entre en collision, false sinon.
+     */
     // Gère la collision avec la plateforme
     public boolean checkCollision(Balle balle) {
         int balleGauche = balle.getPosX() - balle.getRad();
@@ -57,4 +107,15 @@ public class Plateforme extends Sprite {
 
         return false;
     }
+
+    /**
+     * Vérifie si la balle se trouve en dehors de la plateforme horizontalement.
+     * 
+     * @param balle La balle à vérifier.
+     * @return true si la balle est en dehors de la plateforme horizontalement, false sinon.
+     */
+    public boolean checkCollisionHeight(Balle balle){
+        return balle.getPosX() + balle.getRad() - balle.getvx() <= this.posX || balle.getPosX() - balle.getvx() >= this.posX + this.width;
+    }
+
 }
