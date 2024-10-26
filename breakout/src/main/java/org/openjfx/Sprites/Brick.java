@@ -79,6 +79,10 @@ public class Brick extends Sprite {
         return gap;
     }
 
+    public static String[] getBrickImage() {
+        return brickImage;
+    }
+
     //Invincibilité
     public long getLoopStart(){
         return this.loopStart;

@@ -64,15 +64,15 @@ public class Levels {
                         break;
                     case 1:
                         // Brique classique à 1 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 1, "brick1.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 1, Brick.getBrickImage()[0]);
                         break;
                     case 2:
                         // Brique classique à 2 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 2, "brick2.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 2, Brick.getBrickImage()[1]);
                         break;
                     case 3:
                         // Brique classique à 3 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 3, "brick3.png");
+                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 3, Brick.getBrickImage()[2]);
                         break;
                 }
                 counter++;
@@ -126,11 +126,12 @@ public class Levels {
                 { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 }
         };
         level[1] = new int[][] {
-                { 1, 3, 1, 0, 3, 0, 1, 0, 0, 1, 0,-1 },
-                { 0, 0, 0, 0, 1, 0, 0, 0, 2, 1, 0, 3 },
-                { 3, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0 },
-                { 0, 0, 0,-1, 0, 0, 1, 0, 0, 2, 0, 2 },
-                { 0, 2, 0, 0, 0, 0, 0, 0, 0,-1, 0, 1 }
+            { 1, 3, 1, 0,3, 0, 1, 0, 0, 1, 0,-1 },
+            { 0, 0, 0, 0, 1, 0, 1, 0, 2, 1, 0,3 },
+            {3, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1 },
+            { 0,0, 0,-1, 0, 0, 1, 3, 0, 2, 0,2 },
+            { 0,2, 2, 0, 1, 0, 1, 0, 2,-1, 0, 1 }
+
         };
 
         // Génération des niveaux aléatoires
