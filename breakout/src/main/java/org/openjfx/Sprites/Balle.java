@@ -76,7 +76,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     // Méthode pour vérifier la collision avec le plafond
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY - this.radius * 2 <= 0) // Si la balle est au-dessus du plafond
+        if (this.posY - this.radius * 2 <= 55) // Si la balle est au-dessus du plafond (55 pour qu'elle ne rentre pas dans la scorebar)
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
     }
