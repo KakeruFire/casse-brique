@@ -2,20 +2,18 @@ package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openjfx.Sprites.Brick;
 import javafx.scene.image.Image;
 
-import java.io.IOException;
-
 public class TestBrick{
-    public Brick brick = new Brick(0, 0, 1, "brick1.png"); //Création d'une brique
+    public Brick brick = new Brick(0, 0, 1, "redBrick.png"); //Création d'une brique
 
     @BeforeEach
     public void reset(){//On remet à zéro l'état de la brique
-        Brick brick = new Brick(0, 0, 1, "brick1.png");
+        @SuppressWarnings("unused")
+        Brick brick = new Brick(0, 0, 1, "redBrick.png");
     }
     @Test
     public void testIsDead(){
