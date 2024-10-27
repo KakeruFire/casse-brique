@@ -9,12 +9,12 @@ import javafx.scene.paint.Color;
 
 public class TestMenu {
     private Menu menu;
-    private GraphicsContext gc;
+    private GraphicsContext gc; // Contexte graphique simulé pour les tests
 
     @BeforeEach
     public void setUp() {
         menu = new Menu();
-        gc = new TestGraphicsContext();
+        gc = new MockGraphicsContext(); // Simulateur du GraphicsContext
     }
 
     @AfterEach
@@ -27,41 +27,39 @@ public class TestMenu {
     public void testDrawMenu() {
         // Vérifie que le menu principal est dessiné correctement
         menu.drawMenu(gc);
-        assertTrue(gc.isBackgroundFilled()); // Vérifie que l'arrière-plan a été rempli
-        assertTrue(gc.isRectFilled()); // Vérifie que le rectangle a été dessiné
-        assertTrue(gc.isButtonDrawn("Jouer")); // Vérifie que le bouton "Jouer" est dessiné
-        assertTrue(gc.isButtonDrawn("Quitter")); // Vérifie que le bouton "Quitter" est dessiné
+        assertTrue(((MockGraphicsContext)gc).isRectFilled()); // Vérifie que le fond a été dessiné
+        assertTrue(((MockGraphicsContext)gc).isTextDrawn("Jouer")); // Vérifie que le texte "Jouer" a été dessiné
+        assertTrue(((MockGraphicsContext)gc).isTextDrawn("Quitter")); // Vérifie que le texte "Quitter" a été dessiné
     }
 
     @Test
     public void testDrawWorldMenu() {
         // Vérifie que le menu des mondes est dessiné correctement
         menu.drawWorldMenu(gc);
-        assertTrue(gc.isBackgroundFilled()); // Vérifie que l'arrière-plan a été rempli
-        assertTrue(gc.isRectFilled()); // Vérifie que le rectangle a été dessiné
-        assertTrue(gc.isButtonDrawn("Monde 1")); // Vérifie que le bouton "Monde 1" est dessiné
-        assertTrue(gc.isButtonDrawn("Monde 2")); // Vérifie que le bouton "Monde 2" est dessiné
-        assertTrue(gc.isButtonDrawn("Monde 3")); // Vérifie que le bouton "Monde 3" est dessiné
-        assertTrue(gc.isButtonDrawn("Retour")); // Vérifie que le bouton "Retour" est dessiné
+        assertTrue(((MockGraphicsContext)gc).isRectFilled()); // Vérifie que le fond a été dessiné
+        assertTrue(((MockGraphicsContext)gc).isTextDrawn("Monde 1")); // Vérifie que le texte "Monde 1" a été dessiné
+        assertTrue(((MockGraphicsContext)gc).isTextDrawn("Monde 2")); // Vérifie que le texte "Monde 2" a été dessiné
+        assertTrue(((MockGraphicsContext)gc).isTextDrawn("Monde 3")); // Vérifie que le texte "Monde 3" a été dessiné
+        assertTrue(((MockGraphicsContext)gc).isTextDrawn("Retour")); // Vérifie que le texte "Retour" a été dessiné
     }
 
     @Test
-    public void testRetourDansMenu() {
-        // Vérifie le comportement du bouton retour
-        int result = menu.retour(menu.btnRetour.getPosX() + 1, menu.btnRetour.getPosY() + 1, 1);
-        assertEquals(1, result); // Doit retourner 1 car le bouton retour est cliqué
-
-        result = menu.retour(menu.btnRetour.getPosX() - 1, menu.btnRetour.getPosY() - 1, 1);
-        assertEquals(0, result); // Doit retourner 0 car le bouton retour n'est pas cliqué
+    public void testDrawLvlMenu() {
+        // Vérifie que le menu de sélection des niveaux est dessiné correctement
+        menu.drawLvlMenu(gc);
+        assertTrue(((MockGraphicsContext)gc).isRectFilled()); // Vérifie que le fond a été dessiné
+        for (int i = 1; i <= 10; i++) {
+            assertTrue(((MockGraphicsContext)gc).isTextDrawn(String.valueOf(i))); // Vérifie que les niveaux 1 à 10 ont été dessinés
+        }
+        assertTrue(((MockGraphicsContext)gc).isTextDrawn("Retour")); // Vérifie que le texte "Retour" a été dessiné
     }
-    
-    @Test
-    public void testRetourDansNiveauxMenu() {
-        // Test si le bouton retour renvoie la bonne valeur selon le menu
-        int result = menu.retour(menu.btnRetour.getPosX() + 1, menu.btnRetour.getPosY() + 1, 3);
-        assertEquals(2, result); // Devrait retourner 2 pour le menu des niveaux du monde 2
 
-        result = menu.retour(menu.btnRetour.getPosX() + 1, menu.btnRetour.getPosY() + 1, 4);
-        assertEquals(3, result); // Devrait retourner 3 pour le menu des niveaux du monde 3
+    @Test
+    public void testRetour() {
+        // Vérifie le comportement de la méthode retour() dans différents cas
+        assertEquals(0, menu.retour(50, 50, 0)); // Aucun clic
+        assertEquals(1, menu.retour(15, 160, 1)); // Clic dans le bouton retour du menu principal
+        assertEquals(2, menu.retour(15, 160, 3)); // Clic dans le bouton retour du menu des niveaux du monde 2
+        assertEquals(3, menu.retour(15, 160, 4)); // Clic dans le bouton retour du menu des niveaux du monde 3
     }
 }
