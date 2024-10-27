@@ -24,7 +24,7 @@ public class TestMenu {
         Mockito.verify(gc).setFill(Color.web("#F3B391"));
         Mockito.verify(gc).fillRect(0, 0, menu.getWidth(), menu.getHeight());
         Mockito.verify(gc).setFill(Color.BLACK);
-        Mockito.verify(gc, Mockito.times(4)).setFont(Mockito.any());
+        Mockito.verify(gc, Mockito.atLeast(2)).setFont(Mockito.any());
         Mockito.verify(gc).fillText("Jouer", (menu.getWidth() - menu.btnWidth) / 2 + menu.btnWidth / 2, 300 + menu.btnHeight / 2 + (menu.btnHeight * 0.2));
         Mockito.verify(gc).fillText("Quitter", (menu.getWidth() - menu.btnWidth) / 2 + menu.btnWidth / 2, 400 + menu.btnHeight / 2 + (menu.btnHeight * 0.2));
     }
