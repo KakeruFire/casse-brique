@@ -1,9 +1,11 @@
 package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
 import org.mockito.Mockito;
 
 public class TestButton {
