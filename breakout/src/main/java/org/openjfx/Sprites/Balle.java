@@ -1,251 +1,214 @@
-package org.openjfx.Sprites; // Déclaration du package contenant la classe
+package org.openjfx.Sprites;
 
-import org.openjfx.BreakOut; // Importation de la classe BreakOut
-import javafx.scene.canvas.GraphicsContext; // Importation de GraphicsContext pour le dessin
+import org.openjfx.BreakOut;
+import javafx.scene.canvas.GraphicsContext;
 
-public class Balle extends Sprite { // Déclaration de la classe Balle, qui hérite de Sprite
+/**
+ * Classe Balle représentant une balle dans le jeu de casse-brique.
+ * La classe gère les propriétés et comportements de la balle, notamment les collisions avec
+ * la raquette, les briques et les murs, ainsi que les rebonds.
+ * La balle est dessinée sur un canvas en utilisant un contexte graphique (GraphicsContext).
+ */
+public class Balle extends Sprite {
     private static final int largeur = BreakOut.getScreenWidth(); // Largeur de l'écran du jeu
     private static final int hauteur = BreakOut.getScreenHeight(); // Hauteur de l'écran du jeu
     private final int radius; // Rayon de la balle
     private int vy; // Vitesse verticale de la balle
     private int vx; // Vitesse horizontale de la balle
-    private int speed;
+    private int speed; // Vitesse initiale de la balle
     private int vmin; // Vitesse minimale de la balle
     private int vmax; // Vitesse maximale de la balle
 
-    // Constructeur de la classe Balle
+    /**
+     * Constructeur de la classe Balle.
+     * Initialise la position de la balle au centre de l'écran, ainsi que sa vitesse
+     * horizontale et verticale.
+     * @param speed La vitesse initiale de la balle.
+     */
     public Balle(int speed) {
-        super((largeur / 2), (hauteur / 2), 20, 20, ""); // Appel du constructeur de la classe parente (Sprite) pour
-                                                         // initialiser la position et la taille de la balle
-        this.vx = speed; // Initialisation de la vitesse horizontale
-        this.vy = speed; // Initialisation de la vitesse verticale
+        super((largeur / 2), (hauteur / 2), 16, 16, "");
+        this.vx = speed;
+        this.vy = speed;
         this.speed = speed;
-        this.radius = this.width / 2; // Initialisation du rayon de la balle
-    }
-
-    // Méthode pour vérifier la collision avec la raquette
-    public boolean checkCollisionWithRaquette(Plateforme plateform) {
-        // Vérifie si la balle touche la raquette
-        int raquettePosX = plateform.getPosX(); // Position horizontale de la raquette
-        int raquettePosY = plateform.getPosY(); // Position verticale de la raquette
-        int raquetteWidth = plateform.getWidth(); // Largeur de la raquette
-        int raquetteHeight = plateform.getHeight(); // Hauteur de la raquette
-
-        boolean toucheDroite = this.posX + radius >= raquettePosX; // Vérifie si la balle est à droite de la raquette
-        boolean toucheGauche = this.posX - radius <= raquettePosX + raquetteWidth; // Vérifie si la balle est à gauche
-                                                                                   // de la raquette
-        boolean toucheDessus = this.posY + radius >= raquettePosY; // Vérifie si la balle est au-dessus de la raquette
-        boolean toucheDessous = this.posY - radius <= raquettePosY + raquetteHeight; // Vérifie si la balle est
-                                                                                     // en-dessous de la raquette
-
-        return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
-                                                                              // de collision sont remplies
-    }
-
-    // Méthode pour vérifier la collision avec une brique
-    public boolean isCollideWithBrick(Brick brique) {
-        return this.posX + radius / 2 > brique.getPosX()
-                && this.posX - radius / 2 < brique.getPosX() + brique.getWidth() &&
-                this.posY + radius / 2 > brique.getPosY()
-                && this.posY - radius / 2 < brique.getPosY() + brique.getHeight();
+        this.radius = this.width / 2;
     }
 
     /**
-     * Méthode qui modifie la trajectoire de la balle selon l'endroit d'impact et la trajectoire initiale;
+     * Vérifie la collision avec la raquette.
+     * @param plateform La plateforme (raquette) avec laquelle vérifier la collision.
+     * @return true si la balle entre en collision avec la raquette, false sinon.
+     */
+    public boolean checkCollisionWithRaquette(Plateforme plateform) {
+        int raquettePosX = plateform.getPosX();
+        int raquettePosY = plateform.getPosY();
+        int raquetteWidth = plateform.getWidth();
+        int raquetteHeight = plateform.getHeight();
+
+        boolean toucheDroite = this.posX + radius >= raquettePosX;
+        boolean toucheGauche = this.posX - radius <= raquettePosX + raquetteWidth;
+        boolean toucheDessus = this.posY + radius >= raquettePosY;
+        boolean toucheDessous = this.posY - radius <= raquettePosY + raquetteHeight;
+
+        return toucheDroite && toucheGauche && toucheDessus && toucheDessous;
+    }
+
+    /**
+     * Vérifie la collision avec une brique.
+     * @param brique La brique avec laquelle vérifier la collision.
+     * @return true si la balle entre en collision avec la brique, false sinon.
+     */
+    public boolean isCollideWithBrick(Brick brique) {
+        return this.posX + radius > brique.getPosX() && this.posX - radius < brique.getPosX() + brique.getWidth() &&
+                this.posY + radius/2 > brique.getPosY() && this.posY - radius/2 < brique.getPosY() + brique.getHeight();
+    }
+
+    /**
+     * Change la trajectoire de la balle en fonction de la collision avec une brique.
+     * @param brique La brique impliquée dans la collision.
      */
     public void changeTrajectory(Brick brique) {
-        // Calculer les points de contact
-        int ballCenterX = this.posX + radius / 2;
-        int ballCenterY = this.posY + radius / 2;
-
-        // Calculer les bords de la brique
-        int briqueGauche = brique.getPosX();
-        int briqueDroite = brique.getPosX() + brique.getWidth();
-        int briqueHaut = brique.getPosY();
-        int briqueBas = brique.getPosY() + brique.getHeight();
-
-        // Calculer les distances entre le centre de la balle et les bords de la brique
-        double distanceGauche = Math.abs(ballCenterX - briqueGauche);
-        double distanceDroite = Math.abs(ballCenterX - briqueDroite);
-        double distanceHaut = Math.abs(ballCenterY - briqueHaut);
-        double distanceBas = Math.abs(ballCenterY - briqueBas);
-
-        // Trouver la plus petite distance pour déterminer le côté de collision
-        double minDistance = Math.min(Math.min(distanceGauche, distanceDroite),
-                Math.min(distanceHaut, distanceBas));
-
-        // Changer la trajectoire en fonction du côté de collision
-        if (minDistance == distanceGauche || minDistance == distanceDroite) {
-            // Collision sur les côtés - inverser la vitesse horizontale
-            this.vx = -this.vx;
-        } else if (minDistance == distanceHaut || minDistance == distanceBas) {
-            // Collision sur le haut/bas - inverser la vitesse verticale
-            this.vy = -this.vy;
-        }
-
-        // Gestion des coins
-        if (distanceGauche < radius && distanceHaut < radius) {
-            // TODO: Coin supérieur gauche
-            if (this.vy > 0) {
-                if (this.vx < 0) {
-                    this.vy = -Math.abs(this.vy);
-                    System.out.println("BLEU");
-                }
-                this.vx = -Math.abs(this.vx);
-                System.out.println("Collision gaucheSup vers les cotés");
-            } else {
-                this.vx = -Math.abs(this.vx);
-                System.out.println("Collision droiteSup vers haut");
-            }
-
-        } else if (distanceDroite < radius && distanceHaut < radius) {
-            // TODO: Coin supérieur droit
-            if (this.vx < 0) {
-                this.vx = Math.abs(this.vx);
-                if (this.vy < 0) {
-                    this.vy = Math.abs(this.vy);
-                    System.out.println("ROUGE");
-                }
-                System.out.println("Collision droiteSup vers les cotés");
-            } else {
-                this.vy = -Math.abs(this.vy);
-                System.out.println("Collision droiteSup vers haut");
-            }
-
-        } else if (distanceGauche < radius && distanceBas < radius) {
-            // TODO: Coin inférieur gauche
-            if (this.vx < 0) {
-                this.vy = -Math.abs(this.vy);
-                System.out.println("GaucheInfUp");
-            } else {
-                this.vx = -Math.abs(this.vx);
-                this.vy = Math.abs(this.vy);
-                System.out.println("GaucheInfDown");
-            }
-            
-
-        } else if (distanceDroite < radius && distanceBas < radius) {
-            // TODO: Coin inférieur droit
-            if (this.vx < 0) {
-                this.vx = Math.abs(this.vx);
-                if (this.vy > 0) {
-                    this.vy = -Math.abs(this.vy);
-                    System.out.println("TEST");
-                }
-                System.out.println("DroiteInfUp");
-            } else {
-                this.vy = -Math.abs(this.vy);
-                System.out.println("DroiteInfDown");
-
-            }
-
+        if (this.vy > 0) {
+            this.vy = -Math.abs(this.vy);
+        } else if (this.vy < 0) {
+            this.vy = Math.abs(this.vy);
         }
     }
 
-    /* Méthode pour vérifier la collision avec les murs 
-    */
+    /**
+     * Vérifie la collision avec les murs horizontaux.
+     * @param largeur La largeur de l'écran.
+     * @return true si la balle entre en collision avec un mur horizontal, false sinon.
+     */
     public boolean checkCollisionWithWallHori(int largeur) {
-        // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        if (posX <= 0 || posX >= largeur - radius * 2){ // Si la balle est à gauche ou à droite de l'écran
-            return true; // Retourne vrai si collision
-        } 
-        return false; // Retourne faux si aucune collision n'est détectée
+        return posX <= 0 || posX >= largeur - radius * 2;
     }
 
-    /* Méthode pour vérifier la collision avec le plafond */
+    /**
+     * Vérifie la collision avec le plafond.
+     * @return true si la balle entre en collision avec le plafond, false sinon.
+     */
     public boolean checkCollisionWithWallVerti() {
-        // Vérifie si la balle touche le plafond
-        if (this.posY - radius * 2 <= 0) // Si la balle est au-dessus du plafond
-            return true; // Retourne vrai si collision
-        return false; // Retourne faux si aucune collision n'est détectée
+        return this.posY - this.radius * 2 <= 55;
     }
 
-    /* Méthode pour vérifier la collision avec le sol */
+    /**
+     * Vérifie la collision avec le sol.
+     * @param plateforme La plateforme avec laquelle vérifier la collision avec le sol.
+     * @return true si la balle entre en collision avec le sol, false sinon.
+     */
     public boolean checkCollisionWiththeground(Plateforme plateforme) {
-        // Vérifie si la balle touche le sol
-        if (this.posY > plateforme.getPosY()) // Si la balle est en dessous de la plateforme
-            return true; // Retourne vrai si collision
-        return false; // Retourne faux si aucune collision n'est détectée
+        return this.posY > plateforme.getPosY();
     }
 
-    /* Méthode pour vérifier la collision avec les murs */
+    /**
+     * Fait rebondir la balle horizontalement (inverse la vitesse horizontale).
+     */
     public void reboundHorizontal() {
         if (this.vx == 0) {
             this.vx = speed;
         }
-        this.vx = -vx; // Inverse la vitesse horizontale de la balle
+        this.vx = -vx;
     }
 
+    /**
+     * Annule le mouvement horizontal de la balle.
+     */
     public void reboundMilieu() {
         this.vx = 0;
     }
 
-    // Méthode pour inverser la direction horizontale de la balle (gauche)
+    /**
+     * Fait rebondir la balle vers la gauche (inverse la vitesse vers la gauche).
+     */
     public void reboundHorizontalGauche() {
         if (this.vx == 0) {
             this.vx = -speed;
         } else {
             this.vx = -Math.abs(vx);
-        } // Assure que la vitesse horizontale est positive (vers la gauche)
+        }
     }
 
-    // Méthode pour inverser la direction horizontale de la balle (droite)
+    /**
+     * Fait rebondir la balle vers la droite (inverse la vitesse vers la droite).
+     */
     public void reboundHorizontalDroite() {
         if (this.vx == 0) {
             this.vx = speed;
         } else {
-            this.vx = Math.abs(vx);// Assure que la vitesse horizontale est négative (vers la droite)
+            this.vx = Math.abs(vx);
         }
     }
 
-    // Méthode pour inverser la direction verticale de la balle
+    /**
+     * Fait rebondir la balle verticalement (inverse la vitesse verticale).
+     */
     public void reboundVertical() {
-        this.vy = -vy; // Inverse la vitesse verticale de la balle
+        this.vy = -vy;
     }
 
-    // Méthode pour mettre à jour la position de la balle
+    /**
+     * Met à jour la position de la balle en fonction de sa vitesse actuelle.
+     */
     public void updatePosition() {
-        // Met à jour la position de la balle en fonction de sa vitesse et du temps
-        // écoulé
-        this.posX += vx; // Mise à jour de la position horizontale
-        this.posY += vy; // Mise à jour de la position verticale
+        this.posX += vx;
+        this.posY += vy;
     }
 
-    // Méthodes d'accès pour récupérer la vitesse verticale
+    /**
+     * Accesseur pour la vitesse verticale de la balle.
+     * @return La vitesse verticale de la balle.
+     */
     public int getVy() {
-        return this.vy; // Retourne la vitesse verticale
+        return this.vy;
     }
 
-    // Méthodes d'accès pour récupérer la vitesse horizontale
+    /**
+     * Accesseur pour la vitesse horizontale de la balle.
+     * @return La vitesse horizontale de la balle.
+     */
     public int getVx() {
-        return this.vx; // Retourne la vitesse horizontale
+        return this.vx;
     }
 
-    // Méthode pour définir la vitesse verticale
+    /**
+     * Mutateur pour définir la vitesse verticale de la balle.
+     * @param vy La nouvelle vitesse verticale de la balle.
+     */
     public void setVy(int vy) {
-        this.vy = vy; // Définit la vitesse verticale
+        this.vy = vy;
     }
 
-    // Méthode pour définir la vitesse horizontale
+    /**
+     * Mutateur pour définir la vitesse horizontale de la balle.
+     * @param vx La nouvelle vitesse horizontale de la balle.
+     */
     public void setVx(int vx) {
-        this.vx = vx; // Définit la vitesse horizontale
+        this.vx = vx;
     }
 
-    // Méthode pour récupérer le rayon de la balle
+    /**
+     * Récupère le rayon de la balle.
+     * @return Le rayon de la balle.
+     */
     public int getRad() {
-        return this.radius; // Retourne le rayon de la balle
+        return this.radius;
     }
 
-    // Méthode pour réinitialiser la position de la balle
+    /**
+     * Réinitialise la position de la balle au centre de l'écran.
+     */
     public void resetPosition() {
-        this.posX = (largeur / 2); // Réinitialise la position horizontale au centre de l'écran
-        this.posY = (hauteur / 2); // Réinitialise la position verticale au centre de l'écran
+        this.posX = (largeur / 2);
+        this.posY = (hauteur / 2);
         this.vx = Math.abs(vx);
         this.vy = Math.abs(vy);
     }
 
-    // Méthode pour dessiner la balle
+    /**
+     * Dessine la balle à l'écran.
+     * @param gc Le contexte graphique pour dessiner la balle.
+     */
     public void drawball(GraphicsContext gc) {
-        gc.fillOval(posX, posY, radius, radius); // Dessine un ovale représentant la balle
+        gc.fillOval(posX, posY, radius, radius);
     }
 }
