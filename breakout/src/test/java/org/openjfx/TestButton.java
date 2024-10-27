@@ -28,8 +28,8 @@ public class TestButton {
         Mockito.verify(gc).setFill(Color.web("#40AAAA"));
         Mockito.verify(gc).fillRect(100, 100, 200, 50);
         Mockito.verify(gc).setFont(Mockito.any());
-        //Mockito.verify(gc).setFill(Color.BLACK);
-        Mockito.verify(gc).fillText("Test", 200, 125); // 125 = 100 + 50/2 + (50 * 0.2)
+        Mockito.verify(gc).setFill(Color.BLACK);
+        Mockito.verify(gc).fillText(Mockito.eq("Test"), Mockito.eq(200), Mockito.eq(125)); // 125 = 100 + 50/2 + (50 * 0.2)
     }
 
     @Test
