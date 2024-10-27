@@ -54,28 +54,33 @@ public class Levels {
                 int x = k * (Brick.getBrickWidth() + Brick.getGap()) + 5;
                 int y = j * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight()+50; //+50 pour prendre en compte la scorebar
 
-                switch (level[i][j][k]) {
-                    case -1:
-                        //Brique incassable
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "unbreakableBrick.png");
-                        break;
-                    case 0:
-                        Brick.getAllBrick()[counter2][counter] = null;
-                        break;
-                    case 1:
-                        // Brique classique à 1 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 1, Brick.getBrickImage()[0]);
-                        break;
-                    case 2:
-                        // Brique classique à 2 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 2, Brick.getBrickImage()[1]);
-                        break;
-                    case 3:
-                        // Brique classique à 3 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 3, Brick.getBrickImage()[2]);
-                        break;
+                if(level[i][j][k] == 0){
+                    Brick.getAllBrick()[counter2][counter] = null;
                 }
-                counter++;
+                else if(level[i][j][k] == -1){
+                    Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "Bricks/unbreakableBrick.png");
+                }else{
+                    String brickImage = "Bricks/";
+                    switch (counter2) {
+                        case 0:
+                            brickImage += "brown";
+                            break;
+                        case 1:
+                            brickImage += "lightGreen";
+                            break;
+                        case 2:
+                            brickImage += "purple";
+                            break;  
+                        case 3:
+                            brickImage += "lightBlue";
+                            break;
+                        case 4:
+                            brickImage += "yellow";
+                            break; 
+                    }brickImage += "Brick";
+                    Brick.getAllBrick()[counter2][counter] = new Brick(x, y, level[i][j][k], brickImage);
+                    counter++;
+                }
             }
             counter = 0;
             counter2++;
