@@ -180,34 +180,32 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     public void changeTrajectory(int section) {
         switch (section) {
             case 1:
-                this.vy = -this.vy / 4; // Section 1
+                this.vx*=2%-this.speed; // Section 1
                 break;
             case 2:
-                this.vy = -this.vy / 2; // Section 2
+                this.vx*=1%-this.speed; // Section 2
                 break;
-            case 3:
-                this.vx /= 2; // Section 3
-                this.vy = -this.vy;
+            case 3: 
+                this.vy*=1%-this.speed;// Section 3
                 break;
             case 4:
-                this.vx /= 4; // Section 4
-                this.vy = -this.vy;
+                this.vy*=2%-this.speed; // Section 4
                 break;
             case 5:
-                this.vx /= 4; // Section 5
-                this.vy = -this.vy;
+                this.vy*=2%-this.speed; // Section 5
                 break;
             case 6:
-                this.vx /= 2; // Section 6
-                this.vy = -this.vy;
+                this.vy*=1%-this.speed; // Section 6
                 break;
             case 7:
-                this.vy = -this.vy / 2; // Section 7
+                this.vx*=2%this.speed; // Section 7
                 break;
             case 8:
-                this.vy = -this.vy / 4; // Section 8
+                this.vx*=1%this.speed; // Section 8
                 break;
             default:
+                this.vx=this.vx%this.speed;
+                this.vy=this.vy%this.speed;
                 break;
         }
     }
@@ -335,7 +333,6 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
             this.vx = -Math.abs(vx);
         } else if (collisionPoint < sectionWidth * 5) {
             // Section 4 et 5 : déviation directe (milieu)
-            this.vx = 0; // Rebonds verticaux
         } else if (collisionPoint < sectionWidth * 6) {
             // Section 6 : légère déviation à droite
             this.vx = Math.abs(vx);
@@ -351,7 +348,4 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     public int getSpeed() {
         return speed;
     }
-    
-    
-
 }

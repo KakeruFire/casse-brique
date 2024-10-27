@@ -39,7 +39,6 @@ public class Plateforme extends Sprite {
                 balle.reboundVertical(); // Utilise la méthode existante de la classe Balle
                 // Change la trajectoire de la balle en fonction de l'endroit où elle touche la plateforme
                 balle.changeTrajectory(this);
-                balle.setVx((balle.getVx()+1)%balle.getSpeed());
             }
     
             // Calcule le point de collision sur la plateforme
