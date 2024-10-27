@@ -142,6 +142,77 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         }
     }
 
+    /**
+     * Change la trajectoire de la balle en fonction de l'endroit où elle touche la plateforme.
+     * @param plateforme La plateforme avec laquelle la balle entre en collision.
+     */
+    public void changeTrajectory(Plateforme plateforme) {
+        int raquettePosX = plateforme.getPosX();
+        int raquetteWidth = plateforme.getWidth();
+        int sectionWidth = raquetteWidth / 8;
+
+        if (this.posX < raquettePosX + sectionWidth) {
+            // 0 - width/8: Déviation à gauche
+            this.vx = -Math.abs(this.vx); // Fait rebondir vers la gauche
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        } else if (this.posX < raquettePosX + 3 * sectionWidth) {
+            // width/8 - width/4: Déviation à gauche modérée
+            this.vx = (int) (-Math.abs(this.vx) * 0.75); // Déviation légère vers la gauche
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        } else if (this.posX < raquettePosX + 5 * sectionWidth) {
+            // width/4 - width/2: Direction verticale
+            this.vy = -Math.abs(this.vy); // Reste vertical
+        } else if (this.posX < raquettePosX + 7 * sectionWidth) {
+            // width/2 - 3width/4: Déviation à droite modérée
+            this.vx = (int) (Math.abs(this.vx) * 0.75); // Déviation légère vers la droite
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        } else {
+            // 3width/4 - width: Déviation à droite
+            this.vx = Math.abs(this.vx); // Fait rebondir vers la droite
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        }
+    }
+
+    /**
+     * Change la trajectoire de la balle en fonction de la section touchée sur la plateforme.
+     * @param section Le numéro de la section touchée (1 à 8).
+     */
+    public void changeTrajectory(int section) {
+        switch (section) {
+            case 1:
+                this.vy = -this.vy / 4; // Section 1
+                break;
+            case 2:
+                this.vy = -this.vy / 2; // Section 2
+                break;
+            case 3:
+                this.vx /= 2; // Section 3
+                this.vy = -this.vy;
+                break;
+            case 4:
+                this.vx /= 4; // Section 4
+                this.vy = -this.vy;
+                break;
+            case 5:
+                this.vx /= 4; // Section 5
+                this.vy = -this.vy;
+                break;
+            case 6:
+                this.vx /= 2; // Section 6
+                this.vy = -this.vy;
+                break;
+            case 7:
+                this.vy = -this.vy / 2; // Section 7
+                break;
+            case 8:
+                this.vy = -this.vy / 4; // Section 8
+                break;
+            default:
+                break;
+        }
+    }
+
+
     /* Méthode pour vérifier la collision avec les murs 
     */
     public boolean checkCollisionWithWallHori(int largeur) {
@@ -248,4 +319,35 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     public void drawball(GraphicsContext gc) {
         gc.fillOval(posX, posY, radius, radius); // Dessine un ovale représentant la balle
     }
+
+    public void deviate(double collisionPoint, double platformWidth) {
+        // Diviser la plateforme en 8 sections
+        double sectionWidth = platformWidth / 8;
+    
+        if (collisionPoint < sectionWidth) {
+            // Section 1 : déviation forte à gauche
+            this.vx = (int) (-Math.abs(vx) * 1.5); // Exemple : augmente l'angle
+        } else if (collisionPoint < sectionWidth * 2) {
+            // Section 2 : déviation modérée à gauche
+            this.vx = (int) (-Math.abs(vx) * 1.2);
+        } else if (collisionPoint < sectionWidth * 3) {
+            // Section 3 : légère déviation à gauche
+            this.vx = -Math.abs(vx);
+        } else if (collisionPoint < sectionWidth * 5) {
+            // Section 4 et 5 : déviation directe (milieu)
+            this.vx = 0; // Rebonds verticaux
+        } else if (collisionPoint < sectionWidth * 6) {
+            // Section 6 : légère déviation à droite
+            this.vx = Math.abs(vx);
+        } else if (collisionPoint < sectionWidth * 7) {
+            // Section 7 : déviation modérée à droite
+            this.vx = (int) (Math.abs(vx) * 1.2);
+        } else {
+            // Section 8 : déviation forte à droite
+            this.vx = (int) (Math.abs(vx) * 1.5); // Exemple : augmente l'angle
+        }
+    }
+    
+    
+
 }
