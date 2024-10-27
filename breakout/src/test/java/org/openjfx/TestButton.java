@@ -25,7 +25,7 @@ public class TestButton {
     public void testButtonDraw() {
         // Vérifier que la méthode draw est appelée avec les bons paramètres
         button.draw(gc, "Test", "#40AAAA");
-        if(button.image == null){
+        if(button.imgName == null){
             Mockito.verify(gc).setFill(Color.web("#40AAAA"));
             Mockito.verify(gc).fillRect(100, 100, 200, 50);
         }
