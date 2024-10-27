@@ -20,11 +20,11 @@ public class TestMenu {
     public void testDrawMenu() {
         menu.drawMenu(gc);
         Mockito.verify(gc).setFill(Color.web("#F3B391"));
-        Mockito.verify(gc).fillRect(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight());
+        Mockito.verify(gc).fillRect(0, 0, Menu.width, Menu.height);
         Mockito.verify(gc).setFill(Color.BLACK);
         Mockito.verify(gc, Mockito.times(2)).setFont(Mockito.any());
-        Mockito.verify(gc).fillText("Jouer", (BreakOut.getScreenWidth() - menu.btnWidth) / 2 + menu.btnWidth / 2, 300 + menu.btnHeight / 2 + (menu.btnHeight * 0.2));
-        Mockito.verify(gc).fillText("Quitter", (BreakOut.getScreenWidth() - menu.btnWidth) / 2 + menu.btnWidth / 2, 400 + menu.btnHeight / 2 + (menu.btnHeight * 0.2));
+        Mockito.verify(gc).fillText("Jouer", (Menu.width - menu.btnWidth) / 2 + menu.btnWidth / 2, 300 + menu.btnHeight / 2 + (menu.btnHeight * 0.2));
+        Mockito.verify(gc).fillText("Quitter", (Menu.width - menu.btnWidth) / 2 + menu.btnWidth / 2, 400 + menu.btnHeight / 2 + (menu.btnHeight * 0.2));
     }
 
     @Test
