@@ -52,7 +52,7 @@ public class Levels {
 
             for (int k = 0; k < brickCols; k++) {
                 int x = k * (Brick.getBrickWidth() + Brick.getGap()) + 5;
-                int y = (j) * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight()+50; //+50 pour prendre en compte la scorebar
+                int y = j * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight()+50; //+50 pour prendre en compte la scorebar
 
                 switch (level[i][j][k]) {
                     case -1:

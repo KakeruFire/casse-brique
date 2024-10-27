@@ -43,8 +43,6 @@ public class BreakOut extends Application {
     // Initialisation des briques
     int brickRows = Levels.getBrickRows();
     int brickCols = Levels.getBrickCols();
-    double brickWidth = Brick.getBrickWidth();
-    double brickHeight = Brick.getBrickHeight();
     Brick[][] allBrick = Brick.getAllBrick();
     int gap = Brick.getGap();
 
@@ -94,9 +92,8 @@ public class BreakOut extends Application {
                                                                                 // de la taille de l'ecran
         balle = new Balle(speedBall);
 
-        // Brick init()
+        //Initialisation des niveaux
         Levels.allLevelInit();
-        Brick.brickInit(0);
 
         stage.show();
 
@@ -226,7 +223,6 @@ public class BreakOut extends Application {
     }
 
     private void resetGame() {
-        Brick.brickInit(0);
         sc.resetScore();
         loop = 0;
         ost.playMusic(0);
@@ -280,6 +276,7 @@ public class BreakOut extends Application {
             for (int i = 0; i < 10; i++) {
                 if (levelBtns[i].isButtonClicked(mouseX, mouseY)) {
                     System.out.println("Niveau " + (i + 1) + " sélectionné.");
+                    Brick.brickInit(i);
                     gameStarted = true; // Lance un niveau
                     inMenu = false; // Et sort du menu
                     break; // Sort de la boucle après avoir cliqué sur un bouton
