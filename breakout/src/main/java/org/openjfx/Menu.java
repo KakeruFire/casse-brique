@@ -2,6 +2,7 @@ package org.openjfx;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import org.openjfx.Sprites.Button;
 
 /**
  * La classe Menu gère l'affichage du menu principal et du menu des mondes
