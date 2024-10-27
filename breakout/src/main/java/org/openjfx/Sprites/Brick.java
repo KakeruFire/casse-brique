@@ -151,7 +151,7 @@ public class Brick extends Sprite {
      * @param i un entier étant l'index du niveau compris entre 0 et le nombre total de niveau existant - 1
      */
     public static void brickInit(int i) {
-        Levels.generate(1);
+        Levels.generate(i);
     }
 
     /**
