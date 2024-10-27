@@ -186,11 +186,6 @@ public class BreakOut extends Application {
             }
 
         } else {
-            gc.setStroke(Color.YELLOW);
-            gc.setTextAlign(TextAlignment.CENTER);
-            // ! Afficher le meilleur score
-            gc.fillText("Meilleur Score: " + sc.loadScore(), 120, 60); // Afficher le meilleur score
-            // ! Afficher le meilleur score
             balle.resetPosition();
             // reset aussi le sens du mouvement !!!!
         }

@@ -90,7 +90,7 @@ public class Menu {
         btnMUn.draw(gc, "Monde 1", "#402E2A");
         btnMDeux.draw(gc, "Monde 2", "#402E2A");
         btnMTrois.draw(gc, "Monde 3", "#402E2A"); 
-        btnRetour.draw(gc, "Retour","#402E2B");
+        btnRetour.draw(gc, "Retour","#402E2E");
     }
 
     /**
@@ -145,4 +145,11 @@ public class Menu {
         return 0;
     }
 
+    public int getWidth(){
+        return width;
+    }
+
+    public int getHeight(){
+        return height;
+    }
 }

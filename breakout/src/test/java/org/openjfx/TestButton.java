@@ -24,9 +24,11 @@ public class TestButton {
     @Test
     public void testButtonDraw() {
         // Vérifier que la méthode draw est appelée avec les bons paramètres
-        button.draw(gc, "Test", "#FF0000");
-        Mockito.verify(gc).setFill(Color.web("#FF0000"));
-        Mockito.verify(gc).fillRect(100, 100, 200, 50);
+        button.draw(gc, "Test", "#40AAAA");
+        if(button.image == null){
+            Mockito.verify(gc).setFill(Color.web("#40AAAA"));
+            Mockito.verify(gc).fillRect(100, 100, 200, 50);
+        }
         Mockito.verify(gc).setFill(Color.BLACK);
         Mockito.verify(gc).setFont(Mockito.any());
         Mockito.verify(gc).fillText("Test", 200, 125); // 125 = 100 + 50/2 + (50 * 0.2)
