@@ -9,27 +9,27 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     private final int radius; // Rayon de la balle
     private int vy; // Vitesse verticale de la balle
     private int vx; // Vitesse horizontale de la balle
+    private int speed;
     private int vmin; // Vitesse minimale de la balle
     private int vmax; // Vitesse maximale de la balle
 
     // Constructeur de la classe Balle
-    public Balle(int speed, int vmin, int vmax) {
-        super((largeur / 2), (hauteur / 2), 20, 20, ""); // Appel du constructeur de la classe parente (Sprite) pour
+    public Balle(int speed) {
+        super((largeur / 2), (hauteur / 2), 16, 16, ""); // Appel du constructeur de la classe parente (Sprite) pour
                                                          // initialiser la position et la taille de la balle
         this.vx = speed; // Initialisation de la vitesse horizontale
         this.vy = speed; // Initialisation de la vitesse verticale
-        this.vmin = vmin; // Initialisation de la vitesse minimale
-        this.vmax = vmax; // Initialisation de la vitesse maximale
-        this.radius = 12; // Initialisation du rayon de la balle
+        this.speed = speed;
+        this.radius = this.width / 2; // Initialisation du rayon de la balle
     }
 
     // Méthode pour vérifier la collision avec la raquette
     public boolean checkCollisionWithRaquette(Plateforme plateform) {
         // Vérifie si la balle touche la raquette
-        double raquettePosX = plateform.getPosX(); // Position horizontale de la raquette
-        double raquettePosY = plateform.getPosY(); // Position verticale de la raquette
-        double raquetteWidth = plateform.getWidth(); // Largeur de la raquette
-        double raquetteHeight = plateform.getHeight(); // Hauteur de la raquette
+        int raquettePosX = plateform.getPosX(); // Position horizontale de la raquette
+        int raquettePosY = plateform.getPosY(); // Position verticale de la raquette
+        int raquetteWidth = plateform.getWidth(); // Largeur de la raquette
+        int raquetteHeight = plateform.getHeight(); // Hauteur de la raquette
 
         boolean toucheDroite = this.posX + radius >= raquettePosX; // Vérifie si la balle est à droite de la raquette
         boolean toucheGauche = this.posX - radius <= raquettePosX + raquetteWidth; // Vérifie si la balle est à gauche
@@ -42,37 +42,33 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
                                                                               // de collision sont remplies
     }
 
-    // Méthode pour vérifier la collision avec une brique
-    public boolean checkCollisionWithBrique(Brick brique) {
-        // Vérifie si la balle touche la brique
-        double briquePosX = brique.getPosX(); // Position horizontale de la brique
-        double briquePosY = brique.getPosY(); // Position verticale de la brique
-        double briqueWidth = brique.getWidth(); // Largeur de la brique
-        double briqueHeight = brique.getHeight(); // Hauteur de la brique
-
-        boolean toucheDroite = this.posX + this.radius >= briquePosX; // Vérifie si la balle est à droite de la brique
-        boolean toucheGauche = this.posX <= briquePosX + briqueWidth; // Vérifie si la balle est à gauche de la brique
-        boolean toucheDessus = this.posY + this.radius >= briquePosY; // Vérifie si la balle est au-dessus de la brique
-        boolean toucheDessous = this.posY <= briquePosY + briqueHeight; // Vérifie si la balle est en-dessous de la
-                                                                        // brique
-
-        return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
-                                                                              // de collision sont remplies
+    // Méthode pour vérifier la collision avec un sprite
+    public boolean isCollideWithSprite(Sprite sprite) {
+        return this.posX + radius/2 > sprite.getPosX() && this.posX - radius/2 < sprite.getPosX() + sprite.getWidth() &&
+                this.posY + radius > sprite.getPosY() && this.posY - radius/2 < sprite.getPosY() + sprite.getHeight();
     }
-
-    // Méthode pour vérifier la collision de la balle avec la largeur de la brique
-    public boolean checkCollisionBrickX(int brickX, int brickWidth) {
-        // Vérifie si la balle touche les bords gauche ou droit de la brique
-        return this.posX + this.radius - this.vx < brickX || this.posX - this.vx > brickX + brickWidth; // Retourne vrai
-                                                                                                        // si la balle
-                                                                                                        // sort de la
-                                                                                                        // brique
+    //Méthode pour faire changer de trajectoire la balle quand elle heurte une brique
+    public void changeTrajectory(Brick brique) {
+        if(this.isCollideWithSprite(brique)){
+            //Collision avec le haut et le bas
+            boolean b = false;
+            if(this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())){
+                this.vy = -this.vy;
+                b = true;
+            }
+            //Collision avec les côté
+            if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
+                this.vx = -this.vx;
+                if(b) this.vy = -this.vy;
+            }
+            
+        }
     }
 
     // Méthode pour vérifier la collision avec les murs
     public boolean checkCollisionWithWallHori(int largeur) {
         // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        if (posX <= 0 || posX >= largeur - radius) // Si la balle est à gauche ou à droite de l'écran
+        if (this.posX - this.radius <= 0 || this.posX >= largeur - this.radius * 2) // Si la balle est à gauche ou à droite de l'écran
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
     }
@@ -80,7 +76,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     // Méthode pour vérifier la collision avec le plafond
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY - radius <= 0) // Si la balle est au-dessus du plafond
+        if (this.posY - this.radius * 2 <= 55) // Si la balle est au-dessus du plafond (55 pour qu'elle ne rentre pas dans la scorebar)
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
     }
@@ -94,17 +90,32 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     }
 
     public void reboundHorizontal() {
+        if (this.vx == 0) {
+            this.vx = speed;
+        }
         this.vx = -vx; // Inverse la vitesse horizontale de la balle
+    }
+
+    public void reboundMilieu() {
+        this.vx = 0;
     }
 
     // Méthode pour inverser la direction horizontale de la balle (gauche)
     public void reboundHorizontalGauche() {
-        this.vx = -Math.abs(vx); // Assure que la vitesse horizontale est positive (vers la gauche)
+        if (this.vx == 0) {
+            this.vx = -speed;
+        } else {
+            this.vx = -Math.abs(vx);
+        } // Assure que la vitesse horizontale est positive (vers la gauche)
     }
 
     // Méthode pour inverser la direction horizontale de la balle (droite)
     public void reboundHorizontalDroite() {
-        this.vx = Math.abs(vx); // Assure que la vitesse horizontale est négative (vers la droite)
+        if (this.vx == 0) {
+            this.vx = speed;
+        } else {
+            this.vx = Math.abs(vx);// Assure que la vitesse horizontale est négative (vers la droite)
+        }
     }
 
     // Méthode pour inverser la direction verticale de la balle
@@ -113,11 +124,11 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     }
 
     // Méthode pour mettre à jour la position de la balle
-    public void updatePosition(int deltaTime) {
+    public void updatePosition() {
         // Met à jour la position de la balle en fonction de sa vitesse et du temps
         // écoulé
-        this.posX += vx * deltaTime; // Mise à jour de la position horizontale
-        this.posY += vy * deltaTime; // Mise à jour de la position verticale
+        this.posX += vx; // Mise à jour de la position horizontale
+        this.posY += vy; // Mise à jour de la position verticale
     }
 
     // Méthodes d'accès pour récupérer la vitesse verticale
@@ -149,8 +160,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     public void resetPosition() {
         this.posX = (largeur / 2); // Réinitialise la position horizontale au centre de l'écran
         this.posY = (hauteur / 2); // Réinitialise la position verticale au centre de l'écran
-        this.vx = vmin; // Redémarre avec la vitesse minimale ou initiale
-        this.vy = vmin; // Redémarre avec la vitesse minimale ou initiale
+        this.vx = Math.abs(vx);
+        this.vy = Math.abs(vy);
     }
 
     // Méthode pour dessiner la balle
