@@ -1,6 +1,5 @@
-package org.openjfx;
+package org.openjfx.Sprites;
 
-import org.openjfx.Sprites.Sprite;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;

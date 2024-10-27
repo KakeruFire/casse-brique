@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openjfx.Sprites.Button;
 
 public class TestButton {
     private Button button;
@@ -13,7 +14,6 @@ public class TestButton {
         // Créer un bouton pour les tests
         button = new Button(100, 100, 200, 50);
     }
-
 
     @Test
     public void testButtonClicked() {

@@ -1,6 +1,7 @@
 package org.openjfx;
 
 import org.openjfx.Sprites.Brick;
+import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle; //retravailler la class balle avant de réutiliser l'importation
 
