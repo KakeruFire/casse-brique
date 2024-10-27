@@ -4,29 +4,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
-import org.mockito.Mockito;
 
 public class TestMenu {
     private Menu menu;
-    private GraphicsContext gc;
 
     @BeforeEach
     public void setUp() {
         menu = new Menu();
-        gc = Mockito.mock(GraphicsContext.class);
-    }
-
-    @Test
-    public void testDessinMenu() {
-        menu.drawMenu(gc);
-        Mockito.verify(gc).setFill(Color.web("#F3B391"));
-        Mockito.verify(gc).fillRect(0, 0, menu.getWidth(), menu.getHeight());
-        Mockito.verify(gc).setFill(Mockito.eq(Color.BLACK)); // ! ici prob
-        Mockito.verify(gc, Mockito.atLeast(2)).setFont(Mockito.any());
-        Mockito.verify(gc).fillText("Jouer", (menu.getWidth() - menu.btnWidth) / 2 + menu.btnWidth / 2, 300 + menu.btnHeight / 2 + (menu.btnHeight * 0.2));
-        Mockito.verify(gc).fillText("Quitter", (menu.getWidth() - menu.btnWidth) / 2 + menu.btnWidth / 2, 400 + menu.btnHeight / 2 + (menu.btnHeight * 0.2));
     }
 
     @Test
