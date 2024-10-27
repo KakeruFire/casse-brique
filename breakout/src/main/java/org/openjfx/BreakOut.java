@@ -107,6 +107,8 @@ public class BreakOut extends Application {
             menu.drawMenu(gc); // affiche le menu au début
         } else if (inMenu && inWhichMenu == 1) {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
+        } else if (inMenu && inWhichMenu >= 1) {
+            menu.drawLvlMenu(gc); // affiche le menu des niveaux
         }else if(gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
@@ -201,14 +203,32 @@ public class BreakOut extends Application {
         sc.resetScore();
         ost.playMusic(0);
         inWhichMenu = 1; // Quand le joueur perd, on retourne au menu des mondes, puis on changera avec ce que Elias aura fait
+                        // ! Est-ce grave si à chaque fois qu'on perd on va dans le menu des mondes? (oui... j'en suis persuadé, mais je demande au cas où)
         inMenu = true;
+    }
+
+    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
+        for (int i = 0; i < btns.length; i++) {
+            if (btns[i].isButtonClicked(mouseX, mouseY)) {
+                inWhichMenu += i+1;
+                ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
+                return true; // Un bouton cliqué
+            }
+        }
+        return false; // Aucun bouton cliqué
+    }
+
+    private void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
+        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
+            inWhichMenu -= menu.retour(mouseX, mouseY, menuIndex); // Revenir en arrière dans le menu
+        }
     }
 
     private void handleMouseClick(MouseEvent event) {
         double mouseX = event.getX();
         double mouseY = event.getY();
 
-        if (inMenu && inWhichMenu == 0) {
+        if (inMenu && inWhichMenu == 0) { // * On est dans le menu principal
             // JOUER
             if (menu.btnPlay.isButtonClicked(mouseX, mouseY)) {
                 inWhichMenu = 1; // ça quitte le menu et va dans le menu des mondes
@@ -217,22 +237,30 @@ public class BreakOut extends Application {
             else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {
                 System.exit(0); // Quitter l'application
             }
-        }else if (inMenu && inWhichMenu == 1){ // ? On est dans le menu des mondes ici
-            if (menu.btnMUn.isButtonClicked(mouseX, mouseY)) {
-                gameStarted = true; // lance le jeu
-                inMenu = false;
-                ost.loopMusic(1); // TODO : à changer par rapport aux niveaux
-            }else if (menu.btnMDeux.isButtonClicked(mouseX, mouseY)) {
-                gameStarted = true; // ! ça affiche le même niveau peu importe le monde qu'on choisit pour l'instant
-                inMenu = false;
-                ost.loopMusic(2); // TODO : à changer par rapport aux niveaux
-            }else if (menu.btnMTrois.isButtonClicked(mouseX, mouseY)) {
-                gameStarted = true; 
-                inMenu = false;
-                ost.loopMusic(0); // TODO : à changer par rapport aux niveaux
-            }else if (menu.btnRetour.isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu -= (menu.retour(mouseX, mouseY)); // Permettre au bouton Retour de revenir en arrière même si on est dans un monde différent
+        }else if (inMenu && inWhichMenu == 1){ // * On est dans le menu des mondes ici
+            Button[] worldBtns = {menu.btnMUn, menu.btnMDeux, menu.btnMTrois};
+            int[] musicIndices = {1, 2, 0}; // On mettra les indices des musiques à mettre pour les différents mondes
+
+            if (handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)){
+
+            } else if (!handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)) {
+                // Si aucun bouton de menu n'a été cliqué, vérifier le bouton de retour
+                handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
             }
+        } else if (inMenu && inWhichMenu >= 2){ // * On est dans le menu des niveaux
+            // Gérer le clic sur les boutons des niveaux
+            Button[] levelBtns = {menu.btnLvl1, menu.btnLvl2, menu.btnLvl3, menu.btnLvl4, menu.btnLvl5, menu.btnLvl6, menu.btnLvl7, menu.btnLvl8, menu.btnLvl9, menu.btnLvl10};
+            
+            for (int i = 0; i < 10; i++) {
+                if (levelBtns[i].isButtonClicked(mouseX, mouseY)) {
+                    System.out.println("Niveau " + (i + 1) + " sélectionné.");
+                    gameStarted = true; // Lance un niveau
+                    inMenu = false; // Et sort du menu
+                    break; // Sort de la boucle après avoir cliqué sur un bouton
+                }
+            }
+            // Si aucun bouton de niveau n'a été cliqué, vérifier le bouton de retour
+            handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
         } else if (!gameStarted) {
             gameStarted = true;
         }
