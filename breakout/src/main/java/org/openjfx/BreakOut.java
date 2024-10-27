@@ -202,9 +202,7 @@ public class BreakOut extends Application {
         Brick.brickInit(0);
         sc.resetScore();
         ost.playMusic(0);
-        inWhichMenu = 1; // Quand le joueur perd, on retourne au menu des mondes, puis on changera avec ce que Elias aura fait
-                        // ! Est-ce grave si à chaque fois qu'on perd on va dans le menu des mondes? (oui... j'en suis persuadé, mais je demande au cas où)
-        inMenu = true;
+        inMenu = true; // Retourne dans le menu
     }
 
     private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {

@@ -1,46 +1,66 @@
 package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import org.mockito.Mockito;
 
 public class TestMenu {
     private Menu menu;
-    private GraphicsContext gc;
+    private GraphicsContext gc; // Contexte graphique simulé pour les tests
 
     @BeforeEach
     public void setUp() {
         menu = new Menu();
-        Canvas canvas = new Canvas(800, 600); // Taille fictive pour le test
-        gc = canvas.getGraphicsContext2D();
+        gc = Mockito.mock(GraphicsContext.class); // Utilisation de Mockito pour créer un mock
+    }
+
+    @AfterEach
+    public void tearDown() {
+        menu = null;
+        gc = null;
     }
 
     @Test
     public void testDrawMenu() {
-        assertDoesNotThrow(() -> menu.drawMenu(gc), "Le menu principal devrait se dessiner sans lancer d'exceptions.");
+        // Vérifie que le menu principal est dessiné correctement
+        menu.drawMenu(gc);
+        Mockito.verify(gc).setFill(Color.web("#F3B391"));
+        Mockito.verify(gc).fillRect(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight());
+        Mockito.verify(gc).setFill(Color.web("#402E2A"));
+        Mockito.verify(gc, Mockito.times(2)).draw(Mockito.any(), Mockito.anyString(), Mockito.anyString());
     }
 
     @Test
     public void testDrawWorldMenu() {
-        assertDoesNotThrow(() -> menu.drawWorldMenu(gc), "Le menu des mondes devrait se dessiner sans lancer d'exceptions.");
+        // Vérifie que le menu des mondes est dessiné correctement
+        menu.drawWorldMenu(gc);
+        Mockito.verify(gc).setFill(Color.web("#F3B391"));
+        Mockito.verify(gc).fillRect(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight());
+        Mockito.verify(gc).setFill(Color.web("#402E2A"));
+        Mockito.verify(gc, Mockito.times(4)).draw(Mockito.any(), Mockito.anyString(), Mockito.anyString());
     }
 
     @Test
-    public void testDrawLvlMenu() {
-        assertDoesNotThrow(() -> menu.drawLvlMenu(gc), "Le menu de sélection des niveaux devrait se dessiner sans lancer d'exceptions.");
+    public void testRetourDansMenu() {
+        // Vérifie le comportement du bouton retour
+        int result = menu.retour(menu.btnRetour.getPosX() + 1, menu.btnRetour.getPosY() + 1, 1);
+        assertEquals(1, result); // Doit retourner 1 car le bouton retour est cliqué
+
+        result = menu.retour(menu.btnRetour.getPosX() - 1, menu.btnRetour.getPosY() - 1, 1);
+        assertEquals(0, result); // Doit retourner 0 car le bouton retour n'est pas cliqué
     }
-
+    
     @Test
-    public void testRetourButtonClick() {
-        // Simuler un clic sur le bouton "Retour"
-        int result = menu.retour(15, 160); // Coordonnées fictives proches du bouton "Retour"
-        assertEquals(1, result, "Le bouton 'Retour' devrait être détecté comme cliqué.");
+    public void testRetourDansNiveauxMenu() {
+        // Test si le bouton retour renvoie la bonne valeur selon le menu
+        int result = menu.retour(menu.btnRetour.getPosX() + 1, menu.btnRetour.getPosY() + 1, 3);
+        assertEquals(2, result); // Devrait retourner 2 pour le menu des niveaux du monde 2
 
-        // Simuler un clic en dehors du bouton "Retour"
-        result = menu.retour(500, 500); // Coordonnées fictives loin du bouton "Retour"
-        assertEquals(0, result, "Le bouton 'Retour' ne devrait pas être détecté comme cliqué.");
+        result = menu.retour(menu.btnRetour.getPosX() + 1, menu.btnRetour.getPosY() + 1, 4);
+        assertEquals(3, result); // Devrait retourner 3 pour le menu des niveaux du monde 3
     }
 }
