@@ -6,16 +6,15 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import org.mockito.Mockito;
 
 public class TestMenu {
     private Menu menu;
-    private GraphicsContext gc; // Contexte graphique simulé pour les tests
+    private GraphicsContext gc;
 
     @BeforeEach
     public void setUp() {
         menu = new Menu();
-        gc = Mockito.mock(GraphicsContext.class); // Utilisation de Mockito pour créer un mock
+        gc = new TestGraphicsContext();
     }
 
     @AfterEach
@@ -28,20 +27,22 @@ public class TestMenu {
     public void testDrawMenu() {
         // Vérifie que le menu principal est dessiné correctement
         menu.drawMenu(gc);
-        Mockito.verify(gc).setFill(Color.web("#F3B391"));
-        Mockito.verify(gc).fillRect(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight());
-        Mockito.verify(gc).setFill(Color.web("#402E2A"));
-        Mockito.verify(gc, Mockito.times(2)).draw(Mockito.any(), Mockito.anyString(), Mockito.anyString());
+        assertTrue(gc.isBackgroundFilled()); // Vérifie que l'arrière-plan a été rempli
+        assertTrue(gc.isRectFilled()); // Vérifie que le rectangle a été dessiné
+        assertTrue(gc.isButtonDrawn("Jouer")); // Vérifie que le bouton "Jouer" est dessiné
+        assertTrue(gc.isButtonDrawn("Quitter")); // Vérifie que le bouton "Quitter" est dessiné
     }
 
     @Test
     public void testDrawWorldMenu() {
         // Vérifie que le menu des mondes est dessiné correctement
         menu.drawWorldMenu(gc);
-        Mockito.verify(gc).setFill(Color.web("#F3B391"));
-        Mockito.verify(gc).fillRect(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight());
-        Mockito.verify(gc).setFill(Color.web("#402E2A"));
-        Mockito.verify(gc, Mockito.times(4)).draw(Mockito.any(), Mockito.anyString(), Mockito.anyString());
+        assertTrue(gc.isBackgroundFilled()); // Vérifie que l'arrière-plan a été rempli
+        assertTrue(gc.isRectFilled()); // Vérifie que le rectangle a été dessiné
+        assertTrue(gc.isButtonDrawn("Monde 1")); // Vérifie que le bouton "Monde 1" est dessiné
+        assertTrue(gc.isButtonDrawn("Monde 2")); // Vérifie que le bouton "Monde 2" est dessiné
+        assertTrue(gc.isButtonDrawn("Monde 3")); // Vérifie que le bouton "Monde 3" est dessiné
+        assertTrue(gc.isButtonDrawn("Retour")); // Vérifie que le bouton "Retour" est dessiné
     }
 
     @Test
