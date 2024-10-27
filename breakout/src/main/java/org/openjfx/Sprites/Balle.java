@@ -347,6 +347,10 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
             this.vx = (int) (Math.abs(vx) * 1.5); // Exemple : augmente l'angle
         }
     }
+
+    public int getSpeed() {
+        return speed;
+    }
     
     
 
