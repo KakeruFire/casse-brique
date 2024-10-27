@@ -18,9 +18,9 @@ public class TestBalle {
         // Initialisation d'une Balle avec une vitesse de 5
         balle = new Balle(5);
         // Initialisation d'une Plateforme
-        plateforme = new Plateforme(200, 300, 100, 20, ""); // Position (200, 300), taille (100, 20)
+        plateforme = new Plateforme(200, 300, ""); // Position (200, 300), taille (100, 20)
         // Initialisation d'une Brique
-        brique = new Brick(150, 150, 50, 20, ""); // Position (150, 150), taille (50, 20)
+        brique = new Brick(150, 150, 50, ""); // Position (150, 150), taille (50, 20)
     }
 
     @Test
