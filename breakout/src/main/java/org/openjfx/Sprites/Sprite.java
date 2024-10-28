@@ -89,7 +89,6 @@ public class Sprite {
             this.image = new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imageName)));
 
         } catch (Exception e) {
-            System.out.println(e.getMessage());
         }
     }
 }

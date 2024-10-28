@@ -7,19 +7,19 @@ import org.junit.jupiter.api.Test;
 import org.openjfx.Sprites.Sprite;
 
 public class TestSprite {
-    Sprite sprite = new Sprite(0,0, 1, 1, "redBrick.png");
+    Sprite sprite = new Sprite(0,0, 1, 1, "ballemasterclass.png");
     Sprite sprite2 = new Sprite(0,0, 1, 1);
 
 
     @BeforeEach
     public void reset(){
-        sprite = new Sprite(0,0, 1, 1, "redBrick.png");
+        sprite = new Sprite(0,0, 1, 1, "ballemasterclass.png");
         sprite2 = new Sprite(0,0, 1, 1);
     }
     @Test
     public void setImage(){
         assertTrue(sprite2.getImage() == null);
-        sprite2.setImage("redBrick.png");
+        sprite2.setImage("plateform.png");
         assertTrue(sprite2.getImage() != null);
 
     }
