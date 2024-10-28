@@ -55,7 +55,7 @@ public class Menu {
     int gapX = 20; // Espace entre les colonnes
     int gapY = 15; // Espace entre les lignes
 
-    // Création des boutons du menu des niveaux
+    // Création des boutons du menu des niveaux // ! Si vous avez un moyen de faire plus rapide et qui prend moins de lignes de code, allez-y
     Button btnLvl1 = new Button((width+btnWidth) / 4, 200, btnWidth, btnHeight);
     Button btnLvl2 = new Button(((width+btnWidth) / 4) + btnWidth + gapX, 200, btnWidth, btnHeight);
     Button btnLvl3 = new Button((width+btnWidth) / 4, 200 + gapY + btnHeight, btnWidth, btnHeight);
@@ -66,6 +66,11 @@ public class Menu {
     Button btnLvl8 = new Button(((width+btnWidth) / 4) + (btnWidth + gapX), 200 + (gapY + btnHeight)* 3, btnWidth, btnHeight);
     Button btnLvl9 = new Button((width+btnWidth) / 4, 200 + (gapY + btnHeight)* 4, btnWidth, btnHeight);
     Button btnLvl10 = new Button(((width+btnWidth) / 4) + (btnWidth + gapX), 200 + (gapY + btnHeight)* 4, btnWidth, btnHeight);
+
+    // Création des boutons pour le GameOver
+    Button btnMenuPrinc = new Button((width-btnWidth)/3, 600, btnWidth, btnHeight);
+    Button btnRetry = new Button((width-btnWidth)/3 + btnWidth + (gapX*8), 600, btnWidth, btnHeight);
+    Button btnLvlSuiv = new Button((width-btnWidth)/3 + (2*btnWidth) + (gapX*8), 600, btnWidth, btnHeight);
 
     /**
      * Affiche le menu principal avec les boutons "Jouer" et "Quitter".
@@ -114,7 +119,19 @@ public class Menu {
         btnLvl8.draw(gc, "8", "#402E2A");
         btnLvl9.draw(gc, "9", "#402E2A");
         btnLvl10.draw(gc, "10", "#402E2A");
+    }
 
+    public void drawGameOverMenu(GraphicsContext gc, boolean isGameOver){ // isGameOver = true veut dire que le joueur a perdu, sinon il a gagné
+        gc.setFill(Color.web("#951C01")); // Un peu Rouge Foncé
+        gc.fillRect(0, 0, width, height);
+        btnMenuPrinc.draw(gc, "Menu Principal", "#11D3BC"); // Bleu (Cyan) Pour les couleurs : https://htmlcolorcodes.com/fr/
+        btnRetry.draw(gc, "Rejouer", "#11D3BC"); // Bleu
+        
+        if(isGameOver){
+            btnLvlSuiv.draw(gc, "Niveau Suivant", "#999998"); // Gris
+        }else{
+            btnLvlSuiv.draw(gc, "Niveau Suivant", "#FF9700"); // Orange-Jaune
+        }
     }
 
 

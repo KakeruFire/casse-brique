@@ -87,4 +87,6 @@ public class Button extends Sprite{
     public boolean isButtonClicked(double mouseX, double mouseY) {
         return mouseX >= this.posX && mouseX <= this.posX + this.width && mouseY >= this.posY && mouseY <= this.posY + this.height;
     }
+
+    
 }
