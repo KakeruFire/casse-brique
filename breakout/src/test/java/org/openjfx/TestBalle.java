@@ -116,4 +116,27 @@ public class TestBalle {
         assertEquals(400, balle.getPosX(), "La position horizontale devrait être réinitialisée au centre.");
         assertEquals(300, balle.getPosY(), "La position verticale devrait être réinitialisée au centre.");
     }
+
+    @Test
+    public void testLimitSpeed_BelowVmin() {
+        Balle balle = new Balle(0, 0, 1, 1); // Utilisez une balle dont la vitesse est en-dessous de vmin
+        balle.limitSpeed();
+        assertTrue(balle.getSpeed() >= balle.vmin, "La vitesse devrait augmenter pour atteindre vmin.");
+    }
+
+    @Test
+    public void testLimitSpeed_AboveVmax() {
+        Balle balle = new Balle(0, 0, 10, 10); // Utilisez une balle dont la vitesse est au-dessus de vmax
+        balle.limitSpeed();
+        assertTrue(balle.getSpeed() <= balle.vmax, "La vitesse devrait diminuer pour rester sous vmax.");
+    }
+
+    @Test
+    public void testLimitSpeed_BetweenVminAndVmax() {
+        Balle balle = new Balle(0, 0, 3, 4); // Une balle avec une vitesse correcte entre vmin et vmax
+        double initialSpeed = balle.getSpeed();
+        balle.limitSpeed();
+        assertEquals(initialSpeed, balle.getSpeed(), "La vitesse ne devrait pas changer.");
+    }
+
 }
