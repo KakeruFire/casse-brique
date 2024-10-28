@@ -187,7 +187,7 @@ public class BreakOut extends Application {
                 resetGame();
             }
 
-            if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment du
+            if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
                 // contact avec la plateforme
                 balle.reboundVertical();
             }
@@ -260,6 +260,7 @@ public class BreakOut extends Application {
             balle.updatePosition(plat); // Met à jour la position pour coller à la plateforme
             Balle.setIsStuck(true); // La balle doit rester collée à la plateforme
             StartWithBalle.setIsMoving(false); // Empêche le mouvement de la balle
+            balle.resume();
             
             // Optionnel : jouer un son ou un effet pour indiquer la perte de vie
         }
