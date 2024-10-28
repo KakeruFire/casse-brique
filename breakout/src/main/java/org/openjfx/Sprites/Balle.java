@@ -10,8 +10,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     private int vy; // Vitesse verticale de la balle
     private int vx; // Vitesse horizontale de la balle
     private int speed;
-    private int vmin; // Vitesse minimale de la balle
-    private int vmax; // Vitesse maximale de la balle
+    private int vmin=1; // Vitesse minimale de la balle, la valeur 1 est arbitraire.
+    private int vmax=5; // Vitesse maximale de la balle, la valeur 5 est arbitraire.
 
     // Constructeur de la classe Balle
     public Balle(int speed) {
@@ -348,4 +348,35 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     public int getSpeed() {
         return speed;
     }
+
+        /**
+     * Ajuste la vitesse de la balle pour rester entre les limites définies de {@code vmin} et {@code vmax}.
+     * <p>
+     * La vitesse est calculée comme la norme de ses composantes {@code vx} et {@code vy}.
+     * Si la vitesse de la balle est inférieure à {@code vmin}, elle est légèrement augmentée
+     * en ajustant les composantes {@code vx} et {@code vy}. Si elle dépasse {@code vmax},
+     * les composantes de vitesse sont réduites pour limiter la vitesse maximale.
+     * </p>
+     */
+    public void limitSpeed() {
+        int ballSpeed = (int) Math.sqrt(vy * vy + vx * vx);
+        if (ballSpeed < vmin) {
+            vy += 1;
+            vx += 1;
+        } 
+        if (ballSpeed > vmax) {
+            vy -= vy / 4;
+            vx -= vx / 4;
+        }
+    }
+
+
+    public int getVmin() {
+        return vmin;
+    }
+
+    public int getVmax() {
+        return vmax;
+    }
+
 }
