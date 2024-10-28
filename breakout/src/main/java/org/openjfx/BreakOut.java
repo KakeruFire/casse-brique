@@ -56,7 +56,6 @@ public class BreakOut extends Application {
 
     // Initialisation du score
     private Score sc = new Score();
-    private int scorbarHeight = 50;
 
     // Initialisation du son
     private Sound ost = new Sound();
@@ -214,30 +213,46 @@ public class BreakOut extends Application {
     }
 
     private void drawScorebar(GraphicsContext gc) {
-        // Modifie la hauteur de la barre de score (ici, 20 pixels de hauteur)
+        // Hauteur et position de la barre de score
         double scorebarY = 20;
-
-        // Dessine une barre grise plus basse
+        double scorebarHeight = 30;
+    
+        // Couleur de fond de la barre de score
         gc.setFill(Color.GRAY);
-        gc.fillRect(0, scorebarY, width, scorbarHeight);
-
-        // Détermine la position verticale pour centrer le texte dans la barre de score
-        double textY = scorebarY + (scorbarHeight / 2) + 5; // Ajuste 5 pour centrer verticalement
-
-        // Affiche le meilleur score à gauche
+        gc.fillRect(0, scorebarY, width, scorebarHeight);
+    
+        // Position verticale pour centrer le texte dans la barre de score
+        double textY = scorebarY + (scorebarHeight / 2) + 5;
+    
+        // Affichage du meilleur score à gauche
         gc.setFill(Color.WHITE);
         gc.setFont(Font.font(20));
         gc.setTextAlign(TextAlignment.LEFT);
-        gc.fillText("Best Score: " + sc.getBestScore(), 10, textY); // Décale aussi le texte
-
-        // Affiche le score actuel au centre
+        gc.fillText("Best Score: " + sc.getBestScore(), 10, textY);
+    
+        // Calcul de la position de départ des balles après le texte "Best Score"
+        double textWidth = gc.getFont().getSize() * ("Best Score: " + sc.getBestScore()).length() * 0.5; // Approximation de la largeur du texte
+        double ballsXStart = 10 + textWidth + 10; // Position de départ des balles à droite du texte
+        double ballRadius = 10; // Taille de chaque balle
+        double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des balles
+    
+        // Dessine les balles en fonction du nombre de vies restantes
+        for (int i = 0; i < NbDeVies; i++) {
+            double ballX = ballsXStart + (i * (ballRadius + 5)); // Espace de 5px entre chaque balle
+            gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une balle
+        }
+    
+        // Affichage du score actuel au centre
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText("Score: " + sc.getScore(), width / 2, textY);
-
-        // Affiche "Pause" à droite
+    
+        // Affichage de "Pause" à droite
         gc.setTextAlign(TextAlignment.RIGHT);
         gc.fillText("Pause", width - 10, textY);
     }
+    
+    
+    
 
     private void resetGame() {
         Brick.brickInit(0);
