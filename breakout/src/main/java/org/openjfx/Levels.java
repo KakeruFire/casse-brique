@@ -1,7 +1,15 @@
 package org.openjfx;
+import java.io.FileReader;
+import java.io.IOException;
+
 import org.openjfx.Sprites.Brick;
 
 import java.util.Random;
+
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
 
 /**
      * La classe Levels encapsule tout ce qui concerne les niveaux du jeu
@@ -123,34 +131,40 @@ public class Levels {
      * Méthode qui génère tous les niveaux dont ceux aléatoires
      */
     public static void allLevelInit() {
-        level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;
-
-        // Génération des niveaux prédéfinies
-        level[0] = new int[][] {
-                { 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0 },
-                { 1, 0, 2, 0, 1, 0, 2, 0, 2, 0, 0, 0 },
-                { 0, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2 },
-                { 0, 2, 0, 2, 0, 0, 1, 3, 0, 0, 0, 0 },
-                { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 },
-                { 0, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2 },
-                { 0, 2, 0, 2, 0, 0, 1, 3, 0, 0, 0, 0 },
-                { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 }               
-        };
-        level[1] = new int[][] {
-            { 1, 3, 1, 0,3, 0, 1, 0, 0, 1, 0,-1 },
-            { 0, 0, 0, 0, 1, 0, 1, 0, 2, 1, 0,3 },
-            {3, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1 },
-            { 0,0, 0,-1, 0, 0, 1, 3, 0, 2, 0,2 },
-            { 0,2, 2, 0, 1, 0, 1, 0, 2,-1, 0, 1 },
-            {3, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1 },
-            { 0,0, 0,-1, 0, 0, 1, 3, 0, 2, 0,2 },
-            { 0,2, 2, 0, 1, 0, 1, 0, 2,-1, 0, 1 }
-
-        };
+        readLevel("levels.json", 1);
 
         // Génération des niveaux aléatoires
         for (int i = 2; i < level.length; i++) {
             level[i] = aleaLevel(i);
+        }
+    }
+    private static void readLevel(String jsonFile, int world){
+        level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;
+
+        String worldName = "monde" + world;
+        //Lire dans le fichier levels.json
+        JSONParser parser = new JSONParser();
+
+        try(FileReader reader = new FileReader("Levels/" + jsonFile)){
+
+            Object obj = parser.parse(reader);
+
+	        JSONObject jObj = (JSONObject) obj;
+            JSONObject monde = (JSONObject) jObj.get(worldName); //Récupération des niveaux du monde
+
+            for(int lvl = 1; lvl < 3; lvl++){//! mettre 6 à la place de 3 quand tous les niveaux seront là
+                JSONArray stage = (JSONArray) parser.parse(monde.get(""+lvl).toString()); 
+
+                for (int i = 0; i < brickRows; i++) {
+                    JSONArray line = (JSONArray) stage.get(i);
+                    for (int j = 0; j < brickCols; j++) {
+                        level[lvl - 1][i][j] = Integer.parseInt(line.get(j).toString());
+                    }
+                }
+            }
+            
+        } catch (IOException | ParseException e) {
+	        e.printStackTrace();
         }
     }
 }
