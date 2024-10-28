@@ -24,6 +24,31 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         this.radius = this.width / 2; // Initialisation du rayon de la balle
     }
 
+    // Méthodes d'accès pour récupérer la vitesse verticale
+    public int getVy() {
+        return this.vy; // Retourne la vitesse verticale
+    }
+
+    // Méthodes d'accès pour récupérer la vitesse horizontale
+    public int getVx() {
+        return this.vx; // Retourne la vitesse horizontale
+    }
+
+    // Méthode pour définir la vitesse verticale
+    public void setVy(int vy) {
+        this.vy = vy; // Définit la vitesse verticale
+    }
+
+    // Méthode pour définir la vitesse horizontale
+    public void setVx(int vx) {
+        this.vx = vx; // Définit la vitesse horizontale
+    }
+
+    // Méthode pour récupérer le rayon de la balle
+    public int getRad() {
+        return this.radius; // Retourne le rayon de la balle
+    }
+
     // Méthode pour vérifier la collision avec la raquette
     public boolean checkCollisionWithRaquette(Plateforme plateform) {
         // Vérifie si la balle touche la raquette
@@ -68,7 +93,6 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
                 if (b)
                     this.vy = -this.vy;
             }
-
         }
     }
 
@@ -158,31 +182,6 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         isStuck = a;
     }
 
-    // Méthodes d'accès pour récupérer la vitesse verticale
-    public int getVy() {
-        return this.vy; // Retourne la vitesse verticale
-    }
-
-    // Méthodes d'accès pour récupérer la vitesse horizontale
-    public int getVx() {
-        return this.vx; // Retourne la vitesse horizontale
-    }
-
-    // Méthode pour définir la vitesse verticale
-    public void setVy(int vy) {
-        this.vy = vy; // Définit la vitesse verticale
-    }
-
-    // Méthode pour définir la vitesse horizontale
-    public void setVx(int vx) {
-        this.vx = vx; // Définit la vitesse horizontale
-    }
-
-    // Méthode pour récupérer le rayon de la balle
-    public int getRad() {
-        return this.radius; // Retourne le rayon de la balle
-    }
-
     // Méthode pour réinitialiser la position de la balle
     public void resetPosition(Plateforme plateforme) {
         // Positionnez la balle au centre de la plateforme
@@ -192,15 +191,15 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         this.vy = Math.abs(vy);
     }
 
-    // Méthode pour dessiner la balle
-    public void drawball(GraphicsContext gc) {
-        gc.fillOval(posX, posY, radius, radius); // Dessine un ovale représentant la balle
-    }
-
     public static void startingball(boolean a) {
         if (a == true) {
             release();
         }
+    }
+
+    // Méthode pour dessiner la balle
+    public void drawball(GraphicsContext gc) {
+        gc.fillOval(posX, posY, radius, radius); // Dessine un ovale représentant la balle
     }
 
     public void pause() {
@@ -208,7 +207,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         this.vx = 0;
     }
 
-    public void resume(){
+    public void resume() {
         this.vy = this.speed;
         this.vx = this.speed;
     }

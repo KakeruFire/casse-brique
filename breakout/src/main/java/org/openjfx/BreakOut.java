@@ -201,8 +201,6 @@ public class BreakOut extends Application {
             }
 
             if (balle.checkCollisionWiththeground(plateforme)) {
-                // gameStarted = false;
-                // resetGame();
                 reloadLevel(balle, plateforme);
 
             }
@@ -256,13 +254,17 @@ public class BreakOut extends Application {
             NbDeVies = 3;
             resetGame();
         } else {
-            balle.pause();
-            balle.resetPosition(plat);
+            // Réinitialiser la position et l'état de la balle
+            balle.pause();  // Met la balle en pause
+            balle.resetPosition(plat); // Position initiale par rapport à la plateforme
+            balle.updatePosition(plat); // Met à jour la position pour coller à la plateforme
+            Balle.setIsstuck(true); // La balle doit rester collée à la plateforme
+            StartWithBalle.setMove(false); // Empêche le mouvement de la balle
             
-            balle.updatePosition(plat);
-            // balle.resume();
+            // Optionnel : jouer un son ou un effet pour indiquer la perte de vie
         }
     }
+    
 
     private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
         for (int i = 0; i < btns.length; i++) {
