@@ -167,7 +167,7 @@ public class Levels {
 	        JSONObject jObj = (JSONObject) obj;
             JSONObject monde = (JSONObject) jObj.get(worldName); //Récupération des niveaux du monde
 
-            for(int lvl = 1; lvl < 6; lvl++){//! mettre 6 à la place de 3 quand tous les niveaux seront là
+            for(int lvl = 1; lvl < 6; lvl++){
                 JSONArray stage = (JSONArray) parser.parse(monde.get(""+lvl).toString()); 
                 
                 for (int i = 0; i < brickRows; i++) {
