@@ -1,5 +1,4 @@
 package org.openjfx;
-
 import org.openjfx.Sprites.Brick;
 
 import java.util.Random;
@@ -18,7 +17,7 @@ import java.util.Random;
      * @version 2.2
 */
 public class Levels {
-    private static final int brickRows = 5;//nombre de brique sur les lignes de tous les niveaux
+    private static final int brickRows = 8;//nombre de brique sur les lignes de tous les niveaux
     private static final int brickCols = 12;//nombre de brique sur les colonnes de tous les niveaux
 
     private static int[][][] level;//Tableaux de tous les niveaux
@@ -44,9 +43,6 @@ public class Levels {
     public static void generate(int i) {
         if(i < 0) i = 0;
         if(i > level.length) i = level.length - 1;
-        
-        int counter = 0;
-        int counter2 = 0;
 
         for (int j = 0; j < brickRows; j++) {
 
@@ -55,13 +51,14 @@ public class Levels {
                 int y = j * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight()+50; //+50 pour prendre en compte la scorebar
 
                 if(level[i][j][k] == 0){
-                    Brick.getAllBrick()[counter2][counter] = null;
+                    Brick.getAllBrick()[j][k] = null;
                 }
                 else if(level[i][j][k] == -1){
-                    Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "Bricks/unbreakableBrick.png");
+                    Brick.getAllBrick()[j][k] = new Brick(x, y, -1, "Bricks/unbreakableBrick.png");
                 }else{
+                    //On choisi la couleur de la brique selon la ligne
                     String brickImage = "Bricks/";
-                    switch (counter2) {
+                    switch (j) {
                         case 0:
                             brickImage += "brown";
                             break;
@@ -72,18 +69,24 @@ public class Levels {
                             brickImage += "purple";
                             break;  
                         case 3:
-                            brickImage += "lightBlue";
+                            brickImage += "orange";
                             break;
                         case 4:
                             brickImage += "yellow";
+                            break;
+                        case 5:
+                            brickImage += "red";
+                            break;
+                        case 6:
+                        brickImage += "lightBlue";
+                            break;
+                        case 7:
+                            brickImage += "blue";
                             break; 
                     }brickImage += "Brick";
-                    Brick.getAllBrick()[counter2][counter] = new Brick(x, y, level[i][j][k], brickImage);
-                    counter++;
+                    Brick.getAllBrick()[j][k] = new Brick(x, y, level[i][j][k], brickImage);
                 }
             }
-            counter = 0;
-            counter2++;
         }
 
     }
@@ -128,11 +131,17 @@ public class Levels {
                 { 1, 0, 2, 0, 1, 0, 2, 0, 2, 0, 0, 0 },
                 { 0, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2 },
                 { 0, 2, 0, 2, 0, 0, 1, 3, 0, 0, 0, 0 },
-                { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 }
+                { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 },
+                { 0, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2 },
+                { 0, 2, 0, 2, 0, 0, 1, 3, 0, 0, 0, 0 },
+                { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 }               
         };
         level[1] = new int[][] {
             { 1, 3, 1, 0,3, 0, 1, 0, 0, 1, 0,-1 },
             { 0, 0, 0, 0, 1, 0, 1, 0, 2, 1, 0,3 },
+            {3, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1 },
+            { 0,0, 0,-1, 0, 0, 1, 3, 0, 2, 0,2 },
+            { 0,2, 2, 0, 1, 0, 1, 0, 2,-1, 0, 1 },
             {3, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1 },
             { 0,0, 0,-1, 0, 0, 1, 3, 0, 2, 0,2 },
             { 0,2, 2, 0, 1, 0, 1, 0, 2,-1, 0, 1 }
