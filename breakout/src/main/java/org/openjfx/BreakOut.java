@@ -94,7 +94,7 @@ public class BreakOut extends Application {
 
         // Brick init()
         Levels.allLevelInit();
-        Brick.brickInit(4);// choix du niveau depuis ici pour l'instant 
+        Brick.brickInit(1);// choix du niveau depuis ici pour l'instant 
 
         stage.show();
 
