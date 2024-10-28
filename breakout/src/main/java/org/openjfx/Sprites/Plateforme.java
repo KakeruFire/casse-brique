@@ -45,7 +45,10 @@ public class Plateforme extends Sprite {
             double collisionPoint = balle.getPosX() - this.posX; // Position relative
             // Appelle la méthode de déviation
             balle.deviate(collisionPoint, this.width);
-    
+            while(!(balle.getVmin()<Math.sqrt(balle.getVy()*balle.getVy() + balle.getVx()*balle.getVx())&&Math.sqrt(balle.getVy()*balle.getVy() + balle.getVx()*balle.getVx())<balle.getVmax())){
+                balle.limitSpeed(); // Tant que la vitesse de la balle n'est pas comprise entre vmin et vmax, on l'adapte.
+            }
+            
             return true;
         }
     
