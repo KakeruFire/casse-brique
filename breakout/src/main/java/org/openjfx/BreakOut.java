@@ -103,7 +103,7 @@ public class BreakOut extends Application {
         // Instanciation de Key avec la balle
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
-                startballe.startball(e); // Lancement de la balle uniquement en jeu
+                startballe.startBall(e); // Lancement de la balle uniquement en jeu
             }
         });
 
@@ -141,7 +141,7 @@ public class BreakOut extends Application {
             drawScorebar(gc);
 
             // Dessiner de la balle, des briques et de la plateforme
-            balle.drawball(gc);
+            balle.draw(gc);
             Brick.display(gc);
             plateforme.draw(gc);
 
@@ -200,7 +200,7 @@ public class BreakOut extends Application {
                 balle.reboundVertical(); // Rebond vertical en haut de l'écran
             }
 
-            if (balle.checkCollisionWiththeground(plateforme)) {
+            if (balle.checkCollisionWithGround(plateforme)) {
                 reloadLevel(balle, plateforme);
 
             }
@@ -208,8 +208,8 @@ public class BreakOut extends Application {
         } else {
             balle.resetPosition(plateforme);
             // reset aussi le sens du mouvement !!!!
-            Balle.setIsstuck(true);
-            StartWithBalle.setMove(false);
+            Balle.setIsStuck(true);
+            StartWithBalle.setIsMoving(false);
         }
     }
 
@@ -258,8 +258,8 @@ public class BreakOut extends Application {
             balle.pause();  // Met la balle en pause
             balle.resetPosition(plat); // Position initiale par rapport à la plateforme
             balle.updatePosition(plat); // Met à jour la position pour coller à la plateforme
-            Balle.setIsstuck(true); // La balle doit rester collée à la plateforme
-            StartWithBalle.setMove(false); // Empêche le mouvement de la balle
+            Balle.setIsStuck(true); // La balle doit rester collée à la plateforme
+            StartWithBalle.setIsMoving(false); // Empêche le mouvement de la balle
             
             // Optionnel : jouer un son ou un effet pour indiquer la perte de vie
         }
