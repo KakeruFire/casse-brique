@@ -3,6 +3,7 @@ package org.openjfx;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
+
 import org.openjfx.Sprites.Balle; //retravailler la class balle avant de réutiliser l'importation
 
 import javafx.scene.input.MouseEvent;
@@ -136,7 +137,7 @@ public class BreakOut extends Application {
                         // ! Vers ici à peu près il y avait le +50 de la barre de score
                         if (balle.isCollideWithSprite(brick)) {
                             balle.changeTrajectory(brick);
-                            // Sinon, la collision est verticale
+                            
                             if (!brick.isInvincible()) {
                                 brick.dicrease();
                                 if (brick.getResistance() != 0) {
