@@ -130,6 +130,7 @@ public class BreakOut extends Application {
         }
 
         if (gameStarted) {
+
             loop++;
             gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
 
@@ -201,8 +202,10 @@ public class BreakOut extends Application {
             balle.resetPosition();
             // reset aussi le sens du mouvement !!!!
             Balle.setIsstuck(true);
+            StartWithBalle.setMove(false);
         }
         // Dessiner la plateforme
+        
         plateforme.draw(gc);
     }
 
