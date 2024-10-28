@@ -23,7 +23,7 @@ public class Sprite {
     protected Image image;//Son image
 
     /**
-     * Constructeur de la classe Brick.
+     * Constructeur de la classe Sprite.
      * Initialise tous les attributs d'instance de Sprite.
      */
     public Sprite(int posX, int posY, int width, int height, String imageName) {
@@ -34,7 +34,7 @@ public class Sprite {
         if(imageName != "") this.setImage(imageName);
     }
     /**
-     * Constructeur de la classe Brick si il n'y a pas d'image.
+     * Constructeur de la classe Sprite si il n'y a pas d'image.
      * Initialise tous les attributs d'instance de Sprite.
      */
     public Sprite(int posX, int posY, int width, int height){
@@ -89,7 +89,6 @@ public class Sprite {
             this.image = new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imageName)));
 
         } catch (Exception e) {
-            
         }
     }
 }
