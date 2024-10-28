@@ -221,7 +221,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         }
     }
 
-    public void release() {
+    public static void release() {
         isStuck = false; // Méthode pour libérer la balle
     }
 
@@ -267,9 +267,9 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         gc.fillOval(posX, posY, radius, radius); // Dessine un ovale représentant la balle
     }
 
-    public void startingball(boolean a){
+    public static void startingball(boolean a){
         if(a == true){
-            this.release();
+            release();
         }
     }
 

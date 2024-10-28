@@ -85,25 +85,29 @@ public class BreakOut extends Application {
         plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction
                                                                                 // de la taille de l'ecran
         balle = new Balle(speedBall);
-        startballe = new StartWithBalle(balle);
+        startballe = new StartWithBalle();
 
-        canvas.setOnMouseClicked(this::handleMouseClick); // Gère les click dans le menu
-        canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
-
-        if (!inMenu) {
-            // Instanciation de Key avec la balle
-            canvas.setOnMouseClicked(m -> startballe.startball(null, m)); // Capture du clic gauche
-            canvas.setOnKeyPressed(e -> startballe.startball(e, null));
-
-            stage.setScene(new Scene(new StackPane(canvas)));
-            canvas.requestFocus(); // Force le focus sur le canvas
+        if (inMenu) {
+            canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
         }
+        canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
 
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Cooking Brick");
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
+
+        // Instanciation de Key avec la balle
+        canvas.setOnKeyPressed(e -> {
+            if (!inMenu) {
+                startballe.startball(e); // Lancement de la balle uniquement en jeu
+            }
+        });
+
+        stage.setScene(new Scene(new StackPane(canvas)));
+        canvas.requestFocus(); // Force le focus sur le canvas
+
 
         // Brick init()
         Level.allLevelInit();
@@ -118,7 +122,6 @@ public class BreakOut extends Application {
         if (inMenu) {
             menu.drawMenu(gc); // affiche le menu
         } else if (gameStarted) {
-
             gc.setFill(Color.PINK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -197,7 +200,7 @@ public class BreakOut extends Application {
             // ! Afficher le meilleur score
             balle.resetPosition();
             // reset aussi le sens du mouvement !!!!
-            balle.setIsstuck(true);
+            Balle.setIsstuck(true);
         }
         // Dessiner la plateforme
         plateforme.draw(gc);
