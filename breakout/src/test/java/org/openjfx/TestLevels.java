@@ -6,8 +6,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openjfx.Sprites.Brick;
 
-import org.openjfx.Levels;
-
 public class TestLevels {
     
     @BeforeEach

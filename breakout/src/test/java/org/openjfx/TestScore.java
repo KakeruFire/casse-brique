@@ -56,10 +56,11 @@ public class TestScore {
         // Définir le score pour ce test
         score.setScore(150);
         score.onGameOver();
+        // Définir le score pour ce test
+        score.setScore(150);
+        score.onGameOver();
 
         // Vérifier si le meilleur score a bien été mis à jour
         assertEquals(150, score.loadScore());
     }
-
-
 }
