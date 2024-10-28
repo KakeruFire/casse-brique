@@ -3,7 +3,7 @@ package org.openjfx;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
-import org.openjfx.Sprites.StartWithBalle ;
+import org.openjfx.Sprites.StartWithBalle;
 
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -41,8 +41,6 @@ public class BreakOut extends Application {
     private Balle balle;
     private StartWithBalle startballe;
     private int speedBall = 2;
-
-
 
     // Initialisation des briques
     int brickRows = Level.getBrickRows();
@@ -84,13 +82,22 @@ public class BreakOut extends Application {
 
         menu = new Menu(); // Affectation du menu
 
-        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction de la taille de l'ecran
+        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction
+                                                                                // de la taille de l'ecran
         balle = new Balle(speedBall);
         startballe = new StartWithBalle(balle);
 
-
-        canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
+        canvas.setOnMouseClicked(this::handleMouseClick); // Gère les click dans le menu
         canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
+
+        if (!inMenu) {
+            // Instanciation de Key avec la balle
+            canvas.setOnMouseClicked(m -> startballe.startball(null, m)); // Capture du clic gauche
+            canvas.setOnKeyPressed(e -> startballe.startball(e, null));
+
+            stage.setScene(new Scene(new StackPane(canvas)));
+            canvas.requestFocus(); // Force le focus sur le canvas
+        }
 
         stage.setWidth(width);
         stage.setHeight(height);
@@ -98,12 +105,6 @@ public class BreakOut extends Application {
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 
-        // Instanciation de Key avec la balle
-        canvas.setOnKeyPressed(e -> startballe.keyPressed(e));
-        
-        stage.setScene(new Scene(new StackPane(canvas)));
-        canvas.requestFocus(); // Force le focus sur le canvas
-        
         // Brick init()
         Level.allLevelInit();
         Brick.brickInit(1);
@@ -117,6 +118,7 @@ public class BreakOut extends Application {
         if (inMenu) {
             menu.drawMenu(gc); // affiche le menu
         } else if (gameStarted) {
+
             gc.setFill(Color.PINK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -128,7 +130,6 @@ public class BreakOut extends Application {
             loop++;
             gc.fillText("Score: " + sc.getScore(), width / 2, height / 2);
 
-            
             balle.updatePosition(plateforme);
             balle.drawball(gc);
 
