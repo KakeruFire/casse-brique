@@ -138,9 +138,17 @@ public class Levels {
             level[i] = aleaLevel(i);
         }
     }
+    /**
+     * Méthode qui génère les niveaux préfait d'un monde se trouvant dans un fichier de niveau
+     * @param jsonFile nom du fichier ou sont les niveaux
+     * @param world numéro du monde à charger
+     */
     private static void readLevel(String jsonFile, int world){
         level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;
 
+        if(world < 1) world = 1;
+        if(world > 3) world = 3;
+        
         String worldName = "monde" + world;
         //Lire dans le fichier levels.json
         JSONParser parser = new JSONParser();
