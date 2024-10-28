@@ -66,6 +66,14 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
             if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
                 this.vx = -this.vx;
                 if(b) this.vy = -this.vy;
+
+                if(this.vx == 0){
+                    if(this.isCollideWithSprite(brique.getLeft())){
+                        this.vx = -Math.abs(speed);
+                    }else{
+                        this.vx = Math.abs(speed);
+                    }
+                }
             }
             
         }
