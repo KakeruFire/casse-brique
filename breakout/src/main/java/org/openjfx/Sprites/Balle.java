@@ -321,10 +321,18 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     public void deviate(double collisionPoint, double platformWidth) {
         // Diviser la plateforme en 8 sections
         double sectionWidth = platformWidth / 8;
-    
+        
+        if(this.vx==0){
+            if (this.vx<0){
+                this.vx=-this.vmin;
+            } else {
+                this.vx=this.vmin;
+            }
+        }
+
         if (collisionPoint < sectionWidth) {
             // Section 1 : déviation forte à gauche
-            this.vx = (int) (-Math.abs(vx) * 1.5); // Exemple : augmente l'angle
+            this.vx = (int) (-Math.abs(vx) * 1.8); // Exemple : augmente l'angle
         } else if (collisionPoint < sectionWidth * 2) {
             // Section 2 : déviation modérée à gauche
             this.vx = (int) (-Math.abs(vx) * 1.2);
@@ -333,6 +341,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
             this.vx = -Math.abs(vx);
         } else if (collisionPoint < sectionWidth * 5) {
             // Section 4 et 5 : déviation directe (milieu)
+            this.vx*=0.5%this.vmin;
+            // this.vy+=this.vmin%this.vmax;
         } else if (collisionPoint < sectionWidth * 6) {
             // Section 6 : légère déviation à droite
             this.vx = Math.abs(vx);
@@ -341,7 +351,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
             this.vx = (int) (Math.abs(vx) * 1.2);
         } else {
             // Section 8 : déviation forte à droite
-            this.vx = (int) (Math.abs(vx) * 1.5); // Exemple : augmente l'angle
+            this.vx = (int) (Math.abs(vx) * 1.8); // Exemple : augmente l'angle
         }
     }
 
