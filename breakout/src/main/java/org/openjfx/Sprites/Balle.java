@@ -365,8 +365,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
             vx += 1;
         } 
         if (ballSpeed > vmax) {
-            vy -= vy / 4;
-            vx -= vx / 4;
+            vy -= 1;
+            vx -= 1;
         }
     }
 
