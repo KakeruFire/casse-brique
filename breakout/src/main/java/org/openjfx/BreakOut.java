@@ -260,6 +260,7 @@ public class BreakOut extends Application {
             balle.resetPosition(plat);
             
             balle.updatePosition(plat);
+            // balle.resume();
         }
     }
 
