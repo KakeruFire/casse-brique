@@ -31,11 +31,15 @@ public class BreakOut extends Application {
     // Initialisation de la plateforme
     private Plateforme plateforme;
 
+    // Initialisation du NbDeVies
+    private int NbDeVies = 3;
+
     // Initialisation du menu
     Menu menu;
     private boolean gameStarted = false;
     private boolean inMenu = true; // On est dans le menu au début
-    private int inWhichMenu = 0; // Pour permettre de commencer dans le menu (0:menu du début, 1: menu des mondes)
+    private int inWhichMenu = 0; // Pour permettre de commencer dans le menu (0:menu du début, 1: menu des
+                                 // mondes
 
     // Initialisation de la balle
     private Balle balle;
@@ -51,15 +55,12 @@ public class BreakOut extends Application {
     long loop = 0;
 
     // Initialisation du score
-    // Initialisation du score
     private Score sc = new Score();
     private int scorbarHeight = 50;
 
     // Initialisation du son
-    // Initialisation du son
     private Sound ost = new Sound();
 
-    // ? POURQUOI CES GETTERS?
     public static int getScreenWidth() {
         return width;
     }
@@ -109,7 +110,6 @@ public class BreakOut extends Application {
         stage.setScene(new Scene(new StackPane(canvas)));
         canvas.requestFocus(); // Force le focus sur le canvas
 
-
         // Brick init()
         Levels.allLevelInit();
         Brick.brickInit(0);
@@ -126,7 +126,7 @@ public class BreakOut extends Application {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1) {
             menu.drawLvlMenu(gc); // affiche le menu des niveaux
-        }else if(gameStarted) {
+        } else if (gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -151,10 +151,9 @@ public class BreakOut extends Application {
                 for (int j = 0; j < brickCols; j++) {
                     Brick brick = allBrick[i][j];
                     if (brick != null && !brick.isDead()) {
-                        // ! Vers ici à peu près il y avait le +50 de la barre de score
                         if (balle.isCollideWithSprite(brick)) {
                             balle.changeTrajectory(brick);
-                            
+
                             if (!brick.isInvincible()) {
                                 brick.dicrease();
                                 if (brick.getResistance() != 0) {
@@ -164,7 +163,7 @@ public class BreakOut extends Application {
                                 brick.setLoopStop(loop);
 
                                 sc.setScore(sc.getScore() + 10);
-                                ; // Augmenter le score
+                                // Augmenter le score
                             }
                         } else {
                             brick.isMoment();
@@ -172,22 +171,23 @@ public class BreakOut extends Application {
                     } else {
                         checkNull++;
                     }
-                    if (brick != null && brick.getResistance() == -1)
+                    if (brick != null && brick.getResistance() == -1) {
                         checkNull++;
+                    }
                 }
             }
 
-            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols() || plateforme.endgame(balle)) { // Si toutes
-                                                                                                           // les
-                                                                                                           // briques
-                                                                                                           // ont été
-                                                                                                           // supprimées
+            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
+                                                                              // les
+                                                                              // briques
+                                                                              // ont été
+                                                                              // supprimées
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
                 resetGame();
             }
 
-            if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
+            if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment du
                 // contact avec la plateforme
                 balle.reboundVertical();
             }
@@ -197,21 +197,21 @@ public class BreakOut extends Application {
             }
 
             if (balle.checkCollisionWithWallVerti()) {
-                balle.reboundVertical(); // Rbaebond vertical en haut de l'écran
+                balle.reboundVertical(); // Rebond vertical en haut de l'écran
             }
 
             if (balle.checkCollisionWiththeground(plateforme)) {
-
-                gameStarted = false;
-                sc.onGameOver();// ! Actualisation du score
-                resetGame();
+                // gameStarted = false;
+                // resetGame();
+                reloadLevel(balle, plateforme);
 
             }
 
         } else {
-            balle.resetPosition();
+            balle.resetPosition(plateforme);
             // reset aussi le sens du mouvement !!!!
             Balle.setIsstuck(true);
+            StartWithBalle.setMove(false);
         }
     }
 
@@ -245,14 +245,28 @@ public class BreakOut extends Application {
         Brick.brickInit(0);
         sc.resetScore();
         loop = 0;
-        ost.playMusic(0);
+        ost.loopMusic(0);
         inMenu = true; // Retourne dans le menu
+    }
+
+    private void reloadLevel(Balle balle, Plateforme plat) {
+        NbDeVies--;
+        if (NbDeVies == 0) {
+            gameStarted = false;
+            NbDeVies = 3;
+            resetGame();
+        } else {
+            balle.pause();
+            balle.resetPosition(plat);
+            
+            balle.updatePosition(plat);
+        }
     }
 
     private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
         for (int i = 0; i < btns.length; i++) {
             if (btns[i].isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu += i+1;
+                inWhichMenu += i + 1;
                 ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
                 return true; // Un bouton cliqué
             }
@@ -279,20 +293,21 @@ public class BreakOut extends Application {
             else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {
                 System.exit(0); // Quitter l'application
             }
-        }else if (inMenu && inWhichMenu == 1){ // * On est dans le menu des mondes ici
-            Button[] worldBtns = {menu.btnMUn, menu.btnMDeux, menu.btnMTrois};
-            int[] musicIndices = {1, 2, 0}; // On mettra les indices des musiques à mettre pour les différents mondes
+        } else if (inMenu && inWhichMenu == 1) { // * On est dans le menu des mondes ici
+            Button[] worldBtns = { menu.btnMUn, menu.btnMDeux, menu.btnMTrois };
+            int[] musicIndices = { 1, 2, 0 }; // On mettra les indices des musiques à mettre pour les différents mondes
 
-            if (handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)){
+            if (handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)) {
 
             } else if (!handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)) {
                 // Si aucun bouton de menu n'a été cliqué, vérifier le bouton de retour
                 handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
             }
-        } else if (inMenu && inWhichMenu >= 2){ // * On est dans le menu des niveaux
+        } else if (inMenu && inWhichMenu >= 2) { // * On est dans le menu des niveaux
             // Gérer le clic sur les boutons des niveaux
-            Button[] levelBtns = {menu.btnLvl1, menu.btnLvl2, menu.btnLvl3, menu.btnLvl4, menu.btnLvl5, menu.btnLvl6, menu.btnLvl7, menu.btnLvl8, menu.btnLvl9, menu.btnLvl10};
-            
+            Button[] levelBtns = { menu.btnLvl1, menu.btnLvl2, menu.btnLvl3, menu.btnLvl4, menu.btnLvl5, menu.btnLvl6,
+                    menu.btnLvl7, menu.btnLvl8, menu.btnLvl9, menu.btnLvl10 };
+
             for (int i = 0; i < 10; i++) {
                 if (levelBtns[i].isButtonClicked(mouseX, mouseY)) {
                     System.out.println("Niveau " + (i + 1) + " sélectionné.");

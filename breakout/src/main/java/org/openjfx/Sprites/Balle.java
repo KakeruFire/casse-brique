@@ -3,7 +3,6 @@ package org.openjfx.Sprites; // Déclaration du package contenant la classe
 import org.openjfx.BreakOut; // Importation de la classe BreakOut
 import javafx.scene.canvas.GraphicsContext; // Importation de GraphicsContext pour le dessin
 
-
 public class Balle extends Sprite { // Déclaration de la classe Balle, qui hérite de Sprite
     private static final int largeur = BreakOut.getScreenWidth(); // Largeur de l'écran du jeu
     private static final int hauteur = BreakOut.getScreenHeight(); // Hauteur de l'écran du jeu
@@ -46,8 +45,9 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
 
     // Méthode pour vérifier la collision avec un sprite
     public boolean isCollideWithSprite(Sprite sprite) {
-        return this.posX + radius/2 > sprite.getPosX() && this.posX - radius/2 < sprite.getPosX() + sprite.getWidth() &&
-                this.posY + radius > sprite.getPosY() && this.posY - radius/2 < sprite.getPosY() + sprite.getHeight();
+        return this.posX + radius / 2 > sprite.getPosX()
+                && this.posX - radius / 2 < sprite.getPosX() + sprite.getWidth() &&
+                this.posY + radius > sprite.getPosY() && this.posY - radius / 2 < sprite.getPosY() + sprite.getHeight();
     }
 
     /**
@@ -55,19 +55,20 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
      * trajectoire initiale;
      */
     public void changeTrajectory(Brick brique) {
-        if(this.isCollideWithSprite(brique)){
-            //Collision avec le haut et le bas
+        if (this.isCollideWithSprite(brique)) {
+            // Collision avec le haut et le bas
             boolean b = false;
-            if(this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())){
+            if (this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())) {
                 this.vy = -this.vy;
                 b = true;
             }
-            //Collision avec les côté
-            if(this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())){
+            // Collision avec les côté
+            if (this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())) {
                 this.vx = -this.vx;
-                if(b) this.vy = -this.vy;
+                if (b)
+                    this.vy = -this.vy;
             }
-            
+
         }
     }
 
@@ -76,7 +77,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
      */
     public boolean checkCollisionWithWallHori(int largeur) {
         // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        if (this.posX - this.radius <= 0 || this.posX >= largeur - this.radius * 2){ // Si la balle est à gauche ou à droite de l'écran
+        if (this.posX - this.radius <= 0 || this.posX >= largeur - this.radius * 2) { // Si la balle est à gauche ou à
+                                                                                      // droite de l'écran
             return true; // Retourne vrai si collision
         }
         return false; // Retourne faux si aucune collision n'est détectée
@@ -85,7 +87,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     /* Méthode pour vérifier la collision avec le plafond */
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY - this.radius * 2 <= 55) // Si la balle est au-dessus du plafond (55 pour qu'elle ne rentre pas dans la scorebar)
+        if (this.posY - this.radius * 2 <= 55) // Si la balle est au-dessus du plafond (55 pour qu'elle ne rentre pas
+                                               // dans la scorebar)
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
     }
@@ -140,10 +143,10 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
             // écoulé
             this.posX += vx; // Mise à jour de la position horizontale
             this.posY += vy; // Mise à jour de la position verticale
-        }else {
+        } else {
             // Positionnez la balle au centre de la plateforme
             this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-            this.posY = plateforme.getPosY() - this.radius-2; // Juste au-dessus de la plateforme
+            this.posY = plateforme.getPosY() - this.radius - 2; // Juste au-dessus de la plateforme
         }
     }
 
@@ -151,7 +154,7 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         isStuck = false; // Méthode pour libérer la balle
     }
 
-    public static void setIsstuck(boolean a){
+    public static void setIsstuck(boolean a) {
         isStuck = a;
     }
 
@@ -181,9 +184,10 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     }
 
     // Méthode pour réinitialiser la position de la balle
-    public void resetPosition() {
-        this.posX = (largeur / 2); // Réinitialise la position horizontale au centre de l'écran
-        this.posY = (hauteur / 2); // Réinitialise la position verticale au centre de l'écran
+    public void resetPosition(Plateforme plateforme) {
+        // Positionnez la balle au centre de la plateforme
+        this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
+        this.posY = plateforme.getPosY() - this.radius - 2; // Juste au-dessus de la plateforme
         this.vx = Math.abs(vx);
         this.vy = Math.abs(vy);
     }
@@ -193,10 +197,20 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         gc.fillOval(posX, posY, radius, radius); // Dessine un ovale représentant la balle
     }
 
-    public static void startingball(boolean a){
-        if(a == true){
+    public static void startingball(boolean a) {
+        if (a == true) {
             release();
         }
+    }
+
+    public void pause() {
+        this.vy = 0;
+        this.vx = 0;
+    }
+
+    public void resume(){
+        this.vy = this.speed;
+        this.vx = this.speed;
     }
 
 }
