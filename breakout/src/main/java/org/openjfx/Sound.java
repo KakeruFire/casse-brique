@@ -52,12 +52,12 @@ public class Sound {
         sounds = new ArrayList<>(); // Liste pour les bruitages
 
         // Ajouter des pistes musicales
-        tracks.add("src/main/resources/org/openjfx/audio/OurMoment.mp3");
-        tracks.add("src/main/resources/org/openjfx/audio/FullBloom.mp3");
-        tracks.add("src/main/resources/org/openjfx/audio/FarawayEternalHolyLand.wav");
+        tracks.add("src/main/resources/org/openjfx/audio/ost/OurMoment.mp3");
+        tracks.add("src/main/resources/org/openjfx/audio/ost/FullBloom.mp3");
+        tracks.add("src/main/resources/org/openjfx/audio/ost/FarawayEternalHolyLand.wav");
 
         // Ajouter des bruitages si nécessaire
-        // sounds.add("/path/to/sound.wav");
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect");
     }
 
     public ArrayList<String> getTracks() {
