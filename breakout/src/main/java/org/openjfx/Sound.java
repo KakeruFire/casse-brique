@@ -57,7 +57,10 @@ public class Sound {
         tracks.add("src/main/resources/org/openjfx/audio/ost/FarawayEternalHolyLand.wav");
 
         // Ajouter des bruitages si nécessaire
-        sounds.add("src/main/resources/org/openjfx/audio/soundEffect");
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.mp3");
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/breakBrick.mp3");
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/lostBall.wav");
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/gameOver.mp3");
     }
 
     public ArrayList<String> getTracks() {
@@ -130,6 +133,7 @@ public class Sound {
     private void playMedia(String path, boolean loop) {
         Media media = new Media(Paths.get(path).toUri().toString());
         mediaPlayer = new MediaPlayer(media);
+        mediaPlayer.setVolume(0.2);
         if (loop) {
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
         }

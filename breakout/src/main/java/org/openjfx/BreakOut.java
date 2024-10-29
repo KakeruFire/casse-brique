@@ -104,7 +104,7 @@ public class BreakOut extends Application {
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                effect.playSound(0);
+                
             }
         });
 
@@ -267,11 +267,13 @@ public class BreakOut extends Application {
     private void reloadLevel(Balle balle, Plateforme plat) {
         NbDeVies--;
         if (NbDeVies == 0) {
+            effect.playSound(3);
             gameStarted = false;
             NbDeVies = 3;
             resetGame();
         } else {
             // Réinitialiser la position et l'état de la balle
+            effect.playSound(2);
             balle.pause(); // Met la balle en pause
             balle.resetPosition(plat); // Position initiale par rapport à la plateforme
             balle.updatePosition(plat); // Met à jour la position pour coller à la plateforme

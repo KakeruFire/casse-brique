@@ -1,5 +1,7 @@
 package org.openjfx.Sprites;
 
+import org.openjfx.Sound;
+
 import javafx.scene.input.KeyEvent;
 
 /**
@@ -12,7 +14,7 @@ import javafx.scene.input.KeyEvent;
  * </p>
  */
 public class StartWithBalle extends Start {
-
+    static Sound effect = new Sound();
     /**
      * Indicateur statique pour suivre l'état de mouvement de la balle.
      * Si {@code true}, la balle est en mouvement.
@@ -39,6 +41,7 @@ public class StartWithBalle extends Start {
     public void startBall(KeyEvent event) {
         if (isKeyPressed(event) && !isMoving) {
             System.out.println("Lancement de la balle avec espace");
+            effect.playSound(0);
             isMoving = true;
             Balle.launch(isMoving); // Active le mouvement de la balle
         }
