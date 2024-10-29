@@ -3,6 +3,7 @@ package org.openjfx;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.Sprite;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
 
@@ -112,7 +113,6 @@ public class BreakOut extends Application {
 
         // Brick init()
         Levels.allLevelInit();
-        Brick.brickInit(0);
 
         stage.show();
 

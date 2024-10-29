@@ -17,10 +17,23 @@ public class TestSprite {
         sprite2 = new Sprite(0,0, 1, 1);
     }
     @Test
-    public void setImage(){
+    public void TestSetImage(){
         assertTrue(sprite2.getImage() == null);
         sprite2.setImage("plateform.png");
         assertTrue(sprite2.getImage() != null);
 
+    }
+    @Test
+    public void testAdd(){
+        assertTrue(Sprite.getGroup().isEmpty());
+        sprite.add();
+        assertTrue(!Sprite.getGroup().isEmpty());
+    }
+    @Test
+    public void testKill(){
+        sprite.add();
+        assertTrue(!Sprite.getGroup().isEmpty());
+        sprite.kill();
+        assertTrue(Sprite.getGroup().isEmpty());
     }
 }

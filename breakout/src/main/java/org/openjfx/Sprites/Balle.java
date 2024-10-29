@@ -45,9 +45,9 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     }
 
     // Méthode pour vérifier la collision avec un sprite
-    public boolean isCollideWithSprite(Sprite sprite) {
-        return this.posX + radius/2 > sprite.getPosX() && this.posX - radius/2 < sprite.getPosX() + sprite.getWidth() &&
-                this.posY + radius > sprite.getPosY() && this.posY - radius/2 < sprite.getPosY() + sprite.getHeight();
+    public boolean isCollideWithSprite(Hitbox hitbox) {
+        return this.posX + radius/2 > hitbox.getPosX() && this.posX - radius/2 < hitbox.getPosX() + hitbox.getWidth() &&
+                this.posY + radius > hitbox.getPosY() && this.posY - radius/2 < hitbox.getPosY() + hitbox.getHeight();
     }
 
     /**
