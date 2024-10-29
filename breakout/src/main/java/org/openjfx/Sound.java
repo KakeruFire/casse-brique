@@ -67,6 +67,7 @@ public class Sound {
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/lostBall.wav");// 2
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/gameOver.wav");// 3
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/brickHurt.mp3");// 4
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/nope.mp3");// 5
     }
 
     public ArrayList<String> getTracks() {
