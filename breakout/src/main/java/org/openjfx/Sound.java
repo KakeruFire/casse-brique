@@ -52,9 +52,11 @@ public class Sound {
         sounds = new ArrayList<>(); // Liste pour les bruitages
 
         // Ajouter des pistes musicales
-        tracks.add("src/main/resources/org/openjfx/audio/ost/OurMoment.mp3");
+        tracks.add("src/main/resources/org/openjfx/audio/ost/AllMyFellas.wav");
+        tracks.add("src/main/resources/org/openjfx/audio/ost/AllMyFellasRemix.wav");
         tracks.add("src/main/resources/org/openjfx/audio/ost/FullBloom.mp3");
         tracks.add("src/main/resources/org/openjfx/audio/ost/FarawayEternalHolyLand.wav");
+        tracks.add("src/main/resources/org/openjfx/audio/ost/OurMoment.mp3");
 
         // Ajouter des bruitages si nécessaire
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.mp3");
