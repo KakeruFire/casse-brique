@@ -38,7 +38,7 @@ public class Brick extends Sprite {
     private static final int brickWidth = 80;//Longueur d'une brique 80
     private static final int brickHeight = 20;//Hauteur d'une brique
     private static final int gap = 5;//Espace qu'il y a entre les briques
-    private static final String[] brickImage = { "redHeavyDamagedBrick.png", "redDamagedBrick.png", "redBrick.png" };//Images des briques classiques
+    private String[] brickImage = new String[3];//Images des briques classiques
 
     private static Brick[][] allBrick = new Brick[Levels.getBrickRows()][Levels.getBrickCols()]; // Tableau contenant les
                                                                                                // briques
@@ -66,18 +66,21 @@ public class Brick extends Sprite {
      * Initialise tous les attributs d'instance de Brick et de Sprite.
      */
     public Brick(int posX, int posY, int resistance, String imageName) {
-        super(posX, posY, brickWidth, brickHeight, imageName);
+        super(posX, posY, brickWidth, brickHeight, (imageName.equals("Bricks/unbreakableBrick.png")? imageName : imageName + resistance +".png"));
         if(resistance < -1) resistance = -1;
         this.resistance = resistance;
-        if (resistance == -1)
+        if (resistance == -1){
             this.invincible = true;
+        }else{
+            brickImage = new String[]{ imageName + 1 + ".png", imageName + 2 + ".png", imageName + 3 + ".png" };
+        } 
     }
 
     public static int getGap() {
         return gap;
     }
 
-    public static String[] getBrickImage() {
+    public String[] getBrickImage() {
         return brickImage;
     }
 
@@ -151,7 +154,7 @@ public class Brick extends Sprite {
      * @param i un entier étant l'index du niveau compris entre 0 et le nombre total de niveau existant - 1
      */
     public static void brickInit(int i) {
-        Levels.generate(1);
+        Levels.generate(i);
     }
 
     /**
@@ -159,7 +162,6 @@ public class Brick extends Sprite {
      * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les briques
      */
     public static void display(GraphicsContext gc) {
-        double yOffset = 50;
         for (int i = 0; i < Levels.getBrickRows(); i++) {
             for (int j = 0; j < Levels.getBrickCols(); j++) {
                 
@@ -192,7 +194,7 @@ public class Brick extends Sprite {
         this.setImage(brickImage[this.resistance - 1]);
     }
     /**
-     * Methode qui rend la brique vincible
+     * Methode qui rend la brique invincible
      * 
     */
     public void resetInvincible(){

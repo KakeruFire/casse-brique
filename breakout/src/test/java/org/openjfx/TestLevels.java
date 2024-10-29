@@ -2,12 +2,11 @@ package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openjfx.Sprites.Brick;
 
-public class testLevels {
+public class TestLevels {
     
     @BeforeEach
     public void reset(){
@@ -25,7 +24,6 @@ public class testLevels {
                     }else{
                         assertEquals(Levels.getLevel()[n][i][j], 0);
                     }
-                
                 }
             }
         }
