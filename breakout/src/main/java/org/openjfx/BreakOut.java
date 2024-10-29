@@ -168,6 +168,8 @@ public class BreakOut extends Application {
 
                                 sc.setScore(sc.getScore() + 10);
                                 // Augmenter le score
+                            }else{
+                                effect.playSound(5);
                             }
                         } else {
                             brick.isMoment();
@@ -188,7 +190,6 @@ public class BreakOut extends Application {
                                                                               // ont été
                                                                               // supprimées
                 gameStarted = false;
-                sc.onGameOver();// ! Actualisation du score
                 resetGame();
             }
 
@@ -261,6 +262,7 @@ public class BreakOut extends Application {
     }
 
     private void resetGame() {
+        sc.onGameOver();// ! Actualisation du score
         Brick.brickInit(0);
         sc.resetScore();
         loop = 0;
