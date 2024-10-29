@@ -36,7 +36,7 @@ public class BreakOut extends Application {
     private boolean gameStarted = false;
     private boolean inMenu = true; // On est dans le menu au début
     private int inWhichMenu = 0; // Pour permettre de commencer dans le menu 
-                                //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3)
+                                //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5: game over)
     private boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
 
     // Initialisation de la balle
@@ -185,6 +185,7 @@ public class BreakOut extends Application {
                                                                                                            // ont été
                                                                                                            // supprimées
                 gameStarted = false;
+                isGameOver = false; // ? Je sais pas si ça prend tous les cas de win (c ptet pas clair...)
                 sc.onGameOver();// ! Actualisation du score
                 resetGame();
             }
@@ -199,7 +200,7 @@ public class BreakOut extends Application {
             }
 
             if (balle.checkCollisionWithWallVerti()) {
-                balle.reboundVertical(); // Rbaebond vertical en haut de l'écran
+                balle.reboundVertical(); // Rebond vertical en haut de l'écran
             }
 
             if (balle.checkCollisionWiththeground(plateforme)) {
@@ -248,7 +249,8 @@ public class BreakOut extends Application {
         sc.resetScore();
         loop = 0;
         ost.playMusic(0);
-        inMenu = true; // Retourne dans le menu
+        inMenu = true;
+        inWhichMenu = 5;
     }
 
     private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
@@ -306,6 +308,8 @@ public class BreakOut extends Application {
             }
             // Si aucun bouton de niveau n'a été cliqué, vérifier le bouton de retour
             handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
+        } else if (inMenu && isGameOver) {
+            
         } else if (!gameStarted) {
             gameStarted = true;
         }
