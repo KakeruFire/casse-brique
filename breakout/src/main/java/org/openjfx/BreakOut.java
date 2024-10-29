@@ -154,12 +154,14 @@ public class BreakOut extends Application {
                     if (brick != null && !brick.isDead()) {
                         if (balle.isCollideWithSprite(brick)) {
                             balle.changeTrajectory(brick);
-
                             if (!brick.isInvincible()) {
                                 brick.dicrease();
                                 if (brick.getResistance() != 0) {
                                     brick.morph();
                                     effect.playSound(4);
+                                }
+                                else{
+                                    effect.playSound(1);
                                 }
                                 brick.setLoopStart(loop);
                                 brick.setLoopStop(loop);

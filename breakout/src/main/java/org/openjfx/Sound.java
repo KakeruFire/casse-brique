@@ -59,7 +59,7 @@ public class Sound {
         tracks.add("src/main/resources/org/openjfx/audio/ost/OurMoment.mp3");// 4
         tracks.add("src/main/resources/org/openjfx/audio/ost/menuTheme.wav");// 5
         tracks.add("src/main/resources/org/openjfx/audio/ost/TrialOfTheGenealogy.mp3");// 6
-        tracks.add("src/main/resources/org/openjfx/audio/ost/TheShackledWolves.flac");// 7
+        tracks.add("src/main/resources/org/openjfx/audio/ost/TheShackledWolves.wav");// 7
 
         // Ajouter des bruitages si nécessaire
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.wav");// 0
