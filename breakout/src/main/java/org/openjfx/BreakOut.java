@@ -159,6 +159,10 @@ public class BreakOut extends Application {
                                 brick.dicrease();
                                 if (brick.getResistance() != 0) {
                                     brick.morph();
+                                    effect.playSound(4);
+                                }
+                                else{
+                                    effect.playSound(1);
                                 }
                                 brick.setLoopStart(loop);
                                 brick.setLoopStop(loop);
@@ -171,6 +175,7 @@ public class BreakOut extends Application {
                         }
                     } else {
                         checkNull++;
+                        
                     }
                     if (brick != null && brick.getResistance() == -1) {
                         checkNull++;

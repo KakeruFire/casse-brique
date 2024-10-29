@@ -194,7 +194,7 @@ public class Brick extends Sprite {
         this.setImage(brickImage[this.resistance - 1]);
     }
     /**
-     * Methode qui rend la brique vincible
+     * Methode qui rend la brique invincible
      * 
     */
     public void resetInvincible(){

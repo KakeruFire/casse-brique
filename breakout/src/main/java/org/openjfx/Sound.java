@@ -52,17 +52,18 @@ public class Sound {
         sounds = new ArrayList<>(); // Liste pour les bruitages
 
         // Ajouter des pistes musicales
-        tracks.add("src/main/resources/org/openjfx/audio/ost/AllMyFellas.wav");
-        tracks.add("src/main/resources/org/openjfx/audio/ost/AllMyFellasRemix.wav");
-        tracks.add("src/main/resources/org/openjfx/audio/ost/FullBloom.mp3");
-        tracks.add("src/main/resources/org/openjfx/audio/ost/FarawayEternalHolyLand.wav");
-        tracks.add("src/main/resources/org/openjfx/audio/ost/OurMoment.mp3");
+        tracks.add("src/main/resources/org/openjfx/audio/ost/AllMyFellas.wav");// 0
+        tracks.add("src/main/resources/org/openjfx/audio/ost/AllMyFellasRemix.wav");// 1
+        tracks.add("src/main/resources/org/openjfx/audio/ost/FullBloom.mp3");// 2
+        tracks.add("src/main/resources/org/openjfx/audio/ost/FarawayEternalHolyLand.wav");// 3
+        tracks.add("src/main/resources/org/openjfx/audio/ost/OurMoment.mp3");// 4
 
         // Ajouter des bruitages si nécessaire
-        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.mp3");
-        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/breakBrick.mp3");
-        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/lostBall.wav");
-        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/gameOver.mp3");
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.wav");// 0
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/breakBrick.wav");// 1
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/lostBall.wav");// 2
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/gameOver.wav");// 3
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/brickHurt.mp3");// 4
     }
 
     public ArrayList<String> getTracks() {
@@ -135,10 +136,10 @@ public class Sound {
     private void playMedia(String path, boolean loop) {
         Media media = new Media(Paths.get(path).toUri().toString());
         mediaPlayer = new MediaPlayer(media);
-        mediaPlayer.setVolume(0.2);
         if (loop) {
+            mediaPlayer.setVolume(0.3);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-        }
+        } 
         mediaPlayer.play();
     }
 
