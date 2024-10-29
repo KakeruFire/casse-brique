@@ -128,8 +128,14 @@ public class Menu {
         btnRetry.draw(gc, "Rejouer", "#11D3BC"); // Bleu
         
         if(isGameOver){
+            gc.setFill(Color.BLACK);
+            gc.setFont(Font.font(height * 0.5));
+            gc.fillText("Game Over", width / 2, height / 4);
             btnLvlSuiv.draw(gc, "Niveau Suivant", "#999998"); // Gris
         }else{
+            gc.setFill(Color.BLACK);
+            gc.setFont(Font.font(40));
+            gc.fillText("Victoire !", width / 2, height / 4);
             btnLvlSuiv.draw(gc, "Niveau Suivant", "#FF9700"); // Orange-Jaune
         }
     }

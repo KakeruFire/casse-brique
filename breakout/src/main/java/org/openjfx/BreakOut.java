@@ -250,7 +250,7 @@ public class BreakOut extends Application {
         loop = 0;
         ost.playMusic(0);
         inMenu = true;
-        inWhichMenu = 5;
+        inWhichMenu = 5; // On est dans le menu GameOver
     }
 
     private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
@@ -308,8 +308,12 @@ public class BreakOut extends Application {
             }
             // Si aucun bouton de niveau n'a été cliqué, vérifier le bouton de retour
             handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
-        } else if (inMenu && isGameOver) {
-            
+        } else if (inMenu && !isGameOver) {
+            if(menu.btnLvlSuiv.isButtonClicked(mouseX, mouseY)){
+                Brick.brickInit(i);
+                inMenu = false;
+                gameStarted = true;
+            }
         } else if (!gameStarted) {
             gameStarted = true;
         }

@@ -66,14 +66,14 @@ public class Button extends Sprite{
      */
     public void draw(GraphicsContext gc, String text, String hexa){
         if(this.image == null){
-            gc.setFill(Color.web(hexa));
-            gc.fillRect(this.posX, this.posY, this.width, this.height);
+            gc.setFill(Color.web(hexa)); // Couleur de fond du bouton
+            gc.fillRect(this.posX, this.posY, this.width, this.height); // de où à où
         } else {
             super.draw(gc);
         }
-        gc.setFill(Color.BLACK);
-        gc.setFont(Font.font(this.height * 0.5));
-        gc.setTextAlign(TextAlignment.CENTER);
+        gc.setFill(Color.BLACK); // Couleur du texte
+        gc.setFont(Font.font(this.height * 0.5)); // Taille du texte
+        gc.setTextAlign(TextAlignment.CENTER); // Texte au milieu du bouton
         gc.fillText(text, this.posX + this.width / 2, this.posY + this.height / 2 + (this.height * 0.2));
     }
 
@@ -87,6 +87,4 @@ public class Button extends Sprite{
     public boolean isButtonClicked(double mouseX, double mouseY) {
         return mouseX >= this.posX && mouseX <= this.posX + this.width && mouseY >= this.posY && mouseY <= this.posY + this.height;
     }
-
-    
 }
