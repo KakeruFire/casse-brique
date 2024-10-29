@@ -52,12 +52,22 @@ public class Sound {
         sounds = new ArrayList<>(); // Liste pour les bruitages
 
         // Ajouter des pistes musicales
-        tracks.add("src/main/resources/org/openjfx/audio/OurMoment.mp3");
-        tracks.add("src/main/resources/org/openjfx/audio/FullBloom.mp3");
-        tracks.add("src/main/resources/org/openjfx/audio/FarawayEternalHolyLand.wav");
+        tracks.add("src/main/resources/org/openjfx/audio/ost/AllMyFellas.wav");// 0
+        tracks.add("src/main/resources/org/openjfx/audio/ost/AllMyFellasRemix.wav");// 1
+        tracks.add("src/main/resources/org/openjfx/audio/ost/FullBloom.mp3");// 2
+        tracks.add("src/main/resources/org/openjfx/audio/ost/FarawayEternalHolyLand.wav");// 3
+        tracks.add("src/main/resources/org/openjfx/audio/ost/OurMoment.mp3");// 4
+        tracks.add("src/main/resources/org/openjfx/audio/ost/menuTheme.wav");// 5
+        tracks.add("src/main/resources/org/openjfx/audio/ost/TrialOfTheGenealogy.mp3");// 6
+        tracks.add("src/main/resources/org/openjfx/audio/ost/TheShackledWolves.wav");// 7
 
         // Ajouter des bruitages si nécessaire
-        // sounds.add("/path/to/sound.wav");
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.wav");// 0
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/breakBrick.wav");// 1
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/lostBall.wav");// 2
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/gameOver.wav");// 3
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/brickHurt.mp3");// 4
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/nope.mp3");// 5
     }
 
     public ArrayList<String> getTracks() {
@@ -131,8 +141,9 @@ public class Sound {
         Media media = new Media(Paths.get(path).toUri().toString());
         mediaPlayer = new MediaPlayer(media);
         if (loop) {
+            mediaPlayer.setVolume(0.3);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-        }
+        } 
         mediaPlayer.play();
     }
 

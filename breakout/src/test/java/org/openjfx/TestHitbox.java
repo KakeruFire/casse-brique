@@ -25,6 +25,19 @@ public class TestHitbox {
         falseIsCollide();
         hitbox2.setWidth(13);
         trueIsCollide();
+        reset();
+        hitbox2.setPosX(1);
+        hitbox2.setPosY(1);
+        trueIsCollide();
+        reset();
+        hitbox.setPosX(0);
+        hitbox.setPosY(3);
+        trueIsCollide();
+        hitbox.setPosX(2);
+        hitbox.setPosY(2);
+        trueIsCollide();
+
+
     }
     public void trueIsCollide(){
         assertTrue(hitbox.isCollide(hitbox2));

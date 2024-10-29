@@ -35,8 +35,8 @@ import javafx.scene.canvas.GraphicsContext;
 public class Brick extends Sprite {
 
     // Constante
-    private static final int brickWidth = 80;//Longueur d'une brique 80
-    private static final int brickHeight = 20;//Hauteur d'une brique
+    private static final int brickWidth = 80;//Longueur d'une brique. 80 de base
+    private static final int brickHeight = 20;//Hauteur d'une brique. 20 de base
     private static final int gap = 5;//Espace qu'il y a entre les briques
     private String[] brickImage = new String[3];//Images des briques classiques
 
@@ -194,7 +194,7 @@ public class Brick extends Sprite {
         this.setImage(brickImage[this.resistance - 1]);
     }
     /**
-     * Methode qui rend la brique vincible
+     * Methode qui rend la brique invincible
      * 
     */
     public void resetInvincible(){

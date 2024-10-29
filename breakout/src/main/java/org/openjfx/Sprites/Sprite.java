@@ -18,6 +18,7 @@ import java.util.ArrayList;
      * <li><strong>draw(GraphicsContext gc)</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
      * <li><strong>add()</strong> :  Méthode qui ajoute le sprite dans group</li>
      * <li><strong>kill()</strong> :  Méthode qui supprime le sprite de group</li>
+     * <li><strong>isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
      * </ul>
      * 
      * @author Elias Dai
@@ -96,5 +97,13 @@ public class Sprite extends Hitbox{
      */
     public void kill(){
         group.remove(this);
+    }
+    /**
+     * Méthode qui test la collision entre this et un autre sprite
+     * @param sprite le sprite qui va rentrer en collision avec this
+     * @return true si la collision a lieu, false sinon
+     */
+    public boolean isCollide(Sprite sprite){
+        return this.hitbox.isCollide(sprite.hitbox);
     }
 }

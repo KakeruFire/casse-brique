@@ -1,5 +1,6 @@
 package org.openjfx;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -15,6 +16,7 @@ public class TestSprite {
     public void reset(){
         sprite = new Sprite(0,0, 1, 1, "ballemasterclass.png");
         sprite2 = new Sprite(0,0, 1, 1);
+        Sprite.getGroup().clear();
     }
     @Test
     public void TestSetImage(){
@@ -32,7 +34,7 @@ public class TestSprite {
     @Test
     public void testKill(){
         sprite.add();
-        assertTrue(!Sprite.getGroup().isEmpty());
+        assertFalse(Sprite.getGroup().isEmpty());
         sprite.kill();
         assertTrue(Sprite.getGroup().isEmpty());
     }

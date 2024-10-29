@@ -62,19 +62,17 @@ public class Hitbox{
 
     }
     /**
-     * Méthode qui informe si la hitbox (this) en touche une autre.
-     * @param hitbox la hitbox dont on veut savoir si elle est en contact avec la hitbox (this).
+     * Méthode qui informe si this touche une autre hitbox.
+     * @param hitbox la hitbox dont on veut savoir si elle est en contact avec this.
      * @return true si on la touche et false sinon.
      */
     public boolean isCollide(Hitbox hitbox){
         return this.isCollideSub(hitbox)|| hitbox.isCollideSub(this);
     }
     private boolean isCollideSub(Hitbox hitbox){
-        return (this.posX <= hitbox.posX && this.posX + this.width <= hitbox.posX + hitbox.width)&&
-        (this.posY <= hitbox.posY && this.posY + this.height <= hitbox.posY + hitbox.height) || (// <-- Si la hitbox est dans l'autre
-        (this.posX + this.width <= hitbox.posX && this.posX + this.width <= hitbox.posX + hitbox.width) ||
-        (this.posY <= hitbox.posY && this.posY + this.height <= hitbox.posY + hitbox.height) ||
-        (this.posX <= hitbox.posX && this.posX + this.width <= hitbox.posX + hitbox.width) ||
-        (this.posY + this.height <= hitbox.posY && this.posY + this.height <= hitbox.posY + hitbox.height));//<-- Si un des points de la hitbox est dans l'autre
+        return this.posX <= hitbox.posX + hitbox.width &&
+        this.posX + this.width >= hitbox.posX &&
+        this.posY <= hitbox.posY + hitbox.height &&
+        this.height + this.posY >= hitbox.posY;
     }
 }
