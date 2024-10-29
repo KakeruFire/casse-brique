@@ -10,8 +10,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
     private int vy; // Vitesse verticale de la balle
     private int vx; // Vitesse horizontale de la balle
     private int speed;
-    private int vmin=1; // Vitesse minimale de la balle, la valeur 1 est arbitraire.
-    private int vmax=5; // Vitesse maximale de la balle, la valeur 5 est arbitraire.
+    private int vmin; // Vitesse minimale de la balle, la valeur 1 est arbitraire.
+    private int vmax; // Vitesse maximale de la balle, la valeur 5 est arbitraire.
 
     // Constructeur de la classe Balle
     public Balle(int speed) {
@@ -20,6 +20,8 @@ public class Balle extends Sprite { // Déclaration de la classe Balle, qui hér
         this.vx = speed; // Initialisation de la vitesse horizontale
         this.vy = speed; // Initialisation de la vitesse verticale
         this.speed = speed;
+        this.vmin = speed;
+        this.vmax=(int) (1.5*speed);
         this.radius = this.width / 2; // Initialisation du rayon de la balle
     }
 
