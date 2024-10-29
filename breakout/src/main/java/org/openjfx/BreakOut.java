@@ -265,7 +265,7 @@ public class BreakOut extends Application {
         Brick.brickInit(0);
         sc.resetScore();
         loop = 0;
-        ost.loopMusic(0);
+        ost.loopMusic(5);
         inMenu = true; // Retourne dans le menu
     }
 
@@ -290,11 +290,10 @@ public class BreakOut extends Application {
         }
     }
 
-    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
+    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY) {
         for (int i = 0; i < btns.length; i++) {
             if (btns[i].isButtonClicked(mouseX, mouseY)) {
                 inWhichMenu += i + 1;
-                ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
                 return true; // Un bouton cliqué
             }
         }
@@ -315,6 +314,7 @@ public class BreakOut extends Application {
             // JOUER
             if (menu.btnPlay.isButtonClicked(mouseX, mouseY)) {
                 inWhichMenu = 1; // ça quitte le menu et va dans le menu des mondes
+                ost.loopMusic(5);
             }
             // QUITTER
             else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {
@@ -322,13 +322,12 @@ public class BreakOut extends Application {
             }
         } else if (inMenu && inWhichMenu == 1) { // * On est dans le menu des mondes ici
             Button[] worldBtns = { menu.btnMUn, menu.btnMDeux, menu.btnMTrois };
-            int[] musicIndices = { 1, 2, 0 }; // On mettra les indices des musiques à mettre pour les différents mondes
+            if (handleMenuClick(worldBtns, mouseX, mouseY)) {
 
-            if (handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)) {
-
-            } else if (!handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)) {
+            } else if (!handleMenuClick(worldBtns, mouseX, mouseY)) {
                 // Si aucun bouton de menu n'a été cliqué, vérifier le bouton de retour
                 handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
+                ost.loopMusic(0);
             }
         } else if (inMenu && inWhichMenu >= 2) { // * On est dans le menu des niveaux
             // Gérer le clic sur les boutons des niveaux
@@ -338,6 +337,15 @@ public class BreakOut extends Application {
             for (int i = 0; i < 10; i++) {
                 if (levelBtns[i].isButtonClicked(mouseX, mouseY)) {
                     System.out.println("Niveau " + (i + 1) + " sélectionné.");
+                    if (i+1<3) {
+                        ost.loopMusic(3);
+                    }
+                    else if(i+1<5){
+                        ost.loopMusic(2);
+                    }
+                    else if(i+1<7){
+                        ost.loopMusic(1);
+                    }
                     Brick.brickInit(i);
                     gameStarted = true; // Lance un niveau
                     inMenu = false; // Et sort du menu

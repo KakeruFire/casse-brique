@@ -57,6 +57,7 @@ public class Sound {
         tracks.add("src/main/resources/org/openjfx/audio/ost/FullBloom.mp3");// 2
         tracks.add("src/main/resources/org/openjfx/audio/ost/FarawayEternalHolyLand.wav");// 3
         tracks.add("src/main/resources/org/openjfx/audio/ost/OurMoment.mp3");// 4
+        tracks.add("src/main/resources/org/openjfx/audio/ost/menuTheme.wav");// 5
 
         // Ajouter des bruitages si nécessaire
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.wav");// 0

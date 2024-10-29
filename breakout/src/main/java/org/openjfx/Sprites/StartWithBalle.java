@@ -40,7 +40,6 @@ public class StartWithBalle extends Start {
     @Override
     public void startBall(KeyEvent event) {
         if (isKeyPressed(event) && !isMoving) {
-            System.out.println("Lancement de la balle avec espace");
             effect.playSound(0);
             isMoving = true;
             Balle.launch(isMoving); // Active le mouvement de la balle
