@@ -16,7 +16,8 @@ package org.openjfx.Sprites;
  * 
  * <ul>
  * <li><strong>getPWidth()</strong> : retourne la largeur de la plateforme.</li>
- * <li><strong>getPHeight()</strong> : retourne la hauteur de la plateforme.</li>
+ * <li><strong>getPHeight()</strong> : retourne la hauteur de la
+ * plateforme.</li>
  * <li><strong>Endgame(Balle balle)</strong> : vérifie si la balle est tombée
  * en dessous de la plateforme, ce qui indique la fin du jeu.</li>
  * <li><strong>checkCollision(Balle balle)</strong> : vérifie si la balle entre
@@ -66,7 +67,7 @@ public class Plateforme extends Sprite {
         return balle.getPosY() + balle.getRad() >= posY + height / 2;
     }
 
-     /**
+    /**
      * Vérifie si la balle entre en collision avec la plateforme.
      * 
      * @param balle La balle à vérifier.
@@ -89,10 +90,6 @@ public class Plateforme extends Sprite {
         boolean collisionVerticale = balleBas >= posY && balleHaut <= posY + height;
 
         if (collisionHorizontale && collisionVerticale) {
-            // Si la balle vient du haut, on inverse la vitesse verticale
-            if (balle.getPosY() + balle.getRad() < posY) {
-                balle.reboundVertical(); // Utilise la méthode existante de la classe Balle
-            }
             // Si la balle touche les côtés de la plateforme, on inverse la vitesse
             // horizontale
             if (b > partieGauche && b < milieu) {
@@ -112,10 +109,12 @@ public class Plateforme extends Sprite {
      * Vérifie si la balle se trouve en dehors de la plateforme horizontalement.
      * 
      * @param balle La balle à vérifier.
-     * @return true si la balle est en dehors de la plateforme horizontalement, false sinon.
+     * @return true si la balle est en dehors de la plateforme horizontalement,
+     *         false sinon.
      */
-    public boolean checkCollisionHeight(Balle balle){
-        return balle.getPosX() + balle.getRad() - balle.getVx() <= this.posX || balle.getPosX() - balle.getVx() >= this.posX + this.width;
+    public boolean checkCollisionHeight(Balle balle) {
+        return balle.getPosX() + balle.getRad() - balle.getVx() <= this.posX
+                || balle.getPosX() - balle.getVx() >= this.posX + this.width;
     }
 
 }
