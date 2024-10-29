@@ -161,9 +161,6 @@ public class BreakOut extends Application {
                                     brick.morph();
                                     effect.playSound(4);
                                 }
-                                else{
-                                    effect.playSound(1);
-                                }
                                 brick.setLoopStart(loop);
                                 brick.setLoopStop(loop);
 
@@ -341,10 +338,16 @@ public class BreakOut extends Application {
                         ost.loopMusic(3);
                     }
                     else if(i+1<5){
-                        ost.loopMusic(2);
+                        ost.loopMusic(6);
                     }
                     else if(i+1<7){
+                        ost.loopMusic(2);
+                    }
+                    else if(i+1<9){
                         ost.loopMusic(1);
+                    }
+                    else{
+                        ost.loopMusic(7);
                     }
                     Brick.brickInit(i);
                     gameStarted = true; // Lance un niveau
