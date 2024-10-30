@@ -2,6 +2,7 @@ package org.openjfx;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Button;
+import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Sprite;
 import org.openjfx.Sprites.Balle;
@@ -48,13 +49,15 @@ public class BreakOut extends Application {
     private int speedBall = 2;
 
     // Initialisation des briques
-    int brickRows = Levels.getBrickRows();
-    int brickCols = Levels.getBrickCols();
-    Brick[][] allBrick = Brick.getAllBrick();
-    int gap = Brick.getGap();
+    private int brickRows = Levels.getBrickRows();
+    private int brickCols = Levels.getBrickCols();
+    private Brick[][] allBrick = Brick.getAllBrick();
+    private int gap = Brick.getGap();
 
-    long loop = 0;
+    long loop = 0;//Compteur des tours de boucles du jeu lors d'une partie
 
+    //Initialisation des attaques spéciales
+    private FinalFlash finalFlash;
     // Initialisation du score
     private Score sc = new Score();
 
@@ -90,6 +93,9 @@ public class BreakOut extends Application {
         balle = new Balle(speedBall);
         startballe = new StartWithBalle();
 
+        //Attaque spéciale
+        finalFlash = new FinalFlash(plateforme);
+
         if (inMenu) {
             canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
         }
@@ -105,6 +111,9 @@ public class BreakOut extends Application {
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
+                if(!Balle.isStuck()){
+                    finalFlash.cPressed(e, plateforme);
+                }
                 
             }
         });
@@ -137,26 +146,40 @@ public class BreakOut extends Application {
         if (gameStarted) {
             loop++;
 
-            balle.updatePosition(plateforme);
-
-            drawScorebar(gc);
+            finalFlash.finalFlash(plateforme);
+            if(finalFlash.isFinish()){
+                balle.updatePosition(plateforme);
+            }
 
             // Dessiner de la balle, des briques et de la plateforme
             balle.draw(gc);
             Brick.display(gc);
             plateforme.draw(gc);
+            drawScorebar(gc);
+            if(finalFlash.isStart()){
+                finalFlash.drawHitbox(gc);
+            }
 
             int checkNull = 0;
             // Collision des briques
+            boolean ff = false;
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
                     Brick brick = allBrick[i][j];
+
                     if (brick != null && !brick.isDead()) {
-                        if (balle.isCollideWithSprite(brick)) {
+
+                        if(!brick.isInvincible() && finalFlash.isCollideWithBrick(brick)){
+                            ff = true;
+                        }
+                        if (balle.isCollideWithSprite(brick) || ff) {
+
                             balle.changeTrajectory(brick);
                             if (!brick.isInvincible()) {
+
                                 brick.dicrease();
                                 if (brick.getResistance() != 0) {
+
                                     brick.morph();
                                     effect.playSound(4);
                                 }
@@ -180,7 +203,7 @@ public class BreakOut extends Application {
                     }
                     if (brick != null && brick.getResistance() == -1) {
                         checkNull++;
-                    }
+                    }ff = false;
                 }
             }
 

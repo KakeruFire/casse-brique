@@ -1,5 +1,4 @@
 package org.openjfx.Sprites;
-import java.awt.event.KeyEvent;
 
 import org.openjfx.Sprites.Plateforme;
 
@@ -11,28 +10,37 @@ import javafx.scene.input.KeyEvent;
  * <ul>
  * <li></li>
  * </ul>
+ * 
+ * @author Elias Dai
+ * @version 1.0
  */
 public class FinalFlash extends Sprite{
     private boolean finish;
     private boolean start;
-    private int vy = 2; //La vitesse en y de la hitbox du Final Flash
+    private int vy = 4; //La vitesse en y de la hitbox du Final Flash
+    private boolean kCPressed; //Pour vérifier si la touche c a été préssé
 
-    public FinalFlash(int posX, int posY, Plateforme plateforme) {
-        super(0, 0, 0, 0, new Hitbox(((plateforme.posX + plateforme.width/2) - Brick.getBrickWidth()/2), (plateforme.posY + Brick.getBrickHeight()), Brick.getBrickWidth(), Brick.getBrickHeight()));
+    public FinalFlash(Plateforme plateforme) {
+        super(0, 0, (int) (Brick.getBrickWidth()*1.25), 0, new Hitbox(((plateforme.posX + plateforme.width/2) - Brick.getBrickWidth()/2), (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth()*1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
     }
     public boolean isFinish() {
         return finish;
     }
+    public boolean isStart() {
+        return start;
+    }
     /**
      * Méthode qui si la Hitbox du Final Flash est sorti de l'écran met finish à true et rénitialise la Hitbox du Final Flash.
      * @param plateforme la plateforme sur laquelle le Final Flash est tiré.
      */
-    public void setIsFinish(Plateforme plateforme){
+    private void setIsFinish(Plateforme plateforme){
         //Si la hitbox est sortie de l'écran
-        if(this.hitbox.getPosY() - this.hitbox.getHeight() == 0){
+        if(this.hitbox.getPosY() - this.hitbox.getHeight() <= 0){
             this.finish = true;
+            this.kCPressed = false;
+            this.start = false;
             resetHitboxPosition(plateforme);
         }
     }
@@ -43,47 +51,49 @@ public class FinalFlash extends Sprite{
      * Méthode qui rénitialise la position de la hitbox du final flash
      * @param plateforme la plateforme sur laquelle le final flash va être tiré
      */
-    public void resetHitboxPosition(Plateforme plateforme){
+    private void resetHitboxPosition(Plateforme plateforme){
         this.hitbox.posX = ((plateforme.posX + plateforme.width/2) - this.hitbox.width);
-        this.hitbox.posY = (plateforme.posY + this.hitbox.height);
+        this.hitbox.posY = (plateforme.posY - this.hitbox.height);
     }
     /**
      * Méthode qui fait avancer la hitbox du Final Flash
      */
-    public void move(){
+    private void move(){
         this.hitbox.posY -= this.vy;
     }
     /**
      * Méthode qui inform de si la touche C a été préssé.
      * @param event la touche qui a été préssé.
+     * @param plateform la plateform ou le Final Flash va être tiré.
      * @return true si c'est le cas, false sinon.
      */
-    public boolean isCPressed(KeyEvent event){
-        return event != null && event.getCode() == javafx.scene.input.KeyCode.C;
+    public void cPressed(KeyEvent event, Plateforme plateforme){
+        if(event != null && event.getCode() == javafx.scene.input.KeyCode.C){
+            if(!this.kCPressed){
+                this.activate();
+                if (plateforme != null){
+                    this.resetHitboxPosition(plateforme);
+                }
+                this.kCPressed = true;
+            }
+        }
     }
     /**
      * Méthode qui active le Final Flash
      */
-    public void activate(){
+    private void activate(){
         this.start = true;
         this.finish = false;
     }
     /**
      * Méthode qui fait fonctionner le Final Flash.
-     * @param event la touche qui a été préssé.
      * @param plateform la plateforme sur laquelle le final flash va être tiré.
      */
-    public void finalFlash(KeyEvent event, Plateforme plateforme){
-        if(this.start == false && this.finish){
-            if(this.isCPressed(event)){
-                this.activate();
-            }
-        }else{
+    public void finalFlash(Plateforme plateforme){
+        if(this.start && !this.finish){
             if(!this.finish){
                 this.move();
-            }else{
-                this.setIsFinish(plateforme);
-            }
+            }this.setIsFinish(plateforme);
         }
     }
     /**

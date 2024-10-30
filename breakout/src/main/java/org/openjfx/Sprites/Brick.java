@@ -29,7 +29,7 @@ import javafx.scene.canvas.GraphicsContext;
      * </ul>
      * 
      * @author Elias Dai
-     * @version 2.2
+     * @version 2.4
 */
 
 public class Brick extends Sprite {

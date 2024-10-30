@@ -16,13 +16,14 @@ import java.util.ArrayList;
      * <h4>Voici les principales méthodes de la classe: </h4>
      * <ul>
      * <li><strong>draw(GraphicsContext gc)</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
+     * <li><strong>drawHitbox(GraphicsContext gc)</strong> :  Méthode qui affiche la hitbox du sprite selon ses attributs</li>
      * <li><strong>add()</strong> :  Méthode qui ajoute le sprite dans group</li>
      * <li><strong>kill()</strong> :  Méthode qui supprime le sprite de group</li>
      * <li><strong>isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
      * </ul>
      * 
      * @author Elias Dai
-     * @version 1.2
+     * @version 2.1
 */
 
 public class Sprite extends Hitbox{
@@ -70,6 +71,9 @@ public class Sprite extends Hitbox{
     public Image getImage(){
         return this.image;
     }
+    public Hitbox getHitbox() {
+        return hitbox;
+    }
 
     /**
     * Méthode qui affiche le sprite selon ses attributs
@@ -77,6 +81,14 @@ public class Sprite extends Hitbox{
     */
     public void draw(GraphicsContext gc) {
         if(this.image != null) gc.drawImage(image, posX, posY, width, height);
+    }
+    /**
+    * Méthode qui affiche la hitbox du sprite selon ses attributs
+    * @param gc le GraphicsContext ou la hitbox sera affiché
+    */
+    @Override
+    public void drawHitbox(GraphicsContext gc){
+        this.hitbox.drawHitbox(gc);
     }
 
     public void setImage(String imageName) {

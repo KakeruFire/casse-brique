@@ -10,6 +10,8 @@ import javafx.scene.paint.Color;
  * <ul>
  * <li><strong>drawHitbox(GraphicsContext gc)</strong> Méthode qui affiche la Hitbox selon ses attributs</li>
  * </ul>
+ * @author Elias Dai
+ * @version 2.0
  */
 public class Hitbox{
     protected int posX, posY;//position en x et en y

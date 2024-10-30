@@ -26,6 +26,10 @@ public class Balle extends Sprite {
         this.speed = speed;
         this.radius = this.width / 2;
     }
+    //Méthodes d'accès pour avoir la valeur de isStuck
+    public static boolean isStuck(){
+        return isStuck;
+    }
 
     // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
     public int getVy() {
@@ -73,7 +77,6 @@ public class Balle extends Sprite {
         return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
                                                                               // de collision sont remplies
     }
-
     /**
      * Vérifie la collision avec un sprite (comme une brique)
      * 
