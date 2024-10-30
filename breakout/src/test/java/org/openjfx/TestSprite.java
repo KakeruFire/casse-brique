@@ -8,14 +8,14 @@ import org.junit.jupiter.api.Test;
 import org.openjfx.Sprites.Sprite;
 
 public class TestSprite {
-    Sprite sprite = new Sprite(0,0, 1, 1, "ballemasterclass.png");
-    Sprite sprite2 = new Sprite(0,0, 1, 1);
+    Sprite sprite;
+    Sprite sprite2;
 
 
     @BeforeEach
     public void reset(){
-        sprite = new Sprite(0,0, 1, 1, "ballemasterclass.png");
-        sprite2 = new Sprite(0,0, 1, 1);
+        sprite = new Sprite(0,0, 5, 5, "ballemasterclass.png");
+        sprite2 = new Sprite(0,0, 3, 3);
         Sprite.getGroup().clear();
     }
     @Test
@@ -37,5 +37,35 @@ public class TestSprite {
         assertFalse(Sprite.getGroup().isEmpty());
         sprite.kill();
         assertTrue(Sprite.getGroup().isEmpty());
+    }
+    @Test
+    public void testIsCollide(){
+        //On test si dans tous les cas sprite rentre ou non en collision avec sprite2
+        trueIsCollide();
+        sprite.setPosX(10);
+        falseIsCollide();
+        sprite2.setWidth(13);
+        trueIsCollide();
+        reset();
+        sprite2.setPosX(1);
+        sprite2.setPosY(1);
+        trueIsCollide();
+        reset();
+        sprite.setPosX(0);
+        sprite.setPosY(3);
+        trueIsCollide();
+        sprite.setPosX(2);
+        sprite.setPosY(2);
+        trueIsCollide();
+
+
+    }
+    public void trueIsCollide(){
+        assertTrue(sprite.isCollide(sprite2));
+        assertTrue(sprite2.isCollide(sprite));
+    }
+    public void falseIsCollide(){
+        assertFalse(sprite.isCollide(sprite2));
+        assertFalse(sprite2.isCollide(sprite));
     }
 }
