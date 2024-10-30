@@ -24,12 +24,25 @@ public class FinalFlash extends Sprite{
         super(0, 0, (int) (Brick.getBrickWidth()*1.25), 0, new Hitbox(((plateforme.posX + plateforme.width/2) - Brick.getBrickWidth()/2), (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth()*1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
+        this.kCPressed = false;
     }
     public boolean isFinish() {
         return finish;
     }
     public boolean isStart() {
         return start;
+    }
+    public boolean iskCPressed() {
+        return kCPressed;
+    }
+    public void setFinish(boolean finish) {
+        this.finish = finish;
+    }
+    public void setStart(boolean start) {
+        this.start = start;
+    }
+    public void setkCPressed(boolean kCPressed) {
+        this.kCPressed = kCPressed;
     }
     /**
      * Méthode qui si la Hitbox du Final Flash est sorti de l'écran met finish à true et rénitialise la Hitbox du Final Flash.
@@ -91,9 +104,8 @@ public class FinalFlash extends Sprite{
      */
     public void finalFlash(Plateforme plateforme){
         if(this.start && !this.finish){
-            if(!this.finish){
-                this.move();
-            }this.setIsFinish(plateforme);
+            this.move();
+            this.setIsFinish(plateforme);
         }
     }
     /**

@@ -67,7 +67,9 @@ public class Brick extends Sprite {
      */
     public Brick(int posX, int posY, int resistance, String imageName) {
         super(posX, posY, brickWidth, brickHeight, (imageName.equals("Bricks/unbreakableBrick.png")? imageName : imageName + resistance +".png"));
-        if(resistance < -1) resistance = -1;
+        if(resistance < -1){
+            resistance = -1;
+        }
         this.resistance = resistance;
         if (resistance == -1){
             this.invincible = true;
