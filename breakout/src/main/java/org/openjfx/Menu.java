@@ -77,9 +77,9 @@ public class Menu {
     };
 
     // Création des boutons pour le GameOver
-    Button btnMenuPrinc = new Button((width-btnWidth)/3, 600, btnWidth, btnHeight);
-    Button btnRetry = new Button((width-btnWidth)/3 + btnWidth + (gapX*8), 600, btnWidth, btnHeight);
-    Button btnLvlSuiv = new Button((width-btnWidth)/3 + (2*btnWidth) + (gapX*8), 600, btnWidth, btnHeight);
+    Button btnMenuPrinc = new Button((width-btnWidth)/4, 600, btnWidth + 50, btnHeight);
+    Button btnRetry = new Button((width-btnWidth)/4 + btnWidth + (gapX*4), 600, btnWidth + 50, btnHeight);
+    Button btnLvlSuiv = new Button((width-btnWidth)/4 + (2*btnWidth) + (gapX*4), 600, btnWidth + 50, btnHeight);
 
     /**
      * Affiche le menu principal avec les boutons "Jouer" et "Quitter".
@@ -115,11 +115,11 @@ public class Menu {
      * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
      * @param lvlUnlocked Tableau indiquant quels niveaux sont déverrouillés (true) ou verrouillés (false).
      */
-    public void drawLvlMenu(GraphicsContext gc, boolean[] lvlUnlocked) {
+    public void drawLvlMenu(GraphicsContext gc) {
         gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
         btnRetour.draw(gc, "Retour", "#402E2E");
-        displayLevelButtons(gc, lvlUnlocked); // Les boutons des niveaux seront débloqués ou pas au fur et à mesure
+        displayLvlBtns(gc); // Les boutons des niveaux seront débloqués ou pas au fur et à mesure
     }
 
     /**
@@ -136,15 +136,16 @@ public class Menu {
         
         if(isGameOver){
             gc.setFill(Color.BLACK);
-            gc.setFont(Font.font(height * 0.5));
-            gc.fillText("Game Over", width / 2, height / 4);
-            btnLvlSuiv.setDisable(true); // le bouton est désactivé donc on ne peut pas cliquer dessus
-            btnLvlSuiv.draw(gc, "Niveau Suivant", "#999998"); // Gris
+            gc.setFont(Font.font(height * 0.2));
+            gc.fillText("Victoire !", width / 2, height / 4);
+            btnLvlSuiv.setDisable(false); // le bouton est désactivé donc on ne peut pas cliquer dessus
+            btnLvlSuiv.draw(gc, "Niveau Suivant", "#FF9700"); // Orange
         }else{
             gc.setFill(Color.BLACK);
             gc.setFont(Font.font(40));
-            gc.fillText("Victoire !", width / 2, height / 4);
-            btnLvlSuiv.draw(gc, "Niveau Suivant", "#FF9700"); // Orange-Jaune
+            gc.fillText("Game Over", width / 2, height / 4);
+            btnLvlSuiv.setDisable(true);
+            btnLvlSuiv.draw(gc, "Niveau Suivant", "#999998"); // Gris
         }
     }
 
@@ -186,22 +187,14 @@ public class Menu {
     }
 
     /**
-     * Met à jour les boutons des niveaux en fonction du statut de déverrouillage
-     * contenu dans le tableau levelUnlocked.
+     * Met à jour les boutons des niveaux.
      *
      * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
-     * @param levelUnlocked Tableau indiquant quels niveaux sont déverrouillés (true) ou verrouillés (false).
      */
-    public void displayLevelButtons(GraphicsContext gc, boolean[] lvlUnlocked) {
+    public void displayLvlBtns(GraphicsContext gc) {
         for (int i = 0; i < lvlBtns.length; i++) {
-            Button lvlBtn = lvlBtns[i];
-            if (lvlUnlocked[i]) {
-                lvlBtn.setDisable(false); // Cliquable
-                lvlBtn.draw(gc, String.valueOf(i + 1), "#402E2A"); // Marron bizarre pour les niveaux déverrouillés
-            } else {
-                lvlBtn.setDisable(true); // Pas Cliquable
-                lvlBtn.draw(gc, String.valueOf(i + 1), "#999998"); // Gris pour les niveaux verrouillés
-            }
+            Button lvlBtn = lvlBtns[i];            
+            lvlBtn.draw(gc, String.valueOf(i + 1), "#402E2A");
         }
     }
 
@@ -214,6 +207,8 @@ public class Menu {
     public void handleMenuPrinc(double mouseX, double mouseY) {
         if (btnPlay.isButtonClicked(mouseX, mouseY)) {
             BreakOut.inWhichMenu = 1;
+            BreakOut.gameStarted = false; // Peut-être redondant mais au cas où
+            BreakOut.inMenu = true; //
         } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
             System.exit(0);
         }

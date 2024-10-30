@@ -40,8 +40,6 @@ public class BreakOut extends Application {
                                 //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5: game over)
     public static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
     public static int currentLvl = 1;
-    private boolean[] lvlUnlocked;
-    private int totalLvls = 30;
 
     // Initialisation de la balle
     private Balle balle;
@@ -70,11 +68,6 @@ public class BreakOut extends Application {
 
     public static int getScreenHeight() {
         return height;
-    }
-
-    public void initLevels(){
-        lvlUnlocked = new boolean[totalLvls];
-        lvlUnlocked[0] = true; // 1er Niv est dévérouillé
     }
 
     @Override
@@ -133,8 +126,8 @@ public class BreakOut extends Application {
             menu.drawMenuPrinc(gc); // affiche le menu au début
         } else if (inMenu && inWhichMenu == 1) {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
-        } else if (inMenu && inWhichMenu >= 1 && inWhichMenu > 5) {
-            menu.drawLvlMenu(gc, lvlUnlocked); // affiche le menu des niveaux
+        } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
+            menu.drawLvlMenu(gc); // affiche le menu des niveaux
         }else if (inMenu && inWhichMenu == 5) {
             menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
         }else if(gameStarted) {
@@ -195,7 +188,7 @@ public class BreakOut extends Application {
                                                                                                            // supprimées
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
-                resetGame(false); // Le joueur a gagné
+                resetGame(true); // Le joueur a gagné
             }
 
             if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
@@ -215,7 +208,7 @@ public class BreakOut extends Application {
 
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
-                resetGame(true); // Le joueur a perdu
+                resetGame(false); // Le joueur a perdu
 
             }
 
@@ -252,14 +245,14 @@ public class BreakOut extends Application {
         gc.fillText("Pause", width - 10, textY);
     }
 
-    private void resetGame(boolean gO) {
+    private void resetGame(boolean won) {
         Brick.brickInit(0);
         sc.resetScore();
         loop = 0;
         ost.playMusic(0);
         inMenu = true;
         inWhichMenu = 5; // On est dans le menu GameOver
-        isGameOver = gO;
+        isGameOver = !won;
     }
 
     /**
@@ -276,6 +269,7 @@ public class BreakOut extends Application {
             menu.handleClick(mouseX, mouseY);
         } else if (!gameStarted) {
             gameStarted = true;
+            inMenu = false;
         }
     }
 
