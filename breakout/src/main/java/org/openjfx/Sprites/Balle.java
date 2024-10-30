@@ -1,6 +1,7 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
+
 import javafx.scene.canvas.GraphicsContext;
 
 public class Balle extends Sprite {
@@ -12,6 +13,7 @@ public class Balle extends Sprite {
     private int speed;
     private int vmin;
     private int vmax;
+    private int vitesse;
     private static boolean isStuck = true;
 
     /**
@@ -24,7 +26,10 @@ public class Balle extends Sprite {
         this.vx = speed;
         this.vy = speed;
         this.speed = speed;
+        this.vmin=speed;
+        this.vmax=speed;
         this.radius = this.width / 2;
+        this.vitesse=(int) Math.sqrt(this.vx*this.vx+this.vy*this.vy);
     }
 
     // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
@@ -130,10 +135,9 @@ public class Balle extends Sprite {
      */
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY - this.radius * 2 <= 50) // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
-                                               // dans la scorebar)
-            return true; // Retourne vrai si collision
-        return false; // Retourne faux si aucune collision n'est détectée
+        // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
+        // dans la scorebar)      
+        return this.posY - this.radius * 2 <= 50; 
     }
 
     /**
@@ -144,10 +148,8 @@ public class Balle extends Sprite {
      */
     public boolean checkCollisionWithGround(Plateforme plateforme) {
         // Vérifie si la balle touche le sol
-        if (this.posY > plateforme.getPosY()) { // Si la balle est en dessous de la plateforme
-            return true;
-        } // Retourne vrai si collision
-        return false; // Retourne faux si aucune collision n'est détectée
+        // Si la balle est en dessous de la plateforme
+        return this.posY > plateforme.getPosY(); 
     }
 
     // Méthode pour inverser la direction horizontale de la balle
@@ -257,6 +259,100 @@ public class Balle extends Sprite {
     public void resume() {
         this.vy = this.speed;
         this.vx = this.speed;
+    }
+
+    /**
+     * Ajuste la vitesse horizontale (vx) et verticale (vy) de la balle pour qu'elles
+     * restent dans les limites définies par vmin et vmax.
+     * 
+     * Si la vitesse horizontale ou verticale est inférieure à vmin, elle est augmentée
+     * jusqu'à atteindre cette valeur. De même, si elle dépasse vmax, elle est réduite
+     * pour rester dans la limite.
+     * 
+     * La méthode conserve la direction initiale de la vitesse (positive ou négative)
+     * après ajustement.
+     */
+    public void adjustSpeed() {
+        // Ajuster vx pour qu'il reste dans les limites de vitesse
+        if (Math.abs(vx) < vmin) {
+            vx = vmin * (vx < 0 ? -1 : 1); // Assure que vx respecte vmin en gardant le signe
+        } else if (Math.abs(vx) > vmax) {
+            vx = vmax * (vx < 0 ? -1 : 1); // Assure que vx respecte vmax en gardant le signe
+        }
+    
+        // Ajuster vy pour qu'il reste dans les limites de vitesse
+        if (Math.abs(vy) < vmin) {
+            vy = vmin * (vy < 0 ? -1 : 1); // Assure que vy respecte vmin en gardant le signe
+        } else if (Math.abs(vy) > vmax) {
+            vy = vmax * (vy < 0 ? -1 : 1); // Assure que vy respecte vmax en gardant le signe
+        }
+    }
+
+    /**
+     * Augmente la vitesse de la balle d'une unité, jusqu'à la valeur maximale définie (vmax).
+     * Cette méthode est appelée lors d'une collision avec une brique, augmentant ainsi la difficulté
+     * en augmentant la vitesse de la balle à chaque collision.
+     * 
+     * La vitesse est ajustée dans les limites définies pour éviter que la balle devienne trop rapide.
+     */ 
+    public void increaseSpeed() {
+        vitesse = Math.min(vitesse + 1, vmax); // On augmente la vitesse sans dépasser vmax
+    }
+    
+    /**
+     * Diminue la vitesse de la balle d'une unité, jusqu'à la valeur minimale définie (vmin).
+     * Cette méthode est appelée lors d'une collision avec un mur ou le plafond, permettant de 
+     * réduire légèrement la vitesse de la balle dans ces cas.
+     * 
+     * La vitesse est ajustée dans les limites définies pour éviter que la balle ne devienne trop lente.
+     */
+    public void decreaseSpeed() {
+        vitesse = Math.max(vitesse - 1, vmin); // On diminue la vitesse sans aller en dessous de vmin
+    }
+    
+    
+
+
+    /**
+     * @return int return the speed
+     */
+    public int getSpeed() {
+        return speed;
+    }
+
+    /**
+     * @param speed the speed to set
+     */
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
+    /**
+     * @return int return the vmin
+     */
+    public int getVmin() {
+        return vmin;
+    }
+
+    /**
+     * @param vmin the vmin to set
+     */
+    public void setVmin(int vmin) {
+        this.vmin = vmin;
+    }
+
+    /**
+     * @return int return the vmax
+     */
+    public int getVmax() {
+        return vmax;
+    }
+
+    /**
+     * @param vmax the vmax to set
+     */
+    public void setVmax(int vmax) {
+        this.vmax = vmax;
     }
 
 }
