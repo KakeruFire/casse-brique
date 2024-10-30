@@ -154,6 +154,7 @@ public class BreakOut extends Application {
                     if (brick != null && !brick.isDead()) {
                         if (balle.isCollideWithSprite(brick)) {
                             balle.changeTrajectory(brick);
+                            balle.increaseSpeed();
                             if (!brick.isInvincible()) {
                                 brick.dicrease();
                                 if (brick.getResistance() != 0) {
@@ -200,10 +201,12 @@ public class BreakOut extends Application {
 
             if (balle.checkCollisionWithWallHori(width)) {
                 balle.reboundHorizontal();
+                balle.decreaseSpeed();
             }
 
             if (balle.checkCollisionWithWallVerti()) {
                 balle.reboundVertical(); // Rebond vertical en haut de l'écran
+                balle.decreaseSpeed();
             }
 
             if (balle.checkCollisionWithGround(plateforme)) {
