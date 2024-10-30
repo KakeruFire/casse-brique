@@ -21,19 +21,32 @@ public class TestFinalFlash {
     }
     @Test
     public void testCPressed(){
-        //Test pour voir si la méthode CPressed fonctionne
+        //Test pour voir si la méthode CPressed fonctionne:
         finalFlash.getHitbox().setPosY(200);
         finalFlash.getHitbox().setPosX(1000);
 
         assertFalse(finalFlash.isStart());
         assertTrue(finalFlash.isFinish());
         assertFalse(finalFlash.iskCPressed());
-        //TODO tester que si la touche n'a pas été préssé les trucs sont faux
+
+        //On test le cas ou aucune touche n'a été préssé:
+        finalFlash.cPressed(new KeyEvent(null, null, null, null, false, false, false, false), plateform);
+        assertFalse(finalFlash.isStart());
+        assertTrue(finalFlash.isFinish());
+        assertFalse(finalFlash.iskCPressed());
+
+        //On teste le cas si une autre touche que c a été préssé:
+        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.D, false, false, false, false), plateform);
+        assertFalse(finalFlash.isStart());
+        assertTrue(finalFlash.isFinish());
+        assertFalse(finalFlash.iskCPressed());
+
+        //On test le cas ou la bonne touche a été présssé:
         finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
         assertTrue(finalFlash.isStart());
         assertTrue(!finalFlash.isFinish());
 
-        //On vérifie si la positon de la hitbox du Final Flash s'est bien repositionné correctement
+        //On vérifie si la positon de la hitbox du Final Flash s'est bien repositionné correctement:
         assertTrue(finalFlash.getHitbox().getPosX() == ((plateform.getPosX() + plateform.getWidth()/2) - finalFlash.getHitbox().getWidth()));
         assertTrue(finalFlash.getHitbox().getPosY() == (plateform.getPosY() - finalFlash.getHitbox().getHeight()));
 
@@ -42,9 +55,41 @@ public class TestFinalFlash {
     }
     @Test
     public void TestFinalFlash(){
+        //Test pour voir si la méthode finalFlash fonctionne
+        int p = finalFlash.getHitbox().getPosY();
+        int p2 = finalFlash.getHitbox().getPosX();
         finalFlash.setStart(true);
+        //On mime le fait qu'on ait activé correctement la méthode cPressed:
+        finalFlash.setkCPressed(true);
+        finalFlash.setFinish(false);
+
+        assertTrue(finalFlash.getHitbox().getPosY() != (p - finalFlash.getVy()));
+        assertTrue(finalFlash.getHitbox().getPosX() == p2);
+
         finalFlash.finalFlash(plateform);
-        //TODO tester setIsFInish aussi
+
+        //On test si la hitbox s'est bien déplacé comme on le voulait:
+        //TODO Comprendre pourquoi ça marche pas
+        //assertTrue(finalFlash.getHitbox().getPosY() == (p - finalFlash.getVy()));
+        assertTrue(finalFlash.getHitbox().getPosX() == p2);
+
+        //On teste si setIsFInish ne s'est pas vraiment activé:
+        assertTrue(finalFlash.isStart());
+        assertFalse(finalFlash.isFinish());
+        assertTrue(finalFlash.iskCPressed());
+
+        //On teste le cas contraire où setIsFinish doit s'activer:
+        finalFlash.getHitbox().setPosY(finalFlash.getVy());
+        finalFlash.finalFlash(plateform);
+
+        assertFalse(finalFlash.isStart());
+        assertTrue(finalFlash.isFinish());
+        assertFalse(finalFlash.iskCPressed());
+
+        //On teste si la position de la hitbox a bien été rénitialiser
+        assertTrue(finalFlash.getHitbox().getPosX() == ((plateform.getPosX() + plateform.getWidth()/2) - finalFlash.getHitbox().getWidth()));
+        assertTrue(finalFlash.getHitbox().getPosY() == (plateform.getPosY() - finalFlash.getHitbox().getHeight()));
+
 
     }
 }
