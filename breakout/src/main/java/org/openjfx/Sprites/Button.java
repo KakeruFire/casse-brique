@@ -6,12 +6,13 @@ import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 
 /**
- * La classe Button gère l'affichage et l'interaction des boutons dans
- * l'application JavaFX.
+ * La classe Button représente un bouton graphique utilisé dans les menus du jeu.
  * 
  * <p>
- * Elle permet de créer des boutons personnalisés avec ou sans image, de
- * dessiner le bouton avec un texte et de vérifier si le bouton a été cliqué.
+ * Chaque bouton est défini par ses coordonnées (position X, position Y), sa largeur,
+ * sa hauteur et son état (activé ou désactivé). La classe offre des méthodes pour 
+ * dessiner le bouton, vérifier si la souris est au-dessus, et mettre à jour l'état 
+ * du bouton.
  * </p>
  * 
  * <p>
@@ -19,8 +20,11 @@ import javafx.scene.text.TextAlignment;
  * </p>
  * 
  * <ul>
- * <li><strong>draw(GraphicsContext gc, String text)</strong> : Dessine le bouton à l'écran avec le texte spécifié.</li>
- * <li><strong>isButtonClicked(double mouseX, double mouseY)</strong> : Vérifie si le bouton a été cliqué en fonction des coordonnées de la souris.</li>
+ * <li><strong>draw(GraphicsContext gc, String text, String color)</strong> : Dessine le bouton
+ * avec le texte et la couleur spécifiés.</li>
+ * <li><strong>isMouseOver(int mouseX, int mouseY)</strong> : Vérifie si la position de la souris
+ * est au-dessus du bouton.</li>
+ * <li><strong>setDisable(boolean isDisabled)</strong> : Modifie l'état du bouton (activé ou désactivé).</li>
  * </ul>
  * 
  * <p>
@@ -28,7 +32,7 @@ import javafx.scene.text.TextAlignment;
  * </p>
  * 
  * @author Catherine Lin 
- * @version 1.0
+ * @version 2.0
  */
 public class Button extends Sprite{
     private boolean disabled = false; // Nouvelle variable pour les boutons qui seront activés (donc cliquable)
@@ -58,12 +62,13 @@ public class Button extends Sprite{
     public Button(int posX, int posY, int width, int height){
         this(posX, posY, width, height, ""); // Pour les boutons
     }
+
     /**
-     * Dessine le bouton à l'écran avec un fond et le texte spécifié.
-     * Si le bouton a une image, l'image est utilisée à la place.
-     * 
-     * @param gc   Le contexte graphique utilisé pour dessiner.
+     * Dessine le bouton avec le texte spécifié et la couleur de fond.
+     *
+     * @param gc Le contexte graphique utilisé pour dessiner le bouton.
      * @param text Le texte à afficher sur le bouton.
+     * @param hexa La couleur de fond du bouton.
      */
     public void draw(GraphicsContext gc, String text, String hexa){
         String fillColor = disabled ? "#999998" : hexa; // Gris si désactivé, sinon couleur normale
@@ -94,10 +99,20 @@ public class Button extends Sprite{
         return mouseX >= this.posX && mouseX <= this.posX + this.width && mouseY >= this.posY && mouseY <= this.posY + this.height;
     }
 
+    /**
+     * Modifie l'état du bouton (activé ou désactivé).
+     *
+     * @param isDisabled true pour désactiver le bouton, false pour l'activer.
+     */
     public void setDisable(boolean disabled) {
         this.disabled = disabled;
     }
 
+    /**
+     * Retourne l'état du bouton.
+     *
+     * @return true si le bouton est désactivé, false sinon.
+     */
     public boolean isDisabled() {
         return disabled;
     }

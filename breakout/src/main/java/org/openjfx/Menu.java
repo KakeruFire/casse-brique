@@ -9,9 +9,8 @@ import org.openjfx.Sprites.Button;
  * dans l'application JavaFX.
  * 
  * <p>
- * Elle permet de dessiner les boutons du menu principal et ceux du menu de
- * sélection des mondes. Chaque menu est affiché à l'aide des méthodes de
- * dessin dédiées.
+ * Elle permet de dessiner les boutons du menu principal ainsi que ceux du menu de sélection
+ * des mondes. Chaque menu est affiché à l'aide de méthodes de dessin dédiées.
  * </p>
  * 
  * <p>
@@ -19,10 +18,14 @@ import org.openjfx.Sprites.Button;
  * </p>
  * 
  * <ul>
- * <li><strong>drawMenu(GraphicsContext gc)</strong> : Affiche le menu principal
- * avec les boutons "Play" et "Quit".</li>
- * <li><strong>drawWorldMenu(GraphicsContext gc)</strong> : Affiche le menu des
- * mondes avec les boutons pour chaque monde et un bouton de retour.</li>
+ * <li><strong>drawMenuPrinc(GraphicsContext gc)</strong> : Affiche le menu principal
+ * avec les boutons "Jouer" et "Quitter".</li>
+ * <li><strong>drawWorldMenu(GraphicsContext gc)</strong> : Affiche le menu de sélection
+ * des mondes avec les boutons pour chaque monde et un bouton de retour.</li>
+ * <li><strong>drawLvlMenu(GraphicsContext gc, boolean[] lvlUnlocked)</strong> : Affiche
+ * le menu de sélection des niveaux avec les boutons pour chaque niveau et un bouton de retour.</li>
+ * <li><strong>drawGameOverMenu(GraphicsContext gc, boolean isGameOver)</strong> : Affiche
+ * le menu de fin de jeu selon l'état du jeu (victoire ou défaite).</li>
  * </ul>
  * 
  * <p>
@@ -31,7 +34,7 @@ import org.openjfx.Sprites.Button;
  * </p>
  * 
  * @author Catherine Lin
- * @version 1.0
+ * @version 2.0
  */
 public class Menu {
 
@@ -102,11 +105,12 @@ public class Menu {
     }
 
     /**
-    * Affiche le menu de sélection des niveaux avec les boutons pour chaque niveau 
-    * et un bouton de retour, en les répartissant sur deux colonnes.
-    * 
-    * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
-    */
+     * Affiche le menu de sélection des niveaux avec les boutons pour chaque niveau
+     * et un bouton de retour, en les répartissant sur deux colonnes.
+     *
+     * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
+     * @param lvlUnlocked Tableau indiquant quels niveaux sont déverrouillés (true) ou verrouillés (false).
+     */
     public void drawLvlMenu(GraphicsContext gc, boolean[] lvlUnlocked) {
         gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
@@ -114,6 +118,12 @@ public class Menu {
         displayLevelButtons(gc, lvlUnlocked); // Les boutons des niveaux seront débloqués ou pas au fur et à mesure
     }
 
+    /**
+     * Affiche le menu de fin de niveau, indiquant si le joueur a gagné ou perdu.
+     *
+     * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
+     * @param isGameOver Indicateur si le jeu est terminé (true si le joueur a perdu).
+     */
     public void drawGameOverMenu(GraphicsContext gc, boolean isGameOver){ // isGameOver = true veut dire que le joueur a perdu, sinon il a gagné
         gc.setFill(Color.web("#951C01")); // Un peu Rouge Foncé => Background Color
         gc.fillRect(0, 0, width, height); // Permet de mettre le background de la couleur choisi avant
@@ -145,8 +155,8 @@ public class Menu {
      *                     3 pour les niveaux du Monde 2, etc.).
      * @return Une valeur entière pour ajuster le menu :
      *         <ul>
-     *         <li>`2` si le joueur est dans le menu des niveaux du Monde 2.</li>
-     *         <li>`3` si le joueur est dans le menu des niveaux du Monde 3.</li>
+     *         <li>`3` si le joueur est dans le menu des niveaux du Monde 2.</li>
+     *         <li>`4` si le joueur est dans le menu des niveaux du Monde 3.</li>
      *         <li>`1` pour revenir au menu précédent (menu principal ou des mondes).</li>
      *         <li>`0` si aucun changement n'est nécessaire (le bouton "Retour" n'a pas été cliqué).</li>
      *         </ul>
@@ -175,6 +185,7 @@ public class Menu {
      * Met à jour les boutons des niveaux en fonction du statut de déverrouillage
      * contenu dans le tableau levelUnlocked.
      *
+     * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
      * @param levelUnlocked Tableau indiquant quels niveaux sont déverrouillés (true) ou verrouillés (false).
      */
     public void displayLevelButtons(GraphicsContext gc, boolean[] lvlUnlocked) {
