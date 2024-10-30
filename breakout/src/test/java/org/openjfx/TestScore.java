@@ -48,7 +48,7 @@ public class TestScore {
         assertEquals(0, score.getScore());
     }
 
-        @Test
+    @Test
     public void testFinDePartieMetAJourMeilleurScore() {
         // Réinitialiser le meilleur score avant de commencer
         score.resetBestScore(); // Met le score sauvegardé à 0 pour le test
@@ -56,10 +56,11 @@ public class TestScore {
         // Définir le score pour ce test
         score.setScore(150);
         score.onGameOver();
+        // Définir le score pour ce test
+        score.setScore(150);
+        score.onGameOver();
 
         // Vérifier si le meilleur score a bien été mis à jour
         assertEquals(150, score.loadScore());
     }
-
-
 }

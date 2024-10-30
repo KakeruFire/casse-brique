@@ -1,8 +1,15 @@
 package org.openjfx;
+import java.io.FileReader;
+import java.io.IOException;
 
 import org.openjfx.Sprites.Brick;
 
 import java.util.Random;
+
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
 
 /**
      * La classe Levels encapsule tout ce qui concerne les niveaux du jeu
@@ -18,7 +25,7 @@ import java.util.Random;
      * @version 2.2
 */
 public class Levels {
-    private static final int brickRows = 5;//nombre de brique sur les lignes de tous les niveaux
+    private static final int brickRows = 8;//nombre de brique sur les lignes de tous les niveaux
     private static final int brickCols = 12;//nombre de brique sur les colonnes de tous les niveaux
 
     private static int[][][] level;//Tableaux de tous les niveaux
@@ -40,14 +47,10 @@ public class Levels {
      * Cette fonction génère le Levels correspondant à l'entier
      * et met les briques ainsi créer dans le tableau allBrick de Brick
      * 
-     * @param i Entrée: un entier i qui est l'indice du Level
      */
     public static void generate(int i) {
         if(i < 0) i = 0;
         if(i > level.length) i = level.length - 1;
-        
-        int counter = 0;
-        int counter2 = 0;
 
         for (int j = 0; j < brickRows; j++) {
 
@@ -55,31 +58,44 @@ public class Levels {
                 int x = k * (Brick.getBrickWidth() + Brick.getGap()) + 5;
                 int y = (j) * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight()+50; //+50 pour prendre en compte la scorebar
 
-                switch (level[i][j][k]) {
-                    case -1:
-                        //Brique incassable
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, -1, "unbreakableBrick.png");
-                        break;
-                    case 0:
-                        Brick.getAllBrick()[counter2][counter] = null;
-                        break;
-                    case 1:
-                        // Brique classique à 1 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 1, Brick.getBrickImage()[0]);
-                        break;
-                    case 2:
-                        // Brique classique à 2 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 2, Brick.getBrickImage()[1]);
-                        break;
-                    case 3:
-                        // Brique classique à 3 de resistance
-                        Brick.getAllBrick()[counter2][counter] = new Brick(x, y, 3, Brick.getBrickImage()[2]);
-                        break;
+
+                if(level[i][j][k] == 0){
+                    Brick.getAllBrick()[j][k] = null;
                 }
-                counter++;
+                else if(level[i][j][k] == -1){
+                    Brick.getAllBrick()[j][k] = new Brick(x, y, -1, "Bricks/unbreakableBrick.png");
+                }else{
+                    //On choisi la couleur de la brique selon la ligne
+                    String brickImage = "Bricks/";
+                    switch (j) {
+                        case 0:
+                            brickImage += "brown";
+                            break;
+                        case 1:
+                            brickImage += "lightGreen";
+                            break;
+                        case 2:
+                            brickImage += "purple";
+                            break;  
+                        case 3:
+                            brickImage += "orange";
+                            break;
+                        case 4:
+                            brickImage += "yellow";
+                            break;
+                        case 5:
+                            brickImage += "red";
+                            break;
+                        case 6:
+                        brickImage += "lightBlue";
+                            break;
+                        case 7:
+                            brickImage += "blue";
+                            break; 
+                    }brickImage += "Brick";
+                    Brick.getAllBrick()[j][k] = new Brick(x, y, level[i][j][k], brickImage);
+                }
             }
-            counter = 0;
-            counter2++;
         }
 
     }
@@ -116,35 +132,48 @@ public class Levels {
      * Méthode qui génère tous les niveaux dont ceux aléatoires
      */
     public static void allLevelInit() {
-        level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;
-
-        // Génération des niveaux prédéfinies
-        level[0] = new int[][] {
-                { 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0 },
-                { 1, 0, 2, 0, 1, 0, 2, 0, 2, 0, 0, 0 },
-                { 0, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2 },
-                { 0, 2, 0, 2, 0, 0, 1, 3, 0, 0, 0, 0 },
-                { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 }
-        };
-        level[1] = new int[][] {
-            { 1, 3, 1, 0,3, 0, 1, 0, 0, 1, 0,-1 },
-            { 0, 0, 0, 0, 1, 0, 1, 0, 2, 1, 0,3 },
-            {3, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1 },
-            { 0,0, 0,-1, 0, 0, 1, 3, 0, 2, 0,2 },
-            { 0,2, 2, 0, 1, 0, 1, 0, 2,-1, 0, 1 }
-
-        };
-        level[2] = new int[][] {
-                { -1, 3, -1, 0, -1, 0, -1, 0, 0, -1, 0, -1 },
-                { 0, 2, -1, 0, -1, 0, -1, 0, 2, -1, 0, -1 },
-                { -1, -1, -1, 0, -1, 0, -1, 0, 0, -1, 0, -1 },
-                { 0, -1, -1, 1, 0, 0, -1, 3, 0, -1, 0, -1 },
-                { 0, -1, -1, 0, -1, 0, -1, 0, 2, -1, 0, -1 }
-        };
+        readLevel("levels.json", 1);
 
         // Génération des niveaux aléatoires
-        for (int i = 3; i < level.length; i++) {
+        for (int i = 2; i < level.length; i++) {
             level[i] = aleaLevel(i);
+        }
+    }
+    /**
+     * Méthode qui génère les niveaux préfait d'un monde se trouvant dans un fichier de niveau
+     * @param jsonFile nom du fichier ou sont les niveaux
+     * @param world numéro du monde à charger
+     */
+    private static void readLevel(String jsonFile, int world){
+        level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;
+
+        if(world < 1) world = 1;
+        if(world > 3) world = 3;
+        
+        String worldName = "monde" + world;
+        //Lire dans le fichier levels.json
+        JSONParser parser = new JSONParser();
+
+        try(FileReader reader = new FileReader("Levels/" + jsonFile)){
+
+            Object obj = parser.parse(reader);
+
+	        JSONObject jObj = (JSONObject) obj;
+            JSONObject monde = (JSONObject) jObj.get(worldName); //Récupération des niveaux du monde
+
+            for(int lvl = 1; lvl < 3; lvl++){//! mettre 6 à la place de 3 quand tous les niveaux seront là
+                JSONArray stage = (JSONArray) parser.parse(monde.get(""+lvl).toString()); 
+
+                for (int i = 0; i < brickRows; i++) {
+                    JSONArray line = (JSONArray) stage.get(i);
+                    for (int j = 0; j < brickCols; j++) {
+                        level[lvl - 1][i][j] = Integer.parseInt(line.get(j).toString());
+                    }
+                }
+            }
+            
+        } catch (IOException | ParseException e) {
+	        e.printStackTrace();
         }
     }
 }

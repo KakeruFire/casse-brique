@@ -8,12 +8,12 @@ import org.openjfx.Sprites.Brick;
 import javafx.scene.image.Image;
 
 public class TestBrick{
-    public Brick brick = new Brick(0, 0, 1, "redBrick.png"); //Création d'une brique
+    public Brick brick = new Brick(0, 0, 1, "Bricks/redBrick"); //Création d'une brique
 
     @BeforeEach
     public void reset(){//On remet à zéro l'état de la brique
         @SuppressWarnings("unused")
-        Brick brick = new Brick(0, 0, 1, "redBrick.png");
+        Brick brick = new Brick(0, 0, 1, "Bricks/redBrick");
     }
     @Test
     public void testIsDead(){
@@ -78,7 +78,6 @@ public class TestBrick{
         brick.morph();
         assertFalse(brick.getImage() == img);
     }
-    //TODO Tester pour display
 
     
 }
