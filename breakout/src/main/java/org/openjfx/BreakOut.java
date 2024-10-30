@@ -38,6 +38,9 @@ public class BreakOut extends Application {
     private int inWhichMenu = 0; // Pour permettre de commencer dans le menu 
                                 //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5: game over)
     private boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
+    private int currentLvl = 1;
+    private boolean[] levelUnlocked;
+    private int totalLevels = 30;
 
     // Initialisation de la balle
     private Balle balle;
@@ -68,6 +71,11 @@ public class BreakOut extends Application {
 
     public static int getScreenHeight() {
         return height;
+    }
+
+    public void initLevels(){
+        levelUnlocked = new boolean[totalLevels];
+        levelUnlocked[0] = true; // 1er Niv est dévérouillé
     }
 
     @Override
@@ -123,11 +131,13 @@ public class BreakOut extends Application {
 
     private void run(GraphicsContext gc) {
         if (inMenu && inWhichMenu == 0) {
-            menu.drawMenu(gc); // affiche le menu au début
+            menu.drawMenuPrinc(gc); // affiche le menu au début
         } else if (inMenu && inWhichMenu == 1) {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
-        } else if (inMenu && inWhichMenu >= 1) {
+        } else if (inMenu && inWhichMenu >= 1 && inWhichMenu > 5) {
             menu.drawLvlMenu(gc); // affiche le menu des niveaux
+        }else if (inMenu && inWhichMenu == 5) {
+            menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
         }else if(gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
@@ -185,9 +195,8 @@ public class BreakOut extends Application {
                                                                                                            // ont été
                                                                                                            // supprimées
                 gameStarted = false;
-                isGameOver = false; // ? Je sais pas si ça prend tous les cas de win (c ptet pas clair...)
                 sc.onGameOver();// ! Actualisation du score
-                resetGame();
+                resetGame(false); // Le joueur a gagné
             }
 
             if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
@@ -207,7 +216,7 @@ public class BreakOut extends Application {
 
                 gameStarted = false;
                 sc.onGameOver();// ! Actualisation du score
-                resetGame();
+                resetGame(true); // Le joueur a perdu
 
             }
 
@@ -244,77 +253,127 @@ public class BreakOut extends Application {
         gc.fillText("Pause", width - 10, textY);
     }
 
-    private void resetGame() {
+    private void resetGame(boolean gO) {
         Brick.brickInit(0);
         sc.resetScore();
         loop = 0;
         ost.playMusic(0);
         inMenu = true;
         inWhichMenu = 5; // On est dans le menu GameOver
+        isGameOver = gO;
     }
 
-    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
-        for (int i = 0; i < btns.length; i++) {
-            if (btns[i].isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu += i+1;
-                ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
-                return true; // Un bouton cliqué
-            }
-        }
-        return false; // Aucun bouton cliqué
-    }
-
+    /**
+    * Gère le clic sur le bouton de retour pour naviguer dans le menu.
+    * 
+    * @param btnRetour  Le bouton de retour.
+    * @param mouseX     La position X du clic de la souris.
+    * @param mouseY     La position Y du clic de la souris.
+    * @param menuIndex  L'indice du menu actuel pour revenir en arrière.
+    * @author Catherine Lin
+    */
     private void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
             inWhichMenu -= menu.retour(mouseX, mouseY, menuIndex); // Revenir en arrière dans le menu
         }
     }
 
+    /**
+    * Gère l'événement de clic de la souris en fonction du menu actuel affiché.
+    * 
+    * @param event  L'événement de clic de la souris.
+    * @author Catherine Lin
+    */
     private void handleMouseClick(MouseEvent event) {
         double mouseX = event.getX();
         double mouseY = event.getY();
 
-        if (inMenu && inWhichMenu == 0) { // * On est dans le menu principal
-            // JOUER
-            if (menu.btnPlay.isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu = 1; // ça quitte le menu et va dans le menu des mondes
-            }
-            // QUITTER
-            else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {
-                System.exit(0); // Quitter l'application
-            }
-        }else if (inMenu && inWhichMenu == 1){ // * On est dans le menu des mondes ici
-            Button[] worldBtns = {menu.btnMUn, menu.btnMDeux, menu.btnMTrois};
-            int[] musicIndices = {1, 2, 0}; // On mettra les indices des musiques à mettre pour les différents mondes
-
-            if (handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)){
-
-            } else if (!handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)) {
-                // Si aucun bouton de menu n'a été cliqué, vérifier le bouton de retour
-                handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
-            }
-        } else if (inMenu && inWhichMenu >= 2){ // * On est dans le menu des niveaux
-            // Gérer le clic sur les boutons des niveaux
-            Button[] levelBtns = {menu.btnLvl1, menu.btnLvl2, menu.btnLvl3, menu.btnLvl4, menu.btnLvl5, menu.btnLvl6, menu.btnLvl7, menu.btnLvl8, menu.btnLvl9, menu.btnLvl10};
-            
-            for (int i = 0; i < 10; i++) {
-                if (levelBtns[i].isButtonClicked(mouseX, mouseY)) {
-                    System.out.println("Niveau " + (i + 1) + " sélectionné.");
-                    Brick.brickInit(i);
-                    gameStarted = true; // Lance un niveau
-                    inMenu = false; // Et sort du menu
-                    break; // Sort de la boucle après avoir cliqué sur un bouton
-                }
-            }
-            // Si aucun bouton de niveau n'a été cliqué, vérifier le bouton de retour
-            handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
-        } else if (inMenu && !isGameOver) {
-            if(menu.btnLvlSuiv.isButtonClicked(mouseX, mouseY)){
-                Brick.brickInit(i);
-                inMenu = false;
-                gameStarted = true;
+        if (inMenu) {
+            switch (inWhichMenu) {
+                case 0 -> handleMenuPrinc(mouseX, mouseY);
+                case 1 -> handleWorldMenu(mouseX, mouseY);
+                case 5 -> handleGameOverMenu(mouseX, mouseY);
+                default -> handleLvlMenu(mouseX, mouseY);
             }
         } else if (!gameStarted) {
+            gameStarted = true;
+        }
+    }
+
+    /**
+    * Gère les clics dans le menu principal pour démarrer le jeu ou quitter l'application.
+    * 
+    * @param mouseX  La position X du clic de la souris.
+    * @param mouseY  La position Y du clic de la souris.
+    * @author Catherine Lin
+    */
+    private void handleMenuPrinc(double mouseX, double mouseY) {
+        if (menu.btnPlay.isButtonClicked(mouseX, mouseY)) {
+            inWhichMenu = 1;
+        } else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {
+            System.exit(0);
+        }
+    }
+
+    /**
+    * Gère les clics dans le menu des mondes pour naviguer entre différents mondes du jeu.
+    * 
+    * @param mouseX  La position X du clic de la souris.
+    * @param mouseY  La position Y du clic de la souris.
+    * @author Catherine Lin
+    */
+    private void handleWorldMenu(double mouseX, double mouseY) {
+        Button[] worldBtns = {menu.btnMUn, menu.btnMDeux, menu.btnMTrois};
+
+        for (int i = 0; i < worldBtns.length; i++) {
+            if (worldBtns[i].isButtonClicked(mouseX, mouseY)) {
+                inWhichMenu += i + 1;
+            }
+        }
+        handleRetourClick(menu.btnRetour, mouseX, mouseY, 1);
+    }
+
+    /**
+    * Gère les clics dans le menu des niveaux pour sélectionner et lancer un niveau de jeu.
+    * 
+    * @param mouseX  La position X du clic de la souris.
+    * @param mouseY  La position Y du clic de la souris.
+    * @author Catherine Lin
+    */
+    private void handleLvlMenu(double mouseX, double mouseY) {
+        Button[] lvlBtns = menu.lvlBtns;
+        for (int i = 0; i < levelBtns.length; i++) {
+            if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
+                currentLvl = i + 1;
+                Brick.brickInit(i);
+                gameStarted = true;
+                inMenu = false;
+                return;
+            }
+        }
+        handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
+    }
+
+    /**
+    * Gère les clics dans le menu Game Over pour redémarrer le niveau, revenir au menu principal
+    * ou aller au niveau suivant.
+    * 
+    * @param mouseX  La position X du clic de la souris.
+    * @param mouseY  La position Y du clic de la souris.
+    * @author Catherine Lin
+    */
+    private void handleGameOverMenu(double mouseX, double mouseY) {
+        if (menu.btnRetry.isButtonClicked(mouseX, mouseY)) {
+            Brick.brickInit(currentLvl);
+            inMenu = false;
+            gameStarted = true;
+        } else if (menu.btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
+            inWhichMenu = 0;
+            inMenu = true;
+        } else if (!isGameOver && menu.btnLvlSuiv.isButtonClicked(mouseX, mouseY)) {
+            currentLvl++;
+            Brick.brickInit(currentLvl);
+            inMenu = false;
             gameStarted = true;
         }
     }

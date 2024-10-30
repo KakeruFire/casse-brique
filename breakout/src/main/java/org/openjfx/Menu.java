@@ -56,16 +56,18 @@ public class Menu {
     int gapY = 15; // Espace entre les lignes
 
     // Création des boutons du menu des niveaux // ! Si vous avez un moyen de faire plus rapide et qui prend moins de lignes de code, allez-y
-    Button btnLvl1 = new Button((width+btnWidth) / 4, 200, btnWidth, btnHeight);
-    Button btnLvl2 = new Button(((width+btnWidth) / 4) + btnWidth + gapX, 200, btnWidth, btnHeight);
-    Button btnLvl3 = new Button((width+btnWidth) / 4, 200 + gapY + btnHeight, btnWidth, btnHeight);
-    Button btnLvl4 = new Button(((width+btnWidth) / 4) + (btnWidth + gapX), 200 + gapY + btnHeight, btnWidth, btnHeight);
-    Button btnLvl5 = new Button((width+btnWidth) / 4, 200 + (gapY + btnHeight)* 2, btnWidth, btnHeight);
-    Button btnLvl6 = new Button(((width+btnWidth) / 4) + (btnWidth + gapX), 200 + (gapY + btnHeight)* 2, btnWidth, btnHeight);
-    Button btnLvl7 = new Button((width+btnWidth) / 4, 200 + (gapY + btnHeight)* 3, btnWidth, btnHeight);
-    Button btnLvl8 = new Button(((width+btnWidth) / 4) + (btnWidth + gapX), 200 + (gapY + btnHeight)* 3, btnWidth, btnHeight);
-    Button btnLvl9 = new Button((width+btnWidth) / 4, 200 + (gapY + btnHeight)* 4, btnWidth, btnHeight);
-    Button btnLvl10 = new Button(((width+btnWidth) / 4) + (btnWidth + gapX), 200 + (gapY + btnHeight)* 4, btnWidth, btnHeight);
+    Button[] lvlBtns = {
+        new Button((width+btnWidth) / 4, 200, btnWidth, btnHeight),
+        new Button(((width+btnWidth) / 4) + btnWidth + 20, 200, btnWidth, btnHeight),
+        new Button((width+btnWidth) / 4, 200 + 15 + btnHeight, btnWidth, btnHeight),
+        new Button(((width+btnWidth) / 4) + (btnWidth + 20), 200 + 15 + btnHeight, btnWidth, btnHeight),
+        new Button((width+btnWidth) / 4, 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
+        new Button(((width+btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
+        new Button((width+btnWidth) / 4, 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
+        new Button(((width+btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
+        new Button((width+btnWidth) / 4, 200 + (15 + btnHeight) * 4, btnWidth, btnHeight),
+        new Button(((width+btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 4, btnWidth, btnHeight)
+    };
 
     // Création des boutons pour le GameOver
     Button btnMenuPrinc = new Button((width-btnWidth)/3, 600, btnWidth, btnHeight);
@@ -77,7 +79,7 @@ public class Menu {
      *
      * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
      */
-    public void drawMenu(GraphicsContext gc) {
+    public void drawMenuPrinc(GraphicsContext gc) {
         gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
         btnPlay.draw(gc, "Jouer", "#402E2A");
@@ -105,25 +107,16 @@ public class Menu {
     * 
     * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
     */
-    public void drawLvlMenu(GraphicsContext gc) {
+    public void drawLvlMenu(GraphicsContext gc, boolean[] lvlUnlocked) {
         gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
-        btnRetour.draw(gc, "Retour", "#402E2A");
-        btnLvl1.draw(gc, "1", "#402E2A");
-        btnLvl2.draw(gc, "2", "#402E2A");
-        btnLvl3.draw(gc, "3", "#402E2A");
-        btnLvl4.draw(gc, "4", "#402E2A");
-        btnLvl5.draw(gc, "5", "#402E2A");
-        btnLvl6.draw(gc, "6", "#402E2A");
-        btnLvl7.draw(gc, "7", "#402E2A");
-        btnLvl8.draw(gc, "8", "#402E2A");
-        btnLvl9.draw(gc, "9", "#402E2A");
-        btnLvl10.draw(gc, "10", "#402E2A");
+        btnRetour.draw(gc, "Retour", "#402E2E");
+        displayLevelButtons(gc, lvlUnlocked); // Les boutons des niveaux seront débloqués ou pas au fur et à mesure
     }
 
     public void drawGameOverMenu(GraphicsContext gc, boolean isGameOver){ // isGameOver = true veut dire que le joueur a perdu, sinon il a gagné
-        gc.setFill(Color.web("#951C01")); // Un peu Rouge Foncé
-        gc.fillRect(0, 0, width, height);
+        gc.setFill(Color.web("#951C01")); // Un peu Rouge Foncé => Background Color
+        gc.fillRect(0, 0, width, height); // Permet de mettre le background de la couleur choisi avant
         btnMenuPrinc.draw(gc, "Menu Principal", "#11D3BC"); // Bleu (Cyan) Pour les couleurs : https://htmlcolorcodes.com/fr/
         btnRetry.draw(gc, "Rejouer", "#11D3BC"); // Bleu
         
@@ -131,6 +124,7 @@ public class Menu {
             gc.setFill(Color.BLACK);
             gc.setFont(Font.font(height * 0.5));
             gc.fillText("Game Over", width / 2, height / 4);
+            btnLvlSuiv.setDisable(true); // le bouton est désactivé donc on ne peut pas cliquer dessus
             btnLvlSuiv.draw(gc, "Niveau Suivant", "#999998"); // Gris
         }else{
             gc.setFill(Color.BLACK);
@@ -175,5 +169,24 @@ public class Menu {
 
     public int getHeight(){
         return height;
+    }
+
+    /**
+     * Met à jour les boutons des niveaux en fonction du statut de déverrouillage
+     * contenu dans le tableau levelUnlocked.
+     *
+     * @param levelUnlocked Tableau indiquant quels niveaux sont déverrouillés (true) ou verrouillés (false).
+     */
+    public void displayLevelButtons(GraphicsContext gc, boolean[] lvlUnlocked) {
+        for (int i = 0; i < lvlBtns.length; i++) {
+            Button lvlBtn = lvlBtns[i];
+            if (lvlUnlocked[i]) {
+                lvlBtn.setDisable(false); // Cliquable
+                lvlBtn.draw(gc, String.valueOf(i + 1), "#402E2A"); // Marron bizarre pour les niveaux déverrouillés
+            } else {
+                lvlBtn.setDisable(true); // Pas Cliquable
+                lvlBtn.draw(gc, String.valueOf(i + 1), "#999998"); // Gris pour les niveaux verrouillés
+            }
+        }
     }
 }

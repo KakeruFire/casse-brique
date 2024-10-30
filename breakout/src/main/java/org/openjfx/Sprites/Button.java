@@ -31,6 +31,8 @@ import javafx.scene.text.TextAlignment;
  * @version 1.0
  */
 public class Button extends Sprite{
+    private boolean disabled = false; // Nouvelle variable pour les boutons qui seront activés (donc cliquable)
+                                        // ici, le bouton est d'office cliquable
 
     /**
      * Constructeur de la classe Button avec image.
@@ -54,9 +56,8 @@ public class Button extends Sprite{
      * @param height La hauteur du bouton.
      */
     public Button(int posX, int posY, int width, int height){
-        this(posX, posY, width, height, "");
+        this(posX, posY, width, height, ""); // Pour les boutons
     }
-
     /**
      * Dessine le bouton à l'écran avec un fond et le texte spécifié.
      * Si le bouton a une image, l'image est utilisée à la place.
@@ -65,8 +66,10 @@ public class Button extends Sprite{
      * @param text Le texte à afficher sur le bouton.
      */
     public void draw(GraphicsContext gc, String text, String hexa){
+        String fillColor = disabled ? "#999998" : hexa; // Gris si désactivé, sinon couleur normale
+        
         if(this.image == null){
-            gc.setFill(Color.web(hexa)); // Couleur de fond du bouton
+            gc.setFill(Color.web(fillColor)); // Couleur de fond du bouton
             gc.fillRect(this.posX, this.posY, this.width, this.height); // de où à où
         } else {
             super.draw(gc);
@@ -85,6 +88,17 @@ public class Button extends Sprite{
      * @return true si le bouton a été cliqué, false sinon.
      */
     public boolean isButtonClicked(double mouseX, double mouseY) {
+        if (this.disabled){
+            return false;
+        }
         return mouseX >= this.posX && mouseX <= this.posX + this.width && mouseY >= this.posY && mouseY <= this.posY + this.height;
+    }
+
+    public void setDisable(boolean disabled) {
+        this.disabled = disabled;
+    }
+
+    public boolean isDisabled() {
+        return disabled;
     }
 }
