@@ -2,7 +2,11 @@ package org.openjfx;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+
+import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Button;
+import org.w3c.dom.events.MouseEvent;
 
 /**
  * La classe Menu gère l'affichage du menu principal et du menu des mondes
@@ -198,6 +202,107 @@ public class Menu {
                 lvlBtn.setDisable(true); // Pas Cliquable
                 lvlBtn.draw(gc, String.valueOf(i + 1), "#999998"); // Gris pour les niveaux verrouillés
             }
+        }
+    }
+
+    /**
+    * Gère les clics dans le menu principal pour démarrer le jeu ou quitter l'application.
+    * 
+    * @param mouseX  La position X du clic de la souris.
+    * @param mouseY  La position Y du clic de la souris.
+    */
+    public void handleMenuPrinc(double mouseX, double mouseY) {
+        if (btnPlay.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.inWhichMenu = 1;
+        } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
+            System.exit(0);
+        }
+    }
+
+    /**
+    * Gère les clics dans le menu des mondes pour naviguer entre différents mondes du jeu.
+    * 
+    * @param mouseX  La position X du clic de la souris.
+    * @param mouseY  La position Y du clic de la souris.
+    */
+    public void handleWorldMenu(double mouseX, double mouseY) {
+        Button[] worldBtns = {btnMUn, btnMDeux, btnMTrois};
+        for (int i = 0; i < worldBtns.length; i++) {
+            if (worldBtns[i].isButtonClicked(mouseX, mouseY)) {
+                BreakOut.inWhichMenu += i + 1;
+            }
+        }
+        handleRetourClick(btnRetour, mouseX, mouseY, 1);
+    }
+
+    /**
+    * Gère le clic sur le bouton de retour pour naviguer dans le menu.
+    * 
+    * @param btnRetour  Le bouton de retour.
+    * @param mouseX     La position X du clic de la souris.
+    * @param mouseY     La position Y du clic de la souris.
+    * @param menuIndex  L'indice du menu actuel pour revenir en arrière.
+    */
+    public void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
+        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.inWhichMenu -= retour(mouseX, mouseY, menuIndex);
+        }
+    }
+
+    /**
+    * Gère les clics dans le menu des niveaux pour sélectionner et lancer un niveau de jeu.
+    * 
+    * @param mouseX  La position X du clic de la souris.
+    * @param mouseY  La position Y du clic de la souris.
+    */
+    public void handleLvlMenu(double mouseX, double mouseY) {
+        Button[] lvlBtns = this.lvlBtns;
+        for (int i = 0; i < lvlBtns.length; i++) {
+            if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
+                BreakOut.currentLvl = i + 1;
+                Brick.brickInit(i);
+                BreakOut.gameStarted = true;
+                BreakOut.inMenu = false;
+                return;
+            }
+        }
+        handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.inWhichMenu);
+    }
+
+    /**
+    * Gère les clics dans le menu Game Over pour redémarrer le niveau, revenir au menu principal
+    * ou aller au niveau suivant.
+    * 
+    * @param mouseX  La position X du clic de la souris.
+    * @param mouseY  La position Y du clic de la souris.
+    */
+    public void handleGameOverMenu(double mouseX, double mouseY) {
+        if (btnRetry.isButtonClicked(mouseX, mouseY)) {
+            Brick.brickInit(BreakOut.currentLvl);
+            BreakOut.inMenu = false;
+            BreakOut.gameStarted = true;
+        } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.inWhichMenu = 0;
+            BreakOut.inMenu = true;
+        } else if (!BreakOut.isGameOver && btnLvlSuiv.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.currentLvl++;
+            Brick.brickInit(BreakOut.currentLvl);
+            BreakOut.inMenu = false;
+            BreakOut.gameStarted = true;
+        }
+    }
+
+    /**
+    * Gère l'événement de clic de la souris en fonction du menu actuel affiché.
+    * 
+    * @param event  L'événement de clic de la souris.
+    */
+    public void handleClick(double mouseX, double mouseY) {
+        switch (BreakOut.inWhichMenu) {
+            case 0 -> handleMenuPrinc(mouseX, mouseY);
+            case 1 -> handleWorldMenu(mouseX, mouseY);
+            case 5 -> handleGameOverMenu(mouseX, mouseY);
+            default -> handleLvlMenu(mouseX, mouseY);
         }
     }
 }
