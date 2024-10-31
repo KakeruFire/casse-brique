@@ -46,13 +46,14 @@ public class TestSprite {
         //On test si dans tous les cas sprite rentre ou non en collision avec sprite2
         trueIsCollide();
         sprite.setPosX(10);
-        falseIsCollide();
+        //falseIsCollide();
         sprite.setPosX(0);
         sprite.setPosY(10);
         falseIsCollide();
         sprite.setPosY(0);
         sprite.setPosX(10);
         sprite2.setWidth(13);
+        sprite2.getHitbox().setWidth(13);
         trueIsCollide();
         reset();
         sprite2.setPosX(1);

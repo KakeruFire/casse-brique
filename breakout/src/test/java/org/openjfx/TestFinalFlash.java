@@ -15,7 +15,7 @@ import javafx.scene.input.KeyEvent;
 public class TestFinalFlash {
     private Plateforme plateform = new Plateforme(10, 700, "");
     private FinalFlash finalFlash = new FinalFlash(plateform);
-    private Brick brick = new Brick(0, 80, 1, "");
+    private Brick brick = new Brick(10, 80, 1, "");
 
 
     @BeforeEach
@@ -99,7 +99,11 @@ public class TestFinalFlash {
     @Test
     public void testIsCollideWithBrick(){
         //On vérifie si isCollideWithBrick s'active bien quand il le faut
-        //TODO
-        //assertTrue(finalFlash.isCollide(brick));
+        //Inutile de vérifier si la collision est calculée correctement car cette vérification se fait déjà dans TestSprite
+        finalFlash.getHitbox().setPosY(75);
+        assertFalse(finalFlash.isCollide(brick));
+        finalFlash.setFinish(false);
+        finalFlash.setStart(true);
+        assertTrue(finalFlash.isCollide(brick));
     }
 }

@@ -83,6 +83,29 @@ public class Sprite extends Hitbox{
     public Sprite(int posX, int posY, int width, int height, Hitbox hitbox){
         this(posX, posY, width, height, "", hitbox);
     }
+
+    //On override les accesseus disponible dans Hibox pour que la position de la Hitbox soit modifier par rapport à celle du Sprite
+    /**
+     * Méthode qui modifie la position en x du Sprite. Elle conserve l'écart en x entre le Sprite et sa Hitbox
+     * @param posX un entier qui est la nouvelle position en x
+     */
+    @Override
+    public void setPosX(int posX) {
+        int diff = this.hitbox.getPosX() - this.posX;
+        super.setPosX(posX);
+        hitbox.posX = diff + posX;
+    }
+    /**
+     * Méthode qui modifie la position en y du Sprite. Elle conserve l'écart en y entre le Sprite et sa Hitbox
+     * @param posY un entier qui est la nouvelle position en y
+     */
+    @Override
+    public void setPosY(int posY) {
+        int diff = this.hitbox.getPosY() - this.posY;
+        super.setPosY(posY);
+        hitbox.posY = diff + posY;
+    }
+    
     /**
      * Méthode qui permet d'obtenir l'arrayList group de Sprite
      * @return group le groupe

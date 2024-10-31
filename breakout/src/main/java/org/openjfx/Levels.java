@@ -22,7 +22,7 @@ import org.json.simple.parser.ParseException;
      * </ul>
      * 
      * @author Elias Dai
-     * @version 2.2
+     * @version 2.3
 */
 public class Levels {
     private static final int brickRows = 8;//nombre de brique sur les lignes de tous les niveaux
@@ -30,22 +30,32 @@ public class Levels {
 
     private static int[][][] level;//Tableaux de tous les niveaux
 
+    /**
+     * Méthode qui permet d'obtenir le champ statique level
+     * @return level un triple tableau d'entier représentant tous les niveaux
+     */
     public static int[][][] getLevel() {
         return level;
     }
-
+    /**
+     * Méthode qui permet d'obtenir brickCols
+     * @return la valeur de brickCols
+     */
     public static int getBrickCols() {
         return brickCols;
     }
-
+    /**
+     * Méthode qui permet d'obtenir brickRows
+     * @return la valeur de brickRows
+     */
     public static int getBrickRows() {
         return brickRows;
     }
 
-    /*
-     * Entrée: un entier i qui est l'indice du Levels
-     * Cette fonction génère le Levels correspondant à l'entier
+    /**
+     * Cette méthode statique génère le Levels correspondant à l'entier i
      * et met les briques ainsi créer dans le tableau allBrick de Brick
+     * @param i un entier i entre 0 et level.length - 1 qui est l'indice du niveau à générer.
      * 
      */
     public static void generate(int i) {
@@ -140,8 +150,8 @@ public class Levels {
     }
     /**
      * Méthode qui génère les niveaux préfait d'un monde se trouvant dans un fichier de niveau
-     * @param jsonFile nom du fichier ou sont les niveaux
-     * @param world numéro du monde à charger
+     * @param jsonFile un String qui est le nom du fichier ou sont les niveaux
+     * @param world un entier entre 1 et 3 inclus qui est numéro du monde à charger
      */
     private static void readLevel(String jsonFile, int world){
         level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;

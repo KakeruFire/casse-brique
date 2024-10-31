@@ -4,7 +4,6 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
-import org.openjfx.Sprites.Sprite;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
 
