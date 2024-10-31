@@ -208,7 +208,8 @@ public class Menu {
         if (btnPlay.isButtonClicked(mouseX, mouseY)) {
             BreakOut.inWhichMenu = 1;
             BreakOut.gameStarted = false; // Peut-être redondant mais au cas où
-            BreakOut.inMenu = true; 
+            BreakOut.inMenu = true;
+            BreakOut.ost.loopMusic(5);
         } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
             System.exit(0);
         }
@@ -228,6 +229,7 @@ public class Menu {
             }
         }
         handleRetourClick(btnRetour, mouseX, mouseY, 1);
+        BreakOut.ost.loopMusic(0);
     }
 
     /**
@@ -254,6 +256,21 @@ public class Menu {
         Button[] lvlBtns = this.lvlBtns;
         for (int i = 0; i < lvlBtns.length; i++) {
             if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
+                if (i+1<3) {
+                    BreakOut.ost.loopMusic(3);
+                }
+                else if(i+1<5){
+                    BreakOut.ost.loopMusic(6);
+                }
+                else if(i+1<7){
+                    BreakOut.ost.loopMusic(2);
+                }
+                else if(i+1<9){
+                    BreakOut.ost.loopMusic(1);
+                }
+                else{
+                    BreakOut.ost.loopMusic(7);
+                }
                 BreakOut.currentLvl = i + 1;
                 Brick.brickInit(i);
                 BreakOut.gameStarted = true;
