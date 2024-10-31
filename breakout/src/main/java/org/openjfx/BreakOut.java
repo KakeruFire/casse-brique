@@ -32,7 +32,7 @@ public class BreakOut extends Application {
     private Plateforme plateforme;
 
     // Initialisation du NbDeVies
-    private int NbDeVies = 3;
+    private int NbDeVies = 1;
 
     // Initialisation du menu
     Menu menu;
@@ -275,6 +275,10 @@ public class BreakOut extends Application {
         inMenu = true; // Retourne dans le menu
         inWhichMenu = 5; // On est dans le menu GameOver
         isGameOver = !won;
+        // Lancer la musique de GameOver seulement quand on est en mode GameOver
+        if (!won) {
+            ost.loopMusic(5);
+        }
     }
 
     private void reloadLevel(Balle balle, Plateforme plat) {

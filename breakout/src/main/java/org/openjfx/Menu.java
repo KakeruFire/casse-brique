@@ -77,9 +77,9 @@ public class Menu {
     };
 
     // Création des boutons pour le GameOver
-    Button btnMenuPrinc = new Button((width-btnWidth)/4, 600, btnWidth + 50, btnHeight);
-    Button btnRetry = new Button((width-btnWidth)/4 + btnWidth + (gapX*4), 600, btnWidth + 50, btnHeight);
-    Button btnLvlSuiv = new Button((width-btnWidth)/4 + (2*btnWidth) + (gapX*4), 600, btnWidth + 50, btnHeight);
+    Button btnMenuPrinc = new Button((width+btnWidth)/6 - (gapX*8), 600, btnWidth, btnHeight);
+    Button btnRetry = new Button((width+btnWidth)/6 + (gapX*8), 600, btnWidth, btnHeight);
+    Button btnLvlSuiv = new Button((width+btnWidth)/6 + 2*btnWidth + (gapX*4), 600, btnWidth, btnHeight);
 
     /**
      * Affiche le menu principal avec les boutons "Jouer" et "Quitter".
@@ -128,24 +128,24 @@ public class Menu {
      * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
      * @param isGameOver Indicateur si le jeu est terminé (true si le joueur a perdu).
      */
-    public void drawGameOverMenu(GraphicsContext gc, boolean isGameOver){ // isGameOver = true veut dire que le joueur a perdu, sinon il a gagné
+    public void drawGameOverMenu(GraphicsContext gc, boolean isGameOver){ // isGameOver = false veut dire que le joueur a perdu, sinon il a gagné
         gc.setFill(Color.web("#951C01")); // Un peu Rouge Foncé => Background Color
         gc.fillRect(0, 0, width, height); // Permet de mettre le background de la couleur choisi avant
-        btnMenuPrinc.draw(gc, "Menu Principal", "#11D3BC"); // Bleu (Cyan) Pour les couleurs : https://htmlcolorcodes.com/fr/
-        btnRetry.draw(gc, "Rejouer", "#11D3BC"); // Bleu
+        btnMenuPrinc.draw(gc, "Home", "#11D3BC"); // Bleu (Cyan) Pour les couleurs : https://htmlcolorcodes.com/fr/
+        btnRetry.draw(gc, "Retry", "#11D3BC"); // Bleu
         
-        if(isGameOver){
+        if(!isGameOver){
             gc.setFill(Color.BLACK);
             gc.setFont(Font.font(height * 0.2));
             gc.fillText("Victoire !", width / 2, height / 4);
             btnLvlSuiv.setDisable(false); // le bouton est désactivé donc on ne peut pas cliquer dessus
-            btnLvlSuiv.draw(gc, "Niveau Suivant", "#FF9700"); // Orange
+            btnLvlSuiv.draw(gc, "Next Level", "#FF9700"); // Orange
         }else{
             gc.setFill(Color.BLACK);
-            gc.setFont(Font.font(40));
+            gc.setFont(Font.font(height * 0.2));
             gc.fillText("Game Over", width / 2, height / 4);
             btnLvlSuiv.setDisable(true);
-            btnLvlSuiv.draw(gc, "Niveau Suivant", "#999998"); // Gris
+            btnLvlSuiv.draw(gc, "Next Level", "#999998"); // Gris
         }
     }
 
@@ -290,17 +290,38 @@ public class Menu {
     */
     public void handleGameOverMenu(double mouseX, double mouseY) {
         if (btnRetry.isButtonClicked(mouseX, mouseY)) {
+            // On stoppe la musique GameOver et on démarre celle du niveau
+            BreakOut.ost.stopMusic(); // Stoppe toute musique en cours
+            playMusicLvl(BreakOut.currentLvl); // Joue la musique pour le niveau actuel
             Brick.brickInit(BreakOut.currentLvl);
             BreakOut.inMenu = false;
             BreakOut.gameStarted = true;
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.ost.loopMusic(0); // Remet la musique du menu principal
             BreakOut.inWhichMenu = 0;
             BreakOut.inMenu = true;
         } else if (!BreakOut.isGameOver && btnLvlSuiv.isButtonClicked(mouseX, mouseY)) {
             BreakOut.currentLvl++;
+            playMusicLvl(BreakOut.currentLvl); // Joue la musique du niveau suivant
             Brick.brickInit(BreakOut.currentLvl);
             BreakOut.inMenu = false;
             BreakOut.gameStarted = true;
+        }
+    }
+    
+    // Méthode pour jouer la musique du niveau correspondant
+    private void playMusicLvl(int lvl) {
+        // Musique pour chaque niveau en fonction de la logique que vous aviez déjà
+        if (lvl < 3) {
+            BreakOut.ost.loopMusic(3);
+        } else if (lvl < 5) {
+            BreakOut.ost.loopMusic(6);
+        } else if (lvl < 7) {
+            BreakOut.ost.loopMusic(2);
+        } else if (lvl < 9) {
+            BreakOut.ost.loopMusic(1);
+        } else {
+            BreakOut.ost.loopMusic(7);
         }
     }
 
