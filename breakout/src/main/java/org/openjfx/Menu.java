@@ -208,7 +208,7 @@ public class Menu {
         if (btnPlay.isButtonClicked(mouseX, mouseY)) {
             BreakOut.inWhichMenu = 1;
             BreakOut.gameStarted = false; // Peut-être redondant mais au cas où
-            BreakOut.inMenu = true; //
+            BreakOut.inMenu = true; 
         } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
             System.exit(0);
         }
