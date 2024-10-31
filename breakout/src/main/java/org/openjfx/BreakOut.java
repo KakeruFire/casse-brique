@@ -169,7 +169,7 @@ public class BreakOut extends Application {
 
                     if (brick != null && !brick.isDead()) {
 
-                        if(!brick.isInvincible() && finalFlash.isCollideWithBrick(brick)){
+                        if(!brick.isInvincible() && finalFlash.isCollide(brick)){
                             ff = true;
                         }
                         if (balle.isCollideWithSprite(brick) || ff) {

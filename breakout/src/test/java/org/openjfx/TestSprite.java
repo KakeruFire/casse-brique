@@ -27,12 +27,15 @@ public class TestSprite {
     }
     @Test
     public void testAdd(){
+        //On teste si le sprite s'est ajouté au groupe correctement
         assertTrue(Sprite.getGroup().isEmpty());
         sprite.add();
         assertTrue(!Sprite.getGroup().isEmpty());
+        assertTrue(Sprite.getGroup().get(0) == sprite);
     }
     @Test
     public void testKill(){
+        //On test si le sprite a bien été supprimé du groupe
         sprite.add();
         assertFalse(Sprite.getGroup().isEmpty());
         sprite.kill();

@@ -11,49 +11,84 @@ import javafx.scene.paint.Color;
  * <li><strong>drawHitbox(GraphicsContext gc)</strong> Méthode qui affiche la Hitbox selon ses attributs</li>
  * </ul>
  * @author Elias Dai
- * @version 2.0
+ * @version 2.1
  */
 public class Hitbox{
     protected int posX, posY;//position en x et en y
     protected int width, height;//largeur et hauteur du sprite
 
+    /**
+     * Constructeur de la classe Hitbox. 
+     * Initialise tous les attributs d'instance de Sprite
+     * 
+     * @param posX sa position en x
+     * @param posY sa position en y
+     * @param width sa largeur
+     * @param height sa hauteur
+     */
     public Hitbox(int posX, int posY, int width, int height){
         this.posX = posX;
         this.posY = posY;
         this.width = width;
         this.height = height;
     }
+    /**
+     * Méthode qui permet d'obtenir posX
+     * @return posX
+     */
     public int getPosX() {
         return posX;
     }
-
+    /**
+     * Méthode qui permet d'obtenir posY
+     * @return posY
+     */
     public int getPosY() {
         return posY;
     }
-
+    /**
+     * Méthode qui permet d'obtenir width
+     * @return width
+     */
     public int getWidth() {
         return width;
     }
-
+    /**
+     * Méthode qui permet d'obtenir height
+     * @return height
+     */
     public int getHeight() {
         return height;
     }
-
+    /**
+     * Méthode qui permet de modifier posX
+     * @param posX la nouvelle position en x
+     */
     public void setPosX(int posX) {
         this.posX = posX;
     }
-
+    /**
+     * Méthode qui permet de modifier posY
+     * @param posY la nouvelle position en y
+     */
     public void setPosY(int posY) {
         this.posY = posY;
     }
-
+    /**
+     * Méthode qui permet de modifier width
+     * @param width la nouvelle largeur
+     */
     public void setWidth(int width) {
         this.width = width;
     }
-
+    /**
+     * Méthode qui permet de modifier height
+     * @param height la nouvelle hauteur
+     */
     public void setHeight(int height) {
         this.height = height;
     }
+
     /**
     * Méthode qui affiche la Hitbox selon ses attributs
     * @param gc le GraphicsContext ou la hitbox sera affiché
@@ -69,9 +104,6 @@ public class Hitbox{
      * @return true si on la touche et false sinon.
      */
     public boolean isCollide(Hitbox hitbox){
-        return this.isCollideSub(hitbox)|| hitbox.isCollideSub(this);
-    }
-    private boolean isCollideSub(Hitbox hitbox){
         return this.posX <= hitbox.posX + hitbox.width &&
         this.posX + this.width >= hitbox.posX &&
         this.posY <= hitbox.posY + hitbox.height &&

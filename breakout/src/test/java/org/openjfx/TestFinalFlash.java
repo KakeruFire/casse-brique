@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 
@@ -14,10 +15,14 @@ import javafx.scene.input.KeyEvent;
 public class TestFinalFlash {
     private Plateforme plateform = new Plateforme(10, 700, "");
     private FinalFlash finalFlash = new FinalFlash(plateform);
+    private Brick brick = new Brick(0, 80, 1, "");
+
+
     @BeforeEach
     public void reset(){
         plateform = new Plateforme(10, 700, "");
         finalFlash = new FinalFlash(plateform);
+        brick = new Brick(0, 80, 1, "");
     }
     @Test
     public void testCPressed(){
@@ -90,5 +95,10 @@ public class TestFinalFlash {
         assertTrue(finalFlash.getHitbox().getPosY() == (plateform.getPosY() - finalFlash.getHitbox().getHeight()));
 
 
+    }
+    @Test
+    public void testIsCollideWithBrick(){
+        //On vérifie si isCollideWithBrick s'active bien quand il le faut
+        assertTrue(finalFlash.isCollide(brick));
     }
 }

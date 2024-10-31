@@ -23,7 +23,7 @@ import java.util.ArrayList;
      * </ul>
      * 
      * @author Elias Dai
-     * @version 2.1
+     * @version 2.2
 */
 
 public class Sprite extends Hitbox{
@@ -34,7 +34,12 @@ public class Sprite extends Hitbox{
 
     /**
      * Constructeur de la classe Sprite.
-     * Initialise tous les attributs d'instance de Sprite si il n'y a pas de hitbox en paramètre.
+     * Initialise tous les attributs d'instance de Sprite si il n'y a pas de hitbox en paramètre (sa hitbox par défaut sera constitué de sa position et de ses dimensions).
+     * @param posX La position en X du Sprite
+     * @param posY La position en Y du Sprite
+     * @param width La longueur du Sprite
+     * @param height La hauteur du Sprite
+     * @param imageName le nom de son image
      */
     public Sprite(int posX, int posY, int width, int height, String imageName) {
         super(posX, posY, width, height);
@@ -42,8 +47,12 @@ public class Sprite extends Hitbox{
         if(imageName != "") this.setImage(imageName);
     }
     /**
-     * Constructeur de la classe Sprite si il n'y a pas d'image et si il n'y a pas de hitbox en paramètre.
+     * Constructeur de la classe Sprite si il n'y a pas d'image et si il n'y a pas de hitbox en paramètre (sa hitbox par défaut sera constitué de sa position et de ses dimensions).
      * Initialise tous les attributs d'instance de Sprite.
+     * @param posX La position en X du Sprite
+     * @param posY La position en Y du Sprite
+     * @param width La longueur du Sprite
+     * @param height La hauteur du Sprite
      */
     public Sprite(int posX, int posY, int width, int height){
         this(posX, posY, width, height, "");
@@ -51,6 +60,12 @@ public class Sprite extends Hitbox{
     /**
      * Constructeur de la classe Sprite
      * Initialise tous les attributs d'instance de Sprite.
+     * @param posX La position en X du Sprite
+     * @param posY La position en Y du Sprite
+     * @param width La longueur du Sprite
+     * @param height La hauteur du Sprite
+     * @param imageName le nom de son image
+     * @param hitbox sa hitbox
      */
     public Sprite(int posX, int posY, int width, int height, String imageName, Hitbox hitbox){
         this(posX, posY, width, height, imageName);
@@ -59,18 +74,33 @@ public class Sprite extends Hitbox{
     /**
      * Constructeur de la classe Sprite si il n'y a pas d'image
      * Initialise tous les attributs d'instance de Sprite.
+     * @param posX La position en X du Sprite
+     * @param posY La position en Y du Sprite
+     * @param width La longueur du Sprite
+     * @param height La hauteur du Sprite
+     * @param hitbox sa hitbox
      */
     public Sprite(int posX, int posY, int width, int height, Hitbox hitbox){
         this(posX, posY, width, height, "", hitbox);
     }
-
+    /**
+     * Méthode qui permet d'obtenir l'arrayList group de Sprite
+     * @return group le groupe
+     */
     public static ArrayList<Sprite> getGroup() {
         return group;
     }
-
+    /**
+     * Méthode qui permet d'obtenir la valeur de l'attribut image
+     * @return image
+     */
     public Image getImage(){
         return this.image;
     }
+    /**
+     * Méthode qui permet d'obtenir la hitbox du Sprite
+     * @return htibox la hitbox du sprite
+     */
     public Hitbox getHitbox() {
         return hitbox;
     }
@@ -90,7 +120,10 @@ public class Sprite extends Hitbox{
     public void drawHitbox(GraphicsContext gc){
         this.hitbox.drawHitbox(gc);
     }
-
+    /**
+     * Méthode qui change le champ image du sprite
+     * @param imageName le nom de la nouvelle image
+     */
     public void setImage(String imageName) {
         try {
             this.image = new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imageName)));

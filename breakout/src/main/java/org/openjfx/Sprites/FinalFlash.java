@@ -7,16 +7,19 @@ import javafx.scene.input.KeyEvent;
 /**
  * La class Final Flash représente l'attaque spéciale Final Flash du jeu
  * <h4>Voici les principales méthodes de la classe: </h4>
+ * 
  * <ul>
- * <li></li>
+ * <li><strong>cPressed(KeyEvent event, Plateform plateform)</strong> Méthode qui informe de si la touche C a été préssé.</li>
+ * <li><strong>finalFlash(Plateforme plateforme)</strong> Méthode qui fait fonctionner le Final Flash.</li>
+ * <li><strong>boolean isCollide(Sprite sprite)</strong> Méthode qui test la collision entre le Final Flash et un sprite</li>
  * </ul>
  * 
  * @author Elias Dai
  * @version 1.0
  */
 public class FinalFlash extends Sprite{
-    private boolean finish;
-    private boolean start;
+    private boolean finish; //Si il est fini
+    private boolean start; //Si il a commencé
     private int vy = 4; //La vitesse en y de la hitbox du Final Flash
     private boolean kCPressed; //Pour vérifier si la touche c a été préssé
 
@@ -26,30 +29,58 @@ public class FinalFlash extends Sprite{
         this.start = false;
         this.kCPressed = false;
     }
+    /**
+     * Méthode pour obtenir le champ finish
+     * @return un booléen qui est la valeur de finish
+     */
     public boolean isFinish() {
         return finish;
     }
+    /**
+     * Méthode pour obtenir le champ start
+     * @return un booléen qui est la valeur de start
+     */
     public boolean isStart() {
         return start;
     }
+    /**
+     * Méthode pour obtenir le champ kCPressed
+     * @return un booléen qui est la valeur de kCPressed
+     */
     public boolean iskCPressed() {
         return kCPressed;
     }
-    public void setFinish(boolean finish) {
-        this.finish = finish;
-    }
-    public void setStart(boolean start) {
-        this.start = start;
-    }
-    public void setkCPressed(boolean kCPressed) {
-        this.kCPressed = kCPressed;
-    }
+    /**
+     * Méthode pour obtenir le champ vy
+     * @return un entier qui est la valeur de vy
+     */
     public int getVy() {
         return vy;
     }
     /**
-     * Méthode qui si la Hitbox du Final Flash est sorti de l'écran met finish à true et rénitialise la Hitbox du Final Flash.
-     * @param plateforme la plateforme sur laquelle le Final Flash est tiré.
+     * Méthode qui modifie le champ finish
+     * @param finish un booléen qui est le nouveau finish
+     */
+    public void setFinish(boolean finish) {
+        this.finish = finish;
+    }
+    /**
+     * Méthode qui modifie le champ start
+     * @param start un booléen qui est le nouveau start
+     */
+    public void setStart(boolean start) {
+        this.start = start;
+    }
+    /**
+     * Méthode qui modifie le champ kCPressed
+     * @param finish un booléen qui est le nouveau kCPressed
+     */
+    public void setkCPressed(boolean kCPressed) {
+        this.kCPressed = kCPressed;
+    }
+    /**
+     * Méthode qui si la Hitbox du Final Flash est sorti de l'écran met finish à true et rénitialise la position de la hitbox du Final Flash.
+     * @param plateforme de type Plateforme qui est la plateforme sur laquelle le Final Flash est tiré.
      */
     private void setIsFinish(Plateforme plateforme){
         //Si la hitbox est sortie de l'écran
@@ -62,22 +93,22 @@ public class FinalFlash extends Sprite{
     }
     /**
      * Méthode qui rénitialise la position de la hitbox du final flash
-     * @param plateforme la plateforme sur laquelle le final flash va être tiré
+     * @param plateforme de type Plateforme qui est la plateforme sur laquelle le final flash va être tiré
      */
     private void resetHitboxPosition(Plateforme plateforme){
         this.hitbox.posX = ((plateforme.posX + plateforme.width/2) - this.hitbox.width);
         this.hitbox.posY = (plateforme.posY - this.hitbox.height);
     }
     /**
-     * Méthode qui fait avancer la hitbox du Final Flash
+     * Méthode qui fait avancer la hitbox du Final Flash selon vy
      */
     private void move(){
         this.hitbox.posY -= this.vy;
     }
     /**
      * Méthode qui inform de si la touche C a été préssé.
-     * @param event la touche qui a été préssé.
-     * @param plateform la plateform ou le Final Flash va être tiré.
+     * @param event de type KeyEvent la touche qui a été préssé.
+     * @param plateform de type plateforme qui est la plateforme ou le Final Flash va être tiré.
      * @return true si c'est le cas, false sinon.
      */
     public void cPressed(KeyEvent event, Plateforme plateforme){
@@ -100,7 +131,7 @@ public class FinalFlash extends Sprite{
     }
     /**
      * Méthode qui fait fonctionner le Final Flash.
-     * @param plateform la plateforme sur laquelle le final flash va être tiré.
+     * @param plateform de type Plateform qui est la plateforme sur laquelle le final flash va être tiré.
      */
     public void finalFlash(Plateforme plateforme){
         if(this.start && !this.finish){
@@ -109,13 +140,14 @@ public class FinalFlash extends Sprite{
         }
     }
     /**
-     * Méthode qui test la collision entre le Final Flash et une brique
-     * @param brick la brique sur laquelle on vérifie si la collision a lieu
+     * Méthode qui test la collision entre le Final Flash et un sprite
+     * @param sprite de type Sprite le sprite sur lequel on vérifie si la collision a lieu
      * @return true si la collision a lieu, false sinon
      */
-    public boolean isCollideWithBrick(Brick brick){
+    @Override
+    public boolean isCollide(Sprite sprite){
         if(!this.finish && this.start){
-            return super.isCollide(brick);
+            return super.isCollide(sprite);
         }return false;
     }
 
