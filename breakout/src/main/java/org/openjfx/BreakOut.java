@@ -31,6 +31,9 @@ public class BreakOut extends Application {
     // Initialisation de la plateforme
     private Plateforme plateforme;
 
+    // Initialisation du NbDeVies
+    private int NbDeVies = 3;
+
     // Initialisation du menu
     Menu menu;
     // ! Attention j'ai mis ces variables en public 
@@ -56,12 +59,11 @@ public class BreakOut extends Application {
 
     // Initialisation du score
     private Score sc = new Score();
-    private int scorbarHeight = 50;
 
     // Initialisation du son
-    private Sound ost = new Sound();
+    public static Sound ost = new Sound();
+    private Sound effect = new Sound();
 
-    // ? POURQUOI CES GETTERS?
     public static int getScreenWidth() {
         return width;
     }
@@ -104,13 +106,13 @@ public class BreakOut extends Application {
         // Instanciation de Key avec la balle
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
-                startballe.startball(e); // Lancement de la balle uniquement en jeu
+                startballe.startBall(e); // Lancement de la balle uniquement en jeu
+                
             }
         });
 
         stage.setScene(new Scene(new StackPane(canvas)));
         canvas.requestFocus(); // Force le focus sur le canvas
-
 
         // Brick init()
         Levels.allLevelInit();
@@ -145,7 +147,7 @@ public class BreakOut extends Application {
             drawScorebar(gc);
 
             // Dessiner de la balle, des briques et de la plateforme
-            balle.drawball(gc);
+            balle.draw(gc);
             Brick.display(gc);
             plateforme.draw(gc);
 
@@ -155,43 +157,48 @@ public class BreakOut extends Application {
                 for (int j = 0; j < brickCols; j++) {
                     Brick brick = allBrick[i][j];
                     if (brick != null && !brick.isDead()) {
-                        // ! Vers ici à peu près il y avait le +50 de la barre de score
                         if (balle.isCollideWithSprite(brick)) {
                             balle.changeTrajectory(brick);
-                            
                             if (!brick.isInvincible()) {
                                 brick.dicrease();
                                 if (brick.getResistance() != 0) {
                                     brick.morph();
+                                    effect.playSound(4);
+                                }
+                                else{
+                                    effect.playSound(1);
                                 }
                                 brick.setLoopStart(loop);
                                 brick.setLoopStop(loop);
 
                                 sc.setScore(sc.getScore() + 10);
-                                ; // Augmenter le score
+                                // Augmenter le score
+                            }else{
+                                effect.playSound(5);
                             }
                         } else {
                             brick.isMoment();
                         }
                     } else {
                         checkNull++;
+                        
                     }
-                    if (brick != null && brick.getResistance() == -1)
+                    if (brick != null && brick.getResistance() == -1) {
                         checkNull++;
+                    }
                 }
             }
 
-            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols() || plateforme.endgame(balle)) { // Si toutes
-                                                                                                           // les
-                                                                                                           // briques
-                                                                                                           // ont été
-                                                                                                           // supprimées
+            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
+                                                                              // les
+                                                                              // briques
+                                                                              // ont été
+                                                                              // supprimées
                 gameStarted = false;
-                sc.onGameOver();// ! Actualisation du score
-                resetGame(true); // Le joueur a gagné
+                resetGame(true);
             }
 
-            if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
+            if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
                 // contact avec la plateforme
                 balle.reboundVertical();
             }
@@ -204,63 +211,110 @@ public class BreakOut extends Application {
                 balle.reboundVertical(); // Rebond vertical en haut de l'écran
             }
 
-            if (balle.checkCollisionWiththeground(plateforme)) {
-
-                gameStarted = false;
-                sc.onGameOver();// ! Actualisation du score
-                resetGame(false); // Le joueur a perdu
+            if (balle.checkCollisionWithGround(plateforme)) {
+                reloadLevel(balle, plateforme);
 
             }
 
         } else {
-            balle.resetPosition();
+            balle.resetPosition(plateforme);
             // reset aussi le sens du mouvement !!!!
-            Balle.setIsstuck(true);
+            Balle.setIsStuck(true);
+            StartWithBalle.setIsMoving(false);
         }
     }
 
     private void drawScorebar(GraphicsContext gc) {
-        // Modifie la hauteur de la barre de score (ici, 20 pixels de hauteur)
+        // Hauteur et position de la barre de score
         double scorebarY = 20;
+        double scorebarHeight = 30;
 
-        // Dessine une barre grise plus basse
+        // Couleur de fond de la barre de score
         gc.setFill(Color.GRAY);
-        gc.fillRect(0, scorebarY, width, scorbarHeight);
+        gc.fillRect(0, scorebarY, width, scorebarHeight);
 
-        // Détermine la position verticale pour centrer le texte dans la barre de score
-        double textY = scorebarY + (scorbarHeight / 2) + 5; // Ajuste 5 pour centrer verticalement
+        // Position verticale pour centrer le texte dans la barre de score
+        double textY = scorebarY + (scorebarHeight / 2) + 5;
 
-        // Affiche le meilleur score à gauche
+        // Affichage du meilleur score à gauche
         gc.setFill(Color.WHITE);
         gc.setFont(Font.font(20));
         gc.setTextAlign(TextAlignment.LEFT);
-        gc.fillText("Best Score: " + sc.getBestScore(), 10, textY); // Décale aussi le texte
+        gc.fillText("Best Score: " + sc.getBestScore(), 10, textY);
 
-        // Affiche le score actuel au centre
+        // Calcul de la position de départ des balles après le texte "Best Score"
+        double textWidth = gc.getFont().getSize() * ("Best Score: " + sc.getBestScore()).length() * 0.5; // Approximation
+                                                                                                         // de la
+                                                                                                         // largeur du
+                                                                                                         // texte
+        double ballsXStart = 10 + textWidth + 10; // Position de départ des balles à droite du texte
+        double ballRadius = 10; // Taille de chaque balle
+        double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des balles
+
+        // Dessine les balles en fonction du nombre de vies restantes
+        for (int i = 0; i < NbDeVies; i++) {
+            double ballX = ballsXStart + (i * (ballRadius + 5)); // Espace de 5px entre chaque balle
+            gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une balle
+        }
+
+        // Affichage du score actuel au centre
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText("Score: " + sc.getScore(), width / 2, textY);
 
-        // Affiche "Pause" à droite
+        // Affichage de "Pause" à droite
         gc.setTextAlign(TextAlignment.RIGHT);
         gc.fillText("Pause", width - 10, textY);
     }
 
     private void resetGame(boolean won) {
+        sc.onGameOver();// ! Actualisation du score
         Brick.brickInit(0);
         sc.resetScore();
         loop = 0;
-        ost.playMusic(0);
-        inMenu = true;
+        ost.loopMusic(5);
+        inMenu = true; // Retourne dans le menu
         inWhichMenu = 5; // On est dans le menu GameOver
         isGameOver = !won;
     }
 
-    /**
-     * Gère l'événement de clic de la souris en fonction du menu actuel affiché.
-     * 
-     * @param event L'événement de clic de la souris.
-     * @author Catherine Lin
-     */
+    private void reloadLevel(Balle balle, Plateforme plat) {
+        NbDeVies--;
+        if (NbDeVies == 0) {
+            effect.playSound(3);
+            gameStarted = false;
+            NbDeVies = 3;
+            resetGame(false);
+        } else {
+            // Réinitialiser la position et l'état de la balle
+            effect.playSound(2);
+            balle.pause(); // Met la balle en pause
+            balle.resetPosition(plat); // Position initiale par rapport à la plateforme
+            balle.updatePosition(plat); // Met à jour la position pour coller à la plateforme
+            Balle.setIsStuck(true); // La balle doit rester collée à la plateforme
+            StartWithBalle.setIsMoving(false); // Empêche le mouvement de la balle
+            balle.resume();
+
+            // Optionnel : jouer un son ou un effet pour indiquer la perte de vie
+        }
+    }
+
+    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
+        for (int i = 0; i < btns.length; i++) {
+            if (btns[i].isButtonClicked(mouseX, mouseY)) {
+                inWhichMenu += i+1;
+                ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
+                return true; // Un bouton cliqué
+            }
+        }
+        return false; // Aucun bouton cliqué
+    }
+
+    private void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
+        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
+            inWhichMenu -= menu.retour(mouseX, mouseY, menuIndex); // Revenir en arrière dans le menu
+        }
+    }
+
     private void handleMouseClick(MouseEvent event) {
         double mouseX = event.getX();
         double mouseY = event.getY();
