@@ -23,7 +23,7 @@ import java.util.ArrayList;
      * </ul>
      * 
      * @author Elias Dai
-     * @version 2.2
+     * @version 2.3
 */
 
 public class Sprite extends Hitbox{
@@ -99,7 +99,7 @@ public class Sprite extends Hitbox{
     }
     /**
      * Méthode qui permet d'obtenir la hitbox du Sprite
-     * @return htibox la hitbox du sprite
+     * @return hitbox de type Hitbox qui est la hitbox du sprite
      */
     public Hitbox getHitbox() {
         return hitbox;
@@ -122,7 +122,7 @@ public class Sprite extends Hitbox{
     }
     /**
      * Méthode qui change le champ image du sprite
-     * @param imageName le nom de la nouvelle image
+     * @param imageName de type String qui est le nom de la nouvelle image
      */
     public void setImage(String imageName) {
         try {
@@ -145,7 +145,7 @@ public class Sprite extends Hitbox{
     }
     /**
      * Méthode qui test la collision entre this et un autre sprite
-     * @param sprite le sprite qui va rentrer en collision avec this
+     * @param sprite de type Sprite qui est le sprite qui va rentrer en collision avec this
      * @return true si la collision a lieu, false sinon
      */
     public boolean isCollide(Sprite sprite){

@@ -23,8 +23,13 @@ public class FinalFlash extends Sprite{
     private int vy = 4; //La vitesse en y de la hitbox du Final Flash
     private boolean kCPressed; //Pour vérifier si la touche c a été préssé
 
+    /**
+     * Constructeur de la classe FinalFlash
+     * Initialialise les attributs d'instance de la classe
+     * @param plateforme de type Plateforme qui est la plateforme sur laquelle va être tiré le finalFlash
+     */
     public FinalFlash(Plateforme plateforme) {
-        super(0, 0, (int) (Brick.getBrickWidth()*1.25), 0, new Hitbox(((plateforme.posX + plateforme.width/2) - Brick.getBrickWidth()/2), (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth()*1.25), Brick.getBrickHeight()));
+        super(0, 0, (int) (Brick.getBrickWidth()*1.25), 0, new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth()*1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
@@ -96,7 +101,7 @@ public class FinalFlash extends Sprite{
      * @param plateforme de type Plateforme qui est la plateforme sur laquelle le final flash va être tiré
      */
     private void resetHitboxPosition(Plateforme plateforme){
-        this.hitbox.posX = ((plateforme.posX + plateforme.width/2) - this.hitbox.width);
+        this.hitbox.posX = plateforme.posX;
         this.hitbox.posY = (plateforme.posY - this.hitbox.height);
     }
     /**

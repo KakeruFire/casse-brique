@@ -23,6 +23,11 @@ public class TestHitbox {
         trueIsCollide();
         hitbox.setPosX(10);
         falseIsCollide();
+        hitbox.setPosX(0);
+        hitbox.setPosY(10);
+        falseIsCollide();
+        hitbox.setPosY(0);
+        hitbox.setPosX(10);
         hitbox2.setWidth(13);
         trueIsCollide();
         reset();

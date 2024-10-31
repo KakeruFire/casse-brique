@@ -47,6 +47,11 @@ public class TestSprite {
         trueIsCollide();
         sprite.setPosX(10);
         falseIsCollide();
+        sprite.setPosX(0);
+        sprite.setPosY(10);
+        falseIsCollide();
+        sprite.setPosY(0);
+        sprite.setPosX(10);
         sprite2.setWidth(13);
         trueIsCollide();
         reset();
