@@ -44,6 +44,9 @@ public class FinalFlash extends Sprite{
     public void setkCPressed(boolean kCPressed) {
         this.kCPressed = kCPressed;
     }
+    public int getVy() {
+        return vy;
+    }
     /**
      * Méthode qui si la Hitbox du Final Flash est sorti de l'écran met finish à true et rénitialise la Hitbox du Final Flash.
      * @param plateforme la plateforme sur laquelle le Final Flash est tiré.
@@ -56,9 +59,6 @@ public class FinalFlash extends Sprite{
             this.start = false;
             resetHitboxPosition(plateforme);
         }
-    }
-    public int getVy() {
-        return vy;
     }
     /**
      * Méthode qui rénitialise la position de la hitbox du final flash

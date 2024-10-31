@@ -69,8 +69,7 @@ public class TestFinalFlash {
         finalFlash.finalFlash(plateform);
 
         //On test si la hitbox s'est bien déplacé comme on le voulait:
-        //TODO Comprendre pourquoi ça marche pas
-        //assertTrue(finalFlash.getHitbox().getPosY() == (p - finalFlash.getVy()));
+        assertTrue(finalFlash.getHitbox().getPosY() == (p - finalFlash.getVy()));
         assertTrue(finalFlash.getHitbox().getPosX() == p2);
 
         //On teste si setIsFInish ne s'est pas vraiment activé:
