@@ -180,10 +180,10 @@ public class BreakOut extends Application {
                                 if (brick.getResistance() != 0) {
 
                                     brick.morph();
-                                    //effect.playSound(4);
+                                    effect.playSound(4);
                                 }
                                 else{
-                                    //effect.playSound(1);
+                                    effect.playSound(1);
                                 }
                                 brick.setLoopStart(loop);
                                 brick.setLoopStop(loop);
@@ -191,7 +191,7 @@ public class BreakOut extends Application {
                                 sc.setScore(sc.getScore() + 10);
                                 // Augmenter le score
                             }else{
-                                //effect.playSound(5);
+                                effect.playSound(5);
                             }
                         } else {
                             brick.isMoment();
