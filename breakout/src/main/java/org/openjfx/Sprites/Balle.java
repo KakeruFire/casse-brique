@@ -11,10 +11,10 @@ public class Balle extends Sprite {
     private int vy;
     private int vx;
     private int speed;
-    private int vmin;
-    private int vmax;
     private int vitesse;
     private static boolean isStuck = true;
+    private int vmin; // Vitesse minimale de la balle, la valeur 1 est arbitraire.
+    private int vmax; // Vitesse maximale de la balle, la valeur 5 est arbitraire.
 
     /**
      * Constructeur de la classe Balle
@@ -26,10 +26,9 @@ public class Balle extends Sprite {
         this.vx = speed;
         this.vy = speed;
         this.speed = speed;
-        this.vmin=speed;
-        this.vmax=speed;
-        this.radius = this.width / 2;
-        this.vitesse=(int) Math.sqrt(this.vx*this.vx+this.vy*this.vy);
+        this.vmin = speed;
+        this.vmax=(int) (1.5*speed);
+        this.radius = this.width / 2; // Initialisation du rayon de la balle
     }
 
     // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
@@ -118,7 +117,77 @@ public class Balle extends Sprite {
      * 
      * @param largeur largeur de l'écran de jeu
      * @return true si collision avec les murs latéraux détectée, sinon false
+     * Change la trajectoire de la balle en fonction de l'endroit où elle touche la plateforme.
+     * @param plateforme La plateforme avec laquelle la balle entre en collision.
      */
+     
+    public void changeTrajectory(Plateforme plateforme) {
+        int raquettePosX = plateforme.getPosX();
+        int raquetteWidth = plateforme.getWidth();
+        int sectionWidth = raquetteWidth / 8;
+
+        if (this.posX < raquettePosX + sectionWidth) {
+            // 0 - width/8: Déviation à gauche
+            this.vx = -Math.abs(this.vx); // Fait rebondir vers la gauche
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        } else if (this.posX < raquettePosX + 3 * sectionWidth) {
+            // width/8 - width/4: Déviation à gauche modérée
+            this.vx = (int) (-Math.abs(this.vx) * 0.75); // Déviation légère vers la gauche
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        } else if (this.posX < raquettePosX + 5 * sectionWidth) {
+            // width/4 - width/2: Direction verticale
+            this.vy = -Math.abs(this.vy); // Reste vertical
+        } else if (this.posX < raquettePosX + 7 * sectionWidth) {
+            // width/2 - 3width/4: Déviation à droite modérée
+            this.vx = (int) (Math.abs(this.vx) * 0.75); // Déviation légère vers la droite
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        } else {
+            // 3width/4 - width: Déviation à droite
+            this.vx = Math.abs(this.vx); // Fait rebondir vers la droite
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        }
+    }
+
+    /**
+     * Change la trajectoire de la balle en fonction de la section touchée sur la plateforme.
+     * @param section Le numéro de la section touchée (1 à 8).
+     */
+    public void changeTrajectory(int section) {
+        switch (section) {
+            case 1:
+                this.vx*=2%-this.speed; // Section 1
+                break;
+            case 2:
+                this.vx*=1%-this.speed; // Section 2
+                break;
+            case 3: 
+                this.vy*=1%-this.speed;// Section 3
+                break;
+            case 4:
+                this.vy*=2%-this.speed; // Section 4
+                break;
+            case 5:
+                this.vy*=2%-this.speed; // Section 5
+                break;
+            case 6:
+                this.vy*=1%-this.speed; // Section 6
+                break;
+            case 7:
+                this.vx*=2%this.speed; // Section 7
+                break;
+            case 8:
+                this.vx*=1%this.speed; // Section 8
+                break;
+            default:
+                this.vx=this.vx%this.speed;
+                this.vy=this.vy%this.speed;
+                break;
+        }
+    }
+
+
+    /* Méthode pour vérifier la collision avec les murs 
+    */
     public boolean checkCollisionWithWallHori(int largeur) {
         // Vérifie si la balle touche les bords gauche ou droit de l'écran
         if (this.posX - this.radius <= 0 || this.posX >= largeur - this.radius * 2) { // Si la balle est à gauche ou à
@@ -316,6 +385,43 @@ public class Balle extends Sprite {
     /**
      * @return int return the speed
      */
+    public void deviate(double collisionPoint, double platformWidth) {
+        // Diviser la plateforme en 8 sections
+        double sectionWidth = platformWidth / 8;
+        
+        if(this.vx==0){
+            if (this.vx<0){
+                this.vx=-this.vmin;
+            } else {
+                this.vx=this.vmin;
+            }
+        }
+
+        if (collisionPoint < sectionWidth) {
+            // Section 1 : déviation forte à gauche
+            this.vx = (int) (-Math.abs(vx) * 1.8); // Exemple : augmente l'angle
+        } else if (collisionPoint < sectionWidth * 2) {
+            // Section 2 : déviation modérée à gauche
+            this.vx = (int) (-Math.abs(vx) * 1.2);
+        } else if (collisionPoint < sectionWidth * 3) {
+            // Section 3 : légère déviation à gauche
+            this.vx = -Math.abs(vx);
+        } else if (collisionPoint < sectionWidth * 5) {
+            // Section 4 et 5 : déviation directe (milieu)
+            this.vx*=0.5%this.vmin;
+            // this.vy+=this.vmin%this.vmax;
+        } else if (collisionPoint < sectionWidth * 6) {
+            // Section 6 : légère déviation à droite
+            this.vx = Math.abs(vx);
+        } else if (collisionPoint < sectionWidth * 7) {
+            // Section 7 : déviation modérée à droite
+            this.vx = (int) (Math.abs(vx) * 1.2);
+        } else {
+            // Section 8 : déviation forte à droite
+            this.vx = (int) (Math.abs(vx) * 1.8); // Exemple : augmente l'angle
+        }
+    }
+
     public int getSpeed() {
         return speed;
     }
@@ -330,6 +436,28 @@ public class Balle extends Sprite {
     /**
      * @return int return the vmin
      */
+        /**
+     * Ajuste la vitesse de la balle pour rester entre les limites définies de {@code vmin} et {@code vmax}.
+     * <p>
+     * La vitesse est calculée comme la norme de ses composantes {@code vx} et {@code vy}.
+     * Si la vitesse de la balle est inférieure à {@code vmin}, elle est légèrement augmentée
+     * en ajustant les composantes {@code vx} et {@code vy}. Si elle dépasse {@code vmax},
+     * les composantes de vitesse sont réduites pour limiter la vitesse maximale.
+     * </p>
+     */
+    public void limitSpeed() {
+        int ballSpeed = (int) Math.sqrt(vy * vy + vx * vx);
+        if (ballSpeed < vmin) {
+            vy += 1;
+            vx += 1;
+        } 
+        if (ballSpeed > vmax) {
+            vy -= 1;
+            vx -= 1;
+        }
+    }
+
+
     public int getVmin() {
         return vmin;
     }
