@@ -133,7 +133,7 @@ public class Menu {
         gc.fillRect(0, 0, width, height); // Permet de mettre le background de la couleur choisi avant
         btnMenuPrinc.draw(gc, "Home", "#11D3BC"); // Bleu (Cyan) Pour les couleurs : https://htmlcolorcodes.com/fr/
         btnRetry.draw(gc, "Retry", "#11D3BC"); // Bleu
-        if(BreakOut.currentLvl < 10){
+        if(BreakOut.currentLvl < 9){
             if(!isGameOver){
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(height * 0.2));
@@ -282,7 +282,7 @@ public class Menu {
                 else{
                     BreakOut.ost.loopMusic(7);
                 }
-                BreakOut.currentLvl = i + 1;
+                BreakOut.currentLvl = i;
                 Brick.brickInit(i);
                 BreakOut.gameStarted = true;
                 BreakOut.inMenu = false;

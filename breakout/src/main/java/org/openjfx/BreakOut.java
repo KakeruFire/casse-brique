@@ -42,7 +42,7 @@ public class BreakOut extends Application {
     public static int inWhichMenu = 0; // Pour permettre de commencer dans le menu 
                                 //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5: game over)
     public static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
-    public static int currentLvl = 1;
+    public static int currentLvl = 0;
 
     // Initialisation de la balle
     private Balle balle;
