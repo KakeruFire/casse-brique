@@ -1,11 +1,112 @@
 package org.openjfx.Sprites;
 
-/**
- * La classe Hitbox permet de créer des hitbox pour les sprites
- */
-public class Hitbox extends Sprite{
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
 
+/**
+ * La classe Hitbox permet de créer une boîte de collision.<br>
+ * <strong>Il ne faut pas la confondre avec Sprite : </strong> on peut certe affiché une hitbox mais ce n'est que pour savoir où elle se situe et qu'elles sont ses dimensions.
+ * <h3>Les principales méthodes de la classe: </h3>
+ * <ul>
+ * <li><strong>drawHitbox(GraphicsContext gc)</strong> Méthode qui affiche la Hitbox selon ses attributs</li>
+ * </ul>
+ * @author Elias Dai
+ * @version 2.2
+ */
+public class Hitbox{
+    protected int posX, posY;//position en x et en y
+    protected int width, height;//largeur et hauteur du sprite
+
+    /**
+     * Constructeur de la classe Hitbox. 
+     * Initialise tous les attributs d'instance de Sprite
+     * 
+     * @param posX sa position en x
+     * @param posY sa position en y
+     * @param width sa largeur
+     * @param height sa hauteur
+     */
     public Hitbox(int posX, int posY, int width, int height){
-        super(posX, posY, width, height);
+        this.posX = posX;
+        this.posY = posY;
+        this.width = width;
+        this.height = height;
+    }
+    /**
+     * Méthode qui permet d'obtenir posX
+     * @return posX
+     */
+    public int getPosX() {
+        return posX;
+    }
+    /**
+     * Méthode qui permet d'obtenir posY
+     * @return posY
+     */
+    public int getPosY() {
+        return posY;
+    }
+    /**
+     * Méthode qui permet d'obtenir width
+     * @return width
+     */
+    public int getWidth() {
+        return width;
+    }
+    /**
+     * Méthode qui permet d'obtenir height
+     * @return height
+     */
+    public int getHeight() {
+        return height;
+    }
+    /**
+     * Méthode qui permet de modifier posX
+     * @param posX la nouvelle position en x
+     */
+    public void setPosX(int posX) {
+        this.posX = posX;
+    }
+    /**
+     * Méthode qui permet de modifier posY
+     * @param posY la nouvelle position en y
+     */
+    public void setPosY(int posY) {
+        this.posY = posY;
+    }
+    /**
+     * Méthode qui permet de modifier width
+     * @param width la nouvelle largeur
+     */
+    public void setWidth(int width) {
+        this.width = width;
+    }
+    /**
+     * Méthode qui permet de modifier height
+     * @param height la nouvelle hauteur
+     */
+    public void setHeight(int height) {
+        this.height = height;
+    }
+
+    /**
+    * Méthode qui affiche la Hitbox selon ses attributs
+    * @param gc le GraphicsContext ou la hitbox sera affiché
+    */
+    public void drawHitbox(GraphicsContext gc){
+        gc.setFill(Color.RED);
+        gc.fillRect(this.posX, this.posY, this.width, this.height);
+
+    }
+    /**
+     * Méthode qui informe si this touche une autre hitbox.
+     * @param hitbox la hitbox dont on veut savoir si elle est en contact avec this.
+     * @return true si on la touche et false sinon.
+     */
+    public boolean isCollide(Hitbox hitbox){
+        return this.posX <= hitbox.posX + hitbox.width &&
+        this.posX + this.width >= hitbox.posX &&
+        this.posY <= hitbox.posY + hitbox.height &&
+        this.height + this.posY >= hitbox.posY;
     }
 }

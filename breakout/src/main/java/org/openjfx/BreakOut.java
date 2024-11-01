@@ -2,6 +2,7 @@ package org.openjfx;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Button;
+import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
@@ -31,11 +32,15 @@ public class BreakOut extends Application {
     // Initialisation de la plateforme
     private Plateforme plateforme;
 
+    // Initialisation du NbDeVies
+    private int NbDeVies = 3;
+
     // Initialisation du menu
     Menu menu;
     private boolean gameStarted = false;
     private boolean inMenu = true; // On est dans le menu au début
-    private int inWhichMenu = 0; // Pour permettre de commencer dans le menu (0:menu du début, 1: menu des mondes)
+    private int inWhichMenu = 0; // Pour permettre de commencer dans le menu (0:menu du début, 1: menu des
+                                 // mondes
 
     // Initialisation de la balle
     private Balle balle;
@@ -43,23 +48,22 @@ public class BreakOut extends Application {
     private int speedBall = 2;
 
     // Initialisation des briques
-    int brickRows = Levels.getBrickRows();
-    int brickCols = Levels.getBrickCols();
-    Brick[][] allBrick = Brick.getAllBrick();
-    int gap = Brick.getGap();
+    private int brickRows = Levels.getBrickRows();
+    private int brickCols = Levels.getBrickCols();
+    private Brick[][] allBrick = Brick.getAllBrick();
+    private int gap = Brick.getGap();
 
-    long loop = 0;
+    long loop = 0;//Compteur des tours de boucles du jeu lors d'une partie
 
-    // Initialisation du score
+    //Initialisation des attaques spéciales
+    private FinalFlash finalFlash;
     // Initialisation du score
     private Score sc = new Score();
-    private int scorbarHeight = 50;
 
-    // Initialisation du son
     // Initialisation du son
     private Sound ost = new Sound();
+    private Sound effect = new Sound();
 
-    // ? POURQUOI CES GETTERS?
     public static int getScreenWidth() {
         return width;
     }
@@ -88,6 +92,9 @@ public class BreakOut extends Application {
         balle = new Balle(speedBall);
         startballe = new StartWithBalle();
 
+        //Attaque spéciale
+        finalFlash = new FinalFlash(plateforme);
+
         if (inMenu) {
             canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
         }
@@ -102,17 +109,19 @@ public class BreakOut extends Application {
         // Instanciation de Key avec la balle
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
-                startballe.startball(e); // Lancement de la balle uniquement en jeu
+                startballe.startBall(e); // Lancement de la balle uniquement en jeu
+                if(!Balle.isStuck()){
+                    finalFlash.cPressed(e, plateforme);
+                }
+                
             }
         });
 
         stage.setScene(new Scene(new StackPane(canvas)));
         canvas.requestFocus(); // Force le focus sur le canvas
 
-
-        // Brick init()
+        //Initialisation des niveaux
         Levels.allLevelInit();
-        Brick.brickInit(0);
 
         stage.show();
 
@@ -126,7 +135,7 @@ public class BreakOut extends Application {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1) {
             menu.drawLvlMenu(gc); // affiche le menu des niveaux
-        }else if(gameStarted) {
+        } else if (gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -136,58 +145,77 @@ public class BreakOut extends Application {
         if (gameStarted) {
             loop++;
 
-            balle.updatePosition(plateforme);
-
-            drawScorebar(gc);
+            finalFlash.finalFlash(plateforme);
+            if(finalFlash.isFinish()){
+                balle.updatePosition(plateforme);
+            }
 
             // Dessiner de la balle, des briques et de la plateforme
-            balle.drawball(gc);
+            balle.draw(gc);
             Brick.display(gc);
             plateforme.draw(gc);
+            drawScorebar(gc);
+            if(finalFlash.isStart()){
+                finalFlash.drawHitbox(gc);
+            }
 
             int checkNull = 0;
             // Collision des briques
+            boolean ff = false;
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
                     Brick brick = allBrick[i][j];
+
                     if (brick != null && !brick.isDead()) {
-                        // ! Vers ici à peu près il y avait le +50 de la barre de score
-                        if (balle.isCollideWithSprite(brick)) {
+
+                        if(!brick.isInvincible() && finalFlash.isCollide(brick)){
+                            ff = true;
+                        }
+                        if (balle.isCollideWithSprite(brick) || ff) {
+
                             balle.changeTrajectory(brick);
-                            
                             if (!brick.isInvincible()) {
+
                                 brick.dicrease();
                                 if (brick.getResistance() != 0) {
+
                                     brick.morph();
+                                    effect.playSound(4);
+                                }
+                                else{
+                                    effect.playSound(1);
                                 }
                                 brick.setLoopStart(loop);
                                 brick.setLoopStop(loop);
 
                                 sc.setScore(sc.getScore() + 10);
-                                ; // Augmenter le score
+                                // Augmenter le score
+                            }else{
+                                effect.playSound(5);
                             }
                         } else {
                             brick.isMoment();
                         }
                     } else {
                         checkNull++;
+                        
                     }
-                    if (brick != null && brick.getResistance() == -1)
+                    if (brick != null && brick.getResistance() == -1) {
                         checkNull++;
+                    }ff = false;
                 }
             }
 
-            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols() || plateforme.endgame(balle)) { // Si toutes
-                                                                                                           // les
-                                                                                                           // briques
-                                                                                                           // ont été
-                                                                                                           // supprimées
+            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
+                                                                              // les
+                                                                              // briques
+                                                                              // ont été
+                                                                              // supprimées
                 gameStarted = false;
-                sc.onGameOver();// ! Actualisation du score
                 resetGame();
             }
 
-            if (plateforme.checkCollision(balle)) { // gere le rebond de la balle au moment de
+            if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
                 // contact avec la plateforme
                 balle.reboundVertical();
             }
@@ -197,63 +225,98 @@ public class BreakOut extends Application {
             }
 
             if (balle.checkCollisionWithWallVerti()) {
-                balle.reboundVertical(); // Rbaebond vertical en haut de l'écran
+                balle.reboundVertical(); // Rebond vertical en haut de l'écran
             }
 
-            if (balle.checkCollisionWiththeground(plateforme)) {
-
-                gameStarted = false;
-                sc.onGameOver();// ! Actualisation du score
-                resetGame();
+            if (balle.checkCollisionWithGround(plateforme)) {
+                reloadLevel(balle, plateforme);
 
             }
 
         } else {
-            balle.resetPosition();
+            balle.resetPosition(plateforme);
             // reset aussi le sens du mouvement !!!!
-            Balle.setIsstuck(true);
+            Balle.setIsStuck(true);
+            StartWithBalle.setIsMoving(false);
         }
     }
 
     private void drawScorebar(GraphicsContext gc) {
-        // Modifie la hauteur de la barre de score (ici, 20 pixels de hauteur)
+        // Hauteur et position de la barre de score
         double scorebarY = 20;
+        double scorebarHeight = 30;
 
-        // Dessine une barre grise plus basse
+        // Couleur de fond de la barre de score
         gc.setFill(Color.GRAY);
-        gc.fillRect(0, scorebarY, width, scorbarHeight);
+        gc.fillRect(0, scorebarY, width, scorebarHeight);
 
-        // Détermine la position verticale pour centrer le texte dans la barre de score
-        double textY = scorebarY + (scorbarHeight / 2) + 5; // Ajuste 5 pour centrer verticalement
+        // Position verticale pour centrer le texte dans la barre de score
+        double textY = scorebarY + (scorebarHeight / 2) + 5;
 
-        // Affiche le meilleur score à gauche
+        // Affichage du meilleur score à gauche
         gc.setFill(Color.WHITE);
         gc.setFont(Font.font(20));
         gc.setTextAlign(TextAlignment.LEFT);
-        gc.fillText("Best Score: " + sc.getBestScore(), 10, textY); // Décale aussi le texte
+        gc.fillText("Best Score: " + sc.getBestScore(), 10, textY);
 
-        // Affiche le score actuel au centre
+        // Calcul de la position de départ des balles après le texte "Best Score"
+        double textWidth = gc.getFont().getSize() * ("Best Score: " + sc.getBestScore()).length() * 0.5; // Approximation
+                                                                                                         // de la
+                                                                                                         // largeur du
+                                                                                                         // texte
+        double ballsXStart = 10 + textWidth + 10; // Position de départ des balles à droite du texte
+        double ballRadius = 10; // Taille de chaque balle
+        double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des balles
+
+        // Dessine les balles en fonction du nombre de vies restantes
+        for (int i = 0; i < NbDeVies; i++) {
+            double ballX = ballsXStart + (i * (ballRadius + 5)); // Espace de 5px entre chaque balle
+            gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une balle
+        }
+
+        // Affichage du score actuel au centre
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText("Score: " + sc.getScore(), width / 2, textY);
 
-        // Affiche "Pause" à droite
+        // Affichage de "Pause" à droite
         gc.setTextAlign(TextAlignment.RIGHT);
         gc.fillText("Pause", width - 10, textY);
     }
 
     private void resetGame() {
+        sc.onGameOver();// ! Actualisation du score
         Brick.brickInit(0);
         sc.resetScore();
         loop = 0;
-        ost.playMusic(0);
+        ost.loopMusic(5);
         inMenu = true; // Retourne dans le menu
     }
 
-    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
+    private void reloadLevel(Balle balle, Plateforme plat) {
+        NbDeVies--;
+        if (NbDeVies == 0) {
+            effect.playSound(3);
+            gameStarted = false;
+            NbDeVies = 3;
+            resetGame();
+        } else {
+            // Réinitialiser la position et l'état de la balle
+            effect.playSound(2);
+            balle.pause(); // Met la balle en pause
+            balle.resetPosition(plat); // Position initiale par rapport à la plateforme
+            balle.updatePosition(plat); // Met à jour la position pour coller à la plateforme
+            Balle.setIsStuck(true); // La balle doit rester collée à la plateforme
+            StartWithBalle.setIsMoving(false); // Empêche le mouvement de la balle
+            balle.resume();
+
+            // Optionnel : jouer un son ou un effet pour indiquer la perte de vie
+        }
+    }
+
+    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY) {
         for (int i = 0; i < btns.length; i++) {
             if (btns[i].isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu += i+1;
-                ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
+                inWhichMenu += i + 1;
                 return true; // Un bouton cliqué
             }
         }
@@ -274,28 +337,44 @@ public class BreakOut extends Application {
             // JOUER
             if (menu.btnPlay.isButtonClicked(mouseX, mouseY)) {
                 inWhichMenu = 1; // ça quitte le menu et va dans le menu des mondes
+                ost.loopMusic(5);
             }
             // QUITTER
             else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {
                 System.exit(0); // Quitter l'application
             }
-        }else if (inMenu && inWhichMenu == 1){ // * On est dans le menu des mondes ici
-            Button[] worldBtns = {menu.btnMUn, menu.btnMDeux, menu.btnMTrois};
-            int[] musicIndices = {1, 2, 0}; // On mettra les indices des musiques à mettre pour les différents mondes
+        } else if (inMenu && inWhichMenu == 1) { // * On est dans le menu des mondes ici
+            Button[] worldBtns = { menu.btnMUn, menu.btnMDeux, menu.btnMTrois };
+            if (handleMenuClick(worldBtns, mouseX, mouseY)) {
 
-            if (handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)){
-
-            } else if (!handleMenuClick(worldBtns, mouseX, mouseY, musicIndices)) {
+            } else if (!handleMenuClick(worldBtns, mouseX, mouseY)) {
                 // Si aucun bouton de menu n'a été cliqué, vérifier le bouton de retour
                 handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
+                ost.loopMusic(0);
             }
-        } else if (inMenu && inWhichMenu >= 2){ // * On est dans le menu des niveaux
+        } else if (inMenu && inWhichMenu >= 2) { // * On est dans le menu des niveaux
             // Gérer le clic sur les boutons des niveaux
-            Button[] levelBtns = {menu.btnLvl1, menu.btnLvl2, menu.btnLvl3, menu.btnLvl4, menu.btnLvl5, menu.btnLvl6, menu.btnLvl7, menu.btnLvl8, menu.btnLvl9, menu.btnLvl10};
-            
+            Button[] levelBtns = { menu.btnLvl1, menu.btnLvl2, menu.btnLvl3, menu.btnLvl4, menu.btnLvl5, menu.btnLvl6,
+                    menu.btnLvl7, menu.btnLvl8, menu.btnLvl9, menu.btnLvl10 };
+
             for (int i = 0; i < 10; i++) {
                 if (levelBtns[i].isButtonClicked(mouseX, mouseY)) {
                     System.out.println("Niveau " + (i + 1) + " sélectionné.");
+                    if (i+1<3) {
+                        ost.loopMusic(3);
+                    }
+                    else if(i+1<5){
+                        ost.loopMusic(6);
+                    }
+                    else if(i+1<7){
+                        ost.loopMusic(2);
+                    }
+                    else if(i+1<9){
+                        ost.loopMusic(1);
+                    }
+                    else{
+                        ost.loopMusic(7);
+                    }
                     Brick.brickInit(i);
                     gameStarted = true; // Lance un niveau
                     inMenu = false; // Et sort du menu
