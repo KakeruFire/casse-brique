@@ -30,7 +30,7 @@ public class TestMenu {
 
     @Test
     public void testHandleMenuPrincPlayClick() {
-        menu.handleMenuPrinc(menu.btnPlay.getX(), menu.btnPlay.posY);
+        menu.handleMenuPrinc(menu.btnPlay.getX(), menu.btnPlay.getY());
         assertEquals(1, BreakOut.inWhichMenu, "Le bouton Jouer doit renvoyer vers le menu des mondes.");
         assertTrue(BreakOut.inMenu, "La variable inMenu doit toujours être vrai après le clic sur Jouer.");
     }
