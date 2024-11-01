@@ -4,28 +4,45 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import javax.swing.text.html.ImageView;
+
+/**
+     * La classe Sprite représente un Sprite du jeu
+     * 
+     * <h4>Voici les principales méthodes de la classe: </h4>
+     * <ul>
+     * <li><strong>draw(GraphicsContext</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
+     * </ul>
+     * 
+     * @author Elias Dai
+     * @version 1.2
+*/
 
 public class Sprite {
-    protected int posX, posY;
-    protected int width, height;
-    protected Image image;
-    protected ImageView imgV;
+    protected int posX, posY;//position en x et en y
+    protected int width, height;//largeur et hauteur du sprite
+    protected Image image;//Son image
 
+    /**
+     * Constructeur de la classe Sprite.
+     * Initialise tous les attributs d'instance de Sprite.
+     */
     public Sprite(int posX, int posY, int width, int height, String imageName) {
         this.posX = posX;
         this.posY = posY;
         this.width = width;
         this.height = height;
-        this.setImage(imageName);
+        if(imageName != "") this.setImage(imageName);
+    }
+    /**
+     * Constructeur de la classe Sprite si il n'y a pas d'image.
+     * Initialise tous les attributs d'instance de Sprite.
+     */
+    public Sprite(int posX, int posY, int width, int height){
+        this(posX, posY, width, height, "");
     }
 
     public int getPosX() {
         return posX;
-    }
-
-    public ImageView getImgvV() {
-        return imgV;
     }
 
     public int getPosY() {
@@ -55,20 +72,23 @@ public class Sprite {
     public void setHeight(int height) {
         this.height = height;
     }
+    public Image getImage(){
+        return this.image;
+    }
 
-    // Affiche le sprite
+    /**
+    * Méthode qui affiche le sprite selon ses attributs
+    * @param gc le GraphicsContext ou le sprite sera affiché
+    */
     public void draw(GraphicsContext gc) {
-        gc.drawImage(image, posX, posY, width, height);
+        if(this.image != null) gc.drawImage(image, posX, posY, width, height);
     }
 
     public void setImage(String imageName) {
-        // Image
         try {
-            this.image = new Image(
-                    Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imageName)));
+            this.image = new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imageName)));
 
         } catch (Exception e) {
-            
         }
     }
 }
