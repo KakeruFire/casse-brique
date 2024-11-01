@@ -32,7 +32,7 @@ public class BreakOut extends Application {
     private Plateforme plateforme;
 
     // Initialisation du NbDeVies
-    private int NbDeVies = 1;
+    private int NbDeVies = 3;
 
     // Initialisation du menu
     Menu menu;
