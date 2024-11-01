@@ -79,7 +79,7 @@ public class Menu {
     // Création des boutons pour le GameOver
     Button btnMenuPrinc = new Button((width+btnWidth)/6 - (gapX*8), 600, btnWidth, btnHeight);
     Button btnRetry = new Button((width+btnWidth)/6 + (gapX*8), 600, btnWidth, btnHeight);
-    Button btnLvlSuiv = new Button((width+btnWidth)/6 + 2*btnWidth + (gapX*4), 600, btnWidth, btnHeight);
+    Button btnLvlSuiv = new Button((width+btnWidth)/6 + 2*btnWidth + (gapX*6), 600, btnWidth, btnHeight);
 
     /**
      * Affiche le menu principal avec les boutons "Jouer" et "Quitter".
@@ -128,24 +128,35 @@ public class Menu {
      * @param gc Le contexte graphique utilisé pour dessiner les éléments à l'écran.
      * @param isGameOver Indicateur si le jeu est terminé (true si le joueur a perdu).
      */
-    public void drawGameOverMenu(GraphicsContext gc, boolean isGameOver){ // isGameOver = false veut dire que le joueur a perdu, sinon il a gagné
+    public void drawGameOverMenu(GraphicsContext gc, boolean isGameOver){ // isGameOver = true veut dire que le joueur a perdu, sinon il a gagné
         gc.setFill(Color.web("#951C01")); // Un peu Rouge Foncé => Background Color
         gc.fillRect(0, 0, width, height); // Permet de mettre le background de la couleur choisi avant
         btnMenuPrinc.draw(gc, "Home", "#11D3BC"); // Bleu (Cyan) Pour les couleurs : https://htmlcolorcodes.com/fr/
         btnRetry.draw(gc, "Retry", "#11D3BC"); // Bleu
-        
-        if(!isGameOver){
-            gc.setFill(Color.BLACK);
-            gc.setFont(Font.font(height * 0.2));
-            gc.fillText("Victoire !", width / 2, height / 4);
-            btnLvlSuiv.setDisable(false); // le bouton est désactivé donc on ne peut pas cliquer dessus
-            btnLvlSuiv.draw(gc, "Next Level", "#FF9700"); // Orange
+        if(BreakOut.currentLvl < 10){
+            if(!isGameOver){
+                gc.setFill(Color.BLACK);
+                gc.setFont(Font.font(height * 0.2));
+                gc.fillText("Victoire !", width / 2, height / 4);
+                btnLvlSuiv.setDisable(false); // le bouton est activé donc on peut cliquer dessus
+                btnLvlSuiv.draw(gc, "Next Level", "#FF9700"); // Orange
+            }else{
+                gc.setFill(Color.BLACK);
+                gc.setFont(Font.font(height * 0.2));
+                gc.fillText("Game Over", width / 2, height / 4);
+                btnLvlSuiv.setDisable(true);
+                btnLvlSuiv.draw(gc, "Next Level", "#999998"); // Gris
+            }
         }else{
-            gc.setFill(Color.BLACK);
-            gc.setFont(Font.font(height * 0.2));
-            gc.fillText("Game Over", width / 2, height / 4);
-            btnLvlSuiv.setDisable(true);
-            btnLvlSuiv.draw(gc, "Next Level", "#999998"); // Gris
+            if(!isGameOver){
+                gc.setFill(Color.BLACK);
+                gc.setFont(Font.font(height * 0.2));
+                gc.fillText("Victoire !", width / 2, height / 4);
+            }else{
+                gc.setFill(Color.BLACK);
+                gc.setFont(Font.font(height * 0.2));
+                gc.fillText("Game Over", width / 2, height / 4);
+            }
         }
     }
 
@@ -293,6 +304,7 @@ public class Menu {
             // On stoppe la musique GameOver et on démarre celle du niveau
             BreakOut.ost.stopMusic(); // Stoppe toute musique en cours
             playMusicLvl(BreakOut.currentLvl); // Joue la musique pour le niveau actuel
+            System.out.println(BreakOut.currentLvl);
             Brick.brickInit(BreakOut.currentLvl);
             BreakOut.inMenu = false;
             BreakOut.gameStarted = true;

@@ -36,7 +36,7 @@ public class BreakOut extends Application {
 
     // Initialisation du menu
     Menu menu;
-    // ! Attention j'ai mis ces variables en public 
+    // ! Attention j'ai mis ces variables en public static (c'est pr pouvoir appeler la variable dans Menu.java)
     public static boolean gameStarted = false;
     public static boolean inMenu = true; // On est dans le menu au début
     public static int inWhichMenu = 0; // Pour permettre de commencer dans le menu 
@@ -61,7 +61,7 @@ public class BreakOut extends Application {
     private Score sc = new Score();
 
     // Initialisation du son
-    public static Sound ost = new Sound();
+    public static Sound ost = new Sound(); // ! Ici aussi j'ai mis public static
     private Sound effect = new Sound();
 
     public static int getScreenWidth() {
