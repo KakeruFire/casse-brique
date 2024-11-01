@@ -85,8 +85,8 @@ public class Balle extends Sprite {
      */
 
     public boolean isCollideWithSprite(Hitbox hitbox) {
-        return this.posX + radius/2 > hitbox.getPosX() && this.posX - radius/2 < hitbox.getPosX() + hitbox.getWidth() &&
-                this.posY + radius > hitbox.getPosY() && this.posY - radius/2 < hitbox.getPosY() + hitbox.getHeight();
+        return this.posX + radius/1.5 >= hitbox.getPosX() && this.posX + radius/2 <= hitbox.getPosX() + hitbox.getWidth() &&
+                this.posY + radius >= hitbox.getPosY() && this.posY - radius/2 <= hitbox.getPosY() + hitbox.getHeight();
     }
 
     /**
@@ -110,9 +110,11 @@ public class Balle extends Sprite {
                 if(this.vx == 0){
                     if(this.isCollideWithSprite(brique.getUp())){
                         this.vy = -Math.abs(this.vy);
+                        System.out.println(1);
                     }else{
                         this.vy = Math.abs(this.vy);
-                    }
+                        System.out.println(1);
+                    }this.vx = -this.vx;
                 }
             }
         }
@@ -245,7 +247,6 @@ public class Balle extends Sprite {
         this.vx = Math.abs(vx);
         this.vy = Math.abs(vy);
     }
-
     /**
      * Dessine la balle sur le contexte graphique
      * 

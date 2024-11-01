@@ -38,14 +38,14 @@ public class Levels {
         return level;
     }
     /**
-     * Méthode qui permet d'obtenir brickCols
+     * Méthode qui permet d'obtenir brickCols qui est le nombre de colonnes dans un niveau
      * @return la valeur de brickCols
      */
     public static int getBrickCols() {
         return brickCols;
     }
     /**
-     * Méthode qui permet d'obtenir brickRows
+     * Méthode qui permet d'obtenir brickRows qui est le nombre de lignes dans un niveau
      * @return la valeur de brickRows
      */
     public static int getBrickRows() {
