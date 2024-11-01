@@ -136,7 +136,7 @@ public class BreakOut extends Application {
         } else if (inMenu && inWhichMenu >= 1) {
             menu.drawLvlMenu(gc); // affiche le menu des niveaux
         } else if (gameStarted) {
-            gc.setFill(Color.BLACK);
+            gc.setFill(Color.PINK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));

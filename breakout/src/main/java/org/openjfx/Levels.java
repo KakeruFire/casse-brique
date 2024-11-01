@@ -28,7 +28,7 @@ public class Levels {
     private static final int brickRows = 8;//nombre de brique sur les lignes de tous les niveaux
     private static final int brickCols = 12;//nombre de brique sur les colonnes de tous les niveaux
 
-    private static int[][][] level;//Tableaux de tous les niveaux
+    private static int[][][] level;// Tableaux de tous les niveaux
 
     /**
      * Méthode qui permet d'obtenir le champ statique level
@@ -38,14 +38,14 @@ public class Levels {
         return level;
     }
     /**
-     * Méthode qui permet d'obtenir brickCols
+     * Méthode qui permet d'obtenir brickCols qui est le nombre de colonnes dans un niveau
      * @return la valeur de brickCols
      */
     public static int getBrickCols() {
         return brickCols;
     }
     /**
-     * Méthode qui permet d'obtenir brickRows
+     * Méthode qui permet d'obtenir brickRows qui est le nombre de lignes dans un niveau
      * @return la valeur de brickRows
      */
     public static int getBrickRows() {
@@ -110,12 +110,15 @@ public class Levels {
     }
 
     /**
-     * Methode qui génère un niveau aléatoirement selon son niveau de difficulté et le renvoie.
+     * Methode qui génère un niveau aléatoirement selon son niveau de difficulté et
+     * le renvoie.
+     * 
      * @param difficulty
      * @return un double tableau d'entiers représentant le niveau ainsi généré
      */
     public static int[][] aleaLevel(int difficulty) {
-        if(difficulty <= 0) difficulty = 1;
+        if (difficulty <= 0)
+            difficulty = 1;
 
         int[][] lvl = new int[brickRows][brickCols];
         Random r = new Random();
@@ -137,6 +140,7 @@ public class Levels {
         }
         return lvl;
     }
+
     /**
      * Méthode qui génère tous les niveaux dont ceux aléatoires
      */
@@ -144,7 +148,7 @@ public class Levels {
         readLevel("levels.json", 1);
 
         // Génération des niveaux aléatoires
-        for (int i = 2; i < level.length; i++) {
+        for (int i = 5; i < level.length; i++) {
             level[i] = aleaLevel(i);
         }
     }
@@ -170,9 +174,9 @@ public class Levels {
 	        JSONObject jObj = (JSONObject) obj;
             JSONObject monde = (JSONObject) jObj.get(worldName); //Récupération des niveaux du monde
 
-            for(int lvl = 1; lvl < 3; lvl++){//! mettre 6 à la place de 3 quand tous les niveaux seront là
+            for(int lvl = 1; lvl < 6; lvl++){
                 JSONArray stage = (JSONArray) parser.parse(monde.get(""+lvl).toString()); 
-
+                
                 for (int i = 0; i < brickRows; i++) {
                     JSONArray line = (JSONArray) stage.get(i);
                     for (int j = 0; j < brickCols; j++) {

@@ -33,28 +33,28 @@ public class Hitbox{
         this.height = height;
     }
     /**
-     * Méthode qui permet d'obtenir posX
+     * Méthode qui permet d'obtenir posX qui est la position en x
      * @return posX
      */
     public int getPosX() {
         return posX;
     }
     /**
-     * Méthode qui permet d'obtenir posY
+     * Méthode qui permet d'obtenir posY qui est la position en y
      * @return posY
      */
     public int getPosY() {
         return posY;
     }
     /**
-     * Méthode qui permet d'obtenir width
+     * Méthode qui permet d'obtenir width qui est la largeur
      * @return width
      */
     public int getWidth() {
         return width;
     }
     /**
-     * Méthode qui permet d'obtenir height
+     * Méthode qui permet d'obtenir height qui est la longueur
      * @return height
      */
     public int getHeight() {
