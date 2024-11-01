@@ -116,4 +116,22 @@ public class Button extends Sprite{
     public boolean isDisabled() {
         return disabled;
     }
+
+    /**
+     * Retourne la position X du bouton.
+     *
+     * @return la position X.
+     */
+    public int getX(){
+        return this.posX;
+    }
+
+    /**
+     * Retourne la position Y du bouton.
+     *
+     * @return la position Y.
+     */
+    public int getY(){
+        return this.posY;
+    }
 }
