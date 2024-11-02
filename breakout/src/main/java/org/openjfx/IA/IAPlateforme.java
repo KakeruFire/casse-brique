@@ -6,7 +6,7 @@ public class IAPlateforme extends Plateforme{
 
     private static final int width = 1024;
     private static final int height = 768;
-    private final int aiDelay = 1;
+    /*private final int aiDelay = 1;
     private int aiDelayCounter = aiDelay;    
     
     public IAPlateforme(String ImageName){
@@ -49,6 +49,41 @@ public class IAPlateforme extends Plateforme{
         } else if (this.posX + getPWidth() > width) {
             this.posX = width - getPWidth();
         }
+    }*/
+
+    private RéseauNeuronal réseau;
+
+    public IAPlateforme(String ImageName) {
+        super(width / 2, height / 2, ImageName);
+        réseau = new RéseauNeuronal(3); // Réseau avec 3 neurones
     }
+
+    public void moveAI(Balle balle) {
+        double[] entrées = {
+            balle.getPosX() - this.posX,     // Distance en X
+            balle.getPosY() - this.posY,     // Distance en Y
+            Math.random()                    // Bruit aléatoire pour varier le comportement
+        };
+
+        double décision = réseau.décider(entrées);
+
+        // Utilisation de la sortie du réseau pour décider du mouvement
+        if (décision > 0) {
+            this.posX -= 2;
+        } else {
+            this.posX += 2;
+        }
+
+        // Ajustement du réseau en fonction de la distance de la balle
+        if (Math.abs(balle.getPosX() - this.posX) < 30) {
+            réseau.ajusterPoids(1);  // Récompense positive
+        } else {
+            réseau.ajusterPoids(-1); // Récompense négative
+        }
+
+        // Garde la plateforme dans les limites
+        if (this.posX < 0) this.posX = 0;
+        if (this.posX + getPWidth() > width) this.posX = width - getPWidth();
+    } 
 
 }
