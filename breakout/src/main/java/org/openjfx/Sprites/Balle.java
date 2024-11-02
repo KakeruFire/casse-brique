@@ -202,6 +202,10 @@ public class Balle extends Sprite {
         isStuck = false;
     }
 
+    public static boolean getisStuck(){
+        return isStuck;
+    }
+
     public static void setIsStuck(boolean estBloque) {
         isStuck = estBloque;
     }

@@ -5,6 +5,7 @@ import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
+import org.openjfx.IA.IAPlateforme;
 
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
@@ -143,8 +144,8 @@ public class BreakOut extends Application {
             balle.updatePosition(plateforme);
 
             drawScorebar(gc);
-            
-            ia.moveAI(balle);
+
+            if(!Balle.getisStuck())ia.moveAI(balle);
 
             // Dessiner de la balle, des briques et de la plateforme
             balle.draw(gc);
@@ -225,7 +226,6 @@ public class BreakOut extends Application {
         // Dessiner la plateforme
         if(!inMenu)
         plateforme.draw(gc);
-        ia.draw(gc);
     }
 
     private void drawScorebar(GraphicsContext gc) {

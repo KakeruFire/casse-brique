@@ -1,8 +1,8 @@
-package org.openjfx;
+package org.openjfx.IA;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 
-public class IAPlateforme  extends Plateforme{
+public class IAPlateforme extends Plateforme{
 
     private static final int width = 1024;
     private static final int height = 768;
