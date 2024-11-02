@@ -125,7 +125,7 @@ public class Menu {
         btnMenuPrinc.draw(gc, "Home", "#11D3BC"); // Bleu (Cyan) Pour les couleurs : https://htmlcolorcodes.com/fr/
         btnRetry.draw(gc, "Retry", "#11D3BC"); // Bleu
         // * Affichage du texte de victoire ou de défaite
-        if(BreakOut.currentLvl < 9){
+        if(BreakOut.getCurrentLvl() < 9){
             if(!isGameOver){
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(height * 0.2));
@@ -212,10 +212,10 @@ public class Menu {
     */
     public void handleMenuPrinc(double mouseX, double mouseY) {
         if (btnPlay.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.inWhichMenu = 1;
-            BreakOut.gameStarted = false; // Peut-être redondant mais au cas où
-            BreakOut.inMenu = true;
-            BreakOut.ost.loopMusic(5);
+            BreakOut.setInWhichMenu(1);
+            BreakOut.setGameStarted(false); // Peut-être redondant mais au cas où
+            BreakOut.setInMenu(true);
+            BreakOut.getOst().loopMusic(5);
         } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
             System.exit(0);
         }
@@ -231,11 +231,11 @@ public class Menu {
         Button[] worldBtns = {btnMUn, btnMDeux, btnMTrois};
         for (int i = 0; i < worldBtns.length; i++) {
             if (worldBtns[i].isButtonClicked(mouseX, mouseY)) {
-                BreakOut.inWhichMenu += i + 1;
+                BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() + i + 1);
             }
         }
         handleRetourClick(btnRetour, mouseX, mouseY, 1);
-        BreakOut.ost.loopMusic(0);
+        BreakOut.getOst().loopMusic(0);
     }
 
     /**
@@ -248,7 +248,7 @@ public class Menu {
     */
     public void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.inWhichMenu -= retour(mouseX, mouseY, menuIndex);
+            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - retour(mouseX, mouseY, menuIndex));
         }
     }
 
@@ -263,14 +263,14 @@ public class Menu {
         for (int i = 0; i < lvlBtns.length; i++) {
             if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
                 playMusicLvl(i+1);
-                BreakOut.currentLvl = i;
+                BreakOut.setCurrentLvl(i);
                 Brick.brickInit(i);
-                BreakOut.gameStarted = true;
-                BreakOut.inMenu = false;
+                BreakOut.setGameStarted(true);
+                BreakOut.setInMenu(false);
                 return;
             }
         }
-        handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.inWhichMenu);
+        handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
     }
 
     /**
@@ -283,21 +283,21 @@ public class Menu {
     public void handleGameOverMenu(double mouseX, double mouseY) {
         if (btnRetry.isButtonClicked(mouseX, mouseY)) {
             // On stoppe la musique GameOver et on démarre celle du niveau
-            BreakOut.ost.stopMusic(); // Stoppe toute musique en cours
-            playMusicLvl(BreakOut.currentLvl); // Joue la musique pour le niveau actuel
-            Brick.brickInit(BreakOut.currentLvl);
-            BreakOut.inMenu = false;
-            BreakOut.gameStarted = true;
+            BreakOut.getOst().stopMusic(); // Stoppe toute musique en cours
+            playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique pour le niveau actuel
+            Brick.brickInit(BreakOut.getCurrentLvl());
+            BreakOut.setInMenu(false);
+            BreakOut.setGameStarted(true);
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.ost.loopMusic(0); // Remet la musique du menu principal
-            BreakOut.inWhichMenu = 0;
-            BreakOut.inMenu = true;
-        } else if (!BreakOut.isGameOver && btnLvlSuiv.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.currentLvl++;
-            playMusicLvl(BreakOut.currentLvl); // Joue la musique du niveau suivant
-            Brick.brickInit(BreakOut.currentLvl);
-            BreakOut.inMenu = false;
-            BreakOut.gameStarted = true;
+            BreakOut.getOst().loopMusic(0); // Remet la musique du menu principal
+            BreakOut.setInWhichMenu(0);
+            BreakOut.setInMenu(true);
+        } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.setCurrentLvl(BreakOut.getCurrentLvl()+1);
+            playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique du niveau suivant
+            Brick.brickInit(BreakOut.getCurrentLvl());
+            BreakOut.setInMenu(false);
+            BreakOut.setGameStarted(true);
         }
     }
     
@@ -309,15 +309,15 @@ public class Menu {
     void playMusicLvl(int lvl) {
         // Musique pour chaque niveau en fonction de la logique que vous aviez déjà
         if (lvl < 3) {
-            BreakOut.ost.loopMusic(3);
+            BreakOut.getOst().loopMusic(3);
         } else if (lvl < 5) {
-            BreakOut.ost.loopMusic(6);
+            BreakOut.getOst().loopMusic(6);
         } else if (lvl < 7) {
-            BreakOut.ost.loopMusic(2);
+            BreakOut.getOst().loopMusic(2);
         } else if (lvl < 9) {
-            BreakOut.ost.loopMusic(1);
+            BreakOut.getOst().loopMusic(1);
         } else {
-            BreakOut.ost.loopMusic(7);
+            BreakOut.getOst().loopMusic(7);
         }
     }
 
@@ -328,11 +328,18 @@ public class Menu {
      * @param mouseY La position Y de la souris lors du clic.
      */
     public void handleClick(double mouseX, double mouseY) {
-        switch (BreakOut.inWhichMenu) {
-            case 0 -> handleMenuPrinc(mouseX, mouseY);
-            case 1 -> handleWorldMenu(mouseX, mouseY);
-            case 5 -> handleGameOverMenu(mouseX, mouseY);
-            default -> handleLvlMenu(mouseX, mouseY);
+        switch (BreakOut.getInWhichMenu()) {
+            case 0:
+                handleMenuPrinc(mouseX, mouseY);
+                break;
+            case 1:
+                handleWorldMenu(mouseX, mouseY);
+                break;
+            case 5:
+                handleGameOverMenu(mouseX, mouseY);
+                break;
+            default:
+                handleLvlMenu(mouseX, mouseY);
         }
     }
 }

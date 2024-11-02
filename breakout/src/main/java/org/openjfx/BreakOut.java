@@ -36,13 +36,12 @@ public class BreakOut extends Application {
 
     // Initialisation du menu
     Menu menu;
-    // ! Attention j'ai mis ces variables en public static (c'est pr pouvoir appeler la variable dans Menu.java)
-    public static boolean gameStarted = false;
-    public static boolean inMenu = true; // On est dans le menu au début
-    public static int inWhichMenu = 0; // Pour permettre de commencer dans le menu 
+    private static boolean gameStarted = false;
+    private static boolean inMenu = true; // On est dans le menu au début
+    private static int inWhichMenu = 0; // Pour permettre de commencer dans le menu 
                                 //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5: game over)
-    public static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
-    public static int currentLvl = 0;
+    private static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
+    private static int currentLvl = 0;
 
     // Initialisation de la balle
     private Balle balle;
@@ -61,7 +60,7 @@ public class BreakOut extends Application {
     private Score sc = new Score();
 
     // Initialisation du son
-    public static Sound ost = new Sound(); // ! Ici aussi j'ai mis public static
+    private static Sound ost = new Sound(); // ! static ici 
     private Sound effect = new Sound();
 
     public static int getScreenWidth() {
@@ -70,6 +69,51 @@ public class BreakOut extends Application {
 
     public static int getScreenHeight() {
         return height;
+    }
+
+    // * Getter et Setter des variables utilisées dans Menu.java 
+    public static boolean getGameStarted(){
+        return gameStarted;
+    }
+
+    public static void setGameStarted(boolean value){
+        gameStarted = value;
+    }
+
+    public static boolean getInMenu(){
+        return inMenu;
+    }
+
+    public static void setInMenu(boolean value){
+        inMenu = value;
+    }
+
+    public static int getInWhichMenu(){
+        return inWhichMenu;
+    }
+
+    public static void setInWhichMenu(int value){
+        inWhichMenu = value;
+    }
+
+    public static boolean getIsGameOver(){
+        return isGameOver;
+    }
+
+    public static void setIsGameOver(boolean value){
+        isGameOver = value;
+    }
+
+    public static int getCurrentLvl(){
+        return currentLvl;
+    }
+
+    public static void setCurrentLvl(int value){
+        currentLvl = value;
+    }
+
+    public static Sound getOst(){
+        return ost;
     }
 
     @Override
