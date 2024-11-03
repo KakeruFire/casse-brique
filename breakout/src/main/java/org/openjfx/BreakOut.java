@@ -37,10 +37,12 @@ public class BreakOut extends Application {
 
     // Initialisation du menu
     Menu menu;
-    private boolean gameStarted = false;
-    private boolean inMenu = true; // On est dans le menu au début
-    private int inWhichMenu = 0; // Pour permettre de commencer dans le menu (0:menu du début, 1: menu des
-                                 // mondes
+    private static boolean gameStarted = false;
+    private static boolean inMenu = true; // On est dans le menu au début
+    private static int inWhichMenu = 0; // Pour permettre de commencer dans le menu 
+                                //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5: game over)
+    private static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
+    private static int currentLvl = 0;
 
     // Initialisation de la balle
     private Balle balle;
@@ -61,7 +63,7 @@ public class BreakOut extends Application {
     private Score sc = new Score();
 
     // Initialisation du son
-    private Sound ost = new Sound();
+    private static Sound ost = new Sound(); // ! static ici 
     private Sound effect = new Sound();
 
     public static int getScreenWidth() {
@@ -70,6 +72,51 @@ public class BreakOut extends Application {
 
     public static int getScreenHeight() {
         return height;
+    }
+
+    // * Getter et Setter des variables utilisées dans Menu.java 
+    public static boolean getGameStarted(){
+        return gameStarted;
+    }
+
+    public static void setGameStarted(boolean value){
+        gameStarted = value;
+    }
+
+    public static boolean getInMenu(){
+        return inMenu;
+    }
+
+    public static void setInMenu(boolean value){
+        inMenu = value;
+    }
+
+    public static int getInWhichMenu(){
+        return inWhichMenu;
+    }
+
+    public static void setInWhichMenu(int value){
+        inWhichMenu = value;
+    }
+
+    public static boolean getIsGameOver(){
+        return isGameOver;
+    }
+
+    public static void setIsGameOver(boolean value){
+        isGameOver = value;
+    }
+
+    public static int getCurrentLvl(){
+        return currentLvl;
+    }
+
+    public static void setCurrentLvl(int value){
+        currentLvl = value;
+    }
+
+    public static Sound getOst(){
+        return ost;
     }
 
     @Override
@@ -130,13 +177,15 @@ public class BreakOut extends Application {
 
     private void run(GraphicsContext gc) {
         if (inMenu && inWhichMenu == 0) {
-            menu.drawMenu(gc); // affiche le menu au début
+            menu.drawMenuPrinc(gc); // affiche le menu au début
         } else if (inMenu && inWhichMenu == 1) {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
-        } else if (inMenu && inWhichMenu >= 1) {
+        } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc); // affiche le menu des niveaux
-        } else if (gameStarted) {
-            gc.setFill(Color.PINK);
+        }else if (inMenu && inWhichMenu == 5) {
+            menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
+        }else if(gameStarted) {
+            gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
@@ -212,7 +261,7 @@ public class BreakOut extends Application {
                                                                               // ont été
                                                                               // supprimées
                 gameStarted = false;
-                resetGame();
+                resetGame(true);
             }
 
             if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
@@ -283,13 +332,19 @@ public class BreakOut extends Application {
         gc.fillText("Pause", width - 10, textY);
     }
 
-    private void resetGame() {
+    private void resetGame(boolean won) {
         sc.onGameOver();// ! Actualisation du score
         Brick.brickInit(0);
         sc.resetScore();
         loop = 0;
         ost.loopMusic(5);
         inMenu = true; // Retourne dans le menu
+        inWhichMenu = 5; // On est dans le menu GameOver
+        isGameOver = !won;
+        // Lancer la musique de GameOver seulement quand on est en mode GameOver
+        if (!won) {
+            ost.loopMusic(5);
+        }
     }
 
     private void reloadLevel(Balle balle, Plateforme plat) {
@@ -298,7 +353,7 @@ public class BreakOut extends Application {
             effect.playSound(3);
             gameStarted = false;
             NbDeVies = 3;
-            resetGame();
+            resetGame(false);
         } else {
             // Réinitialiser la position et l'état de la balle
             effect.playSound(2);
@@ -313,10 +368,11 @@ public class BreakOut extends Application {
         }
     }
 
-    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY) {
+    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
         for (int i = 0; i < btns.length; i++) {
             if (btns[i].isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu += i + 1;
+                inWhichMenu += i+1;
+                ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
                 return true; // Un bouton cliqué
             }
         }
@@ -333,58 +389,11 @@ public class BreakOut extends Application {
         double mouseX = event.getX();
         double mouseY = event.getY();
 
-        if (inMenu && inWhichMenu == 0) { // * On est dans le menu principal
-            // JOUER
-            if (menu.btnPlay.isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu = 1; // ça quitte le menu et va dans le menu des mondes
-                ost.loopMusic(5);
-            }
-            // QUITTER
-            else if (menu.btnQuit.isButtonClicked(mouseX, mouseY)) {
-                System.exit(0); // Quitter l'application
-            }
-        } else if (inMenu && inWhichMenu == 1) { // * On est dans le menu des mondes ici
-            Button[] worldBtns = { menu.btnMUn, menu.btnMDeux, menu.btnMTrois };
-            if (handleMenuClick(worldBtns, mouseX, mouseY)) {
-
-            } else if (!handleMenuClick(worldBtns, mouseX, mouseY)) {
-                // Si aucun bouton de menu n'a été cliqué, vérifier le bouton de retour
-                handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
-                ost.loopMusic(0);
-            }
-        } else if (inMenu && inWhichMenu >= 2) { // * On est dans le menu des niveaux
-            // Gérer le clic sur les boutons des niveaux
-            Button[] levelBtns = { menu.btnLvl1, menu.btnLvl2, menu.btnLvl3, menu.btnLvl4, menu.btnLvl5, menu.btnLvl6,
-                    menu.btnLvl7, menu.btnLvl8, menu.btnLvl9, menu.btnLvl10 };
-
-            for (int i = 0; i < 10; i++) {
-                if (levelBtns[i].isButtonClicked(mouseX, mouseY)) {
-                    System.out.println("Niveau " + (i + 1) + " sélectionné.");
-                    if (i+1<3) {
-                        ost.loopMusic(3);
-                    }
-                    else if(i+1<5){
-                        ost.loopMusic(6);
-                    }
-                    else if(i+1<7){
-                        ost.loopMusic(2);
-                    }
-                    else if(i+1<9){
-                        ost.loopMusic(1);
-                    }
-                    else{
-                        ost.loopMusic(7);
-                    }
-                    Brick.brickInit(i);
-                    gameStarted = true; // Lance un niveau
-                    inMenu = false; // Et sort du menu
-                    break; // Sort de la boucle après avoir cliqué sur un bouton
-                }
-            }
-            // Si aucun bouton de niveau n'a été cliqué, vérifier le bouton de retour
-            handleRetourClick(menu.btnRetour, mouseX, mouseY, inWhichMenu);
+        if (inMenu) {
+            menu.handleClick(mouseX, mouseY);
         } else if (!gameStarted) {
             gameStarted = true;
+            inMenu = false;
         }
     }
 
