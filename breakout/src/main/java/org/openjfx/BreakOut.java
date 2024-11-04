@@ -173,7 +173,9 @@ public class BreakOut extends Application {
         } else if (inMenu && inWhichMenu == 1) {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
-            menu.drawLvlMenu(gc); // affiche le menu des niveaux
+            menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
+        }else if (inMenu && inWhichMenu == 6){
+            menu.drawBOSS(gc);
         }else if (inMenu && inWhichMenu == 5) {
             menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
         }else if(gameStarted) {
@@ -343,23 +345,6 @@ public class BreakOut extends Application {
             balle.resume();
 
             // Optionnel : jouer un son ou un effet pour indiquer la perte de vie
-        }
-    }
-
-    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
-        for (int i = 0; i < btns.length; i++) {
-            if (btns[i].isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu += i+1;
-                ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
-                return true; // Un bouton cliqué
-            }
-        }
-        return false; // Aucun bouton cliqué
-    }
-
-    private void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
-        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            inWhichMenu -= menu.retour(mouseX, mouseY, menuIndex); // Revenir en arrière dans le menu
         }
     }
 
