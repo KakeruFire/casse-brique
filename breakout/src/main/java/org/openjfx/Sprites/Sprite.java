@@ -1,79 +1,131 @@
 package org.openjfx.Sprites;
 
+import java.lang.reflect.Array;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 
 /**
-     * La classe Sprite représente un Sprite du jeu
+     * La classe Sprite représente un Sprite du jeu et elle hérite de hitbox car un Sprite est une 'boîte'.
+     * Ne pas confondre Sprite et Hitbox bien que ces classes aient les même attribus
      * 
      * <h4>Voici les principales méthodes de la classe: </h4>
      * <ul>
-     * <li><strong>draw(GraphicsContext</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
+     * <li><strong>draw(GraphicsContext gc)</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
+     * <li><strong>drawHitbox(GraphicsContext gc)</strong> :  Méthode qui affiche la hitbox du sprite selon ses attributs</li>
+     * <li><strong>add()</strong> :  Méthode qui ajoute le sprite dans group</li>
+     * <li><strong>kill()</strong> :  Méthode qui supprime le sprite de group</li>
+     * <li><strong>isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
      * </ul>
      * 
      * @author Elias Dai
-     * @version 1.2
+     * @version 2.3
 */
 
-public class Sprite {
-    protected int posX, posY;//position en x et en y
-    protected int width, height;//largeur et hauteur du sprite
+public class Sprite extends Hitbox{
     protected Image image;//Son image
+    protected Hitbox hitbox; //Sa hitbox
+
+    private static ArrayList<Sprite> group = new ArrayList<Sprite>(); //Le groupe de Sprite. Pour en gérer plusieurs
 
     /**
      * Constructeur de la classe Sprite.
-     * Initialise tous les attributs d'instance de Sprite.
+     * Initialise tous les attributs d'instance de Sprite si il n'y a pas de hitbox en paramètre (sa hitbox par défaut sera constitué de sa position et de ses dimensions).
+     * @param posX La position en X du Sprite
+     * @param posY La position en Y du Sprite
+     * @param width La longueur du Sprite
+     * @param height La hauteur du Sprite
+     * @param imageName le nom de son image
      */
     public Sprite(int posX, int posY, int width, int height, String imageName) {
-        this.posX = posX;
-        this.posY = posY;
-        this.width = width;
-        this.height = height;
+        super(posX, posY, width, height);
+        this.hitbox = new Hitbox(posX, posY, width, height);
         if(imageName != "") this.setImage(imageName);
     }
     /**
-     * Constructeur de la classe Sprite si il n'y a pas d'image.
+     * Constructeur de la classe Sprite si il n'y a pas d'image et si il n'y a pas de hitbox en paramètre (sa hitbox par défaut sera constitué de sa position et de ses dimensions).
      * Initialise tous les attributs d'instance de Sprite.
+     * @param posX La position en X du Sprite
+     * @param posY La position en Y du Sprite
+     * @param width La longueur du Sprite
+     * @param height La hauteur du Sprite
      */
     public Sprite(int posX, int posY, int width, int height){
         this(posX, posY, width, height, "");
     }
-
-    public int getPosX() {
-        return posX;
+    /**
+     * Constructeur de la classe Sprite
+     * Initialise tous les attributs d'instance de Sprite.
+     * @param posX La position en X du Sprite
+     * @param posY La position en Y du Sprite
+     * @param width La longueur du Sprite
+     * @param height La hauteur du Sprite
+     * @param imageName le nom de son image
+     * @param hitbox sa hitbox
+     */
+    public Sprite(int posX, int posY, int width, int height, String imageName, Hitbox hitbox){
+        this(posX, posY, width, height, imageName);
+        this.hitbox = hitbox;
+    }
+    /**
+     * Constructeur de la classe Sprite si il n'y a pas d'image
+     * Initialise tous les attributs d'instance de Sprite.
+     * @param posX La position en X du Sprite
+     * @param posY La position en Y du Sprite
+     * @param width La longueur du Sprite
+     * @param height La hauteur du Sprite
+     * @param hitbox sa hitbox
+     */
+    public Sprite(int posX, int posY, int width, int height, Hitbox hitbox){
+        this(posX, posY, width, height, "", hitbox);
     }
 
-    public int getPosY() {
-        return posY;
-    }
-
-    public int getWidth() {
-        return width;
-    }
-
-    public int getHeight() {
-        return height;
-    }
-
+    //On override les accesseus disponible dans Hibox pour que la position de la Hitbox soit modifier par rapport à celle du Sprite
+    /**
+     * Méthode qui modifie la position en x du Sprite. Elle conserve l'écart en x entre le Sprite et sa Hitbox
+     * @param posX un entier qui est la nouvelle position en x
+     */
+    @Override
     public void setPosX(int posX) {
-        this.posX = posX;
+        int diff = this.hitbox.getPosX() - this.posX;
+        super.setPosX(posX);
+        hitbox.posX = diff + posX;
     }
-
+    /**
+     * Méthode qui modifie la position en y du Sprite. Elle conserve l'écart en y entre le Sprite et sa Hitbox
+     * @param posY un entier qui est la nouvelle position en y
+     */
+    @Override
     public void setPosY(int posY) {
-        this.posY = posY;
+        int diff = this.hitbox.getPosY() - this.posY;
+        super.setPosY(posY);
+        hitbox.posY = diff + posY;
     }
-
-    public void setWidth(int width) {
-        this.width = width;
+    
+    /**
+     * Méthode qui permet d'obtenir l'arrayList group de Sprite
+     * @return group le groupe
+     */
+    public static ArrayList<Sprite> getGroup() {
+        return group;
     }
-
-    public void setHeight(int height) {
-        this.height = height;
-    }
+    /**
+     * Méthode qui permet d'obtenir la valeur de l'attribut image
+     * @return image
+     */
     public Image getImage(){
         return this.image;
+    }
+    /**
+     * Méthode qui permet d'obtenir la hitbox du Sprite
+     * @return hitbox de type Hitbox qui est la hitbox du sprite
+     */
+    public Hitbox getHitbox() {
+        return hitbox;
     }
 
     /**
@@ -83,12 +135,43 @@ public class Sprite {
     public void draw(GraphicsContext gc) {
         if(this.image != null) gc.drawImage(image, posX, posY, width, height);
     }
-
+    /**
+    * Méthode qui affiche la hitbox du sprite selon ses attributs
+    * @param gc le GraphicsContext ou la hitbox sera affiché
+    */
+    @Override
+    public void drawHitbox(GraphicsContext gc){
+        this.hitbox.drawHitbox(gc);
+    }
+    /**
+     * Méthode qui change le champ image du sprite
+     * @param imageName de type String qui est le nom de la nouvelle image
+     */
     public void setImage(String imageName) {
         try {
             this.image = new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imageName)));
 
         } catch (Exception e) {
         }
+    }
+    /**
+     * Méthode qui ajoute le sprite dans group
+     */
+    public void add(){
+        group.add(this);
+    }
+    /**
+     * Méthode qui supprime le sprite de group
+     */
+    public void kill(){
+        group.remove(this);
+    }
+    /**
+     * Méthode qui test la collision entre this et un autre sprite
+     * @param sprite de type Sprite qui est le sprite qui va rentrer en collision avec this
+     * @return true si la collision a lieu, false sinon
+     */
+    public boolean isCollide(Sprite sprite){
+        return this.hitbox.isCollide(sprite.hitbox);
     }
 }
