@@ -79,36 +79,37 @@ public class Plateforme extends Sprite {
         int balleDroite = balle.getPosX() + balle.getRad();
         int balleHaut = balle.getPosY() - balle.getRad();
         int balleBas = balle.getPosY() + balle.getRad();
-    
-        // Vérifie si la balle touche la plateforme
+
         boolean collisionHorizontale = balleDroite >= posX && balleGauche <= posX + width;
         boolean collisionVerticale = balleBas >= posY && balleHaut <= posY + height;
-    
+
         if (collisionHorizontale && collisionVerticale) {
-            // Si la balle vient du haut, on inverse la vitesse verticale
             if (balle.getPosY() + balle.getRad() < posY) {
-                balle.reboundVertical(); // Utilise la méthode existante de la classe Balle
-                // Change la trajectoire de la balle en fonction de l'endroit où elle touche la plateforme
+                balle.reboundVertical();
                 balle.changeTrajectory(this);
             }
-    
-            // Calcule le point de collision sur la plateforme
-            double collisionPoint = balle.getPosX() - this.posX; // Position relative
-            // Appelle la méthode de déviation
+
+            double collisionPoint = balle.getPosX() - this.posX;
             balle.deviate(collisionPoint, this.width);
-            while(!(balle.getVmin()<Math.sqrt(balle.getVy()*balle.getVy() + balle.getVx()*balle.getVx())&&Math.sqrt(balle.getVy()*balle.getVy() + balle.getVx()*balle.getVx())<balle.getVmax())){
-                balle.limitSpeed(); // Tant que la vitesse de la balle n'est pas comprise entre vmin et vmax, on l'adapte.
+
+            // Limiter les tentatives pour éviter une boucle infinie
+            int attempts = 0;
+            while (!(balle.getVmin() < Math.sqrt(balle.getVy() * balle.getVy() + balle.getVx() * balle.getVx())
+                    && Math.sqrt(balle.getVy() * balle.getVy() + balle.getVx() * balle.getVx()) < balle.getVmax())) {
+                balle.limitSpeed();
+                attempts++;
+                if (attempts > 10) { // Arrêter après 10 tentatives pour éviter la boucle infinie
+                    break;
+                }
             }
 
-            
-            
             return true;
         }
-    
+
         return false;
     }
-    
-     /**
+
+    /**
      * Détermine la section de la plateforme touchée par la balle.
      * 
      * @param balle La balle à vérifier.
@@ -125,6 +126,25 @@ public class Plateforme extends Sprite {
             }
         }
         return 0; // Pas de section touchée
+    }
+
+    /**
+     * Détermine la section de la plateforme touchée par la balle.
+     * 
+     * @param balle La balle à vérifier.
+     * @return Le numéro de la section touchée (1 à 8).
+     */
+    public int getSection(double ballX) {
+        // Calcule la largeur de chaque section de la plateforme
+        int sectionWidth = this.width / 8;
+
+        // Retourne la section appropriée selon la position de la balle
+        for (int i = 0; i < 8; i++) {
+            if (ballX >= this.posX + i * sectionWidth && ballX < this.posX + (i + 1) * sectionWidth) {
+                return i + 1;
+            }
+        }
+        return -1; // Si la position n'est pas dans la plage (devrait rarement arriver)
     }
 
 }

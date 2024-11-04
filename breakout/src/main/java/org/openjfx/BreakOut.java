@@ -69,7 +69,7 @@ public class BreakOut extends Application {
         return height;
     }
 
-    //@Override
+    // @Override
     public void start(Stage stage) throws Exception {
         // * Affectation des musiques
         ost.playMusic(0);// ! MUSIQUE à gérer pour l'instant
@@ -104,7 +104,7 @@ public class BreakOut extends Application {
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                
+
             }
         });
 
@@ -139,6 +139,8 @@ public class BreakOut extends Application {
 
             balle.updatePosition(plateforme);
 
+            balle.limitSpeed();
+
             drawScorebar(gc);
 
             // Dessiner de la balle, des briques et de la plateforme
@@ -154,14 +156,13 @@ public class BreakOut extends Application {
                     if (brick != null && !brick.isDead()) {
                         if (balle.isCollideWithSprite(brick)) {
                             balle.changeTrajectory(brick);
-                            balle.increaseSpeed();
+                            // balle.increaseSpeed();
                             if (!brick.isInvincible()) {
                                 brick.dicrease();
                                 if (brick.getResistance() != 0) {
                                     brick.morph();
                                     effect.playSound(4);
-                                }
-                                else{
+                                } else {
                                     effect.playSound(1);
                                 }
                                 brick.setLoopStart(loop);
@@ -169,7 +170,7 @@ public class BreakOut extends Application {
 
                                 sc.setScore(sc.getScore() + 10);
                                 // Augmenter le score
-                            }else{
+                            } else {
                                 effect.playSound(5);
                             }
                         } else {
@@ -177,7 +178,7 @@ public class BreakOut extends Application {
                         }
                     } else {
                         checkNull++;
-                        
+
                     }
                     if (brick != null && brick.getResistance() == -1) {
                         checkNull++;
@@ -197,16 +198,18 @@ public class BreakOut extends Application {
             if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
                 // contact avec la plateforme
                 balle.reboundVertical();
+                int section = plateforme.getSection((double) balle.getPosX()); // Obtenez la section touchée
+                balle.changeTrajectory(section); // Modifie la trajectoire de la balle en fonction de la section
             }
 
             if (balle.checkCollisionWithWallHori(width)) {
                 balle.reboundHorizontal();
-                balle.decreaseSpeed();
+                // balle.decreaseSpeed();
             }
 
             if (balle.checkCollisionWithWallVerti()) {
                 balle.reboundVertical(); // Rebond vertical en haut de l'écran
-                balle.decreaseSpeed();
+                // balle.decreaseSpeed();
             }
 
             if (balle.checkCollisionWithGround(plateforme)) {
@@ -341,19 +344,15 @@ public class BreakOut extends Application {
             for (int i = 0; i < 10; i++) {
                 if (levelBtns[i].isButtonClicked(mouseX, mouseY)) {
                     System.out.println("Niveau " + (i + 1) + " sélectionné.");
-                    if (i+1<3) {
+                    if (i + 1 < 3) {
                         ost.loopMusic(3);
-                    }
-                    else if(i+1<5){
+                    } else if (i + 1 < 5) {
                         ost.loopMusic(6);
-                    }
-                    else if(i+1<7){
+                    } else if (i + 1 < 7) {
                         ost.loopMusic(2);
-                    }
-                    else if(i+1<9){
+                    } else if (i + 1 < 9) {
                         ost.loopMusic(1);
-                    }
-                    else{
+                    } else {
                         ost.loopMusic(7);
                     }
                     Brick.brickInit(i);
@@ -372,4 +371,5 @@ public class BreakOut extends Application {
     public static void main(String[] args) {
         launch(args);
     }
+
 }
