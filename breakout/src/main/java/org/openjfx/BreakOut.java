@@ -189,12 +189,12 @@ public class BreakOut extends Application {
             balle.draw(gc);
             Brick.display(gc);
             plateforme.draw(gc);
-            drawScorebar(gc);
 
             if(finalFlash.isStart()){
                 finalFlash.drawHitbox(gc);
                 finalFlash.draw(gc);
             }
+            drawScorebar(gc);
 
             int checkNull = 0;
             // Collision des briques
