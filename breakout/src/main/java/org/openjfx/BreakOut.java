@@ -65,6 +65,10 @@ public class BreakOut extends Application {
         return width;
     }
 
+    public int getScreenWidth1() {
+        return width;
+    }
+
     public static int getScreenHeight() {
         return height;
     }
@@ -149,6 +153,13 @@ public class BreakOut extends Application {
             plateforme.draw(gc);
 
             int checkNull = 0;
+
+            int[] contact = balle.checkCollisionWithRaquetteExemple(plateforme);
+            if (contact != null) {
+                System.out.println("Point de contact avec la raquette : " + contact[0] + ", " + contact[1]);
+                // Ici, vous pouvez également effectuer d'autres actions en fonction du contact
+            }
+
             // Collision des briques
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {

@@ -31,25 +31,41 @@ public class Balle extends Sprite {
         this.radius = this.width / 2; // Initialisation du rayon de la balle
     }
 
-    // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
+    /**
+     * @return La vitesse verticale actuelle (vy).
+     */
     public int getVy() {
         return this.vy;
     }
 
+    /**
+     * @return La vitesse horizontale actuelle (vx).
+     */
     public int getVx() {
         return this.vx;
     }
 
-    // Méthodes pour définir les vitesses verticale et horizontale
+    /**
+     * Définit la vitesse verticale de la balle.
+     * 
+     * @param vy La vitesse verticale à définir.
+     */
     public void setVy(int vy) {
         this.vy = vy;
     }
 
+    /**
+     * Définit la vitesse horizontale de la balle.
+     * 
+     * @param vx La vitesse horizontale à définir.
+     */
     public void setVx(int vx) {
         this.vx = vx;
     }
 
-    // Méthode pour récupérer le rayon de la balle
+    /**
+     * @return Le rayon de la balle.
+     */
     public int getRad() {
         return this.radius;
     }
@@ -76,6 +92,31 @@ public class Balle extends Sprite {
 
         return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
                                                                               // de collision sont remplies
+    }
+
+    public int[] checkCollisionWithRaquetteExemple(Plateforme plateforme) {
+        // Vérifie si la balle touche la raquette
+        int raquettePosX = plateforme.getPosX(); // Position horizontale de la raquette
+        int raquettePosY = plateforme.getPosY(); // Position verticale de la raquette
+        int raquetteWidth = plateforme.getWidth(); // Largeur de la raquette
+        int raquetteHeight = plateforme.getHeight(); // Hauteur de la raquette
+
+        boolean toucheDroite = this.posX + radius >= raquettePosX; // Vérifie si la balle est à droite de la raquette
+        boolean toucheGauche = this.posX - radius <= raquettePosX + raquetteWidth; // Vérifie si la balle est à gauche
+                                                                                   // de la raquette
+        boolean toucheDessus = this.posY + radius >= raquettePosY; // Vérifie si la balle est au-dessus de la raquette
+        boolean toucheDessous = this.posY - radius <= raquettePosY + raquetteHeight; // Vérifie si la balle est
+                                                                                     // en-dessous de la raquette
+
+        if (toucheDroite && toucheGauche && toucheDessus && toucheDessous) {
+            // Si la balle touche la raquette, calculer le point de contact
+            int contactX = Math.min(Math.max(this.posX, raquettePosX), raquettePosX + raquetteWidth);
+            int contactY = raquettePosY; // Le point de contact est à la position Y de la raquette
+
+            return new int[] { contactX, contactY }; // Retourne les coordonnées du point de contact
+        }
+
+        return null; // Pas de collision
     }
 
     /**
@@ -110,6 +151,42 @@ public class Balle extends Sprite {
                     this.vy = -this.vy;
                 }
             }
+        }
+    }
+
+    /**
+     * Vérifie la collision avec les murs horizontaux (gauche et droite)
+     * 
+     * @param largeur largeur de l'écran de jeu
+     * @return true si collision avec les murs latéraux détectée, sinon false
+     *         Change la trajectoire de la balle en fonction de l'endroit où elle
+     *         touche la plateforme.
+     * @param plateforme La plateforme avec laquelle la balle entre en collision.
+     */
+    public void changeTrajectory(Plateforme plateforme) {
+        int raquettePosX = plateforme.getPosX();
+        int raquetteWidth = plateforme.getWidth();
+        int sectionWidth = raquetteWidth / 8;
+
+        if (this.posX < raquettePosX + sectionWidth) {
+            // 0 - width/8: Déviation à gauche
+            this.vx = -Math.abs(this.vx); // Fait rebondir vers la gauche
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        } else if (this.posX < raquettePosX + 3 * sectionWidth) {
+            // width/8 - width/4: Déviation à gauche modérée
+            this.vx = (int) (-Math.abs(this.vx) * 0.75); // Déviation légère vers la gauche
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        } else if (this.posX < raquettePosX + 5 * sectionWidth) {
+            // width/4 - width/2: Direction verticale
+            this.vy = -Math.abs(this.vy); // Reste vertical
+        } else if (this.posX < raquettePosX + 7 * sectionWidth) {
+            // width/2 - 3width/4: Déviation à droite modérée
+            this.vx = (int) (Math.abs(this.vx) * 0.75); // Déviation légère vers la droite
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
+        } else {
+            // 3width/4 - width: Déviation à droite
+            this.vx = Math.abs(this.vx); // Fait rebondir vers la droite
+            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
         }
     }
 
@@ -190,7 +267,9 @@ public class Balle extends Sprite {
         return this.posY > plateforme.getPosY();
     }
 
-    // Méthode pour inverser la direction horizontale de la balle
+    /**
+     * Inverse la direction horizontale de la balle.
+     */
     public void reboundHorizontal() {
         if (this.vx == 0) {
             this.vx = speed;
@@ -205,6 +284,9 @@ public class Balle extends Sprite {
         this.vx = 0;
     }
 
+    /**
+     * Inverse la direction horizontale vers la gauche.
+     */
     public void reboundHorizontalGauche() {
         if (this.vx == 0) {
             this.vx = -speed;
@@ -213,6 +295,9 @@ public class Balle extends Sprite {
         }
     }
 
+    /**
+     * Inverse la direction horizontale vers la droite.
+     */
     public void reboundHorizontalDroite() {
         if (this.vx == 0) {
             this.vx = speed;
@@ -221,6 +306,9 @@ public class Balle extends Sprite {
         }
     }
 
+    /**
+     * Inverse la direction verticale de la balle.
+     */
     public void reboundVertical() {
         this.vy = -vy;
     }
@@ -241,10 +329,18 @@ public class Balle extends Sprite {
         }
     }
 
+    /**
+     * Libère la balle de sa position bloquée.
+     */
     public static void release() {
         isStuck = false;
     }
 
+    /**
+     * Définit si la balle est bloquée ou non.
+     * 
+     * @param estBloque true si la balle doit être bloquée, sinon false.
+     */
     public static void setIsStuck(boolean estBloque) {
         isStuck = estBloque;
     }
@@ -288,12 +384,17 @@ public class Balle extends Sprite {
         gc.fillOval(posX, posY, radius, radius);
     }
 
-    // Méthodes pour arrêter et reprendre la balle
+    /**
+     * Arrête le mouvement de la balle.
+     */
     public void pause() {
         this.vy = 0;
         this.vx = 0;
     }
 
+    /**
+     * Reprend le mouvement de la balle avec sa vitesse initiale.
+     */
     public void resume() {
         this.vy = this.speed;
         this.vx = this.speed;
@@ -387,6 +488,9 @@ public class Balle extends Sprite {
         }
     }
 
+    /**
+     * @return La vitesse actuelle de la balle.
+     */
     public int getSpeed() {
         return speed;
     }
@@ -427,6 +531,9 @@ public class Balle extends Sprite {
         }
     }
 
+    /**
+     * @return La vitesse minimale (vmin).
+     */
     public int getVmin() {
         return vmin;
     }
@@ -452,9 +559,17 @@ public class Balle extends Sprite {
         this.vmax = vmax;
     }
 
+    /**
+     * Réinitialise la vitesse de la balle avec sa vitesse initiale.
+     */
     public void resetSpeed() {
         this.vx = (vx < 0) ? -this.speed : this.speed;
         this.vy = (vy < 0) ? -this.speed : this.speed;
+    }
+
+    public void setPosition(int i, int j) {
+        setPosX(i);
+        setPosY(j);
     }
 
 }
