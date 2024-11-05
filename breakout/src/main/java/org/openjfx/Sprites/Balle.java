@@ -106,46 +106,10 @@ public class Balle extends Sprite {
             // Collision avec les côté
             if (this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())) {
                 this.vx = -this.vx;
-                if (b)
+                if (b) {
                     this.vy = -this.vy;
+                }
             }
-        }
-    }
-
-    /**
-     * Vérifie la collision avec les murs horizontaux (gauche et droite)
-     * 
-     * @param largeur largeur de l'écran de jeu
-     * @return true si collision avec les murs latéraux détectée, sinon false
-     *         Change la trajectoire de la balle en fonction de l'endroit où elle
-     *         touche la plateforme.
-     * @param plateforme La plateforme avec laquelle la balle entre en collision.
-     */
-
-    public void changeTrajectory(Plateforme plateforme) {
-        int raquettePosX = plateforme.getPosX();
-        int raquetteWidth = plateforme.getWidth();
-        int sectionWidth = raquetteWidth / 8;
-
-        if (this.posX < raquettePosX + sectionWidth) {
-            // 0 - width/8: Déviation à gauche
-            this.vx = -Math.abs(this.vx); // Fait rebondir vers la gauche
-            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
-        } else if (this.posX < raquettePosX + 3 * sectionWidth) {
-            // width/8 - width/4: Déviation à gauche modérée
-            this.vx = (int) (-Math.abs(this.vx) * 0.75); // Déviation légère vers la gauche
-            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
-        } else if (this.posX < raquettePosX + 5 * sectionWidth) {
-            // width/4 - width/2: Direction verticale
-            this.vy = -Math.abs(this.vy); // Reste vertical
-        } else if (this.posX < raquettePosX + 7 * sectionWidth) {
-            // width/2 - 3width/4: Déviation à droite modérée
-            this.vx = (int) (Math.abs(this.vx) * 0.75); // Déviation légère vers la droite
-            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
-        } else {
-            // 3width/4 - width: Déviation à droite
-            this.vx = Math.abs(this.vx); // Fait rebondir vers la droite
-            this.vy = -Math.abs(this.vy); // Change aussi la direction verticale
         }
     }
 
@@ -183,6 +147,10 @@ public class Balle extends Sprite {
                 break;
             default:
                 break;
+        }
+        ;
+        if (this.vy == 0) {
+            this.vy = -this.vmin;
         }
     }
 
