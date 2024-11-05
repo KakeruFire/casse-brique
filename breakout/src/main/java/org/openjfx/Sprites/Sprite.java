@@ -152,6 +152,7 @@ public class Sprite extends Hitbox{
             this.image = new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imageName)));
 
         } catch (Exception e) {
+            e.getMessage();
         }
     }
     /**

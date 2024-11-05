@@ -190,8 +190,10 @@ public class BreakOut extends Application {
             Brick.display(gc);
             plateforme.draw(gc);
             drawScorebar(gc);
+
             if(finalFlash.isStart()){
                 finalFlash.drawHitbox(gc);
+                finalFlash.draw(gc);
             }
 
             int checkNull = 0;
@@ -330,6 +332,9 @@ public class BreakOut extends Application {
         // Lancer la musique de GameOver seulement quand on est en mode GameOver
         if (!won) {
             ost.loopMusic(5);
+        }
+        if(plateforme != null){
+            finalFlash = new FinalFlash(plateforme);
         }
     }
 

@@ -30,7 +30,7 @@ public class FinalFlash extends Sprite{
      * @param plateforme de type Plateforme qui est la plateforme sur laquelle va être tiré le finalFlash
      */
     public FinalFlash(Plateforme plateforme) {
-        super(0, 0, (int) (Brick.getBrickWidth()*1.25), 0, new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth()*1.25), Brick.getBrickHeight()));
+        super(plateforme.getPosX(), 0, (int) (Brick.getBrickWidth()*1.25), (591*(int) (Brick.getBrickWidth()*1.25))/208, "finalFlash.gif",new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth()*1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
