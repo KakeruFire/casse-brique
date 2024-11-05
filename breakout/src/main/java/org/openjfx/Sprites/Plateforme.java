@@ -34,6 +34,15 @@ public class Plateforme extends Sprite {
     private static final int Pwidth = 100;
     private static final int Pheight = 10;
 
+    // réglages des dimensions
+    private int lRWidth = this.width / 8;
+    private int lRHeight = this.height / 6;
+
+    private Hitbox left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth,
+            this.height - 2 * this.lRHeight);
+    private Hitbox right = new Hitbox(this.posX + 7 * this.lRWidth, this.posY + this.lRHeight, this.lRWidth,
+            this.height - 2 * this.lRHeight);
+
     public Plateforme(int posX, int posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
     }
@@ -145,6 +154,42 @@ public class Plateforme extends Sprite {
             }
         }
         return -1; // Si la position n'est pas dans la plage (devrait rarement arriver)
+    }
+
+    /**
+     * @return int return the lRWidth
+     */
+    public int getLRWidth() {
+        return lRWidth;
+    }
+
+    /**
+     * @param lRWidth the lRWidth to set
+     */
+    public void setLRWidth(int lRWidth) {
+        this.lRWidth = lRWidth;
+    }
+
+    /**
+     * @return int return the lRHeight
+     */
+    public int getLRHeight() {
+        return lRHeight;
+    }
+
+    /**
+     * @param lRHeight the lRHeight to set
+     */
+    public void setLRHeight(int lRHeight) {
+        this.lRHeight = lRHeight;
+    }
+
+    public Hitbox getLeft() {
+        return left;
+    }
+
+    public Hitbox getRight() {
+        return right;
     }
 
 }
