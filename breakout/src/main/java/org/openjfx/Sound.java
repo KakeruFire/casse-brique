@@ -109,8 +109,17 @@ public class Sound {
      */
     public void playMusic(int index) {
         verifyIndex(index, tracks.size());
-        stopCurrentMusic();
-        playMedia(tracks.get(index));
+        String trackPath = tracks.get(index);
+
+        // Comparer la musique en cours avec celle que l'on veut jouer
+        if (mediaPlayer != null && isSameSong(mediaPlayer, trackPath)) {
+            // La musique est déjà en cours de lecture, on ne fait rien
+            System.out.println("La musique est déjà en cours.");
+        } else {
+            // La musique est différente, on l'arrête et on joue la nouvelle musique
+            stopCurrentMusic();
+            playMedia(trackPath);
+        }
     }
 
     /**
@@ -120,8 +129,18 @@ public class Sound {
      */
     public void loopMusic(int index) {
         verifyIndex(index, tracks.size());
-        stopCurrentMusic();
-        playMedia(tracks.get(index), true);
+        String trackPath = tracks.get(index);
+
+        // Comparer la musique en cours avec celle que l'on veut jouer en boucle
+        if (mediaPlayer != null && isSameSong(mediaPlayer, trackPath)) {
+            // La musique est déjà en cours de lecture en boucle, on ne fait rien
+            System.out.println("La musique est déjà en cours en boucle.");
+        } else {
+            // La musique est différente, on l'arrête et on la joue en boucle
+            System.out.println("NEW OST");
+            stopCurrentMusic();
+            playMedia(trackPath, true);
+        }
     }
 
     /**
@@ -143,7 +162,7 @@ public class Sound {
         if (loop) {
             mediaPlayer.setVolume(0.3);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-        } 
+        }
         mediaPlayer.play();
     }
 
@@ -164,4 +183,26 @@ public class Sound {
             mediaPlayer.stop();
         }
     }
+
+    // Méthode pour comparer les musiques
+    public boolean isSameSong(MediaPlayer mediaPlayer, String newTrackPath) {
+        return mediaPlayer != null && mediaPlayer.getMedia().getSource().equals(newTrackPath);
+    }
+
+    public static void playRightMusic(Sound ost, Sound effect) {
+        switch (BreakOut.getInWhichMenu()) {
+            case 0:
+                ost.loopMusic(0); // Menu principal
+                break;
+            case 1:
+                if (ost != null) {
+                    ost.loopMusic(5); // Musique du menu 1
+                }
+                break;
+            case 5:
+                effect.playSound(3); // Effet sonore spécifique
+                break;
+        }
+    }
+
 }

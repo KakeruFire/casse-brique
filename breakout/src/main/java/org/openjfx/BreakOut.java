@@ -93,59 +93,64 @@ public class BreakOut extends Application {
 
     // Initialisation du son
     private static Sound ost = new Sound(); // ! static ici
-    private Sound effect = new Sound();
-
-    public static int getScreenWidth() {
-        return width;
-    }
-
-    public static int getScreenHeight() {
-        return height;
-    }
-
-    // * Getter et Setter des variables utilisées dans Menu.java
-    public static boolean getGameStarted() {
-        return gameStarted;
-    }
-
-    public static void setGameStarted(boolean value) {
-        gameStarted = value;
-    }
-
-    public static boolean getInMenu() {
-        return inMenu;
-    }
-
-    public static void setInMenu(boolean value) {
-        inMenu = value;
-    }
-
-    public static int getInWhichMenu() {
-        return inWhichMenu;
-    }
-
-    public static void setInWhichMenu(int value) {
-        inWhichMenu = value;
-    }
-
-    public static boolean getIsGameOver() {
-        return isGameOver;
-    }
-
-    public static void setIsGameOver(boolean value) {
-        isGameOver = value;
-    }
-
-    public static int getCurrentLvl() {
-        return currentLvl;
-    }
-
-    public static void setCurrentLvl(int value) {
-        currentLvl = value;
-    }
-
-    public static Sound getOst() {
-        return ost;
+    private static Sound effect = new Sound();
+    
+        public static int getScreenWidth() {
+            return width;
+        }
+    
+        public static int getScreenHeight() {
+            return height;
+        }
+    
+        // * Getter et Setter des variables utilisées dans Menu.java
+        public static boolean getGameStarted() {
+            return gameStarted;
+        }
+    
+        public static void setGameStarted(boolean value) {
+            gameStarted = value;
+        }
+    
+        public static boolean getInMenu() {
+            return inMenu;
+        }
+    
+        public static void setInMenu(boolean value) {
+            inMenu = value;
+        }
+    
+        public static int getInWhichMenu() {
+            return inWhichMenu;
+        }
+    
+        public static void setInWhichMenu(int value) {
+            inWhichMenu = value;
+            Sound.playRightMusic(ost,effect);
+        }
+    
+        public static boolean getIsGameOver() {
+            return isGameOver;
+        }
+    
+        public static void setIsGameOver(boolean value) {
+            isGameOver = value;
+        }
+    
+        public static int getCurrentLvl() {
+            return currentLvl;
+        }
+    
+        public static void setCurrentLvl(int value) {
+            currentLvl = value;
+        }
+    
+        public static Sound getOst() {
+            return ost;
+        }
+        
+        public static Sound getEffect(){
+            return effect;
     }
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
@@ -153,7 +158,7 @@ public class BreakOut extends Application {
     public void start(Stage stage) throws Exception {
         // * Chargement et lecture de la musique d'ouverture
         //ost.playMusic(0); // Joue la musique d'intro ou du menu principal
-
+        
         // * Création de la zone de dessin
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -218,6 +223,7 @@ public class BreakOut extends Application {
     }
 
     private void run(GraphicsContext gc) {
+        
         if (inMenu && inWhichMenu == 0) {
             menu.drawMenuPrinc(gc); // affiche le menu au début
         } else if (inMenu && inWhichMenu == 1) {
