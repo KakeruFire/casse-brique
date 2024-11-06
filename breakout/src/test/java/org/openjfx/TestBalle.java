@@ -12,8 +12,31 @@ class TestBalle {
     private Plateforme plateforme;
     private BreakOut breakout;
 
+    private Balle balleTest;
+
     @BeforeEach
-    void setUp() {
+    void setUp1() {
+        int initialSpeed = 3;
+        balleTest = new Balle(initialSpeed);
+    }
+
+    @Test
+    void testAdjustVyWhenVyIsZero() {
+        balleTest.setVy(0);
+        balleTest.adjustVy();
+        assertEquals(balleTest.getVmin(), balleTest.getVy(),
+                "La méthode n'a pas correctement ajusté vy lorsque celui-ci est nul.");
+    }
+
+    @Test
+    void testAdjustVyWhenVyIsNonZero() {
+        balleTest.setVy(2); // valeur non nulle
+        balleTest.adjustVy();
+        assertEquals(2, balleTest.getVy(), "La méthode ne devrait pas modifier vy lorsqu'il est déjà non nul.");
+    }
+
+    @BeforeEach
+    void setUp2() {
         int initialSpeed = 3;
         balle = new Balle(initialSpeed);
         plateforme = new Plateforme(100, 300, ""); // Exemple de position de plateforme

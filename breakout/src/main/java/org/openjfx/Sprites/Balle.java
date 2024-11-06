@@ -572,4 +572,25 @@ public class Balle extends Sprite {
         setPosY(j);
     }
 
+    /**
+     * Ajuste la vitesse verticale (`vy`) de la balle pour garantir qu'elle reste
+     * au-dessus d'un seuil minimum. Si `vy` est actuellement égal à 0, il sera
+     * réinitialisé à la valeur définie par `vmin` pour maintenir le mouvement.
+     *
+     * Cette méthode permet d'éviter que la balle s'arrête complètement dans le
+     * sens vertical, en assurant qu'elle conserve toujours une vitesse minimale.
+     *
+     * Conditions préalables :
+     * - vmin doit être défini et représenter une vitesse minimale positive et non
+     * nulle.
+     *
+     * Effets :
+     * - vy sera égal à `vmin` s'il était auparavant nul.
+     */
+    public void adjustVy() {
+        if (this.vy == 0) {
+            this.vy = this.vmin;
+        }
+    }
+
 }
