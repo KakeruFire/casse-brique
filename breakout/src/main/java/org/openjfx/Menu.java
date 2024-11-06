@@ -115,6 +115,7 @@ public class Menu {
             btnBoss.draw(gc, "BOSS", "#402EAA");
         }else{
             displayLvlBtns(gc);
+            btnBoss.setDisable(true);
         }
     }
 
@@ -220,7 +221,6 @@ public class Menu {
             BreakOut.setInWhichMenu(1);
             BreakOut.setGameStarted(false); // Peut-être redondant mais au cas où
             BreakOut.setInMenu(true);
-            BreakOut.getOst().loopMusic(5);
         } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
             System.exit(0);
         }
@@ -240,7 +240,6 @@ public class Menu {
             }
         }
         handleRetourClick(btnRetour, mouseX, mouseY, 1);
-        BreakOut.getOst().loopMusic(0);
     }
 
     /**
