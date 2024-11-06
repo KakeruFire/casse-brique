@@ -22,7 +22,23 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class BreakOut extends Application {
+    private static BreakOut instance; // Singleton pour accéder à l'instance
 
+    public BreakOut() {
+        instance = this;
+    }
+
+    public static BreakOut getInstance() {
+        return instance;
+    }
+
+    public long getLoop() {
+        return loop;
+    }
+
+    public void setLoop(long loop) {
+        this.loop = loop;
+    }
     // * INITIALISATION DE TOUTES LES VARIABLES
 
     // Initialisation de l'écran
@@ -35,12 +51,21 @@ public class BreakOut extends Application {
     // Initialisation du NbDeVies
     private int NbDeVies = 3;
 
+    public int getNbDeVies() {
+        return NbDeVies;
+    }
+
+    public void setNbDeVies(int NbDeVies) {
+        this.NbDeVies = NbDeVies;
+    }
+
     // Initialisation du menu
     Menu menu;
     private static boolean gameStarted = false;
     private static boolean inMenu = true; // On est dans le menu au début
-    private static int inWhichMenu = 0; // Pour permettre de commencer dans le menu 
-                                //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5: game over)
+    private static int inWhichMenu = 0; // Pour permettre de commencer dans le menu
+    // (0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5:
+    // game over)
     private static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
     private static int currentLvl = 0;
 
@@ -55,15 +80,19 @@ public class BreakOut extends Application {
     private Brick[][] allBrick = Brick.getAllBrick();
     private int gap = Brick.getGap();
 
-    long loop = 0;//Compteur des tours de boucles du jeu lors d'une partie
+    long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
-    //Initialisation des attaques spéciales
+    // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
     // Initialisation du score
     private Score sc = new Score();
 
+    public Score getScore() {
+        return sc;
+    }
+
     // Initialisation du son
-    private static Sound ost = new Sound(); // ! static ici 
+    private static Sound ost = new Sound(); // ! static ici
     private Sound effect = new Sound();
 
     public static int getScreenWidth() {
@@ -74,104 +103,117 @@ public class BreakOut extends Application {
         return height;
     }
 
-    // * Getter et Setter des variables utilisées dans Menu.java 
-    public static boolean getGameStarted(){
+    // * Getter et Setter des variables utilisées dans Menu.java
+    public static boolean getGameStarted() {
         return gameStarted;
     }
 
-    public static void setGameStarted(boolean value){
+    public static void setGameStarted(boolean value) {
         gameStarted = value;
     }
 
-    public static boolean getInMenu(){
+    public static boolean getInMenu() {
         return inMenu;
     }
 
-    public static void setInMenu(boolean value){
+    public static void setInMenu(boolean value) {
         inMenu = value;
     }
 
-    public static int getInWhichMenu(){
+    public static int getInWhichMenu() {
         return inWhichMenu;
     }
 
-    public static void setInWhichMenu(int value){
+    public static void setInWhichMenu(int value) {
         inWhichMenu = value;
     }
 
-    public static boolean getIsGameOver(){
+    public static boolean getIsGameOver() {
         return isGameOver;
     }
 
-    public static void setIsGameOver(boolean value){
+    public static void setIsGameOver(boolean value) {
         isGameOver = value;
     }
 
-    public static int getCurrentLvl(){
+    public static int getCurrentLvl() {
         return currentLvl;
     }
 
-    public static void setCurrentLvl(int value){
+    public static void setCurrentLvl(int value) {
         currentLvl = value;
     }
 
-    public static Sound getOst(){
+    public static Sound getOst() {
         return ost;
     }
 
+    // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
-        // * Affectation des musiques
-        ost.playMusic(0);// ! MUSIQUE à gérer pour l'instant
+        // * Chargement et lecture de la musique d'ouverture
+        //ost.playMusic(0); // Joue la musique d'intro ou du menu principal
 
+        // * Création de la zone de dessin
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
+
+        // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
-        // Charger le meilleur score
+        // * Chargement du meilleur score à partir d'un fichier ou d'une base de données
         System.out.println("Meilleur score chargé: " + sc.loadScore());
 
-        menu = new Menu(); // Affectation du menu
+        // * Initialisation du menu principal
+        menu = new Menu();
 
-        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction
-                                                                                // de la taille de l'ecran
+        // * Création de la plateforme contrôlée par le joueur
+        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png");
+
+        // * Initialisation de la balle
         balle = new Balle(speedBall);
         startballe = new StartWithBalle();
 
-        //Attaque spéciale
+        // * Initialisation de l'attaque spéciale
         finalFlash = new FinalFlash(plateforme);
 
+        // * Gestion des clics de souris pour le menu principal
         if (inMenu) {
-            canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
+            canvas.setOnMouseClicked(this::handleMouseClick);
         }
+
+        // * Déplacement de la plateforme en fonction de la position de la souris
         canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
 
+        // * Configuration de la fenêtre de jeu
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Cooking Brick");
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 
-        // Instanciation de Key avec la balle
+        // * Initialisation de la gestion des touches pour le lancement de la balle et
+        // l'attaque spéciale
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                if(!Balle.isStuck()){
+                if (!Balle.isStuck()) {
                     finalFlash.cPressed(e, plateforme);
                 }
-                
             }
         });
 
-        stage.setScene(new Scene(new StackPane(canvas)));
-        canvas.requestFocus(); // Force le focus sur le canvas
+        // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
+        canvas.requestFocus();
 
-        //Initialisation des niveaux
+        // * Initialisation des niveaux de jeu
         Levels.allLevelInit();
 
+        // * Affichage de la fenêtre de jeu
         stage.show();
 
+        // * Démarrage de la boucle de jeu
         tl.play();
     }
 
@@ -182,9 +224,9 @@ public class BreakOut extends Application {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc); // affiche le menu des niveaux
-        }else if (inMenu && inWhichMenu == 5) {
+        } else if (inMenu && inWhichMenu == 5) {
             menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
-        }else if(gameStarted) {
+        } else if (gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -195,7 +237,7 @@ public class BreakOut extends Application {
             loop++;
 
             finalFlash.finalFlash(plateforme);
-            if(finalFlash.isFinish()){
+            if (finalFlash.isFinish()) {
                 balle.updatePosition(plateforme);
             }
 
@@ -204,7 +246,7 @@ public class BreakOut extends Application {
             Brick.display(gc);
             plateforme.draw(gc);
             drawScorebar(gc);
-            if(finalFlash.isStart()){
+            if (finalFlash.isStart()) {
                 finalFlash.drawHitbox(gc);
             }
 
@@ -217,7 +259,7 @@ public class BreakOut extends Application {
 
                     if (brick != null && !brick.isDead()) {
 
-                        if(!brick.isInvincible() && finalFlash.isCollide(brick)){
+                        if (!brick.isInvincible() && finalFlash.isCollide(brick)) {
                             ff = true;
                         }
                         if (balle.isCollideWithSprite(brick) || ff) {
@@ -229,29 +271,28 @@ public class BreakOut extends Application {
                                 if (brick.getResistance() != 0) {
 
                                     brick.morph();
-                                    effect.playSound(4);
-                                }
-                                else{
-                                    effect.playSound(1);
-                                }
+                                    
+                                } 
+                                effect.playSound(1);
                                 brick.setLoopStart(loop);
                                 brick.setLoopStop(loop);
 
                                 sc.setScore(sc.getScore() + 10);
                                 // Augmenter le score
-                            }else{
-                                effect.playSound(5);
+                            } else {
+                                effect.playSound(5); //! Discuter de la position de ce son
                             }
                         } else {
                             brick.isMoment();
                         }
                     } else {
                         checkNull++;
-                        
+
                     }
                     if (brick != null && brick.getResistance() == -1) {
                         checkNull++;
-                    }ff = false;
+                    }
+                    ff = false;
                 }
             }
 
@@ -295,56 +336,11 @@ public class BreakOut extends Application {
     }
 
     private void resetGame(boolean won) {
-        sc.onGameOver();// ! Actualisation du score
-        Brick.brickInit(0);
-        sc.resetScore();
-        loop = 0;
-        ost.loopMusic(5);
-        inMenu = true; // Retourne dans le menu
-        inWhichMenu = 5; // On est dans le menu GameOver
-        isGameOver = !won;
-        // Lancer la musique de GameOver seulement quand on est en mode GameOver
-        if (!won) {
-            ost.loopMusic(5);
-        }
+        GameManager.resetGame(sc, allBrick, won);
     }
 
     private void reloadLevel(Balle balle, Plateforme plat) {
-        NbDeVies--;
-        if (NbDeVies == 0) {
-            effect.playSound(3);
-            gameStarted = false;
-            NbDeVies = 3;
-            resetGame(false);
-        } else {
-            // Réinitialiser la position et l'état de la balle
-            effect.playSound(2);
-            balle.pause(); // Met la balle en pause
-            balle.resetPosition(plat); // Position initiale par rapport à la plateforme
-            balle.updatePosition(plat); // Met à jour la position pour coller à la plateforme
-            Balle.setIsStuck(true); // La balle doit rester collée à la plateforme
-            StartWithBalle.setIsMoving(false); // Empêche le mouvement de la balle
-            balle.resume();
-
-            // Optionnel : jouer un son ou un effet pour indiquer la perte de vie
-        }
-    }
-
-    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
-        for (int i = 0; i < btns.length; i++) {
-            if (btns[i].isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu += i+1;
-                ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
-                return true; // Un bouton cliqué
-            }
-        }
-        return false; // Aucun bouton cliqué
-    }
-
-    private void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
-        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            inWhichMenu -= menu.retour(mouseX, mouseY, menuIndex); // Revenir en arrière dans le menu
-        }
+        GameManager.reloadLevel(balle, plat, effect);
     }
 
     private void handleMouseClick(MouseEvent event) {
@@ -362,4 +358,5 @@ public class BreakOut extends Application {
     public static void main(String[] args) {
         launch(args);
     }
+
 }
