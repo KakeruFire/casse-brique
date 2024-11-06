@@ -207,6 +207,7 @@ public class BreakOut extends Application {
             }
 
             if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
+                balle.adjustVy();
                 // contact avec la plateforme
                 balle.reboundVertical();
                 int section = plateforme.getSection((double) balle.getPosX()); // Obtenez la section touchée
