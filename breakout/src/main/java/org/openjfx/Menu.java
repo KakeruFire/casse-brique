@@ -218,7 +218,7 @@ public class Menu {
     */
     public void handleMenuPrinc(double mouseX, double mouseY) {
         if (btnPlay.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(1);
+            BreakOut.setInWhichMenu(1); 
             BreakOut.setGameStarted(false); // Peut-être redondant mais au cas où
             BreakOut.setInMenu(true);
         } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {

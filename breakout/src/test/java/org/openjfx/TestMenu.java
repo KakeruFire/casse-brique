@@ -52,9 +52,14 @@ public class TestMenu {
 
     @Test
     public void testHandleLvlMenuClickLevel1() {
-        menu.handleLvlMenu(menu.lvlBtns[0].getX(), menu.lvlBtns[0].getY());
-        assertEquals(1, BreakOut.getCurrentLvl(), "Le bouton niveau 1 doit lancer le niveau 1.");
-        assertTrue(BreakOut.getGameStarted(), "Le jeu doit commencer que lorsqu'on choisit un niveau.");
+        if(BreakOut.getInWhichMenu() == 4){
+            menu.handleLvlMenu(menu.btnBoss.getX(), menu.btnBoss.getY());
+            assertEquals(6, BreakOut.getInWhichMenu(), "Le bouton Boss doit lancer le menu d'affichage BOSS FIGHT.");
+        }else{
+            menu.handleLvlMenu(menu.lvlBtns[0].getX(), menu.lvlBtns[0].getY());
+            assertEquals(1, BreakOut.getCurrentLvl(), "Le bouton niveau 1 doit lancer le niveau 1.");
+            assertTrue(BreakOut.getGameStarted(), "Le jeu doit commencer que lorsqu'on choisit un niveau.");
+        }
     }
 
     @Test
