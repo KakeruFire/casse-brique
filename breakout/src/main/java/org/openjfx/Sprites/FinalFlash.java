@@ -30,7 +30,7 @@ public class FinalFlash extends Sprite{
      * @param plateforme de type Plateforme qui est la plateforme sur laquelle va être tiré le finalFlash
      */
     public FinalFlash(Plateforme plateforme) {
-        super(plateforme.getPosX(), 50, (int) (Brick.getBrickWidth()*1.5), (591*(int) (Brick.getBrickWidth()*1.5))/208, "finalFlash.gif",new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth()*1.25), Brick.getBrickHeight()));
+        super(plateforme.getPosX() - 100, 50, (int) ((Brick.getBrickWidth()*1.5)*1.5), (int) (((591*(Brick.getBrickWidth()*1.5))/208)*1.5), "finalFlash.gif",new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth()*1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
@@ -103,8 +103,8 @@ public class FinalFlash extends Sprite{
      */
     private void resetHitboxPosition(Plateforme plateforme){//TODO changer ça pour déplacer l'image et pour les tests
         this.hitbox.posX = plateforme.posX;
-        this.hitbox.posY = (plateforme.posY - this.hitbox.height);
-        this.posX = plateforme.posX;
+        this.hitbox.posY = (int) (this.height*1.5);
+        this.posX = plateforme.posX - 25;
     }
     /**
      * Méthode qui fait avancer la hitbox du Final Flash selon vy

@@ -69,7 +69,11 @@ public class Sprite extends Hitbox{
      */
     public Sprite(int posX, int posY, int width, int height, String imageName, Hitbox hitbox){
         this(posX, posY, width, height, imageName);
-        this.hitbox = hitbox;
+        if(hitbox == null){
+            this.hitbox = new Hitbox(posX, posY, width, height);
+        }else{
+            this.hitbox = hitbox;
+        }
     }
     /**
      * Constructeur de la classe Sprite si il n'y a pas d'image
