@@ -185,9 +185,18 @@ public class Sound {
     }
 
     // Méthode pour comparer les musiques
-    public boolean isSameSong(MediaPlayer mediaPlayer, String newTrackPath) {
-        return mediaPlayer != null && mediaPlayer.getMedia().getSource().equals(newTrackPath);
+    public static boolean isSameSong(MediaPlayer mediaPlayer, String newTrackPath) {
+        if (mediaPlayer == null || mediaPlayer.getMedia() == null) {
+            return false; // Pas de musique en cours de lecture
+        }
+    
+        // Transforme le chemin du fichier en URI pour correspondre au format de la source
+        String newTrackUri = Paths.get(newTrackPath).toUri().toString();
+    
+        // Compare la source de la musique en cours et le chemin de la nouvelle musique
+        return mediaPlayer.getMedia().getSource().equals(newTrackUri);
     }
+    
 
     public static void playRightMusic(Sound ost, Sound effect) {
         switch (BreakOut.getInWhichMenu()) {
@@ -195,7 +204,7 @@ public class Sound {
                 ost.loopMusic(0); // Menu principal
                 break;
             case 1:
-                if (ost != null) {
+                if (ost != null && !isSameSong(ost.mediaPlayer, ost.tracks.get(5))) {
                     ost.loopMusic(5); // Musique du menu 1
                 }
                 break;

@@ -157,7 +157,7 @@ public class BreakOut extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         // * Chargement et lecture de la musique d'ouverture
-        //ost.playMusic(0); // Joue la musique d'intro ou du menu principal
+        ost.loopMusic(0); // Joue la musique d'intro ou du menu principal
         
         // * Création de la zone de dessin
         Canvas canvas = new Canvas(width, height);
