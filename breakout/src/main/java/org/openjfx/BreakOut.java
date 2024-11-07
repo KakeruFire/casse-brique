@@ -44,7 +44,7 @@ public class BreakOut extends Application {
     // Initialisation de la balle
     private Balle balle;
     private StartWithBalle startballe;
-    private int speedBall = 2;
+    private int speedBall = 3;
 
     // Initialisation des briques
     int brickRows = Levels.getBrickRows();
