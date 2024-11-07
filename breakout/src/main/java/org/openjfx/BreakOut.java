@@ -37,10 +37,10 @@ public class BreakOut extends Application {
 
     // Initialisation du menu
     Menu menu;
-    // ! Attention j'ai mis ces variables en public static (c'est pr pouvoir appeler la variable dans Menu.java)
     private static boolean gameStarted = false;
     private static boolean inMenu = true; // On est dans le menu au début
-    private static int inWhichMenu = 0; // Pour permettre de commencer dans le menprivate                      //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5: game over)
+    private static int inWhichMenu = 0; // Pour permettre de commencer dans le menu 
+                                //(0:menu du début, 1: menu des mondes, 2:monde 1, 3:monde 2, 4:monde 3, 5: game over)
     private static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
     private static int currentLvl = 0;
 
@@ -63,7 +63,7 @@ public class BreakOut extends Application {
     private Score sc = new Score();
 
     // Initialisation du son
-    private static Sound ost = new Sound();
+    private static Sound ost = new Sound(); // ! static ici 
     private Sound effect = new Sound();
 
     public static int getScreenWidth() {
@@ -74,35 +74,49 @@ public class BreakOut extends Application {
         return height;
     }
 
-    public static boolean isGameStarted() {
+    // * Getter et Setter des variables utilisées dans Menu.java 
+    public static boolean getGameStarted(){
         return gameStarted;
     }
-    public static boolean isInMenu() {
+
+    public static void setGameStarted(boolean value){
+        gameStarted = value;
+    }
+
+    public static boolean getInMenu(){
         return inMenu;
     }
-    public static int getInWhichMenu() {
+
+    public static void setInMenu(boolean value){
+        inMenu = value;
+    }
+
+    public static int getInWhichMenu(){
         return inWhichMenu;
     }
-    public static int getCurrentLvl() {
-        return currentLvl;
+
+    public static void setInWhichMenu(int value){
+        inWhichMenu = value;
     }
-    public static Sound getOst() {
-        return ost;
-    }
-    public static boolean isGameOver() {
+
+    public static boolean getIsGameOver(){
         return isGameOver;
     }
-    public static void setInMenu(boolean inMenu) {
-        BreakOut.inMenu = inMenu;
+
+    public static void setIsGameOver(boolean value){
+        isGameOver = value;
     }
-    public static void setGameStarted(boolean gameStarted) {
-        BreakOut.gameStarted = gameStarted;
+
+    public static int getCurrentLvl(){
+        return currentLvl;
     }
-    public static void setInWhichMenu(int inWhichMenu) {
-        BreakOut.inWhichMenu = inWhichMenu;
+
+    public static void setCurrentLvl(int value){
+        currentLvl = value;
     }
-    public static void setCurrentLvl(int currentLvl) {
-        BreakOut.currentLvl = currentLvl;
+
+    public static Sound getOst(){
+        return ost;
     }
 
     @Override
@@ -167,7 +181,9 @@ public class BreakOut extends Application {
         } else if (inMenu && inWhichMenu == 1) {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
-            menu.drawLvlMenu(gc); // affiche le menu des niveaux
+            menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
+        }else if (inMenu && inWhichMenu == 6){
+            menu.drawBOSS(gc);
         }else if (inMenu && inWhichMenu == 5) {
             menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
         }else if(gameStarted) {
@@ -191,7 +207,6 @@ public class BreakOut extends Application {
             plateforme.draw(gc);
 
             if(finalFlash.isStart()){
-                finalFlash.drawHitbox(gc);
                 finalFlash.draw(gc);
             }
             drawScorebar(gc);
@@ -333,9 +348,6 @@ public class BreakOut extends Application {
         if (!won) {
             ost.loopMusic(5);
         }
-        if(plateforme != null){
-            finalFlash = new FinalFlash(plateforme);
-        }
     }
 
     private void reloadLevel(Balle balle, Plateforme plat) {
@@ -356,23 +368,6 @@ public class BreakOut extends Application {
             balle.resume();
 
             // Optionnel : jouer un son ou un effet pour indiquer la perte de vie
-        }
-    }
-
-    private boolean handleMenuClick(Button[] btns, double mouseX, double mouseY, int[] musicIndex) {
-        for (int i = 0; i < btns.length; i++) {
-            if (btns[i].isButtonClicked(mouseX, mouseY)) {
-                inWhichMenu += i+1;
-                ost.loopMusic(musicIndex[i]); // Joue la musique correspondante
-                return true; // Un bouton cliqué
-            }
-        }
-        return false; // Aucun bouton cliqué
-    }
-
-    private void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
-        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            inWhichMenu -= menu.retour(mouseX, mouseY, menuIndex); // Revenir en arrière dans le menu
         }
     }
 

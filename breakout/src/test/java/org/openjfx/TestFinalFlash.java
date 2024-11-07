@@ -53,7 +53,7 @@ public class TestFinalFlash {
 
         //On vérifie si la positon de la hitbox du Final Flash s'est bien repositionné correctement:
         assertTrue(finalFlash.getHitbox().getPosX() == plateform.getPosX());
-        assertTrue(finalFlash.getHitbox().getPosY() == (plateform.getPosY() - finalFlash.getHitbox().getHeight()));
+        assertTrue(finalFlash.getHitbox().getPosY() == (int) (finalFlash.getHeight()*1.5));
 
         assertTrue(finalFlash.iskCPressed());
 
@@ -92,8 +92,7 @@ public class TestFinalFlash {
 
         //On teste si la position de la hitbox a bien été rénitialiser
         assertTrue(finalFlash.getHitbox().getPosX() == plateform.getPosX());
-        assertTrue(finalFlash.getHitbox().getPosY() == (plateform.getPosY() - finalFlash.getHitbox().getHeight()));
-
+        assertTrue(finalFlash.getHitbox().getPosY() == (int) (finalFlash.getHeight()*1.5));
 
     }
     @Test

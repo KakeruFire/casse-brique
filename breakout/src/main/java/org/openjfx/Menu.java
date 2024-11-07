@@ -67,6 +67,7 @@ public class Menu {
         new Button((width+btnWidth) / 4, 200 + (15 + btnHeight) * 4, btnWidth, btnHeight),
         new Button(((width+btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 4, btnWidth, btnHeight)
     };
+    Button btnBoss = new Button((width-btnWidth)/2, height/2, btnWidth, btnHeight);
 
     // Création des boutons pour le menu GameOver
     Button btnMenuPrinc = new Button((width+btnWidth)/6 - (gapX*8), 600, btnWidth, btnHeight);
@@ -106,11 +107,15 @@ public class Menu {
      *
      * @param gc Le contexte graphique utilisé pour dessiner le menu (des niveaux).
      */
-    public void drawLvlMenu(GraphicsContext gc) {
+    public void drawLvlMenu(GraphicsContext gc, int inWhichMenu) {
         gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
         btnRetour.draw(gc, "Retour", "#402E2E");
-        displayLvlBtns(gc); // Les boutons des niveaux seront débloqués ou pas au fur et à mesure
+        if(inWhichMenu == 4){ // Si on est dans le menu des niveaux du monde 3
+            btnBoss.draw(gc, "BOSS", "#402EAA");
+        }else{
+            displayLvlBtns(gc);
+        }
     }
 
     /**
@@ -259,18 +264,25 @@ public class Menu {
     * @param mouseY  La position Y du clic de la souris.
     */
     public void handleLvlMenu(double mouseX, double mouseY) {
-        Button[] lvlBtns = this.lvlBtns;
-        for (int i = 0; i < lvlBtns.length; i++) {
-            if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
-                playMusicLvl(i+1);
-                BreakOut.setCurrentLvl(i);
-                Brick.brickInit(i);
-                BreakOut.setGameStarted(true);
-                BreakOut.setInMenu(false);
-                return;
+        if (btnBoss.isButtonClicked(mouseX, mouseY)){
+            BreakOut.setGameStarted(false);
+            BreakOut.setInMenu(true);
+            BreakOut.setInWhichMenu(6); // ! On sera dans le menu qui affiche pour l'instant BOSS FIGHT et qui ne fait rien
+            BreakOut.getOst().loopMusic(7); // ! La musique du niveau pour le BOSS FIGHT à changer
+        }else{
+            Button[] lvlBtns = this.lvlBtns;
+            for (int i = 0; i < lvlBtns.length; i++) {
+                if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
+                    playMusicLvl(i+1);
+                    BreakOut.setCurrentLvl(i);
+                    Brick.brickInit(i);
+                    BreakOut.setGameStarted(true);
+                    BreakOut.setInMenu(false);
+                    return;
+                }
             }
+            handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
         }
-        handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
     }
 
     /**
@@ -288,13 +300,11 @@ public class Menu {
             Brick.brickInit(BreakOut.getCurrentLvl());
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
-
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
             BreakOut.getOst().loopMusic(0); // Remet la musique du menu principal
             BreakOut.setInWhichMenu(0);
             BreakOut.setInMenu(true);
-        } else if (!BreakOut.isGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)) {
-
+        } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setCurrentLvl(BreakOut.getCurrentLvl()+1);
             playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique du niveau suivant
             Brick.brickInit(BreakOut.getCurrentLvl());
@@ -331,10 +341,26 @@ public class Menu {
      */
     public void handleClick(double mouseX, double mouseY) {
         switch (BreakOut.getInWhichMenu()) {
-            case 0 -> handleMenuPrinc(mouseX, mouseY);
-            case 1 -> handleWorldMenu(mouseX, mouseY);
-            case 5 -> handleGameOverMenu(mouseX, mouseY);
-            default -> handleLvlMenu(mouseX, mouseY);
+            case 0:
+                handleMenuPrinc(mouseX, mouseY);
+                break;
+            case 1:
+                handleWorldMenu(mouseX, mouseY);
+                break;
+            case 5:
+                handleGameOverMenu(mouseX, mouseY);
+                break;
+            default:
+                handleLvlMenu(mouseX, mouseY);
         }
+    }
+
+    // ? à retirer après que le niveau du BOSS FIGHT sera prêt
+    public void drawBOSS(GraphicsContext gc){
+        gc.setFill(Color.web("#F499FF"));
+        gc.fillRect(0, 0, width, height);
+        gc.setFill(Color.BLACK);
+        gc.setFont(Font.font(height * 0.2));
+        gc.fillText("BOSS FIGHT", width / 2, height / 4);
     }
 }
