@@ -183,10 +183,13 @@ public class Levels {
                         level[lvl - 1][i][j] = Integer.parseInt(line.get(j).toString());
                     }
                 }
-            }
+            }reader.close();
             
         } catch (IOException | ParseException e) {
-	        e.printStackTrace();
+	       System.out.println("Erreur: Le fichier levels.json a été déplacer ou supprimer \n chargement de niveau aléatoire en remplacement");
+           for (int i = 0; i < 5; i++) {
+            level[i] = aleaLevel(i);
+            }
         }
     }
 }
