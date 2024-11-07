@@ -6,26 +6,44 @@ import javafx.scene.text.Font;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Button;
-import javafx.scene.input.MouseEvent;
 
 /**
- * La classe Menu gère les différents menus d'une application JavaFX, notamment :
- * le menu principal, le menu des mondes, le menu de sélection des niveaux et le menu de fin de partie.
+ * La classe Menu gère les différents menus d'une application JavaFX, notamment
+ * :
+ * le menu principal, le menu des mondes, le menu de sélection des niveaux et le
+ * menu de fin de partie.
  *
- * <p>Elle fournit des méthodes pour dessiner chaque menu à l'écran et gérer les clics de l'utilisateur,
- * permettant ainsi la navigation entre les menus et les actions associées.</p>
+ * <p>
+ * Elle fournit des méthodes pour dessiner chaque menu à l'écran et gérer les
+ * clics de l'utilisateur,
+ * permettant ainsi la navigation entre les menus et les actions associées.
+ * </p>
  *
- * <p>Les principales fonctionnalités de cette classe incluent :</p>
+ * <p>
+ * Les principales fonctionnalités de cette classe incluent :
+ * </p>
  * <ul>
- * <li><strong>drawMenuPrinc(GraphicsContext gc)</strong> : Affiche le menu principal avec les boutons "Jouer" et "Quitter".</li>
- * <li><strong>drawWorldMenu(GraphicsContext gc)</strong> : Affiche le menu de sélection des mondes avec les boutons pour chaque monde et un bouton de retour.</li>
- * <li><strong>drawLvlMenu(GraphicsContext gc)</strong> : Affiche le menu de sélection des niveaux avec les boutons pour chaque niveau et un bouton de retour.</li>
- * <li><strong>drawGameOverMenu(GraphicsContext gc, boolean isGameOver)</strong> : Affiche le menu de fin de jeu selon l'état du jeu (victoire ou défaite).</li>
- * <li><strong>handleClick(double mouseX, double mouseY)</strong> : Gère les clics de la souris en fonction du menu actuellement affiché.</li>
+ * <li><strong>drawMenuPrinc(GraphicsContext gc)</strong> : Affiche le menu
+ * principal avec les boutons "Jouer" et "Quitter".</li>
+ * <li><strong>drawWorldMenu(GraphicsContext gc)</strong> : Affiche le menu de
+ * sélection des mondes avec les boutons pour chaque monde et un bouton de
+ * retour.</li>
+ * <li><strong>drawLvlMenu(GraphicsContext gc)</strong> : Affiche le menu de
+ * sélection des niveaux avec les boutons pour chaque niveau et un bouton de
+ * retour.</li>
+ * <li><strong>drawGameOverMenu(GraphicsContext gc, boolean isGameOver)</strong>
+ * : Affiche le menu de fin de jeu selon l'état du jeu (victoire ou
+ * défaite).</li>
+ * <li><strong>handleClick(double mouseX, double mouseY)</strong> : Gère les
+ * clics de la souris en fonction du menu actuellement affiché.</li>
  * </ul>
  *
- * <p>Les boutons sont centrés dans l'interface et peuvent être ajustés en modifiant
- * les dimensions prédéfinies dans la classe, comme la largeur et la hauteur des boutons.</p>
+ * <p>
+ * Les boutons sont centrés dans l'interface et peuvent être ajustés en
+ * modifiant
+ * les dimensions prédéfinies dans la classe, comme la largeur et la hauteur des
+ * boutons.
+ * </p>
  * 
  * @author Catherine Lin
  * @version 3.0
@@ -34,19 +52,19 @@ public class Menu {
 
     // Largeur et Hauteur de l'écran de jeu
     private static final int width = BreakOut.getScreenWidth();
-	private static final int height = BreakOut.getScreenHeight();
+    private static final int height = BreakOut.getScreenHeight();
 
     // Dimensions des boutons
     public final int btnWidth = width / 5;
     public final int btnHeight = height / 10;
 
     // Création des boutons du menu principal
-    Button btnPlay = new Button((width-btnWidth)/2, 300, btnWidth, btnHeight); 
-    Button btnQuit = new Button((width-btnWidth)/2, 400, btnWidth, btnHeight);
+    Button btnPlay = new Button((width - btnWidth) / 2, 300, btnWidth, btnHeight);
+    Button btnQuit = new Button((width - btnWidth) / 2, 400, btnWidth, btnHeight);
     // Création des boutons du menu des mondes
-    Button btnMUn = new Button((width-btnWidth)/2, 250, btnWidth, btnHeight);
-    Button btnMDeux = new Button((width-btnWidth)/2, 350, btnWidth, btnHeight);
-    Button btnMTrois = new Button((width-btnWidth)/2, 450, btnWidth, btnHeight);
+    Button btnMUn = new Button((width - btnWidth) / 2, 250, btnWidth, btnHeight);
+    Button btnMDeux = new Button((width - btnWidth) / 2, 350, btnWidth, btnHeight);
+    Button btnMTrois = new Button((width - btnWidth) / 2, 450, btnWidth, btnHeight);
     // Création du bonton Retour utilisé dans plusieurs menus
     Button btnRetour = new Button(10, 150, btnWidth - 50, btnHeight - 20);
 
@@ -56,23 +74,23 @@ public class Menu {
 
     // Création des boutons du menu des niveaux
     Button[] lvlBtns = {
-        new Button((width+btnWidth) / 4, 200, btnWidth, btnHeight),
-        new Button(((width+btnWidth) / 4) + btnWidth + 20, 200, btnWidth, btnHeight),
-        new Button((width+btnWidth) / 4, 200 + 15 + btnHeight, btnWidth, btnHeight),
-        new Button(((width+btnWidth) / 4) + (btnWidth + 20), 200 + 15 + btnHeight, btnWidth, btnHeight),
-        new Button((width+btnWidth) / 4, 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
-        new Button(((width+btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
-        new Button((width+btnWidth) / 4, 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
-        new Button(((width+btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
-        new Button((width+btnWidth) / 4, 200 + (15 + btnHeight) * 4, btnWidth, btnHeight),
-        new Button(((width+btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 4, btnWidth, btnHeight)
+            new Button((width + btnWidth) / 4, 200, btnWidth, btnHeight),
+            new Button(((width + btnWidth) / 4) + btnWidth + 20, 200, btnWidth, btnHeight),
+            new Button((width + btnWidth) / 4, 200 + 15 + btnHeight, btnWidth, btnHeight),
+            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + 15 + btnHeight, btnWidth, btnHeight),
+            new Button((width + btnWidth) / 4, 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
+            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
+            new Button((width + btnWidth) / 4, 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
+            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
+            new Button((width + btnWidth) / 4, 200 + (15 + btnHeight) * 4, btnWidth, btnHeight),
+            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 4, btnWidth, btnHeight)
     };
     Button btnBoss = new Button((width-btnWidth)/2, height/2, btnWidth, btnHeight);
 
     // Création des boutons pour le menu GameOver
-    Button btnMenuPrinc = new Button((width+btnWidth)/6 - (gapX*8), 600, btnWidth, btnHeight);
-    Button btnRetry = new Button((width+btnWidth)/6 + (gapX*8), 600, btnWidth, btnHeight);
-    Button btnLvlSuiv = new Button((width+btnWidth)/6 + 2*btnWidth + (gapX*6), 600, btnWidth, btnHeight);
+    Button btnMenuPrinc = new Button((width + btnWidth) / 6 - (gapX * 8), 600, btnWidth, btnHeight);
+    Button btnRetry = new Button((width + btnWidth) / 6 + (gapX * 8), 600, btnWidth, btnHeight);
+    Button btnLvlSuiv = new Button((width + btnWidth) / 6 + 2 * btnWidth + (gapX * 6), 600, btnWidth, btnHeight);
 
     /**
      * Affiche le menu principal avec les boutons "Jouer" et "Quitter".
@@ -92,13 +110,13 @@ public class Menu {
      *
      * @param gc Le contexte graphique utilisé pour dessiner le menu (des mondes).
      */
-    public void drawWorldMenu(GraphicsContext gc){
+    public void drawWorldMenu(GraphicsContext gc) {
         gc.setFill(Color.web("#F3B391"));
         gc.fillRect(0, 0, width, height);
         btnMUn.draw(gc, "Monde 1", "#402E2A");
         btnMDeux.draw(gc, "Monde 2", "#402E2A");
-        btnMTrois.draw(gc, "Monde 3", "#402E2A"); 
-        btnRetour.draw(gc, "Retour","#402E2E");
+        btnMTrois.draw(gc, "Monde 3", "#402E2A");
+        btnRetour.draw(gc, "Retour", "#402E2E");
     }
 
     /**
@@ -120,25 +138,29 @@ public class Menu {
     }
 
     /**
-     * Affiche le menu de fin de jeu, avec des messages différents en cas de victoire ou de défaite.
+     * Affiche le menu de fin de jeu, avec des messages différents en cas de
+     * victoire ou de défaite.
      *
-     * @param gc Le contexte graphique utilisé pour dessiner le menu (GameOver).
-     * @param isGameOver Indicateur si le jeu est terminé (true si le joueur a perdu).
+     * @param gc         Le contexte graphique utilisé pour dessiner le menu
+     *                   (GameOver).
+     * @param isGameOver Indicateur si le jeu est terminé (true si le joueur a
+     *                   perdu).
      */
-    public void drawGameOverMenu(GraphicsContext gc, boolean isGameOver){ // isGameOver = true veut dire que le joueur a perdu, sinon il a gagné
+    public void drawGameOverMenu(GraphicsContext gc, boolean isGameOver) { // isGameOver = true veut dire que le joueur
+                                                                           // a perdu, sinon il a gagné
         gc.setFill(Color.web("#951C01")); // Un peu Rouge Foncé => Background Color
         gc.fillRect(0, 0, width, height); // Permet de mettre le background de la couleur choisi avant
         btnMenuPrinc.draw(gc, "Home", "#11D3BC"); // Bleu (Cyan) Pour les couleurs : https://htmlcolorcodes.com/fr/
         btnRetry.draw(gc, "Retry", "#11D3BC"); // Bleu
         // * Affichage du texte de victoire ou de défaite
-        if(BreakOut.getCurrentLvl() < 9){
-            if(!isGameOver){
+        if (BreakOut.getCurrentLvl() < 9) {
+            if (!isGameOver) {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(height * 0.2));
                 gc.fillText("Victoire !", width / 2, height / 4);
                 btnLvlSuiv.setDisable(false); // le bouton est activé donc on peut cliquer dessus
                 btnLvlSuiv.draw(gc, "Next Level", "#FF9700"); // Orange
-            }else{
+            } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(height * 0.2));
                 gc.fillText("Game Over", width / 2, height / 4);
@@ -147,32 +169,33 @@ public class Menu {
             }
         }
         // * Si c'est le niv 10 ça ne dessine pas le bouton "Next Level"
-        else{
-            if(!isGameOver){
+        else {
+            if (!isGameOver) {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(height * 0.2));
                 gc.fillText("Victoire !", width / 2, height / 4);
-            }else{
+            } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(height * 0.2));
                 gc.fillText("Game Over", width / 2, height / 4);
             }
         }
     }
- 
+
     /**
-     * Vérifie si le bouton "Retour" a été cliqué en fonction des coordonnées de la souris
+     * Vérifie si le bouton "Retour" a été cliqué en fonction des coordonnées de la
+     * souris
      * et renvoie une valeur pour ajuster le menu en conséquence.
      * 
-     * @param mouseX La position X de la souris lors du clic.
-     * @param mouseY La position Y de la souris lors du clic.
-     * @param inWhichMenu  Le menu actif au moment de l'appel de la méthode.
+     * @param mouseX      La position X de la souris lors du clic.
+     * @param mouseY      La position Y de la souris lors du clic.
+     * @param inWhichMenu Le menu actif au moment de l'appel de la méthode.
      */
     public int retour(double mouseX, double mouseY, int inWhichMenu) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            if (inWhichMenu == 3){ // On est dans le menu des niveaux du monde 2
+            if (inWhichMenu == 3) { // On est dans le menu des niveaux du monde 2
                 return 2;
-            } else if (inWhichMenu == 4){ // On est dans le menu des niveaux du monde 3
+            } else if (inWhichMenu == 4) { // On est dans le menu des niveaux du monde 3
                 return 3;
             }
             return 1;
@@ -185,7 +208,7 @@ public class Menu {
      * 
      * @return La largeur de l'écran en pixels.
      */
-    public int getWidth(){
+    public int getWidth() {
         return width;
     }
 
@@ -194,7 +217,7 @@ public class Menu {
      * 
      * @return La hauteur de l'écran en pixels.
      */
-    public int getHeight(){
+    public int getHeight() {
         return height;
     }
 
@@ -205,17 +228,17 @@ public class Menu {
      */
     public void displayLvlBtns(GraphicsContext gc) {
         for (int i = 0; i < lvlBtns.length; i++) {
-            Button lvlBtn = lvlBtns[i];            
+            Button lvlBtn = lvlBtns[i];
             lvlBtn.draw(gc, String.valueOf(i + 1), "#402E2A");
         }
     }
 
     /**
-    * Gère les clics dans le menu principal pour démarrer le jeu ou quitter le jeu.
-    * 
-    * @param mouseX  La position X du clic de la souris.
-    * @param mouseY  La position Y du clic de la souris.
-    */
+     * Gère les clics dans le menu principal pour démarrer le jeu ou quitter le jeu.
+     * 
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
+     */
     public void handleMenuPrinc(double mouseX, double mouseY) {
         if (btnPlay.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setInWhichMenu(1); 
@@ -227,13 +250,14 @@ public class Menu {
     }
 
     /**
-    * Gère les clics dans le menu des mondes pour naviguer entre différents mondes du jeu.
-    * 
-    * @param mouseX  La position X du clic de la souris.
-    * @param mouseY  La position Y du clic de la souris.
-    */
+     * Gère les clics dans le menu des mondes pour naviguer entre différents mondes
+     * du jeu.
+     * 
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
+     */
     public void handleWorldMenu(double mouseX, double mouseY) {
-        Button[] worldBtns = {btnMUn, btnMDeux, btnMTrois};
+        Button[] worldBtns = { btnMUn, btnMDeux, btnMTrois };
         for (int i = 0; i < worldBtns.length; i++) {
             if (worldBtns[i].isButtonClicked(mouseX, mouseY)) {
                 BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() + i + 1);
@@ -243,13 +267,13 @@ public class Menu {
     }
 
     /**
-    * Gère le clic sur le bouton de retour pour naviguer dans les menus.
-    * 
-    * @param btnRetour  Le bouton de retour.
-    * @param mouseX     La position X du clic de la souris.
-    * @param mouseY     La position Y du clic de la souris.
-    * @param menuIndex  L'indice du menu actuel pour revenir en arrière.
-    */
+     * Gère le clic sur le bouton de retour pour naviguer dans les menus.
+     * 
+     * @param btnRetour Le bouton de retour.
+     * @param mouseX    La position X du clic de la souris.
+     * @param mouseY    La position Y du clic de la souris.
+     * @param menuIndex L'indice du menu actuel pour revenir en arrière.
+     */
     public void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - retour(mouseX, mouseY, menuIndex));
@@ -257,11 +281,11 @@ public class Menu {
     }
 
     /**
-    * Gère les clics de souris pour le menu de sélection des niveaux.
-    * 
-    * @param mouseX  La position X du clic de la souris.
-    * @param mouseY  La position Y du clic de la souris.
-    */
+     * Gère les clics de souris pour le menu de sélection des niveaux.
+     * 
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
+     */
     public void handleLvlMenu(double mouseX, double mouseY) {
         if (btnBoss.isButtonClicked(mouseX, mouseY)){
             BreakOut.setGameStarted(false);
@@ -285,12 +309,13 @@ public class Menu {
     }
 
     /**
-    * Gère les clics dans le menu Game Over pour redémarrer le niveau, revenir au menu principal
-    * ou aller au niveau suivant (si c'est possible).
-    * 
-    * @param mouseX  La position X du clic de la souris.
-    * @param mouseY  La position Y du clic de la souris.
-    */
+     * Gère les clics dans le menu Game Over pour redémarrer le niveau, revenir au
+     * menu principal
+     * ou aller au niveau suivant (si c'est possible).
+     * 
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
+     */
     public void handleGameOverMenu(double mouseX, double mouseY) {
         if (btnRetry.isButtonClicked(mouseX, mouseY)) {
             // On stoppe la musique GameOver et on démarre celle du niveau
@@ -300,20 +325,20 @@ public class Menu {
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.getOst().loopMusic(0); // Remet la musique du menu principal
             BreakOut.setInWhichMenu(0);
             BreakOut.setInMenu(true);
         } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setCurrentLvl(BreakOut.getCurrentLvl()+1);
+            BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
             playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique du niveau suivant
             Brick.brickInit(BreakOut.getCurrentLvl());
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         }
     }
-    
+
     /**
-     * Joue la musique correspondant au niveau sélectionné, avec une logique pour chaque intervalle de niveaux.
+     * Joue la musique correspondant au niveau sélectionné, avec une logique pour
+     * chaque intervalle de niveaux.
      * 
      * @param lvl Le numéro du niveau pour lequel la musique doit être jouée.
      */
@@ -333,7 +358,8 @@ public class Menu {
     }
 
     /**
-     * Gère l'événement de clic de la souris en fonction du menu actuellement affiché.
+     * Gère l'événement de clic de la souris en fonction du menu actuellement
+     * affiché.
      * 
      * @param mouseX La position X de la souris lors du clic.
      * @param mouseY La position Y de la souris lors du clic.
@@ -348,6 +374,8 @@ public class Menu {
                 break;
             case 5:
                 handleGameOverMenu(mouseX, mouseY);
+                BreakOut.getEffect().playSound(3);
+                BreakOut.getOst().loopMusic(5);
                 break;
             default:
                 handleLvlMenu(mouseX, mouseY);
