@@ -254,78 +254,11 @@ public class BreakOut extends Application {
                 finalFlash.drawHitbox(gc);
             }
 
-            int checkNull = 0;
-            // Collision des briques
-            boolean ff = false;
-            for (int i = 0; i < brickRows; i++) {
-                for (int j = 0; j < brickCols; j++) {
-                    Brick brick = allBrick[i][j];
-
-                    if (brick != null && !brick.isDead()) {
-
-                        if (!brick.isInvincible() && finalFlash.isCollide(brick)) {
-                            ff = true;
-                        }
-                        if (balle.isCollideWithSprite(brick) || ff) {
-
-                            balle.changeTrajectory(brick);
-                            if (!brick.isInvincible()) {
-
-                                brick.dicrease();
-                                if (brick.getResistance() != 0) {
-
-                                    brick.morph();
-
-                                }
-                                effect.playSound(1);
-                                brick.setLoopStart(loop);
-                                brick.setLoopStop(loop);
-
-                                sc.setScore(sc.getScore() + 10);
-                                // Augmenter le score
-                            } else {
-                                effect.playSound(5); // ! Discuter de la position de ce son
-                            }
-                        } else {
-                            brick.isMoment();
-                        }
-                    } else {
-                        checkNull++;
-
-                    }
-                    if (brick != null && brick.getResistance() == -1) {
-                        checkNull++;
-                    }
-                    ff = false;
-                }
-            }
-
-            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
-                                                                              // les
-                                                                              // briques
-                                                                              // ont été
-                                                                              // supprimées
-                gameStarted = false;
-                resetGame(true);
-            }
-
-            if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
-                // contact avec la plateforme
-                balle.reboundVertical();
-            }
-
-            if (balle.checkCollisionWithWallHori(width)) {
-                balle.reboundHorizontal();
-            }
-
-            if (balle.checkCollisionWithWallVerti()) {
-                balle.reboundVertical(); // Rebond vertical en haut de l'écran
-            }
-
-            if (balle.checkCollisionWithGround(plateforme)) {
-                reloadLevel(balle, plateforme);
-
-            }
+            // Gérer les collisions
+            CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
+            CollisionManager.handlePlatformCollision(balle, plateforme);
+            CollisionManager.handleWallCollisions(balle, width);
+            CollisionManager.handleGroundCollision(balle, plateforme);
 
         } else {
             balle.resetPosition(plateforme);
@@ -339,11 +272,11 @@ public class BreakOut extends Application {
         sc.drawScorebar(gc, width, NbDeVies);
     }
 
-    private void resetGame(boolean won) {
+    void resetGame(boolean won) {
         GameManager.resetGame(sc, allBrick, won);
     }
 
-    private void reloadLevel(Balle balle, Plateforme plat) {
+    void reloadLevel(Balle balle, Plateforme plat) {
         GameManager.reloadLevel(balle, plat, effect);
     }
 
