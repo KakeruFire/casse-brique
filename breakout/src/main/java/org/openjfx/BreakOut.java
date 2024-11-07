@@ -89,7 +89,7 @@ public class BreakOut extends Application {
 
         plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction
                                                                                 // de la taille de l'ecran
-        ia = new IAPlateforme("newplat.png");
+        ia = new IAPlateforme("newplat.png", 1);
         balle = new Balle(speedBall);
         startballe = new StartWithBalle();
 
@@ -195,7 +195,7 @@ public class BreakOut extends Application {
                 resetGame();
             }
 
-            if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
+            if (plateforme.checkCollision(balle, false)) { // gère le rebond de la balle au moment du
                 // contact avec la plateforme
                 balle.reboundVertical();
             }
@@ -208,7 +208,7 @@ public class BreakOut extends Application {
                 balle.reboundVertical(); // Rebond vertical en haut de l'écran
             }
 
-            if(ia.checkCollision(balle)){
+            if(ia.checkCollision(balle, true)){
                 balle.reboundVertical();
             }
 
