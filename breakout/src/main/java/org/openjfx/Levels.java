@@ -1,6 +1,7 @@
 package org.openjfx;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Arrays;
 
 import org.openjfx.Sprites.Brick;
 
@@ -126,14 +127,19 @@ public class Levels {
         int b = 0;
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                for (int k = 0; k < difficulty; k++) {
-                    a = r.nextInt(3);
+                for (int k = 0; k < (int) (difficulty*1.5); k++) {
+                    a = r.nextInt((int) (difficulty/2));
                     if (a == 0) {
                         b++;
                     }
                 }
-                if (b >= 3)
-                    b = 3;
+                if (b >= 3){
+                    if(b >= 6){
+                        b = -1;
+                    }else{
+                        b = 3;
+                    }
+                } 
                 lvl[i][j] = b;
                 b = 0;
             }
@@ -150,7 +156,11 @@ public class Levels {
         // Génération des niveaux aléatoires
         for (int i = 5; i < level.length; i++) {
             level[i] = aleaLevel(i);
+            for(int[] j : level[i]){
+                System.out.println(Arrays.toString(j));
+            }System.out.println();
         }
+
     }
     /**
      * Méthode qui génère les niveaux préfait d'un monde se trouvant dans un fichier de niveau
@@ -186,9 +196,9 @@ public class Levels {
             }reader.close();
             
         } catch (IOException | ParseException e) {
-	       System.out.println("Erreur: Le fichier levels.json a été déplacer ou supprimer \n chargement de niveau aléatoire en remplacement");
+	       System.out.println("Erreur: Le fichier levels.json a été déplacer ou supprimer, ou est invalide \n chargement de niveau aléatoire en remplacement");
            for (int i = 0; i < 5; i++) {
-            level[i] = aleaLevel(i);
+                level[i] = aleaLevel(i);
             }
         }
     }
