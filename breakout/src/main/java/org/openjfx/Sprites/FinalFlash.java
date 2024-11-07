@@ -156,6 +156,5 @@ public class FinalFlash extends Sprite{
             return super.isCollide(sprite);
         }return false;
     }
-
     
 }
