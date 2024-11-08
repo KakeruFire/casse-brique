@@ -137,9 +137,11 @@ public class TestFinalFlash {
          for (int i = 0; i < 270; i++) {
             finalFlash.finalFlash(plateform, loop);
             assertTrue(finalFlash.isCutIn());
-            assertTrue(!isFF());
+            assertFalse(isFF());
             assertTrue(isCutIn());
+            loop++;
          }finalFlash.finalFlash(plateform, loop);
+
          //Le cut-in doit être fini
          assertTrue(isFF()); //On teste si FF a été appelé ou non
          assertTrue(!isCutIn());
@@ -152,7 +154,6 @@ public class TestFinalFlash {
         return finalFlash.getPosX() == 0 && finalFlash.getWidth() == BreakOut.getScreenWidth() &&
         finalFlash.getHeight() == (finalFlash.getHeight() * BreakOut.getScreenWidth()) / 847
         && finalFlash.getPosY() == BreakOut.getScreenHeight() / 2 - finalFlash.getHeight()/2 ;
-s
     }
     /*
      * Informe si la méthode resetFF a été appelé ou non
