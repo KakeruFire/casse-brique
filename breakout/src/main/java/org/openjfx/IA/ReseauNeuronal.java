@@ -14,12 +14,13 @@ public class ReseauNeuronal{
         for (double sortie : sorties) {
             décision += sortie;
         }
+        décision = Math.max(-1, Math.min(décision, 1));
         return décision;
     }
 
     public void ajusterPoids(double reward) {
         // Limiter le reward entre -1 et 1.5
-        reward = Math.max(-1, Math.min(reward, 1.5));
+        reward = Math.max(-1, Math.min(reward, 1));
         couche.ajusterPoids(reward);
     }
 

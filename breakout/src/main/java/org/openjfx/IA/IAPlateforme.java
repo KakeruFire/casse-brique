@@ -25,9 +25,9 @@ public class IAPlateforme extends Plateforme {
 
     public void moveAI(Balle balle) {
         double[] entrées = {
-                balle.getPosX() - this.posX, // Distance en X  
-                balle.getPosY() - this.posY, // Distance en Y  
-                Math.random()                //Bruit aléatoire 
+                balle.getPosX() - this.posX, // Distance en X
+                balle.getPosY() - this.posY, // Distance en Y
+                Math.random() // Bruit aléatoire
         };
 
         double décision = reseau.decider(entrées);
@@ -35,36 +35,41 @@ public class IAPlateforme extends Plateforme {
 
         double reward;
         if (this.posY < balle.getPosY()) {
-            if (Math.abs(balle.getPosX() - this.posX) < 40) {
-                reward = 1; // Récompense positive  
-            } else if (Math.abs(balle.getPosX() - this.posX) < 50) {
-                reward = 0.5; // Récompense neutre  
+            if (Math.abs((balle.getPosX()+ getWidth())/2 - this.posX) > balle.getPosX()) {
+                reward = 1; // Récompense positive
+            } else if (Math.abs((balle.getPosX()+ getWidth())/2 - this.posX) > balle.getPosX() + 30) {
+                reward = 0.5; // Récompense neutre
             } else {
-                reward = -0.5; // Récompense négative  
+                reward = -0.5; // Récompense négative
             }
         } else {
-            reward = -0.5;
+            reward = -0.5; // Récompense négative
         }
 
         reward = Math.max(-1, Math.min(reward, 1.5));
 
         reseau.ajusterPoids(reward);
 
-        
         double distance = Math.abs(balle.getPosX() - this.posX);
         double vitesse = Math.min(2, distance / 20); // Ajustement de la vitesse
 
         if (this.posY + this.getHeight() < balle.getPosY()) {
             if (décision > 0) {
-                this.posX -= vitesse; // Se déplace à gauche  
+                this.posX -= vitesse; // Se déplace à gauche
             } else {
-                this.posX += vitesse; // Se déplace à droite  
+                this.posX += vitesse; // Se déplace à droite
+            }
+        } else if (this.posX <= balle.getPosX() && this.posX + this.getWidth() >= balle.getPosX()) {
+            if (balle.getPosX() < 0) {
+                this.posX += vitesse; // Se déplace à droite
+            } else{
+                this.posX -= vitesse; // Se déplace à gauche
             }
         } else {
-            this.posX += 0; // Ne bouge pas si la balle est au dessus  
+            this.posX += 0;
         }
 
-        // Garder la plateforme dans les limites  
+        // Garder la plateforme dans les limites
         if (this.posX < 0)
             this.posX = 0;
         if (this.posX + getPWidth() > width)
@@ -74,7 +79,7 @@ public class IAPlateforme extends Plateforme {
     private final int aiDelay = 1;
     private int aiDelayCounter = aiDelay;
 
-    // Déplacement de l'IA
+    // Déplacement de l'ordinateur en fonction de la balle
     public void moveCP(Balle balle) {
         // Temps de réaction
         if (aiDelayCounter > 0) {
