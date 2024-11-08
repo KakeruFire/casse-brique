@@ -1,14 +1,14 @@
 package org.openjfx.IA;
 
-public class RéseauNeuronal{
+public class ReseauNeuronal{
     
     private Couche couche;
 
-    public RéseauNeuronal(int nombreDeNeurones) {
+    public ReseauNeuronal(int nombreDeNeurones) {
         couche = new Couche(nombreDeNeurones);
     }
 
-    public double décider(double[] entrées) {
+    public double decider(double[] entrées) {
         double[] sorties = couche.activer(entrées);
         double décision = 0;
         for (double sortie : sorties) {
@@ -18,6 +18,8 @@ public class RéseauNeuronal{
     }
 
     public void ajusterPoids(double reward) {
+        // Limiter le reward entre -1 et 1.5
+        reward = Math.max(-1, Math.min(reward, 1.5));
         couche.ajusterPoids(reward);
     }
 

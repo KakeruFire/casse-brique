@@ -9,9 +9,9 @@ public class IAPlateforme extends Plateforme {
     private static final int height = 768;
     private int difficulty;
 
-    private RéseauNeuronal réseau;
+    private ReseauNeuronal reseau;
 
-    public IAPlateforme(String ImageName, int difficulty) {
+    public IAPlateforme(String ImageName, int difficulty) { // la difficulté n'est pas encore utilisé
         super(width / 2, height / 2, ImageName);
         if (difficulty < 1) {
             this.difficulty = 1;
@@ -20,36 +20,51 @@ public class IAPlateforme extends Plateforme {
         } else {
             this.difficulty = difficulty; // C'est ici qu'il faut assigner la valeur correctement
         }
-        réseau = new RéseauNeuronal(3); // Réseau avec 3 neurones
+        reseau = new ReseauNeuronal(3); // Réseau avec 3 neurones
     }
 
     public void moveAI(Balle balle) {
-
         double[] entrées = {
-                balle.getPosX() - this.posX, // Distance en X
-                balle.getPosY() - this.posY , // Distance en Y
-                Math.random() // Bruit aléatoire pour varier le comportement
+                balle.getPosX() - this.posX, // Distance en X  
+                balle.getPosY() - this.posY, // Distance en Y  
+                Math.random()                //Bruit aléatoire 
         };
 
-        double décision = réseau.décider(entrées);
+        double décision = reseau.decider(entrées);
+        System.out.println("Décision : " + décision); // Log pour observer la décision
 
-        if (Math.abs(balle.getPosX() - this.posX) < 20) {
-            réseau.ajusterPoids(1); // Récompense positive
-        }
-        if (Math.abs(balle.getPosX() - this.posX) < 30) {
-            réseau.ajusterPoids(0.5); // Récompense positive
+        double reward;
+        if (this.posY < balle.getPosY()) {
+            if (Math.abs(balle.getPosX() - this.posX) < 40) {
+                reward = 1; // Récompense positive  
+            } else if (Math.abs(balle.getPosX() - this.posX) < 50) {
+                reward = 0.5; // Récompense neutre  
+            } else {
+                reward = -0.5; // Récompense négative  
+            }
         } else {
-            réseau.ajusterPoids(-0.5); // Récompense négative
+            reward = -0.5;
         }
 
-        // Utilisation de la sortie du réseau pour décider du mouvement
-        if (décision > 0) {
-            this.posX -= 2; // Se déplace à gauche
+        reward = Math.max(-1, Math.min(reward, 1.5));
+
+        reseau.ajusterPoids(reward);
+
+        
+        double distance = Math.abs(balle.getPosX() - this.posX);
+        double vitesse = Math.min(2, distance / 20); // Ajustement de la vitesse
+
+        if (this.posY + this.getHeight() < balle.getPosY()) {
+            if (décision > 0) {
+                this.posX -= vitesse; // Se déplace à gauche  
+            } else {
+                this.posX += vitesse; // Se déplace à droite  
+            }
         } else {
-            this.posX += 2; // Se déplace à droite
+            this.posX += 0; // Ne bouge pas si la balle est au dessus  
         }
 
-        // Garder la plateforme dans les limites
+        // Garder la plateforme dans les limites  
         if (this.posX < 0)
             this.posX = 0;
         if (this.posX + getPWidth() > width)

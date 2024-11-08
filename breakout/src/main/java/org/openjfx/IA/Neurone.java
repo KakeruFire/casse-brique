@@ -7,7 +7,7 @@ public class Neurone{
     public Neurone() {
         this.poids = Math.random() - 0.5;
     }
-
+    
     public double activer(double entrée) {
         return Math.max(0, poids * entrée);  // Fonction d'activation ReLU
     }
