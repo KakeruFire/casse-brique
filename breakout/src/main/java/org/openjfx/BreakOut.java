@@ -141,6 +141,7 @@ public class BreakOut extends Application {
 
         //Attaque spéciale
         finalFlash = new FinalFlash(plateforme);
+        finalFlash.resetCutInPos();
 
         if (inMenu) {
             canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu
@@ -158,7 +159,7 @@ public class BreakOut extends Application {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
                 if(!Balle.isStuck()){
-                    finalFlash.cPressed(e, plateforme);
+                    finalFlash.cPressed(e, plateforme, loop);
                 }
                 
             }
@@ -196,7 +197,7 @@ public class BreakOut extends Application {
         if (gameStarted) {
             loop++;
 
-            finalFlash.finalFlash(plateforme);
+            finalFlash.finalFlash(plateforme, loop);
             if(finalFlash.isFinish()){
                 balle.updatePosition(plateforme);
             }

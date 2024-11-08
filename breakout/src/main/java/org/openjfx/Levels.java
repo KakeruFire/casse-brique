@@ -157,8 +157,8 @@ public class Levels {
         for (int i = 5; i < level.length; i++) {
             level[i] = aleaLevel(i);
             for(int[] j : level[i]){
-                System.out.println(Arrays.toString(j));
-            }System.out.println();
+                //System.out.println(Arrays.toString(j));
+            }//System.out.println();
         }
 
     }
