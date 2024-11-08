@@ -141,7 +141,6 @@ public class BreakOut extends Application {
 
         //Attaque spéciale
         finalFlash = new FinalFlash(plateforme);
-        finalFlash.resetCutInPos();
 
         if (inMenu) {
             canvas.setOnMouseClicked(this::handleMouseClick); // Gère les clics dans le menu

@@ -20,7 +20,7 @@ import javafx.scene.input.KeyEvent;
  * </ul>
  * 
  * @author Elias Dai
- * @version 1.0
+ * @version 2.2
  */
 public class FinalFlash extends Sprite {
     private boolean finish; // Si il est fini
@@ -39,7 +39,7 @@ public class FinalFlash extends Sprite {
      *                   être tiré le finalFlash
      */
     public FinalFlash(Plateforme plateforme) {
-        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, (407 * BreakOut.getScreenWidth()) / 847, BreakOut.getScreenWidth(), "finalFlashCutIn.gif", new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
+        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn.gif", new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
@@ -83,6 +83,20 @@ public class FinalFlash extends Sprite {
      */
     public boolean isStart() {
         return start;
+    }
+    /**
+     * Méthode qui permet de modifier le champ startPos
+     * @param startPos un entier qui sera le nouveau startPos
+     */
+    public void setStartPos(int startPos) {
+        this.startPos = startPos;
+    }
+    /**
+     * Méthode qui permet de modifier le champ cIStart
+     * @param startPos un entier qui sera le nouveau cIStart
+     */
+    public void setcIStart(long cIStart) {
+        this.cIStart = cIStart;
     }
 
     /**
@@ -142,7 +156,7 @@ public class FinalFlash extends Sprite {
      * Méthode qui rénitialise la position et la dimension du Sprite pour l'attaque
      * @param plateforme de type Plateforme qui est la plateforme ou est lancé le final flash
      */
-    private void resetFF(Plateforme plateforme) {
+    public void resetFF() {
         this.posX = this.startPos - 25;
         this.posY = 50;
         this.width = (int) ((Brick.getBrickWidth() * 1.5) * 1.5);
@@ -173,8 +187,8 @@ public class FinalFlash extends Sprite {
             this.start = false;
             this.cutIn = false;
             this.setImage("finalFlashCutIn.gif");
-            resetHitboxPosition(plateforme);
-            resetCutInPos();
+            this.resetHitboxPosition(plateforme);
+            this.resetCutInPos();
         }
     }
 
@@ -234,7 +248,7 @@ public class FinalFlash extends Sprite {
      */
     public void finalFlash(Plateforme plateforme, long loop) {
         if (this.start && !this.finish) {
-            this.cutIn(loop, plateforme);
+            this.cutIn(loop);
             if (cutIn) {
                 this.move();
             }
@@ -262,9 +276,9 @@ public class FinalFlash extends Sprite {
      * @param plateforme de type Plateform qui est la plateforme sur laquelle le
      *                  final flash va être tiré.
      */
-    private void cutIn(long loop, Plateforme plateforme) {
-        if (loop % (cIStart + 270) == 0 && !cutIn) {
-            resetFF(plateforme);
+    private void cutIn(long loop) {
+        if (loop != 0 && loop % (cIStart + 270) == 0 && !cutIn) {
+            resetFF();
             this.setImage("finalFlash.gif");
             this.cutIn = true;
         }
