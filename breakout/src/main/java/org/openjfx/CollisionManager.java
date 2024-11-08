@@ -3,11 +3,13 @@ package org.openjfx;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.ProgressBar;
+
 import org.openjfx.Sprites.FinalFlash;
 
 public class CollisionManager {
 
-    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop, Score sc, Sound effect) {
+    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop, Score sc, Sound effect, ProgressBar progress) {
         int brickRows = Levels.getBrickRows();
         int brickCols = Levels.getBrickCols();
         boolean ff = false;
@@ -28,17 +30,17 @@ public class CollisionManager {
                         if (!brick.isInvincible()) {
 
                             brick.dicrease();
-                            if (brick.getResistance() != 0) {
-
-                                brick.morph();
-
+                            // Vérifiez si la brique est détruite
+                            if (brick.getResistance() == 0) {
+                                sc.setScore(sc.getScore() + 10);  // Augmenter le score
+                                progress.incrementBricksBroken(); // Incrémente la jauge
+                            } else {
+                                brick.morph();  // Change l'apparence si la brique n'est pas encore détruite
                             }
-                            effect.playSound(1);
-                            brick.setLoopStart(loop);
-                            brick.setLoopStop(loop);
 
-                            sc.setScore(sc.getScore() + 10);
-                            // Augmenter le score
+                        effect.playSound(1);
+                        brick.setLoopStart(loop);
+                        brick.setLoopStop(loop);
                         } else {
                             effect.playSound(5); // ! Discuter de la position de ce son
                         }

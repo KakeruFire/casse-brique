@@ -5,6 +5,7 @@ import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
+import org.openjfx.Sprites.ProgressBar;
 
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
@@ -82,6 +83,8 @@ public class BreakOut extends Application {
 
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
+    private ProgressBar progress; 
+
     // Initialisation du score
     private Score sc = new Score();
 
@@ -180,6 +183,7 @@ public class BreakOut extends Application {
 
         // * Initialisation de l'attaque spéciale
         finalFlash = new FinalFlash(plateforme);
+        progress = new ProgressBar() ;
 
         // * Gestion des clics de souris pour le menu principal
         if (inMenu) {
@@ -202,10 +206,11 @@ public class BreakOut extends Application {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
                 if (!Balle.isStuck()) {
-                    finalFlash.cPressed(e, plateforme);
+                    finalFlash.cPressed(e, plateforme, progress); // Passe la jauge comme paramètre
                 }
             }
         });
+        
 
         // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
         canvas.requestFocus();
@@ -250,12 +255,13 @@ public class BreakOut extends Application {
             Brick.display(gc);
             plateforme.draw(gc);
             drawScorebar(gc);
+            progress.drawPrograssBar(gc);
             if (finalFlash.isStart()) {
                 finalFlash.drawHitbox(gc);
             }
 
             // Gérer les collisions
-            CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
+            CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect,progress);
             CollisionManager.handlePlatformCollision(balle, plateforme);
             CollisionManager.handleWallCollisions(balle, width);
             CollisionManager.handleGroundCollision(balle, plateforme);

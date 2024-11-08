@@ -117,17 +117,20 @@ public class FinalFlash extends Sprite{
      * @param plateform de type plateforme qui est la plateforme ou le Final Flash va être tiré.
      * @return true si c'est le cas, false sinon.
      */
-    public void cPressed(KeyEvent event, Plateforme plateforme){
-        if(event != null && event.getCode() == javafx.scene.input.KeyCode.C){
-            if(!this.kCPressed){
+    public void cPressed(KeyEvent event, Plateforme plateforme, ProgressBar progress) {
+        if(event != null && event.getCode() == javafx.scene.input.KeyCode.C) {
+            // Vérifie si la jauge est pleine
+            if (!this.kCPressed && progress.isFull()) {
                 this.activate();
-                if (plateforme != null){
+                if (plateforme != null) {
                     this.resetHitboxPosition(plateforme);
                 }
                 this.kCPressed = true;
+                progress.reset(); // Réinitialise la jauge après activation
             }
         }
     }
+    
     /**
      * Méthode qui active le Final Flash
      */

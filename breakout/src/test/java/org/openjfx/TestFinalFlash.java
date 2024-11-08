@@ -9,13 +9,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
-
+import org.openjfx.Sprites.ProgressBar;
 import javafx.scene.input.KeyEvent;
 
 public class TestFinalFlash {
     private Plateforme plateform = new Plateforme(10, 700, "");
     private FinalFlash finalFlash = new FinalFlash(plateform);
     private Brick brick = new Brick(10, 80, 1, "");
+    private ProgressBar progress = new ProgressBar() ;
 
 
     @BeforeEach
@@ -23,6 +24,8 @@ public class TestFinalFlash {
         plateform = new Plateforme(10, 700, "");
         finalFlash = new FinalFlash(plateform);
         brick = new Brick(0, 80, 1, "");
+        progress = new ProgressBar(); // Initialisation de la jauge
+        progress.fill(); // On remplit la jauge pour simuler qu'elle est pleine
     }
     @Test
     public void testCPressed(){
@@ -35,19 +38,19 @@ public class TestFinalFlash {
         assertFalse(finalFlash.iskCPressed());
 
         //On test le cas ou aucune touche n'a été préssé:
-        finalFlash.cPressed(new KeyEvent(null, null, null, null, false, false, false, false), plateform);
+        finalFlash.cPressed(new KeyEvent(null, null, null, null, false, false, false, false), plateform,progress);
         assertFalse(finalFlash.isStart());
         assertTrue(finalFlash.isFinish());
         assertFalse(finalFlash.iskCPressed());
 
         //On teste le cas si une autre touche que c a été préssé:
-        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.D, false, false, false, false), plateform);
+        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.D, false, false, false, false), plateform, progress);
         assertFalse(finalFlash.isStart());
         assertTrue(finalFlash.isFinish());
         assertFalse(finalFlash.iskCPressed());
 
         //On test le cas ou la bonne touche a été présssé:
-        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
+        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform,progress);
         assertTrue(finalFlash.isStart());
         assertTrue(!finalFlash.isFinish());
 
