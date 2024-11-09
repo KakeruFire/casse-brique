@@ -85,7 +85,7 @@ public class Balle extends Sprite {
      */
 
     public boolean isCollideWithSprite(Hitbox hitbox) {
-        return this.posX + radius/2 >= hitbox.getPosX() && this.posX + radius/2 <= hitbox.getPosX() + hitbox.getWidth() &&
+        return this.posX + radius/2 >= hitbox.getPosX() && this.posX + radius <= hitbox.getPosX() + hitbox.getWidth() &&
                 this.posY + radius >= hitbox.getPosY() && this.posY - radius/3 <= hitbox.getPosY() + hitbox.getHeight();
     }
 
