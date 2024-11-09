@@ -118,8 +118,9 @@ public class Levels {
      * @return un double tableau d'entiers représentant le niveau ainsi généré
      */
     public static int[][] aleaLevel(int difficulty) {
-        if (difficulty <= 0)
+        if (difficulty <= 0){
             difficulty = 1;
+        }
 
         int[][] lvl = new int[brickRows][brickCols];
         Random r = new Random();
@@ -128,7 +129,7 @@ public class Levels {
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 for (int k = 0; k < (int) (difficulty*1.5); k++) {
-                    a = r.nextInt((int) (difficulty/2));
+                    a = r.nextInt(((int) (difficulty/2) == 0)? 1 : (int) (difficulty/2));
                     if (a == 0) {
                         b++;
                     }
@@ -156,9 +157,9 @@ public class Levels {
         // Génération des niveaux aléatoires
         for (int i = 5; i < level.length; i++) {
             level[i] = aleaLevel(i);
-            for(int[] j : level[i]){
-                //System.out.println(Arrays.toString(j));
-            }//System.out.println();
+            /*for(int[] j : level[i]){
+                System.out.println(Arrays.toString(j));
+            }System.out.println();*/
         }
 
     }
