@@ -1,7 +1,5 @@
 package org.openjfx.Sprites;
 
-import java.lang.reflect.Array;
-
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 

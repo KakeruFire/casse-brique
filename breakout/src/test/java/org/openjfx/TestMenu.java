@@ -4,8 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openjfx.Menu;
-import org.openjfx.Sprites.Button;
 
 public class TestMenu {
 
