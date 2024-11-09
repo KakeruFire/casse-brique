@@ -146,10 +146,9 @@ public class FinalFlash extends Sprite {
      */
     public void resetCutInPos() {
         this.posX = 0;
-        this.height = 407;
+        this.posY = BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2;
         this.width = BreakOut.getScreenWidth();
-        this.height = (this.height * BreakOut.getScreenWidth()) / 847;
-        this.posY = BreakOut.getScreenHeight() / 2 - this.height/2 ;
+        this.height = (407 * BreakOut.getScreenWidth()) / 847;
 
     }
     /**
@@ -187,7 +186,6 @@ public class FinalFlash extends Sprite {
             this.start = false;
             this.cutIn = false;
             this.setImage("finalFlashCutIn.gif");
-            this.resetHitboxPosition(plateforme);
             this.resetCutInPos();
         }
     }

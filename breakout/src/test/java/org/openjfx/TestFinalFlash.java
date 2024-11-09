@@ -106,10 +106,6 @@ public class TestFinalFlash {
         assertFalse(finalFlash.iskCPressed());
         assertFalse(finalFlash.isCutIn());
 
-        //On teste si la position de la hitbox a bien été rénitialiser
-        assertTrue(finalFlash.getHitbox().getPosX() == plateform.getPosX());
-        assertTrue(finalFlash.getHitbox().getPosY() == (int) (finalFlash.getHeight() * 1.5));
-
         //On teste si le cut-in a bien été remis
         assertFalse(isFF());
         assertTrue(isCutIn());
@@ -131,7 +127,10 @@ public class TestFinalFlash {
          //On mime le fait qu'on ait activé correctement la méthode cPressed:
          long loop = 0;
          finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform, loop);
-
+         finalFlash.resetCutInPos();
+         assertFalse(finalFlash.isCutIn());
+         assertTrue(isCutIn());
+         assertFalse(isFF());
          assertFalse(finalFlash.isCutIn());
 
          //Test:
@@ -153,14 +152,11 @@ public class TestFinalFlash {
      * Informe si la méthode resetCutIn a été appelé ou non
      */
     public boolean isCutIn(){
-
-        finalFlash.setPosX(0);
-        finalFlash.setHeight(407);
         
         return finalFlash.getPosX() == 0 &&
         finalFlash.getWidth() == BreakOut.getScreenWidth() &&
-        finalFlash.getHeight() == (finalFlash.getHeight() * BreakOut.getScreenWidth()) / 847 &&
-        finalFlash.getPosY() == BreakOut.getScreenHeight() / 2 - finalFlash.getHeight()/2 ;
+        finalFlash.getHeight() == (407 * BreakOut.getScreenWidth()) / 847 &&
+        finalFlash.getPosY() == BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2 ;
 
     }
     /*
