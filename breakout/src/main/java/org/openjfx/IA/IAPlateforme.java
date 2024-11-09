@@ -3,50 +3,87 @@ package org.openjfx.IA;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 
+/**
+ * La classe {@code IAPlateforme} représente une plateforme contrôlée par une
+ * intelligence artificielle (IA)
+ * qui suit la position d'une balle. Elle utilise un réseau neuronal pour
+ * adapter ses mouvements et décider
+ * de sa trajectoire en fonction de la position de la balle.
+ * <p>
+ * La classe permet le déplacement de la plateforme en fonction de la position
+ * de la balle en utilisant
+ * des méthodes pour ajuster sa position sur les axes X et Y. Le niveau de
+ * difficulté peut être spécifié,
+ * bien que ce dernier ne soit pas encore utilisé dans cette version.
+ * </p>
+ * @author Ibrir Mohamed
+ */
+
 public class IAPlateforme extends Plateforme {
 
     private static final int width = 1024;
     private static final int height = 768;
-    private int difficulty;
 
     private ReseauNeuronal reseau;
 
-    public IAPlateforme(String ImageName, int difficulty) { // la difficulté n'est pas encore utilisé
+    /**
+     * Initialise une nouvelle instance d'{@code IAPlateforme} avec le nom de
+     * l'image et le niveau de difficulté.
+     *
+     * @param ImageName  le nom de l'image de la plateforme
+     * @param difficulty le niveau de difficulté (1 à 3)
+     */
+
+    public IAPlateforme(String ImageName) { // la difficulté n'est pas encore utilisé
         super(width / 2, height / 2, ImageName);
-        if (difficulty < 1) {
-            this.difficulty = 1;
-        } else if (difficulty > 3) {
-            this.difficulty = 3;
-        } else {
-            this.difficulty = difficulty; // C'est ici qu'il faut assigner la valeur correctement
-        }
         reseau = new ReseauNeuronal(3); // Réseau avec 3 neurones
     }
 
+    /**
+     * Effectue le déplacement de la plateforme en fonction de la position de la
+     * balle.
+     *
+     * @param balle la balle dont la position est utilisée pour guider la plateforme
+     */
+
     public void moveAI(Balle balle) {
+        // Appel des méthodes de mouvement
+        if (this.posY < balle.getPosY()) {
+            moveIAX(balle);
+        } else {
+            moveIAY(balle);
+        }
+    }
+
+    /**
+     * Déplace la plateforme IA sur l'axe X en fonction de la position de la balle
+     * et des décisions
+     * prises par le réseau neuronal. Utilise un système de récompenses pour ajuster
+     * le poids des neurones
+     * en fonction de la distance à la balle.
+     *
+     * @param balle la balle dont la position est utilisée pour guider la plateforme
+     */
+    private void moveIAX(Balle balle) {
         double[] entrées = {
                 balle.getPosX() - this.posX, // Distance en X
                 balle.getPosY() - this.posY, // Distance en Y
                 Math.random() // Bruit aléatoire
         };
 
-        double décision = reseau.decider(entrées);
-        System.out.println("Décision : " + décision); // Log pour observer la décision
+        double decision = reseau.decider(entrées);
 
-        double reward;
-        if (this.posY < balle.getPosY()) {
-            if (Math.abs((balle.getPosX()+ getWidth())/2 - this.posX) > balle.getPosX()) {
-                reward = 1; // Récompense positive
-            } else if (Math.abs((balle.getPosX()+ getWidth())/2 - this.posX) > balle.getPosX() + 30) {
-                reward = 0.5; // Récompense neutre
-            } else {
-                reward = -0.5; // Récompense négative
-            }
+        double reward = 0;
+
+        if (Math.abs((balle.getPosX() + getWidth()) / 2 - this.posX) > balle.getPosX()) {
+            reward = 1; // Récompense positive
+        } else if (Math.abs((balle.getPosX() + getWidth()) / 2 - this.posX) > balle.getPosX() + 30) {
+            reward = 0.5; // Récompense neutre
         } else {
             reward = -0.5; // Récompense négative
         }
 
-        reward = Math.max(-1, Math.min(reward, 1.5));
+        reward = Math.max(-1, Math.min(reward, 1));
 
         reseau.ajusterPoids(reward);
 
@@ -54,19 +91,17 @@ public class IAPlateforme extends Plateforme {
         double vitesse = Math.min(2, distance / 20); // Ajustement de la vitesse
 
         if (this.posY + this.getHeight() < balle.getPosY()) {
-            if (décision > 0) {
+            if (decision > 0) {
                 this.posX -= vitesse; // Se déplace à gauche
             } else {
                 this.posX += vitesse; // Se déplace à droite
             }
-        } else if (this.posX <= balle.getPosX() && this.posX + this.getWidth() >= balle.getPosX()) {
-            if (balle.getPosX() < 0) {
+        } else {
+            if (decision > 0) {
                 this.posX += vitesse; // Se déplace à droite
-            } else{
+            } else {
                 this.posX -= vitesse; // Se déplace à gauche
             }
-        } else {
-            this.posX += 0;
         }
 
         // Garder la plateforme dans les limites
@@ -76,10 +111,61 @@ public class IAPlateforme extends Plateforme {
             this.posX = width - getPWidth();
     }
 
+    /**
+     * Déplace la plateforme IA sur l'axe Y en fonction de la position de la balle.
+     * Ce déplacement est conçu pour éviter la balle si elle est directement
+     * au-dessus de la plateforme
+     * en se recentrant ou en s'éloignant latéralement.
+     *
+     * @param balle la balle dont la position est utilisée pour guider la plateforme
+     */
+
+    private void moveIAY(Balle balle) {
+
+        double positionCentrale = width / 2 - getPWidth() / 2; // Centre de l'écran
+        double seuilProximiteX = 40; // Seuil de proximité pour éviter en X
+        double seuilProximiteY = 50; // Seuil de proximité pour éviter en Y
+        double vitesseMax = 5; // Vitesse maximale pour éviter
+
+        if (balle.getPosY() > this.posY + seuilProximiteY) {
+            if (this.posX < positionCentrale) {
+                this.posX += Math.min(vitesseMax, positionCentrale - this.posX);
+            } else if (this.posX > positionCentrale) {
+                this.posX -= Math.min(vitesseMax, this.posX - positionCentrale);
+            }
+        }
+
+        else if (Math.abs(balle.getPosX() - this.posX) < seuilProximiteX && balle.getPosY() < this.posY) {
+            // Si la balle est à gauche, aller vers la droite pour éviter, et inversement
+            if (balle.getPosX() < this.posX) {
+                this.posX += vitesseMax;
+            } else {
+                this.posX -= vitesseMax;
+            }
+        }
+
+        if (this.posX < 0) {
+            this.posX = 0;
+        }
+        if (this.posX + getPWidth() > width) {
+            this.posX = width - getPWidth();
+        }
+    }
+
     private final int aiDelay = 1;
     private int aiDelayCounter = aiDelay;
 
-    // Déplacement de l'ordinateur en fonction de la balle
+    /**
+     * Contrôle le déplacement de la plateforme en mode "ordinateur" en fonction de
+     * la position de la balle,
+     * avec un délai de réaction défini. Ce mode permet à la plateforme de se
+     * rapprocher de la balle
+     * lorsqu'elle est au-dessus et de s'éloigner lorsqu'elle est en dessous.
+     *
+     * @param balle la balle dont la position est utilisée pour ajuster la position
+     *              de la plateforme
+     */
+
     public void moveCP(Balle balle) {
         // Temps de réaction
         if (aiDelayCounter > 0) {

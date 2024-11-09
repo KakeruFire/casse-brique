@@ -13,6 +13,7 @@ import javafx.scene.input.KeyEvent;
  * classe utilise un drapeau statique
  * {@code isMoving} pour s'assurer que la balle ne démarre qu'une seule fois.
  * </p>
+ * @author Ibrir Mohamed
  */
 public class StartWithBalle extends Start {
 

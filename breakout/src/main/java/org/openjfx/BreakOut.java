@@ -48,7 +48,7 @@ public class BreakOut extends Application {
     // Initialisation de la balle
     private Balle balle;
     private StartWithBalle startballe;
-    private int speedBall = 2;
+    private int speedBall = 3;
 
     // Initialisation des briques
     int brickRows = Levels.getBrickRows();
@@ -89,7 +89,7 @@ public class BreakOut extends Application {
 
         plateforme = new Plateforme((width / 2), (height - 70), "newplat.png"); // les dimensions changent en fonction
                                                                                 // de la taille de l'ecran
-        ia = new IAPlateforme("newplat.png", 1);
+        ia = new IAPlateforme("newplat.png");
         balle = new Balle(speedBall);
         startballe = new StartWithBalle();
 
