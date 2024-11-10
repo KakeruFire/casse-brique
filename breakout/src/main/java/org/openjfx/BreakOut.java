@@ -3,6 +3,12 @@ package org.openjfx;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.PowerUp;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Iterator;
+
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
 import org.openjfx.Sprites.ProgressBar;
@@ -78,6 +84,9 @@ public class BreakOut extends Application {
     private int brickCols = Levels.getBrickCols();
     private Brick[][] allBrick = Brick.getAllBrick();
     private int gap = Brick.getGap();
+
+    private List<PowerUp> activePowerUps = new ArrayList<>();
+
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
@@ -241,8 +250,7 @@ public class BreakOut extends Application {
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
             gc.setFill(Color.WHITE); // affiche le jeu
-        }
-        if (gameStarted) {
+
             loop++;
 
             finalFlash.finalFlash(plateforme);
@@ -266,6 +274,7 @@ public class BreakOut extends Application {
             CollisionManager.handleWallCollisions(balle, width);
             CollisionManager.handleGroundCollision(balle, plateforme);
 
+            updatePowerUps(gc);
         } else {
             balle.resetPosition(plateforme);
             // reset aussi le sens du mouvement !!!!
@@ -295,6 +304,28 @@ public class BreakOut extends Application {
         } else if (!gameStarted) {
             gameStarted = true;
             inMenu = false;
+        }
+    }
+
+    public void spawnPowerUp(PowerUp powerup) {
+        activePowerUps.add(powerup);
+    }
+    
+    private void updatePowerUps(GraphicsContext gc) {
+        Iterator<PowerUp> iterator = activePowerUps.iterator();
+
+        while (iterator.hasNext()) {
+            PowerUp powerup = iterator.next();
+            powerup.updatePosition(); // Faire tomber le power-up
+            powerup.draw(gc); // Dessiner le power-up
+
+            // Vérifie la collision avec la plateforme
+            if (CollisionManager.checkCollision(plateforme, powerup)) {
+                powerup.applyEffect(this); // Applique l'effet via PowerUp
+                iterator.remove(); // Retire le power-up de la liste active
+            } else if (powerup.getPosY() > height) {
+                iterator.remove(); // Retire si le power-up tombe en dehors de l’écran
+            }
         }
     }
 

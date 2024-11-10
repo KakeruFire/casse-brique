@@ -1,5 +1,6 @@
 package org.openjfx.Sprites;
 
+import org.openjfx.BreakOut;
 import org.openjfx.Levels;
 
 import javafx.scene.canvas.GraphicsContext;
@@ -50,6 +51,9 @@ public class Brick extends Sprite {
     private long loopStart = -1; //tour de boucle quand la balle est devenu invincible
     private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
 
+    //Powerup
+    private PowerUp powerup ;
+
     //Hitboxs de la Brique
     //réglages des dimensions
     private int lRWidth = this.width/8;
@@ -81,6 +85,30 @@ public class Brick extends Sprite {
         }else{
             brickImage = new String[]{ imageName + 1 + ".png", imageName + 2 + ".png", imageName + 3 + ".png" };
         } 
+    }
+
+    /**
+     * Constructeur de la classe Brick avec Powerup.
+     * Initialise tous les attributs d'instance de Brick et de Sprite.
+     * 
+     * @param posX un entier qui est la position en x de la brique
+     * @param posY un entier qui est la position en x de la brique
+     * @param resistance un entier qui est la resistance de la brique
+     * @param imageName un String qui est le nom de l'image de la brique
+     * @param powerup un Powerup attitre a la brique
+     */
+    public Brick(int posX, int posY, int resistance, String imageName, PowerUp powerup) {
+        super(posX, posY, brickWidth, brickHeight, (imageName.equals("Bricks/unbreakableBrick.png")? imageName : imageName + resistance +".png"));
+        if(resistance < -1){
+            resistance = -1;
+        }
+        this.resistance = resistance;
+        if (resistance == -1){
+            this.invincible = true;
+        }else{
+            brickImage = new String[]{ imageName + 1 + ".png", imageName + 2 + ".png", imageName + 3 + ".png" };
+        } 
+        this.powerup = powerup ;
     }
     /**
      * Méthode qui permet d'obtenir gap qui est l'espace entre les briques
@@ -248,6 +276,9 @@ public class Brick extends Sprite {
         this.resistance--;
         if (this.resistance < 0){
             resistance = 0;
+            if (hasPowerUp()) {
+                BreakOut.getInstance().spawnPowerUp(releasePowerUp());
+            }
         }
     }
     /**
@@ -281,5 +312,15 @@ public class Brick extends Sprite {
             this.resetInvincible();
         }
     }
+
+    public PowerUp releasePowerUp() {
+            PowerUp temp = powerup ;
+            powerup = null; // Le power-up est libéré
+            return temp;
+        }
+    
+        public boolean hasPowerUp() {
+            return powerup != null;
+        }
 
 }
