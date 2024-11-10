@@ -253,7 +253,7 @@ public class BreakOut extends Application {
             plateforme.draw(gc);
 
             if(finalFlash.isStart()){
-                finalFlash.draw(gc);
+                finalFlash.drawAnimation(gc, loop);
             }
             drawScorebar(gc);
 

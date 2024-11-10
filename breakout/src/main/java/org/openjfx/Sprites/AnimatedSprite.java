@@ -42,6 +42,7 @@ public class AnimatedSprite extends Sprite{
      */
     public void setFrames(String imagesPath, String imagesExtension, int nbImages){
         this.frames = new Image[nbImages];
+        this.currentFrame = 0;
         for(int i = 0; i < frames.length; i++){
             try {
                 this.frames[i] = new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imagesPath + "-" + i + imagesExtension)));

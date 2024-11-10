@@ -39,7 +39,7 @@ public class FinalFlash extends AnimatedSprite {
      *                   être tiré le finalFlash
      */
     public FinalFlash(Plateforme plateforme) {
-        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn",".png",20,63, new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
+        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn/finalFlashCutIn",".png",30,63, new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
@@ -185,7 +185,8 @@ public class FinalFlash extends AnimatedSprite {
             this.kCPressed = false;
             this.start = false;
             this.cutIn = false;
-            this.setFrames("finalFlashCutIn", ".png", 63);
+            this.setFrames("finalFlashCutIn/finalFlashCutIn", ".png", 63);
+            this.setFps(30);
             this.resetCutInPos();
         }
     }
@@ -275,9 +276,10 @@ public class FinalFlash extends AnimatedSprite {
      *                  final flash va être tiré.
      */
     private void cutIn(long loop) {
-        if (loop != 0 && loop % (cIStart + 270) == 0 && !cutIn) {
+        if (this.getCurrentFrame() == (this.getFrames().length - 1) && !cutIn) {
             resetFF();
-            this.setImage("finalFlash.gif");
+            this.setFrames("finalFlash/finalFlash", ".png", 12);
+            this.setFps(33);
             this.cutIn = true;
         }
     }
