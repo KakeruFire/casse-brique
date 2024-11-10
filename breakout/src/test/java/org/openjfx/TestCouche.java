@@ -7,7 +7,7 @@ import org.openjfx.IA.Couche;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CoucheTest {
+public class TestCouche {
 
     private Couche couche;
     private int nombreDeNeurones;
