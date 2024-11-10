@@ -23,8 +23,14 @@ public class Balle extends Sprite {
         super((largeur / 2), (hauteur / 2), 16, 16, "");
         this.vx = speed;
         this.vy = speed;
-        this.speed = speed;
+        this.vmin = speed;
+        this.vmax = (int) (1.5 * speed);
         this.radius = this.width / 2;
+    }
+
+    // Méthodes d'accès pour avoir la valeur de isStuck
+    public static boolean isStuck() {
+        return isStuck;
     }
 
     // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
@@ -80,10 +86,12 @@ public class Balle extends Sprite {
      * @param sprite le sprite à vérifier
      * @return true si collision détectée, sinon false
      */
-    public boolean isCollideWithSprite(Sprite sprite) {
-        return this.posX + radius / 2 > sprite.getPosX()
-                && this.posX - radius / 2 < sprite.getPosX() + sprite.getWidth() &&
-                this.posY + radius > sprite.getPosY() && this.posY - radius / 2 < sprite.getPosY() + sprite.getHeight();
+
+    public boolean isCollideWithSprite(Hitbox hitbox) {
+        return this.posX + radius / 1.5 >= hitbox.getPosX()
+                && this.posX + radius / 2 <= hitbox.getPosX() + hitbox.getWidth() &&
+                this.posY + radius >= hitbox.getPosY()
+                && this.posY - radius / 2 <= hitbox.getPosY() + hitbox.getHeight();
     }
 
     /**
@@ -104,6 +112,17 @@ public class Balle extends Sprite {
                 this.vx = -this.vx;
                 if (b)
                     this.vy = -this.vy;
+
+                if (this.vx == 0) {
+                    if (this.isCollideWithSprite(brique.getUp())) {
+                        this.vy = -Math.abs(this.vy);
+                        System.out.println(1);
+                    } else {
+                        this.vy = Math.abs(this.vy);
+                        System.out.println(1);
+                    }
+                    this.vx = -this.vx;
+                }
             }
         }
     }
@@ -167,22 +186,38 @@ public class Balle extends Sprite {
 
     public void reboundHorizontalGauche() {
         if (this.vx == 0) {
-            this.vx = -speed;
+            this.vx = -this.speed;
         } else {
-            this.vx = -Math.abs(vx);
+            this.vx = (int) (-Math.abs(vx) * 1.3);
         }
     }
 
     public void reboundHorizontalDroite() {
         if (this.vx == 0) {
-            this.vx = speed;
+            this.vx = this.speed;
         } else {
-            this.vx = Math.abs(vx);
+            this.vx = (int) (Math.abs(vx) * 1.3);
         }
     }
 
     public void reboundVertical() {
-        this.vy = -vy;
+        this.vy = -this.vy;
+    }
+
+    public void reboundHorizontalMilieuDroit() {
+        if (this.vx == 0) {
+            this.vx = (int) (0.7 * this.speed);
+        } else {
+            this.vx = (int) (Math.abs(vx) * 0.7);
+        }
+    }
+
+    public void reboundHorizontalMilieuGauche() {
+        if (this.vx == 0) {
+            this.vx = (int) (0.7 * -this.speed);
+        } else {
+            this.vx = (int) (Math.abs(vx) * -0.7);
+        }
     }
 
     /**
@@ -257,6 +292,98 @@ public class Balle extends Sprite {
     public void resume() {
         this.vy = this.speed;
         this.vx = this.speed;
+    }
+
+    /**
+     * @return int return the vmin
+     */
+    /**
+     * Ajuste la vitesse de la balle pour rester entre les limites définies de
+     * {@code vmin} et {@code vmax}.
+     * <p>
+     * La vitesse est calculée comme la norme de ses composantes {@code vx} et
+     * {@code vy}.
+     * Si la vitesse de la balle est inférieure à {@code vmin}, elle est légèrement
+     * augmentée
+     * en ajustant les composantes {@code vx} et {@code vy}. Si elle dépasse
+     * {@code vmax},
+     * les composantes de vitesse sont réduites pour limiter la vitesse maximale.
+     * </p>
+     */
+    public void limitSpeed() {
+        int ballSpeed = (int) Math.sqrt(vy * vy + vx * vx);
+        if (ballSpeed < vmin) {
+            double scale = (double) vmin / ballSpeed;
+            this.vx *= scale;
+            this.vy *= scale;
+        } else if (ballSpeed > vmax) {
+            double scale = (double) vmax / ballSpeed;
+            this.vx *= scale;
+            this.vy *= scale;
+        }
+    }
+
+    /**
+     * Ajuste la vitesse verticale (`vy`) de la balle pour garantir qu'elle reste
+     * au-dessus d'un seuil minimum. Si `vy` est actuellement égal à 0, il sera
+     * réinitialisé à la valeur définie par `vmin` pour maintenir le mouvement.
+     *
+     * Cette méthode permet d'éviter que la balle s'arrête complètement dans le
+     * sens vertical, en assurant qu'elle conserve toujours une vitesse minimale.
+     *
+     * Conditions préalables :
+     * - vmin doit être défini et représenter une vitesse minimale positive et non
+     * nulle.
+     *
+     * Effets :
+     * - vy sera égal à `vmin` s'il était auparavant nul.
+     */
+    public void adjustVy() {
+        if (this.vy == 0) {
+            this.vy = this.vmin;
+        }
+    }
+
+    /**
+     * @return int return the speed
+     */
+    public int getSpeed() {
+        return speed;
+    }
+
+    /**
+     * @param speed the speed to set
+     */
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
+    /**
+     * @return int return the vmin
+     */
+    public int getVmin() {
+        return vmin;
+    }
+
+    /**
+     * @param vmin the vmin to set
+     */
+    public void setVmin(int vmin) {
+        this.vmin = vmin;
+    }
+
+    /**
+     * @return int return the vmax
+     */
+    public int getVmax() {
+        return vmax;
+    }
+
+    /**
+     * @param vmax the vmax to set
+     */
+    public void setVmax(int vmax) {
+        this.vmax = vmax;
     }
 
 }
