@@ -7,7 +7,8 @@ import org.openjfx.Sprites.FinalFlash;
 
 public class CollisionManager {
 
-    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop, Score sc, Sound effect) {
+    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop,
+            Score sc, Sound effect) {
         int brickRows = Levels.getBrickRows();
         int brickCols = Levels.getBrickCols();
         boolean ff = false;
@@ -29,11 +30,12 @@ public class CollisionManager {
 
                             brick.dicrease();
                             if (brick.getResistance() != 0) {
-
+                                effect.playSound(1);
                                 brick.morph();
 
+                            } else {
+                                effect.playSound(2);
                             }
-                            effect.playSound(1);
                             brick.setLoopStart(loop);
                             brick.setLoopStop(loop);
 

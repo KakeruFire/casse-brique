@@ -28,7 +28,7 @@ public class GameManager {
             resetGame(BreakOut.getInstance().getScore(), Brick.getAllBrick(), false);
         } else {
             // Si des vies restantes, remet la balle en position initiale
-            effect.playSound(2);
+            effect.playSound(3);
             balle.pause();
             balle.resetPosition(plateforme);
             balle.updatePosition(plateforme);

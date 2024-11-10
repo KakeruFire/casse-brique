@@ -332,15 +332,15 @@ public class Menu {
     void playMusicLvl(int lvl) {
         // Musique pour chaque niveau en fonction de la logique que vous aviez déjà
         if (lvl < 3) {
-            BreakOut.getOst().loopMusic(3);
-        } else if (lvl < 5) {
-            BreakOut.getOst().loopMusic(6);
-        } else if (lvl < 7) {
             BreakOut.getOst().loopMusic(2);
+        } else if (lvl < 5) {
+            BreakOut.getOst().loopMusic(3);
+        } else if (lvl < 7) {
+            BreakOut.getOst().loopMusic(4);
         } else if (lvl < 9) {
-            BreakOut.getOst().loopMusic(1);
+            BreakOut.getOst().loopMusic(5);
         } else {
-            BreakOut.getOst().loopMusic(7);
+            BreakOut.getOst().loopMusic(6);
         }
     }
 
@@ -361,8 +361,7 @@ public class Menu {
                 break;
             case 5:
                 handleGameOverMenu(mouseX, mouseY);
-                BreakOut.getEffect().playSound(3);
-                BreakOut.getOst().loopMusic(5);
+                BreakOut.getOst().playMusic(5);
                 break;
             default:
                 handleLvlMenu(mouseX, mouseY);
