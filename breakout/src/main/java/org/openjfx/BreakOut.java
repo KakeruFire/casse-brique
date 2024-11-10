@@ -205,8 +205,8 @@ public class BreakOut extends Application {
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                if (!Balle.isStuck()) {
-                    finalFlash.cPressed(e, plateforme);
+                if(!Balle.isStuck()){
+                    finalFlash.cPressed(e, plateforme, loop);
                 }
             }
         });
@@ -231,8 +231,10 @@ public class BreakOut extends Application {
         } else if (inMenu && inWhichMenu == 1) {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
-            menu.drawLvlMenu(gc); // affiche le menu des niveaux
-        } else if (inMenu && inWhichMenu == 5) {
+            menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
+        }else if (inMenu && inWhichMenu == 6){
+            menu.drawBOSS(gc);
+        }else if (inMenu && inWhichMenu == 5) {
             menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
         } else if (gameStarted) {
             gc.setFill(Color.BLACK);
@@ -244,8 +246,8 @@ public class BreakOut extends Application {
         if (gameStarted) {
             loop++;
 
-            finalFlash.finalFlash(plateforme);
-            if (finalFlash.isFinish()) {
+            finalFlash.finalFlash(plateforme, loop);
+            if(finalFlash.isFinish()){
                 balle.updatePosition(plateforme);
             }
 
@@ -253,10 +255,11 @@ public class BreakOut extends Application {
             balle.draw(gc);
             Brick.display(gc);
             plateforme.draw(gc);
-            drawScorebar(gc);
-            if (finalFlash.isStart()) {
-                finalFlash.drawHitbox(gc);
+
+            if(finalFlash.isStart()){
+                finalFlash.draw(gc);
             }
+            drawScorebar(gc);
 
             // Gérer les collisions
             CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
