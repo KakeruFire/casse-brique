@@ -1,7 +1,7 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
-import org.openjfx.Sprites.Sprite;
+import org.openjfx.Sprites.AnimatedSprite;
 import org.openjfx.Sprites.Plateforme;
 
 import javafx.scene.input.KeyEvent;
@@ -22,7 +22,7 @@ import javafx.scene.input.KeyEvent;
  * @author Elias Dai
  * @version 2.2
  */
-public class FinalFlash extends Sprite {
+public class FinalFlash extends AnimatedSprite {
     private boolean finish; // Si il est fini
     private boolean start; // Si il a commencé
     private int vy = 4; // La vitesse en y de la hitbox du Final Flash
@@ -39,7 +39,7 @@ public class FinalFlash extends Sprite {
      *                   être tiré le finalFlash
      */
     public FinalFlash(Plateforme plateforme) {
-        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn.gif", new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
+        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn",".png",20,63, new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
@@ -185,7 +185,7 @@ public class FinalFlash extends Sprite {
             this.kCPressed = false;
             this.start = false;
             this.cutIn = false;
-            this.setImage("finalFlashCutIn.gif");
+            this.setFrames("finalFlashCutIn", ".png", 63);
             this.resetCutInPos();
         }
     }
