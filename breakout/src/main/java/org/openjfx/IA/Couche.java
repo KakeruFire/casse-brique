@@ -50,4 +50,8 @@ public class Couche {
             neurone.ajusterPoids(reward);
         }
     }
+
+    public Neurone [] getNeurone(){
+        return this.neurones;
+    }
 }

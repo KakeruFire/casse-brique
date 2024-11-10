@@ -16,6 +16,7 @@ import org.openjfx.Sprites.Plateforme;
  * difficulté peut être spécifié,
  * bien que ce dernier ne soit pas encore utilisé dans cette version.
  * </p>
+ * 
  * @author Ibrir Mohamed
  */
 
@@ -78,7 +79,7 @@ public class IAPlateforme extends Plateforme {
         if (Math.abs((balle.getPosX() + getWidth()) / 2 - this.posX) > balle.getPosX()) {
             reward = 1; // Récompense positive
         } else if (Math.abs((balle.getPosX() + getWidth()) / 2 - this.posX) > balle.getPosX() + 30) {
-            reward = 0.5; // Récompense neutre
+            reward = 0.5; // Récompense positive
         } else {
             reward = -0.5; // Récompense négative
         }
@@ -104,7 +105,7 @@ public class IAPlateforme extends Plateforme {
             }
         }
 
-        // Garder la plateforme dans les limites
+        
         if (this.posX < 0)
             this.posX = 0;
         if (this.posX + getPWidth() > width)
@@ -120,30 +121,30 @@ public class IAPlateforme extends Plateforme {
      * @param balle la balle dont la position est utilisée pour guider la plateforme
      */
 
-    private void moveIAY(Balle balle) {
-
+     private void moveIAY(Balle balle) {
         double positionCentrale = width / 2 - getPWidth() / 2; // Centre de l'écran
-        double seuilProximiteX = 40; // Seuil de proximité pour éviter en X
-        double seuilProximiteY = 50; // Seuil de proximité pour éviter en Y
         double vitesseMax = 5; // Vitesse maximale pour éviter
-
-        if (balle.getPosY() > this.posY + seuilProximiteY) {
+        double seuilProximiteX = 40; // Seuil de proximité pour éviter en X
+        double seuilProximiteY = 150; // Limite de proximité verticale pour éviter en Y
+    
+        // Si la balle est proche en X et au-dessus de la plateforme
+        if (Math.abs(balle.getPosX() - this.posX) < seuilProximiteX && balle.getPosY() < this.posY && balle.getPosY() > this.posY - seuilProximiteY) {
+            // Se déplace pour éviter la balle
+            if (balle.getPosX() < this.posX ) {
+                this.posX += vitesseMax; // Balle à gauche, déplacer à droite
+            } else {
+                this.posX -= vitesseMax; // Balle à droite, déplacer à gauche
+            }
+        } else {
+            // Recentrer la plateforme si la balle n'est pas une menace immédiate
             if (this.posX < positionCentrale) {
                 this.posX += Math.min(vitesseMax, positionCentrale - this.posX);
             } else if (this.posX > positionCentrale) {
                 this.posX -= Math.min(vitesseMax, this.posX - positionCentrale);
             }
         }
-
-        else if (Math.abs(balle.getPosX() - this.posX) < seuilProximiteX && balle.getPosY() < this.posY) {
-            // Si la balle est à gauche, aller vers la droite pour éviter, et inversement
-            if (balle.getPosX() < this.posX) {
-                this.posX += vitesseMax;
-            } else {
-                this.posX -= vitesseMax;
-            }
-        }
-
+    
+       
         if (this.posX < 0) {
             this.posX = 0;
         }
@@ -151,6 +152,7 @@ public class IAPlateforme extends Plateforme {
             this.posX = width - getPWidth();
         }
     }
+    
 
     private final int aiDelay = 1;
     private int aiDelayCounter = aiDelay;

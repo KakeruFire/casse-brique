@@ -38,4 +38,8 @@ public class Neurone {
     public void ajusterPoids(double reward) {
         this.poids += 0.1 * reward;
     }
+
+    public double getPoids(){
+        return this.poids;
+    }
 }
