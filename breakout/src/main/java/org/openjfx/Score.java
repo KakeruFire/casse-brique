@@ -6,6 +6,8 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import org.openjfx.Sprites.Button;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -181,9 +183,5 @@ public class Score {
         // Affichage du score actuel au centre
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText("Score: " + getScore(), width / 2, textY);
-
-        // Affichage de "Pause" à droite
-        gc.setTextAlign(TextAlignment.RIGHT);
-        gc.fillText("Pause", width - 10, textY);
     }
 }

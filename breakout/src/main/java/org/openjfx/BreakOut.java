@@ -66,6 +66,7 @@ public class BreakOut extends Application {
     // game over)
     private static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
     private static int currentLvl = 0;
+    private static boolean isPaused = false; // Variable qui permet de 'stopper' le jeu (niveau) actuellement joué
 
     // Initialisation de la balle
     private Balle balle;
@@ -83,9 +84,9 @@ public class BreakOut extends Application {
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
     // Initialisation du score
-    private Score sc = new Score();
+    private static Score sc = new Score(); // ! j'ai aussi mis la variable en static ici
 
-    public Score getScore() {
+    public static Score getScore() {
         return sc;
     }
 
@@ -151,6 +152,14 @@ public class BreakOut extends Application {
         return effect;
     }
 
+    public static boolean getIsPaused() {
+        return isPaused;
+    }
+
+    public static void setIsPaused(boolean value) {
+        isPaused = value;
+    }
+
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
@@ -184,6 +193,8 @@ public class BreakOut extends Application {
         // * Gestion des clics de souris pour le menu principal
         if (inMenu) {
             canvas.setOnMouseClicked(this::handleMouseClick);
+        } else if (gameStarted){
+            canvas.setOnMouseClicked(this::handlePauseClick);
         }
 
         // * Déplacement de la plateforme en fonction de la position de la souris
@@ -228,9 +239,9 @@ public class BreakOut extends Application {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
-        }else if (inMenu && inWhichMenu == 6){
+        } else if (inMenu && inWhichMenu == 7){
             menu.drawBOSS(gc);
-        }else if (inMenu && inWhichMenu == 5) {
+        } else if (inMenu && inWhichMenu == 5) {
             menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
         } else if (gameStarted) {
             gc.setFill(Color.BLACK);
@@ -252,6 +263,8 @@ public class BreakOut extends Application {
             Brick.display(gc);
             plateforme.draw(gc);
             drawScorebar(gc);
+            menu.drawPauseButton(gc, width - 50, 10);
+            
             if (finalFlash.isStart()) {
                 finalFlash.drawHitbox(gc);
             }
@@ -358,6 +371,18 @@ public class BreakOut extends Application {
         } else if (!gameStarted) {
             gameStarted = true;
             inMenu = false;
+        }
+    }
+
+    public void handlePauseClick(MouseEvent event){
+        double mouseX = event.getX();
+        double mouseY = event.getY();
+
+        // Si on est dans le jeu, on vérifie si le bouton Pause est cliqué
+        if (!isPaused && gameStarted && sc.btnPause.isButtonClicked(mouseX, mouseY)) {
+            isPaused = true; // Met le jeu en pause
+            inMenu = true;
+            gameStarted = false;
         }
     }
 
