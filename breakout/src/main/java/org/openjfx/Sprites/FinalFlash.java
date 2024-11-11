@@ -38,7 +38,7 @@ public class FinalFlash extends AnimatedSprite {
      *                   être tiré le finalFlash
      */
     public FinalFlash(Plateforme plateforme) {
-        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn/finalFlashCutIn",".png",30,63, new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
+        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn/finalFlashCutIn",".png",33,63, new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
@@ -134,7 +134,7 @@ public class FinalFlash extends AnimatedSprite {
         this.width = BreakOut.getScreenWidth();
         this.height = (407 * BreakOut.getScreenWidth()) / 847;
         this.setFrames("finalFlashCutIn/finalFlashCutIn", ".png", 63);
-        this.setFps(30);
+        this.setFps(33);
         this.setCurrentFrame(0);
 
     }

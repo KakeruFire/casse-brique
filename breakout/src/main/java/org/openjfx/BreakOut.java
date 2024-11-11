@@ -201,7 +201,7 @@ public class BreakOut extends Application {
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                if(!Balle.isStuck()){
+                if(!Balle.isStuck() && (inWhichMenu == 3 || inWhichMenu == 6)){
                     finalFlash.cPressed(e, plateforme);
                 }
             }
@@ -242,10 +242,15 @@ public class BreakOut extends Application {
         if (gameStarted) {
             loop++;
 
-            finalFlash.finalFlash(plateforme);
-            if(finalFlash.isFinish()){
+            if(inWhichMenu == 3 || inWhichMenu == 6){
+                finalFlash.finalFlash(plateforme);
+                if(finalFlash.isFinish()){
+                    balle.updatePosition(plateforme);
+                }
+            }else{
                 balle.updatePosition(plateforme);
             }
+            
 
             // Dessiner de la balle, des briques et de la plateforme
             if(!Balle.isStuck()){
