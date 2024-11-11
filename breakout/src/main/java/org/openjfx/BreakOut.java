@@ -84,9 +84,9 @@ public class BreakOut extends Application {
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
     // Initialisation du score
-    private static Score sc = new Score(); // ! j'ai aussi mis la variable en static ici
+    private Score sc = new Score();
 
-    public static Score getScore() {
+    public Score getScore() {
         return sc;
     }
 
@@ -191,11 +191,7 @@ public class BreakOut extends Application {
         finalFlash = new FinalFlash(plateforme);
 
         // * Gestion des clics de souris pour le menu principal
-        if (inMenu) {
-            canvas.setOnMouseClicked(this::handleMouseClick);
-        } else if (gameStarted){
-            canvas.setOnMouseClicked(this::handlePauseClick);
-        }
+        canvas.setOnMouseClicked(this::handleMouseClick);
 
         // * Déplacement de la plateforme en fonction de la position de la souris
         canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
@@ -239,10 +235,12 @@ public class BreakOut extends Application {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
-        } else if (inMenu && inWhichMenu == 7){
+        } else if (inMenu && inWhichMenu == 7) {
             menu.drawBOSS(gc);
         } else if (inMenu && inWhichMenu == 5) {
             menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
+        } else if (inMenu && inWhichMenu == 6 && isPaused) {
+            menu.drawPauseMenu(gc);
         } else if (gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
@@ -366,23 +364,18 @@ public class BreakOut extends Application {
         double mouseX = event.getX();
         double mouseY = event.getY();
 
+        // Si on est dans le jeu, on vérifie si le bouton Pause est cliqué
+        if (!isPaused && gameStarted && menu.btnPause.isButtonClicked(mouseX, mouseY)) {
+            isPaused = true; // Met le jeu en pause
+            inMenu = true;
+            gameStarted = false;
+            inWhichMenu = 6;
+        }
         if (inMenu) {
             menu.handleClick(mouseX, mouseY);
         } else if (!gameStarted) {
             gameStarted = true;
             inMenu = false;
-        }
-    }
-
-    public void handlePauseClick(MouseEvent event){
-        double mouseX = event.getX();
-        double mouseY = event.getY();
-
-        // Si on est dans le jeu, on vérifie si le bouton Pause est cliqué
-        if (!isPaused && gameStarted && sc.btnPause.isButtonClicked(mouseX, mouseY)) {
-            isPaused = true; // Met le jeu en pause
-            inMenu = true;
-            gameStarted = false;
         }
     }
 

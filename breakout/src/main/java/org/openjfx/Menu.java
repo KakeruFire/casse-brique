@@ -93,7 +93,7 @@ public class Menu {
     Button btnLvlSuiv = new Button((width + btnWidth) / 6 + 2 * btnWidth, 500, btnWidth / 2, btnHeight / 2);
 
     // Création du bouton Pause dans la ScoreBar
-    Button btnPause = new Button(BreakOut.getScreenWidth() - BreakOut.getScreenWidth() / 10, 20, BreakOut.getScreenWidth() / 10, 30);
+    Button btnPause = new Button(width - btnWidth / 2, 20, btnWidth / 2, 30);
 
     // Création d'un bouton pour le menu Pause // * Attention est à la même place que le bouton next level du game over
     Button btnResume = new Button((width + btnWidth) / 6 + 2 * btnWidth, 500, btnWidth / 2, btnHeight / 2);
@@ -190,6 +190,7 @@ public class Menu {
             }
         }
     }
+
     public void drawPauseButton(GraphicsContext gc, double x, double y){
         // Affichage de "Pause" à droite
         btnPause.draw(gc, "Pause", "#808080");
@@ -377,6 +378,7 @@ public class Menu {
             Brick.brickInit(BreakOut.getCurrentLvl());
             BreakOut.setGameStarted(true);
             BreakOut.setInMenu(false);
+            BreakOut.setIsPaused(false);
         }
     }
     
@@ -419,6 +421,9 @@ public class Menu {
                 break;
             case 5:
                 handleGameOverMenu(mouseX, mouseY);
+                break;
+            case 6:
+                handlePauseMenu(mouseX, mouseY);
                 break;
             default:
                 handleLvlMenu(mouseX, mouseY);
