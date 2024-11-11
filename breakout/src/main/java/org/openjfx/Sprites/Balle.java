@@ -32,10 +32,6 @@ public class Balle extends Sprite {
         return isStuck;
     }
 
-    // Méthodes d'accès pour avoir la valeur de isStuck
-    public static boolean isStuck() {
-        return isStuck;
-    }
 
     // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
     public int getVy() {
