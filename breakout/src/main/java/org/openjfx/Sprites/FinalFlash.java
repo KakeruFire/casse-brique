@@ -28,7 +28,6 @@ public class FinalFlash extends AnimatedSprite {
     private int vy = 4; // La vitesse en y de la hitbox du Final Flash
     private boolean kCPressed; // Pour vérifier si la touche c a été préssé
     private boolean cutIn = false;//Si le cutIn est fini ou non
-    private long cIStart;//le tour de boucle à lequel le final flash a été activé
     private int startPos;//dernière position en x de la plateforme au moment ou le final flash a été lancé
 
     /**
@@ -43,7 +42,6 @@ public class FinalFlash extends AnimatedSprite {
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
-        this.resetCutInPos();
     }
     /**
      * Méthode qui permet d'obtenir la valeur du champ cutIn
@@ -51,13 +49,6 @@ public class FinalFlash extends AnimatedSprite {
      */
     public boolean isCutIn() {
         return cutIn;
-    }
-    /**
-     * Méthode qui permet d'obtenir le champ cIStart
-     * @return un entier qui est le tour de boucle à lequel le final flash a été activé
-     */
-    public long getcIStart() {
-        return cIStart;
     }
     /**
      * Méthode qui modifie le champ cutIn
@@ -90,13 +81,6 @@ public class FinalFlash extends AnimatedSprite {
      */
     public void setStartPos(int startPos) {
         this.startPos = startPos;
-    }
-    /**
-     * Méthode qui permet de modifier le champ cIStart
-     * @param startPos un entier qui sera le nouveau cIStart
-     */
-    public void setcIStart(long cIStart) {
-        this.cIStart = cIStart;
     }
 
     /**
@@ -149,6 +133,9 @@ public class FinalFlash extends AnimatedSprite {
         this.posY = BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2;
         this.width = BreakOut.getScreenWidth();
         this.height = (407 * BreakOut.getScreenWidth()) / 847;
+        this.setFrames("finalFlashCutIn/finalFlashCutIn", ".png", 63);
+        this.setFps(30);
+        this.setCurrentFrame(0);
 
     }
     /**
@@ -160,6 +147,9 @@ public class FinalFlash extends AnimatedSprite {
         this.posY = 50;
         this.width = (int) ((Brick.getBrickWidth() * 1.5) * 1.5);
         this.height = (int) (((591 * (Brick.getBrickWidth() * 1.5)) / 208) * 1.5);
+        this.setFrames("finalFlash/finalFlash", ".png", 12);
+        this.setFps(33);
+        this.setCurrentFrame(0);
     }
 
     /**
@@ -185,8 +175,6 @@ public class FinalFlash extends AnimatedSprite {
             this.kCPressed = false;
             this.start = false;
             this.cutIn = false;
-            this.setFrames("finalFlashCutIn/finalFlashCutIn", ".png", 63);
-            this.setFps(30);
             this.resetCutInPos();
         }
     }
@@ -217,7 +205,7 @@ public class FinalFlash extends AnimatedSprite {
      *                  va être tiré.
      * @return true si c'est le cas, false sinon.
      */
-    public void cPressed(KeyEvent event, Plateforme plateforme, long loop) {
+    public void cPressed(KeyEvent event, Plateforme plateforme) {
         if (event != null && event.getCode() == javafx.scene.input.KeyCode.C) {
             if (!this.kCPressed) {
                 this.activate();
@@ -225,8 +213,8 @@ public class FinalFlash extends AnimatedSprite {
                     this.resetHitboxPosition(plateforme);
                 }
                 this.kCPressed = true;
-                this.cIStart = loop;
                 this.startPos = plateforme.getPosX();
+                this.resetCutInPos();
             }
         }
     }
@@ -245,9 +233,9 @@ public class FinalFlash extends AnimatedSprite {
      * @param plateform de type Plateform qui est la plateforme sur laquelle le
      *                  final flash va être tiré.
      */
-    public void finalFlash(Plateforme plateforme, long loop) {
+    public void finalFlash(Plateforme plateforme) {
         if (this.start && !this.finish) {
-            this.cutIn(loop);
+            this.cutIn();
             if (cutIn) {
                 this.move();
             }
@@ -275,11 +263,9 @@ public class FinalFlash extends AnimatedSprite {
      * @param plateforme de type Plateform qui est la plateforme sur laquelle le
      *                  final flash va être tiré.
      */
-    private void cutIn(long loop) {
-        if (this.getCurrentFrame() == (this.getFrames().length - 1) && !cutIn) {
+    private void cutIn() {
+        if (this.isComplete() && !cutIn) {
             resetFF();
-            this.setFrames("finalFlash/finalFlash", ".png", 12);
-            this.setFps(33);
             this.cutIn = true;
         }
     }

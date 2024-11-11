@@ -3,7 +3,7 @@ package org.openjfx.Sprites;
 import org.openjfx.BreakOut;
 import javafx.scene.canvas.GraphicsContext;
 
-public class Balle extends Sprite {
+public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
     private static final int hauteur = BreakOut.getScreenHeight();
     private final int radius;
@@ -20,7 +20,7 @@ public class Balle extends Sprite {
      * @param speed la vitesse initiale de la balle
      */
     public Balle(int speed) {
-        super((largeur / 2), (hauteur / 2), 11, 11, "ballemasterclass.png");
+        super((largeur / 2), (hauteur / 2), 11, 11, "balle/ballemasterclass", ".png", 6, 4);
         this.vx = speed;
         this.vy = speed;
         this.speed = speed;

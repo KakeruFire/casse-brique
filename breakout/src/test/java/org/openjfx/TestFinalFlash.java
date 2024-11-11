@@ -35,27 +35,24 @@ public class TestFinalFlash {
         assertFalse(finalFlash.iskCPressed());
 
         //On test le cas ou aucune touche n'a été préssé:
-        finalFlash.cPressed(null, plateform, (long ) 1);
+        finalFlash.cPressed(null, plateform);
         assertFalse(finalFlash.isStart());
         assertTrue(finalFlash.isFinish());
         assertFalse(finalFlash.iskCPressed());
-        assertTrue(finalFlash.getcIStart() == 0);
         assertTrue(finalFlash.getStartPos() == 0);
 
 
         //On teste le cas si une autre touche que c a été préssé:
-        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.D, false, false, false, false), plateform, (long ) 1);
+        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.D, false, false, false, false), plateform);
         assertFalse(finalFlash.isStart());
         assertTrue(finalFlash.isFinish());
         assertFalse(finalFlash.iskCPressed());
-        assertTrue(finalFlash.getcIStart() == 0);
         assertTrue(finalFlash.getStartPos() == 0);
 
         //On test le cas ou la bonne touche a été présssé:
-        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform, (long ) 1);
+        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
         assertTrue(finalFlash.isStart());
         assertTrue(!finalFlash.isFinish());
-        assertTrue(finalFlash.getcIStart() == 1);
         assertTrue(finalFlash.getStartPos() == plateform.getPosX());
 
         //On vérifie si la positon de la hitbox du Final Flash s'est bien repositionné correctement:
@@ -72,7 +69,7 @@ public class TestFinalFlash {
      */
     public void TestFinalFlash(){
 
-        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform, 1);
+        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
         int p = finalFlash.getHitbox().getPosY();
         int p2 = finalFlash.getHitbox().getPosX();
         finalFlash.setCutIn(true);
@@ -81,7 +78,7 @@ public class TestFinalFlash {
         assertTrue(finalFlash.getHitbox().getPosY() != (p - finalFlash.getVy()));
         assertTrue(finalFlash.getHitbox().getPosX() == p2);
 
-        finalFlash.finalFlash(plateform, 1);
+        finalFlash.finalFlash(plateform);
 
         //On test si la hitbox s'est bien déplacé comme on le voulait:
         assertTrue(finalFlash.getHitbox().getPosY() == (p - finalFlash.getVy()));
@@ -99,7 +96,7 @@ public class TestFinalFlash {
 
         //On teste le cas contraire où setIsFinish doit s'activer:
         finalFlash.getHitbox().setPosY(-finalFlash.getVy());
-        finalFlash.finalFlash(plateform, 1);
+        finalFlash.finalFlash(plateform);
 
         assertFalse(finalFlash.isStart());
         assertTrue(finalFlash.isFinish());
@@ -125,8 +122,7 @@ public class TestFinalFlash {
     //Cette méthode test si la méthode cutIn fonctionne
     public void testCutIn(){
          //On mime le fait qu'on ait activé correctement la méthode cPressed:
-         long loop = 0;
-         finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform, loop);
+         finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
          finalFlash.resetCutInPos();
          assertFalse(finalFlash.isCutIn());
          assertTrue(isCutIn());
@@ -134,14 +130,14 @@ public class TestFinalFlash {
          assertFalse(finalFlash.isCutIn());
 
          //Test:
-         for (int i = 0; i < 270 - 1; i++) {
-            finalFlash.finalFlash(plateform, loop);
+        while(!finalFlash.isComplete() && !finalFlash.isCutIn()){
+            finalFlash.finalFlash(plateform);
+            finalFlash.setCurrentFrame(finalFlash.getCurrentFrame() + 1);//On simule le fait que l'animation est jouée
             assertFalse(finalFlash.isCutIn());
             assertFalse(isFF());
             assertTrue(isCutIn());
-            loop++;
-         }loop++;
-         finalFlash.finalFlash(plateform, loop);
+        }
+         finalFlash.finalFlash(plateform);
 
          //Le cut-in doit être fini
          assertTrue(isFF()); //On teste si FF a été appelé ou non

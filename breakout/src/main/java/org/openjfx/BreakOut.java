@@ -202,7 +202,7 @@ public class BreakOut extends Application {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
                 if(!Balle.isStuck()){
-                    finalFlash.cPressed(e, plateforme, loop);
+                    finalFlash.cPressed(e, plateforme);
                 }
             }
         });
@@ -242,13 +242,17 @@ public class BreakOut extends Application {
         if (gameStarted) {
             loop++;
 
-            finalFlash.finalFlash(plateforme, loop);
+            finalFlash.finalFlash(plateforme);
             if(finalFlash.isFinish()){
                 balle.updatePosition(plateforme);
             }
 
             // Dessiner de la balle, des briques et de la plateforme
-            balle.draw(gc);
+            if(!Balle.isStuck()){
+                balle.drawAnimation(gc, loop);
+            }else{
+                balle.draw(gc);
+            }
             Brick.display(gc);
             plateforme.draw(gc);
 
