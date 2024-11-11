@@ -88,13 +88,14 @@ public class FinalFlash extends Sprite{
      * Méthode qui si la Hitbox du Final Flash est sorti de l'écran met finish à true et rénitialise la position de la hitbox du Final Flash.
      * @param plateforme de type Plateforme qui est la plateforme sur laquelle le Final Flash est tiré.
      */
-    private void setIsFinish(Plateforme plateforme){
+    private void setIsFinish(Plateforme plateforme, ProgressBar progress){
         //Si la hitbox est sortie de l'écran
         if(this.hitbox.getPosY() - this.hitbox.getHeight() <= 0){
             this.finish = true;
             this.kCPressed = false;
             this.start = false;
             resetHitboxPosition(plateforme);
+            progress.deactivate();
         }
     }
     /**
@@ -121,12 +122,13 @@ public class FinalFlash extends Sprite{
         if(event != null && event.getCode() == javafx.scene.input.KeyCode.C) {
             // Vérifie si la jauge est pleine
             if (!this.kCPressed && progress.isFull()) {
-                this.activate();
+                this.activate(progress);
                 if (plateforme != null) {
                     this.resetHitboxPosition(plateforme);
                 }
                 this.kCPressed = true;
                 progress.reset(); // Réinitialise la jauge après activation
+                
             }
         }
     }
@@ -134,18 +136,19 @@ public class FinalFlash extends Sprite{
     /**
      * Méthode qui active le Final Flash
      */
-    private void activate(){
+    private void activate(ProgressBar progress){
         this.start = true;
         this.finish = false;
+        progress.setActive() ;
     }
     /**
      * Méthode qui fait fonctionner le Final Flash.
      * @param plateform de type Plateform qui est la plateforme sur laquelle le final flash va être tiré.
      */
-    public void finalFlash(Plateforme plateforme){
+    public void finalFlash(Plateforme plateforme, ProgressBar progress){
         if(this.start && !this.finish){
             this.move();
-            this.setIsFinish(plateforme);
+            this.setIsFinish(plateforme,progress);
         }
     }
     /**

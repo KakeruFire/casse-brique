@@ -8,13 +8,14 @@ import javafx.scene.paint.Color;
  * Elle permet d'afficher une jauge qui se remplit progressivement en fonction des briques cassées.
  * La jauge atteint sa pleine capacité lorsque le nombre de briques cassées atteint un seuil défini.
  * @author Marc Younan
- * @version 1.0
+ * @version 2.0
  */
 public class ProgressBar {
     
     private int bricksBroken;    // Compte des briques cassées
     private final int requiredBricks = 10;  // Nombre de briques nécessaires pour remplir la jauge
     private boolean isFull;      // Indique si la jauge est pleine
+    private boolean finalFlashActive ;
 
     /**
      * Constructeur de la classe ProgressBar.
@@ -23,6 +24,7 @@ public class ProgressBar {
     public ProgressBar () {
         this.bricksBroken = 0;
         this.isFull = false;
+        this.finalFlashActive = false ;
     }
 
     /**
@@ -31,7 +33,7 @@ public class ProgressBar {
      * Lorsque le nombre de briques cassées atteint le seuil requis, la jauge est considérée comme pleine.
      */
     public void incrementBricksBroken() {
-        if (!isFull) {
+        if (!isFull && !finalFlashActive) {
             bricksBroken++;
             if (bricksBroken >= requiredBricks) {
                 isFull = true;
@@ -49,12 +51,31 @@ public class ProgressBar {
     }
 
     /**
+     * Active finalFlahActive.
+     *
+     */
+    public void setActive() {
+        this.finalFlashActive=true;
+        System.out.println("Final Flash est ACTIVE.");
+    }
+
+    /**
+     * Descative finalFlahActive.
+     *
+     */
+    public void deactivate() {
+        this.finalFlashActive = false;
+        System.out.println("Final Flash est désactivé.");
+    }
+
+    /**
      * Réinitialise la jauge après utilisation.
      * Remet le compteur de briques cassées à zéro et marque la jauge comme vide.
      */
     public void reset() {
         this.bricksBroken = 0;
         this.isFull = false;
+        this.finalFlashActive = false;
     }
 
     /**

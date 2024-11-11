@@ -1,5 +1,7 @@
 package org.openjfx.Sprites;
 
+import java.util.Random;
+
 import org.openjfx.BreakOut;
 import org.openjfx.Levels;
 
@@ -244,8 +246,8 @@ public class Brick extends Sprite {
      * Fonction qui rempli le tableau de briques allBrick selon l'index du niveau souhaité
      * @param i un entier étant l'index du niveau compris entre 0 et le nombre total de niveau existant - 1
      */
-    public static void brickInit(int i) {
-        Levels.generate(i);
+    public static void brickInit(int levelIndex) {
+        Levels.generate(levelIndex);
     }
 
     /**
@@ -257,11 +259,21 @@ public class Brick extends Sprite {
             for (int j = 0; j < Levels.getBrickCols(); j++) {
                 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY , brickWidth, brickHeight); //Affichage de l'image de la brique
+                    // Affichage de l'image de la brique
+                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth, brickHeight);
+    
+                    // Vérifier si la brique a un PowerUp
+                    if (allBrick[i][j].hasPowerUp()) {
+                        PowerUp powerUp = allBrick[i][j].getPowerUp();
+                        if (powerUp != null) {
+                            gc.drawImage(powerUp.getImage(), allBrick[i][j].posX, allBrick[i][j].posY, brickWidth, brickHeight);
+                        }
+                    }
                 }
             }
         }
     }
+    
     /**
      * informe si  la brique est 'morte' (détruite -> résistance à 0)
      * @return true si la brique est détruite et false sinon
@@ -314,13 +326,21 @@ public class Brick extends Sprite {
     }
 
     public PowerUp releasePowerUp() {
-            PowerUp temp = powerup ;
-            powerup = null; // Le power-up est libéré
-            return temp;
-        }
+        PowerUp temp = powerup ;
+        powerup = null; // Le power-up est libéré
+        return temp;
+    }
     
-        public boolean hasPowerUp() {
-            return powerup != null;
-        }
+     public boolean hasPowerUp() {
+        return powerup != null;
+    }
+
+    public void setPowerUp(PowerUp powerUp) {
+        this.powerup = powerUp;
+    }
+    
+    public PowerUp getPowerUp() {
+        return powerup;
+    }
 
 }

@@ -113,6 +113,10 @@ public class BreakOut extends Application {
         return height;
     }
 
+    public Plateforme getPlateforme() {
+        return plateforme;
+    }
+
     // * Getter et Setter des variables utilisées dans Menu.java
     public static boolean getGameStarted() {
         return gameStarted;
@@ -253,7 +257,7 @@ public class BreakOut extends Application {
 
             loop++;
 
-            finalFlash.finalFlash(plateforme);
+            finalFlash.finalFlash(plateforme,progress);
             if (finalFlash.isFinish()) {
                 balle.updatePosition(plateforme);
             }
@@ -332,5 +336,4 @@ public class BreakOut extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
 }

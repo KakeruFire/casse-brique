@@ -15,6 +15,8 @@ public class CollisionManager {
         int brickCols = Levels.getBrickCols();
         boolean ff = false;
         int checkNull = 0;
+        // Accéder à l'instance de BreakOut
+        BreakOut gameInstance = BreakOut.getInstance(); // Récupère l'instance du jeu
 
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
@@ -35,6 +37,11 @@ public class CollisionManager {
                             if (brick.getResistance() == 0) {
                                 sc.setScore(sc.getScore() + 10);  // Augmenter le score
                                 progress.incrementBricksBroken(); // Incrémente la jauge
+                                if (brick.hasPowerUp()) {
+                                    PowerUp powerup = brick.getPowerUp();
+                                    // Ajoute ce power-up à la liste active
+                                    gameInstance.spawnPowerUp(powerup); // Ajoute le power-up à la liste active
+                                }
                             } else {
                                 brick.morph();  // Change l'apparence si la brique n'est pas encore détruite
                             }
