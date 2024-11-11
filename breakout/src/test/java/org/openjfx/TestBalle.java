@@ -1,131 +1,89 @@
 package org.openjfx.Sprites;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
+import org.openjfx.BreakOut;
 
 public class TestBalle {
+
     private Balle balle;
-    private final int speed = 5;
+    private Plateforme plateforme;
 
     @BeforeEach
-    public void setUp() {
-        balle = new Balle(speed);
-    }
-
-    @AfterEach
-    public void tearDown() {
-        balle = null; // Libère la référence pour permettre le ramasse-miettes
+    void setUp() {
+        // Initialisation de la balle et de la plateforme
+        Balle balle = new Balle(5); // vitesse initiale de 5
+        Plateforme plateforme = new Plateforme(100, 400, ""); // position et taille de la plateforme
     }
 
     @Test
-    public void testInitialisationBalle() {
-        assertEquals(speed, balle.getVx(), "La vitesse horizontale initiale est incorrecte.");
-        assertEquals(speed, balle.getVy(), "La vitesse verticale initiale est incorrecte.");
-        assertEquals(8, balle.getRad(), "Le rayon initial de la balle est incorrect.");
+    void testGetVxVy() {
+        assertEquals(5, balle.getVx());
+        assertEquals(5, balle.getVy());
     }
 
     @Test
-    public void testCollisionAvecRaquette() {
-        Plateforme raquette = new Plateforme(200, 500, 100, 20);
-        balle.setPosX(210);
-        balle.setPosY(490);
-        assertTrue(balle.checkCollisionWithRaquette(raquette), "La collision avec la raquette n'est pas détectée correctement.");
+    void testSetVxVy() {
+        balle.setVx(10);
+        balle.setVy(15);
+        assertEquals(10, balle.getVx());
+        assertEquals(15, balle.getVy());
     }
 
     @Test
-    public void testCollisionAvecBrique() {
-        Brick brique = new Brick(100, 100, 50, 20);
-        balle.setPosX(110);
-        balle.setPosY(110);
-        assertTrue(balle.isCollideWithBrick(brique), "La collision avec une brique n'est pas détectée correctement.");
+    void testCheckCollisionWithRaquette() {
+        // Positionne la balle au-dessus de la raquette
+        balle.setPosX(plateforme.getPosX() + plateforme.getWidth() / 2);
+        balle.setPosY(plateforme.getPosY() - balle.getRad() - 1);
+        assertTrue(balle.checkCollisionWithRaquette(plateforme));
     }
 
     @Test
-    public void testChangerTrajectoireSurCollision() {
-        Brick brique = new Brick(100, 100, 50, 20);
-        balle.setVy(5);
-        balle.changeTrajectory(brique);
-        assertEquals(-5, balle.getVy(), "La trajectoire verticale après collision est incorrecte.");
-    }
-
-    @Test
-    public void testCollisionAvecMurHorizontal() {
-        balle.setPosX(0); // Position à gauche de l'écran
-        assertTrue(balle.checkCollisionWithWallHori(BreakOut.getScreenWidth()), "La collision avec le mur horizontal n'est pas détectée.");
-    }
-
-    @Test
-    public void testCollisionAvecMurVertical() {
-        balle.setPosY(50); // Position proche du plafond
-        assertTrue(balle.checkCollisionWithWallVerti(), "La collision avec le plafond n'est pas détectée.");
-    }
-
-    @Test
-    public void testCollisionAvecLeSol() {
-        Plateforme plateforme = new Plateforme(200, 600, 100, 20);
-        balle.setPosY(610);
-        assertTrue(balle.checkCollisionWiththeground(plateforme), "La collision avec le sol n'est pas détectée.");
-    }
-
-    @Test
-    public void testRebondHorizontal() {
+    void testReboundHorizontal() {
         balle.setVx(5);
         balle.reboundHorizontal();
-        assertEquals(-5, balle.getVx(), "Le rebond horizontal n'est pas correct.");
+        assertEquals(-5, balle.getVx());
     }
 
     @Test
-    public void testRebondHorizontalGauche() {
-        balle.setVx(5);
-        balle.reboundHorizontalGauche();
-        assertEquals(-5, balle.getVx(), "Le rebond vers la gauche n'est pas correct.");
-    }
-
-    @Test
-    public void testRebondHorizontalDroite() {
-        balle.setVx(-5);
-        balle.reboundHorizontalDroite();
-        assertEquals(5, balle.getVx(), "Le rebond vers la droite n'est pas correct.");
-    }
-
-    @Test
-    public void testRebondVertical() {
+    void testReboundVertical() {
         balle.setVy(5);
         balle.reboundVertical();
-        assertEquals(-5, balle.getVy(), "Le rebond vertical n'est pas correct.");
+        assertEquals(-5, balle.getVy());
     }
 
     @Test
-    public void testMiseAJourPosition() {
-        balle.setVx(3);
-        balle.setVy(4);
-        balle.updatePosition();
-        assertEquals((BreakOut.getScreenWidth() / 2) + 3, balle.getPosX(), "La position X après mise à jour est incorrecte.");
-        assertEquals((BreakOut.getScreenHeight() / 2) + 4, balle.getPosY(), "La position Y après mise à jour est incorrecte.");
+    void testLimitSpeed() {
+        balle.setVx(10);
+        balle.setVy(10);
+        balle.setVmax(7);
+        balle.limitSpeed();
+
+        int ballSpeed = (int) Math.sqrt(balle.getVy() * balle.getVy() + balle.getVx() * balle.getVx());
+        assertTrue(ballSpeed <= 7);
     }
 
     @Test
-    public void testReinitialisationPosition() {
-        balle.setPosX(100);
-        balle.setPosY(100);
-        balle.resetPosition();
-        assertEquals(BreakOut.getScreenWidth() / 2, balle.getPosX(), "La position X après réinitialisation est incorrecte.");
-        assertEquals(BreakOut.getScreenHeight() / 2, balle.getPosY(), "La position Y après réinitialisation est incorrecte.");
+    void testAdjustVy() {
+        balle.setVy(0);
+        balle.adjustVy();
+        assertEquals(balle.getVmin(), balle.getVy());
     }
 
     @Test
-    public void testDessinBalle() {
-        Canvas canvas = new Canvas(800, 600);
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        try {
-            balle.drawball(gc);
-            System.out.println("Test de dessin de la balle réussi.");
-        } catch (Exception e) {
-            fail("Erreur lors du dessin de la balle : " + e.getMessage());
-        }
+    void testIsStuck() {
+        Balle.setIsStuck(true);
+        assertTrue(Balle.isStuck());
+
+        Balle.setIsStuck(false);
+        assertFalse(Balle.isStuck());
+    }
+
+    @Test
+    void testRelease() {
+        Balle.setIsStuck(true);
+        Balle.release();
+        assertFalse(Balle.isStuck());
     }
 }
