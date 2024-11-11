@@ -83,9 +83,7 @@ public class Plateforme extends Sprite {
         int b = balle.getPosX();
 
         int partieGauche = this.posX;
-        int milieuGauche = this.posX + this.width / 3;
-        int milieuMiddleGauche = this.posX + this.width / 3 + this.width / 9;
-        int milieuMiddleDroit = this.posX + this.width / 3 + (2 * this.width) / 9;
+        int milieu = this.posX + this.width / 3;
         int partieDroite = this.posX + (2 * this.width) / 3;
         // Vérifie si la balle touche la plateforme
         boolean collisionHorizontale = balleDroite >= posX && balleGauche <= posX + width;
@@ -94,19 +92,12 @@ public class Plateforme extends Sprite {
         if (collisionHorizontale && collisionVerticale) {
             // Si la balle touche les côtés de la plateforme, on inverse la vitesse
             // horizontale
-            if (balle.getVx() == 0) {
-                balle.setVx(balle.getVmin());
-            }
-            if (b > partieGauche && b < milieuGauche) {
+            if (b > partieGauche && b < milieu) {
                 balle.reboundHorizontalGauche();
             } else if (b > partieGauche && b > partieDroite) {
                 balle.reboundHorizontalDroite();
-            } else if (b > milieuGauche && b < milieuMiddleGauche) {
-                balle.reboundHorizontalMilieuGauche();
-            } else if (b > milieuMiddleGauche && b < milieuMiddleDroit) {
+            } else if (b > milieu && b < partieDroite) {
                 balle.reboundMilieu();
-            } else if (b > milieuMiddleDroit && b < partieDroite) {
-                balle.reboundHorizontalMilieuDroit();
             }
             return true;
         }
