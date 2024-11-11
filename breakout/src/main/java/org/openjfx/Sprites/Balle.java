@@ -27,6 +27,10 @@ public class Balle extends Sprite {
         this.vmax = (int) (1.5 * speed);
         this.radius = this.width / 2;
     }
+    //Méthodes d'accès pour avoir la valeur de isStuck
+    public static boolean isStuck(){
+        return isStuck;
+    }
 
     // Méthodes d'accès pour avoir la valeur de isStuck
     public static boolean isStuck() {
@@ -79,7 +83,6 @@ public class Balle extends Sprite {
         return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
                                                                               // de collision sont remplies
     }
-
     /**
      * Vérifie la collision avec un sprite (comme une brique)
      * 
@@ -88,10 +91,8 @@ public class Balle extends Sprite {
      */
 
     public boolean isCollideWithSprite(Hitbox hitbox) {
-        return this.posX + radius / 1.5 >= hitbox.getPosX()
-                && this.posX + radius / 2 <= hitbox.getPosX() + hitbox.getWidth() &&
-                this.posY + radius >= hitbox.getPosY()
-                && this.posY - radius / 2 <= hitbox.getPosY() + hitbox.getHeight();
+        return this.posX + radius >= hitbox.getPosX() && this.posX <= hitbox.getPosX() + hitbox.getWidth() &&
+                this.posY + radius >= hitbox.getPosY() && this.posY <= hitbox.getPosY() + hitbox.getHeight();
     }
 
     /**
@@ -110,18 +111,15 @@ public class Balle extends Sprite {
             // Collision avec les côté
             if (this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())) {
                 this.vx = -this.vx;
-                if (b)
-                    this.vy = -this.vy;
-
-                if (this.vx == 0) {
-                    if (this.isCollideWithSprite(brique.getUp())) {
-                        this.vy = -Math.abs(this.vy);
-                        System.out.println(1);
-                    } else {
-                        this.vy = Math.abs(this.vy);
-                        System.out.println(1);
-                    }
-                    this.vx = -this.vx;
+                if(b) this.vy = -this.vy;
+            }
+            if(this.vx == 0){
+                if(this.isCollideWithSprite(brique.getUp())){
+                    this.vy = -Math.abs(this.vy);
+                    System.out.println(1);
+                }else{
+                    this.vy = Math.abs(this.vy);
+                    System.out.println(1);
                 }
             }
         }
@@ -273,7 +271,6 @@ public class Balle extends Sprite {
         this.vx = Math.abs(vx);
         this.vy = Math.abs(vy);
     }
-
     /**
      * Dessine la balle sur le contexte graphique
      * 
