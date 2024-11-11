@@ -20,7 +20,7 @@ import javafx.scene.input.KeyEvent;
  * </ul>
  * 
  * @author Elias Dai
- * @version 2.2
+ * @version 2.4
  */
 public class FinalFlash extends AnimatedSprite {
     private boolean finish; // Si il est fini

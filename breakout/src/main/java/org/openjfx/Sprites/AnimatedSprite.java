@@ -9,6 +9,18 @@ import javafx.scene.image.Image;
  * Classe qui hérite de Sprite et qui permet de créer des sprites animé.
  * Cette classe hérite de Sprite.
  * 
+ * <h4>Voici les principales méthodes de la classe:</h4>
+ * 
+ * <ul>
+ * <li><strong>drawAnimation(GraphicsContext gc, long loop)</strong> Méthode qui déssine l'animation selon son nombre de fps</li>
+ * <li><strong>setFrames(String imagesPath, String imagesExtension, int nbImages)</strong> Méthode qui rempli le tableau frames des images du Sprite</li>
+ * <li><strong>draw(GraphicsContext gc)</strong> Méthode qui déssine l'image de la frame courante si elle existe</li>
+ * <li><strong>isComplete()</strong> Méthode qui informe de si l'animation est complète ou non. C'est à dire si l'image courante et la dernière du dossier</li>
+ * </ul>
+ * 
+ * @author Elias Dai
+ * @version 1.2
+ * 
  */
 public class AnimatedSprite extends Sprite{
     private Image[] frames;
