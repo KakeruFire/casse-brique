@@ -57,6 +57,10 @@ public class BreakOut extends Application {
         this.NbDeVies = NbDeVies;
     }
 
+    public void resetNbDeVies() {
+        this.NbDeVies = 3;
+    }
+
     // Initialisation du menu
     Menu menu;
     private static boolean gameStarted = false;
