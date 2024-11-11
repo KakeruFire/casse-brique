@@ -191,6 +191,15 @@ public class Menu {
         }
     }
 
+    /**
+     * Affiche le bouton de pause dans l'interface graphique.
+     * Cette méthode dessine le bouton de pause avec le texte "Pause" et une couleur de fond grise
+     * pour indiquer l'état du jeu (en pause).
+     * 
+     * @param gc Contexte graphique où le bouton sera dessiné.
+     * @param x Coordonnée X où le bouton de pause sera affiché.
+     * @param y Coordonnée Y où le bouton de pause sera affiché.
+     */
     public void drawPauseButton(GraphicsContext gc, double x, double y){
         // Affichage de "Pause" à droite
         btnPause.draw(gc, "Pause", "#808080");
@@ -364,6 +373,12 @@ public class Menu {
         }
     }
 
+    /**
+     * Gère les actions des boutons dans le menu de pause en fonction de la position de la souris.
+     *
+     * @param mouseX Coordonnée X de la souris.
+     * @param mouseY Coordonnée Y de la souris.
+    */
     public void handlePauseMenu(double mouseX, double mouseY) {
         if (btnResume.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setIsPaused(false); // Reprendre la partie
@@ -439,6 +454,11 @@ public class Menu {
         gc.fillText("BOSS FIGHT", width / 2, height / 4);
     }
 
+    /**
+     * Désactive ou active les boutons de niveau.
+     * 
+     * @param disabled Si `true`, les boutons de niveau sont désactivés; sinon, ils sont activés.
+     */
     public void setDisableLvlBtns(boolean disabled){
         for (int i = 0; i < lvlBtns.length; i++) {
             Button lvlBtn = lvlBtns[i];
