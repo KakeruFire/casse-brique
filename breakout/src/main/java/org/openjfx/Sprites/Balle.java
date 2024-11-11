@@ -24,12 +24,15 @@ public class Balle extends AnimatedSprite {
         this.vx = speed;
         this.vy = speed;
         this.speed = speed;
+        this.vmin = speed;
+        this.vmax = (int) (1.5 * speed);
         this.radius = this.width;
     }
     //Méthodes d'accès pour avoir la valeur de isStuck
     public static boolean isStuck(){
         return isStuck;
     }
+
 
     // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
     public int getVy() {
@@ -164,31 +167,50 @@ public class Balle extends AnimatedSprite {
         if (this.vx == 0) {
             this.vx = speed;
         }
-        this.vx = -vx; // Inverse la vitesse horizontale de la balle
+        this.vx = -vx;
     }
 
+    /**
+     * Annule le mouvement horizontal de la balle.
+     */
     public void reboundMilieu() {
         this.vx = 0;
     }
 
     public void reboundHorizontalGauche() {
         if (this.vx == 0) {
-            this.vx = -speed;
+            this.vx = -this.speed;
         } else {
-            this.vx = -Math.abs(vx);
-        } // Assure que la vitesse horizontale est positive (vers la gauche)
+            this.vx = (int) (-Math.abs(vx) * 1.3);
+        }
     }
 
     public void reboundHorizontalDroite() {
         if (this.vx == 0) {
-            this.vx = speed;
+            this.vx = this.speed;
         } else {
-            this.vx = Math.abs(vx);// Assure que la vitesse horizontale est négative (vers la droite)
+            this.vx = (int) (Math.abs(vx) * 1.3);
         }
     }
 
     public void reboundVertical() {
-        this.vy = -vy; // Inverse la vitesse verticale de la balle
+        this.vy = -this.vy;
+    }
+
+    public void reboundHorizontalMilieuDroit() {
+        if (this.vx == 0) {
+            this.vx = (int) (0.7 * this.speed);
+        } else {
+            this.vx = (int) (Math.abs(vx) * 0.7);
+        }
+    }
+
+    public void reboundHorizontalMilieuGauche() {
+        if (this.vx == 0) {
+            this.vx = (int) (0.7 * -this.speed);
+        } else {
+            this.vx = (int) (Math.abs(vx) * -0.7);
+        }
     }
 
     /**
@@ -254,6 +276,98 @@ public class Balle extends AnimatedSprite {
     public void resume() {
         this.vy = this.speed;
         this.vx = this.speed;
+    }
+
+    /**
+     * @return int return the vmin
+     */
+    /**
+     * Ajuste la vitesse de la balle pour rester entre les limites définies de
+     * {@code vmin} et {@code vmax}.
+     * <p>
+     * La vitesse est calculée comme la norme de ses composantes {@code vx} et
+     * {@code vy}.
+     * Si la vitesse de la balle est inférieure à {@code vmin}, elle est légèrement
+     * augmentée
+     * en ajustant les composantes {@code vx} et {@code vy}. Si elle dépasse
+     * {@code vmax},
+     * les composantes de vitesse sont réduites pour limiter la vitesse maximale.
+     * </p>
+     */
+    public void limitSpeed() {
+        int ballSpeed = (int) Math.sqrt(vy * vy + vx * vx);
+        if (ballSpeed < vmin) {
+            double scale = (double) vmin / ballSpeed;
+            this.vx *= scale;
+            this.vy *= scale;
+        } else if (ballSpeed > vmax) {
+            double scale = (double) vmax / ballSpeed;
+            this.vx *= scale;
+            this.vy *= scale;
+        }
+    }
+
+    /**
+     * Ajuste la vitesse verticale (`vy`) de la balle pour garantir qu'elle reste
+     * au-dessus d'un seuil minimum. Si `vy` est actuellement égal à 0, il sera
+     * réinitialisé à la valeur définie par `vmin` pour maintenir le mouvement.
+     *
+     * Cette méthode permet d'éviter que la balle s'arrête complètement dans le
+     * sens vertical, en assurant qu'elle conserve toujours une vitesse minimale.
+     *
+     * Conditions préalables :
+     * - vmin doit être défini et représenter une vitesse minimale positive et non
+     * nulle.
+     *
+     * Effets :
+     * - vy sera égal à `vmin` s'il était auparavant nul.
+     */
+    public void adjustVy() {
+        if (this.vy == 0) {
+            this.vy = this.vmin;
+        }
+    }
+
+    /**
+     * @return int return the speed
+     */
+    public int getSpeed() {
+        return speed;
+    }
+
+    /**
+     * @param speed the speed to set
+     */
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
+    /**
+     * @return int return the vmin
+     */
+    public int getVmin() {
+        return vmin;
+    }
+
+    /**
+     * @param vmin the vmin to set
+     */
+    public void setVmin(int vmin) {
+        this.vmin = vmin;
+    }
+
+    /**
+     * @return int return the vmax
+     */
+    public int getVmax() {
+        return vmax;
+    }
+
+    /**
+     * @param vmax the vmax to set
+     */
+    public void setVmax(int vmax) {
+        this.vmax = vmax;
     }
 
 }
