@@ -220,7 +220,7 @@ public class Brick extends Sprite {
         Levels.generate(i);
     }
 
-    /*
+    /**
      * affiche toutes les briques du tableau de brique allBrick
      * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les briques
      */
