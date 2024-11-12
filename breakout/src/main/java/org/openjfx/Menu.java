@@ -46,7 +46,7 @@ import org.openjfx.Sprites.Button;
  * </p>
  * 
  * @author Catherine Lin
- * @version 3.0
+ * @version 3.1
  */
 public class Menu {
 
