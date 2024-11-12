@@ -36,7 +36,9 @@ public class CollisionManager {
                             // Vérifiez si la brique est détruite
                             if (brick.getResistance() == 0) {
                                 sc.setScore(sc.getScore() + 10);  // Augmenter le score
-                                progress.incrementBricksBroken(); // Incrémente la jauge
+                                if(!ff){
+                                    progress.incrementBricksBroken(); // Incrémente la jauge
+                                }
                                 if (brick.hasPowerUp()) {
                                     PowerUp powerup = brick.getPowerUp();
                                     // Ajoute ce power-up à la liste active
