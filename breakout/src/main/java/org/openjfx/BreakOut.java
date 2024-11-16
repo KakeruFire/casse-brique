@@ -3,8 +3,17 @@ package org.openjfx;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.PowerUp;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Iterator;
+
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
+import org.openjfx.Sprites.ProgressBar;
 
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
@@ -13,6 +22,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -57,10 +67,6 @@ public class BreakOut extends Application {
         this.NbDeVies = NbDeVies;
     }
 
-    public void resetNbDeVies() {
-        this.NbDeVies = 3;
-    }
-
     // Initialisation du menu
     Menu menu;
     private static boolean gameStarted = false;
@@ -82,10 +88,15 @@ public class BreakOut extends Application {
     private Brick[][] allBrick = Brick.getAllBrick();
     private int gap = Brick.getGap();
 
+    private List<PowerUp> activePowerUps = new ArrayList<>();
+
+
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
+    private ProgressBar progress; 
+
     // Initialisation du score
     private Score sc = new Score();
 
@@ -103,6 +114,10 @@ public class BreakOut extends Application {
 
     public static int getScreenHeight() {
         return height;
+    }
+
+    public Plateforme getPlateforme() {
+        return plateforme;
     }
 
     // * Getter et Setter des variables utilisées dans Menu.java
@@ -176,7 +191,7 @@ public class BreakOut extends Application {
         menu = new Menu();
 
         // * Création de la plateforme contrôlée par le joueur
-        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png");
+        plateforme = new Plateforme((width / 2), (height - 70), "plateform.png");
 
         // * Initialisation de la balle
         balle = new Balle(speedBall);
@@ -184,6 +199,7 @@ public class BreakOut extends Application {
 
         // * Initialisation de l'attaque spéciale
         finalFlash = new FinalFlash(plateforme);
+        progress = new ProgressBar() ;
 
         // * Gestion des clics de souris pour le menu principal
         if (inMenu) {
@@ -197,6 +213,14 @@ public class BreakOut extends Application {
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Cooking Brick");
+        try {
+            Image icon =new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/CookingBrickLogo.png")));
+            stage.getIcons().add(icon);
+        } catch (Exception e) {
+            System.out.println("Erreur lors du chargement de l'icône : " + e.getMessage());
+            e.printStackTrace();
+        }
+        
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 
@@ -206,10 +230,11 @@ public class BreakOut extends Application {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
                 if (!Balle.isStuck()) {
-                    finalFlash.cPressed(e, plateforme);
+                    finalFlash.cPressed(e, plateforme, progress); // Passe la jauge comme paramètre
                 }
             }
         });
+        
 
         // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
         canvas.requestFocus();
@@ -240,11 +265,10 @@ public class BreakOut extends Application {
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
             gc.setFill(Color.WHITE); // affiche le jeu
-        }
-        if (gameStarted) {
+
             loop++;
 
-            finalFlash.finalFlash(plateforme);
+            finalFlash.finalFlash(plateforme,progress);
             if (finalFlash.isFinish()) {
                 balle.updatePosition(plateforme);
             }
@@ -254,16 +278,18 @@ public class BreakOut extends Application {
             Brick.display(gc);
             plateforme.draw(gc);
             drawScorebar(gc);
+            progress.drawPrograssBar(gc);
             if (finalFlash.isStart()) {
                 finalFlash.drawHitbox(gc);
             }
 
             // Gérer les collisions
-            CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
+            CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect,progress);
             CollisionManager.handlePlatformCollision(balle, plateforme);
             CollisionManager.handleWallCollisions(balle, width);
             CollisionManager.handleGroundCollision(balle, plateforme);
 
+            updatePowerUps(gc);
         } else {
             balle.resetPosition(plateforme);
             // reset aussi le sens du mouvement !!!!
@@ -296,8 +322,29 @@ public class BreakOut extends Application {
         }
     }
 
+    public void spawnPowerUp(PowerUp powerup) {
+        activePowerUps.add(powerup);
+    }
+    
+    private void updatePowerUps(GraphicsContext gc) {
+        Iterator<PowerUp> iterator = activePowerUps.iterator();
+
+        while (iterator.hasNext()) {
+            PowerUp powerup = iterator.next();
+            powerup.updatePosition(); // Faire tomber le power-up
+            powerup.draw(gc); // Dessiner le power-up
+
+            // Vérifie la collision avec la plateforme
+            if (CollisionManager.checkCollision(plateforme, powerup)) {
+                powerup.applyEffect(this); // Applique l'effet via PowerUp
+                iterator.remove(); // Retire le power-up de la liste active
+            } else if (powerup.getPosY() > height) {
+                iterator.remove(); // Retire si le power-up tombe en dehors de l’écran
+            }
+        }
+    }
+
     public static void main(String[] args) {
         launch(args);
     }
-
 }

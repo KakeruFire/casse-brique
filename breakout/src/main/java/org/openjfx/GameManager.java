@@ -24,11 +24,11 @@ public class GameManager {
         if (NbDeVies == 0) {
             // Si plus de vies, fin du jeu et retour au menu Game Over
             BreakOut.setGameStarted(false);
-            BreakOut.getInstance().resetNbDeVies(); // Réinitialise les vies pour la prochaine partie
+            BreakOut.getInstance().setNbDeVies(3); // Réinitialise les vies pour la prochaine partie
             resetGame(BreakOut.getInstance().getScore(), Brick.getAllBrick(), false);
         } else {
             // Si des vies restantes, remet la balle en position initiale
-            effect.playSound(3);
+            effect.playSound(2);
             balle.pause();
             balle.resetPosition(plateforme);
             balle.updatePosition(plateforme);

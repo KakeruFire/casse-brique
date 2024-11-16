@@ -154,15 +154,12 @@ public class Menu {
                 gc.fillText("Victoire !", width / 2, height / 4);
                 btnLvlSuiv.setDisable(false); // le bouton est activé donc on peut cliquer dessus
                 btnLvlSuiv.draw(gc, "Next Level", "#FF9700"); // Orange
-                BreakOut.getOst().playMusic(8); // Musique de victoire
-                BreakOut.getInstance().resetNbDeVies();
             } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(height * 0.2));
                 gc.fillText("Game Over", width / 2, height / 4);
                 btnLvlSuiv.setDisable(true);
                 btnLvlSuiv.draw(gc, "Next Level", "#999998"); // Gris
-                BreakOut.getOst().playMusic(7); // Musique de défaite
             }
         }
         // * Si c'est le niv 10 ça ne dessine pas le bouton "Next Level"
@@ -171,13 +168,10 @@ public class Menu {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(height * 0.2));
                 gc.fillText("Victoire !", width / 2, height / 4);
-                BreakOut.getOst().playMusic(8); // Musique de victoire
-                BreakOut.getInstance().resetNbDeVies(); // Réinitialise le nombre de vies
             } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(height * 0.2));
                 gc.fillText("Game Over", width / 2, height / 4);
-                BreakOut.getOst().playMusic(7); // Musique de défaite
             }
         }
     }
@@ -320,7 +314,7 @@ public class Menu {
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setInWhichMenu(0);
             BreakOut.setInMenu(true);
-        } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)&&BreakOut.getCurrentLvl()!=9) {
+        } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
             playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique du niveau suivant
             Brick.brickInit(BreakOut.getCurrentLvl());
@@ -337,16 +331,16 @@ public class Menu {
      */
     void playMusicLvl(int lvl) {
         // Musique pour chaque niveau en fonction de la logique que vous aviez déjà
-        if (lvl < 2) {
-            BreakOut.getOst().loopMusic(2);
-        } else if (lvl < 4) {
+        if (lvl < 3) {
             BreakOut.getOst().loopMusic(3);
-        } else if (lvl < 6) {
-            BreakOut.getOst().loopMusic(4);
-        } else if (lvl < 8) {
-            BreakOut.getOst().loopMusic(5);
-        } else {
+        } else if (lvl < 5) {
             BreakOut.getOst().loopMusic(6);
+        } else if (lvl < 7) {
+            BreakOut.getOst().loopMusic(2);
+        } else if (lvl < 9) {
+            BreakOut.getOst().loopMusic(1);
+        } else {
+            BreakOut.getOst().loopMusic(7);
         }
     }
 
@@ -367,6 +361,8 @@ public class Menu {
                 break;
             case 5:
                 handleGameOverMenu(mouseX, mouseY);
+                BreakOut.getEffect().playSound(3);
+                BreakOut.getOst().loopMusic(5);
                 break;
             default:
                 handleLvlMenu(mouseX, mouseY);
