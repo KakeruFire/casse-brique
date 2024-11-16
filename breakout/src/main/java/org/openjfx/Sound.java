@@ -61,6 +61,7 @@ public class Sound {
         tracks.add("src/main/resources/org/openjfx/audio/ost/07 - Distorted Flash of Light (Battle).mp3");// 6
         tracks.add("src/main/resources/org/openjfx/audio/ost/08 - Separation.mp3");// 7
         tracks.add("src/main/resources/org/openjfx/audio/ost/09 - Period ('P4D'ver.).mp3");// 8
+        tracks.add("src/main/resources/org/openjfx/audio/ost/10 - Colorful World.mp3");// 9
 
         // Ajouter des bruitages si nécessaire
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.mp3");// 0
@@ -207,7 +208,7 @@ public class Sound {
                 break;
             case 1:
                 if (ost != null && !isSameSong(ost.mediaPlayer, ost.tracks.get(5))) {
-                    ost.loopMusic(1); // Musique du menu 1
+                    ost.loopMusic(9); // Musique du menu 1
                 }
                 break;
         }
