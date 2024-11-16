@@ -382,7 +382,6 @@ public class Menu {
     public void handlePauseMenu(double mouseX, double mouseY) {
         if (btnResume.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setIsPaused(false); // Reprendre la partie
-            BreakOut.setGameStarted(true);
             BreakOut.setInMenu(false);
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setInWhichMenu(1); // Retour au menu principal
@@ -396,7 +395,7 @@ public class Menu {
             BreakOut.setIsPaused(false);
         }
     }
-    
+        
 
     /**
      * Joue la musique correspondant au niveau sélectionné, avec une logique pour

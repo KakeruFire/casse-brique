@@ -194,8 +194,10 @@ public class BreakOut extends Application {
         canvas.setOnMouseClicked(this::handleMouseClick);
 
         // * Déplacement de la plateforme en fonction de la position de la souris
-        canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
-
+        if(!isPaused){
+            canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
+        }
+        
         // * Configuration de la fenêtre de jeu
         stage.setWidth(width);
         stage.setHeight(height);
@@ -239,9 +241,7 @@ public class BreakOut extends Application {
             menu.drawBOSS(gc);
         } else if (inMenu && inWhichMenu == 5) {
             menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
-        } else if (inMenu && inWhichMenu == 6 && isPaused) {
-            menu.drawPauseMenu(gc);
-        } else if (gameStarted) {
+        }else if (gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -252,7 +252,7 @@ public class BreakOut extends Application {
             loop++;
 
             finalFlash.finalFlash(plateforme);
-            if (finalFlash.isFinish()) {
+            if (finalFlash.isFinish() && !isPaused) {
                 balle.updatePosition(plateforme);
             }
 
@@ -265,6 +265,9 @@ public class BreakOut extends Application {
             
             if (finalFlash.isStart()) {
                 finalFlash.drawHitbox(gc);
+            }
+            if (isPaused) {
+                menu.drawPauseMenu(gc);
             }
 
             int checkNull = 0;
@@ -368,7 +371,6 @@ public class BreakOut extends Application {
         if (!isPaused && gameStarted && menu.btnPause.isButtonClicked(mouseX, mouseY)) {
             isPaused = true; // Met le jeu en pause
             inMenu = true;
-            gameStarted = false;
             inWhichMenu = 6;
         }
         if (inMenu) {
