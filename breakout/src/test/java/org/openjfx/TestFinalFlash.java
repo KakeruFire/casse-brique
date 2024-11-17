@@ -78,7 +78,7 @@ public class TestFinalFlash {
         assertTrue(finalFlash.getHitbox().getPosY() != (p - finalFlash.getVy()));
         assertTrue(finalFlash.getHitbox().getPosX() == p2);
 
-        finalFlash.finalFlash(plateform);
+        finalFlash.finalFlash();
 
         //On test si la hitbox s'est bien déplacé comme on le voulait:
         assertTrue(finalFlash.getHitbox().getPosY() == (p - finalFlash.getVy()));
@@ -96,7 +96,7 @@ public class TestFinalFlash {
 
         //On teste le cas contraire où setIsFinish doit s'activer:
         finalFlash.getHitbox().setPosY(-finalFlash.getVy());
-        finalFlash.finalFlash(plateform);
+        finalFlash.finalFlash();
 
         assertFalse(finalFlash.isStart());
         assertTrue(finalFlash.isFinish());
@@ -131,13 +131,13 @@ public class TestFinalFlash {
 
          //Test:
         while(!finalFlash.isComplete() && !finalFlash.isCutIn()){
-            finalFlash.finalFlash(plateform);
+            finalFlash.finalFlash();
             finalFlash.setCurrentFrame(finalFlash.getCurrentFrame() + 1);//On simule le fait que l'animation est jouée
             assertFalse(finalFlash.isCutIn());
             assertFalse(isFF());
             assertTrue(isCutIn());
         }
-         finalFlash.finalFlash(plateform);
+         finalFlash.finalFlash();
 
          //Le cut-in doit être fini
          assertTrue(isFF()); //On teste si FF a été appelé ou non

@@ -58,6 +58,16 @@ public class Menu {
     public final int btnWidth = width / 5;
     public final int btnHeight = height / 10;
 
+    private int inWichWorld; //Informe dans quel monde on est
+
+    /**
+     * Méthode qui permet d'obtenir la valeur de inWichWorld qui informe dans quel monde on est
+     * @return un entier étant la valeur de inWichWorld
+     */
+    public int getInWichWorld(){
+        return inWichWorld;
+    }
+
     // Création des boutons du menu principal
     Button btnPlay = new Button((width - btnWidth) / 2, 300, btnWidth, btnHeight);
     Button btnQuit = new Button((width - btnWidth) / 2, 400, btnWidth, btnHeight);
@@ -266,6 +276,7 @@ public class Menu {
         for (int i = 0; i < worldBtns.length; i++) {
             if (worldBtns[i].isButtonClicked(mouseX, mouseY)) {
                 BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() + i + 1);
+                inWichWorld = i + 1;
             }
         }
         handleRetourClick(btnRetour, mouseX, mouseY, 1);
