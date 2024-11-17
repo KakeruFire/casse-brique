@@ -13,14 +13,15 @@ import javafx.scene.input.KeyEvent;
  * <ul>
  * <li><strong>cPressed(KeyEvent event, Plateform plateform)</strong> Méthode
  * qui informe de si la touche C a été préssé.</li>
- * <li><strong>finalFlash(Plateforme plateforme)</strong> Méthode qui fait
+ * <li><strong>finalFlash()</strong> Méthode qui fait
  * fonctionner le Final Flash.</li>
+ * <li><strong>reset()</strong> Méthode qui rénitialise les attributs du finalFlash</li>
  * <li><strong>boolean isCollide(Sprite sprite)</strong> Méthode qui test la
  * collision entre le Final Flash et un sprite</li>
  * </ul>
  * 
  * @author Elias Dai
- * @version 2.4
+ * @version 2.5
  */
 public class FinalFlash extends AnimatedSprite {
     private boolean finish; // Si il est fini
@@ -165,18 +166,22 @@ public class FinalFlash extends AnimatedSprite {
      * Méthode qui si la Hitbox du Final Flash est sorti de l'écran met finish à
      * true et rénitialise la position de la hitbox du Final Flash.
      * 
-     * @param plateforme de type Plateforme qui est la plateforme sur laquelle le
-     *                   Final Flash est tiré.
      */
-    private void setIsFinish(Plateforme plateforme) {
+    private void setIsFinish() {
         // Si la hitbox est sortie de l'écran
         if (this.hitbox.getPosY() - this.hitbox.getHeight() <= 0) {
-            this.finish = true;
-            this.kCPressed = false;
-            this.start = false;
-            this.cutIn = false;
-            this.resetCutInPos();
+            this.reset();
         }
+    }
+    /**
+     * Méthode qui rénitialise les attributs du finalFlash
+     */
+    public void reset(){
+        this.finish = true;
+        this.kCPressed = false;
+        this.start = false;
+        this.cutIn = false;
+        this.resetCutInPos();
     }
 
     /**
@@ -230,16 +235,14 @@ public class FinalFlash extends AnimatedSprite {
     /**
      * Méthode qui fait fonctionner le Final Flash.
      * 
-     * @param plateform de type Plateform qui est la plateforme sur laquelle le
-     *                  final flash va être tiré.
      */
-    public void finalFlash(Plateforme plateforme) {
+    public void finalFlash() {
         if (this.start && !this.finish) {
             this.cutIn();
             if (cutIn) {
                 this.move();
             }
-            this.setIsFinish(plateforme);
+            this.setIsFinish();
         }
     }
 

@@ -57,6 +57,10 @@ public class BreakOut extends Application {
         this.NbDeVies = NbDeVies;
     }
 
+    public void resetNbDeVies() {
+        this.NbDeVies = 3;
+    }
+
     // Initialisation du menu
     Menu menu;
     private static boolean gameStarted = false;
@@ -201,7 +205,7 @@ public class BreakOut extends Application {
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                if(!Balle.isStuck() && (inWhichMenu == 3 || inWhichMenu == 6)){
+                if(!Balle.isStuck() && (menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3)){
                     finalFlash.cPressed(e, plateforme);
                 }
             }
@@ -242,8 +246,8 @@ public class BreakOut extends Application {
         if (gameStarted) {
             loop++;
 
-            if(inWhichMenu == 3 || inWhichMenu == 6){
-                finalFlash.finalFlash(plateforme);
+            if(menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3){
+                finalFlash.finalFlash();
                 if(finalFlash.isFinish()){
                     balle.updatePosition(plateforme);
                 }
@@ -285,11 +289,11 @@ public class BreakOut extends Application {
     }
 
     void resetGame(boolean won) {
-        GameManager.resetGame(sc, allBrick, won);
+        GameManager.resetGame(sc, allBrick, won, finalFlash);
     }
 
     void reloadLevel(Balle balle, Plateforme plat) {
-        GameManager.reloadLevel(balle, plat, effect);
+        GameManager.reloadLevel(balle, plat, effect, finalFlash);
     }
 
     private void handleMouseClick(MouseEvent event) {
