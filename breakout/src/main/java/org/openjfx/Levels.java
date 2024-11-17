@@ -165,7 +165,7 @@ public class Levels {
     }
     /**
      * Méthode qui génère les niveaux préfait d'un monde se trouvant dans un fichier de niveau
-     * @param jsonFile un String qui est le nom du fichier ou sont les niveaux
+     * @param jsonFile un String qui est le nom du fichier où sont les niveaux
      * @param world un entier entre 1 et 3 inclus qui est numéro du monde à charger
      */
     private static void readLevel(String jsonFile, int world){
