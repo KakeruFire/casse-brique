@@ -379,6 +379,7 @@ public class Menu {
             // On stoppe la musique GameOver et on démarre celle du niveau
             BreakOut.getOst().stopMusic(); // Stoppe toute musique en cours
             Brick.brickInit(BreakOut.getCurrentLvl());
+            playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique pour le niveau actuel
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
