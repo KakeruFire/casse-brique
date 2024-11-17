@@ -209,7 +209,9 @@ public class PowerUp extends Sprite {
             // expanding(game);
             // break;
             case DEATH_BOMB:
-                game.setNbDeVies(game.getNbDeVies() - 1); // Augmente le nombre de vies
+                BreakOut.getEffect().playSound(6);
+                game.setNbDeVies(game.getNbDeVies() - 1); // réduit le nombre de vies
+
                 break;
             default:
                 break;
