@@ -1,7 +1,16 @@
 package org.openjfx;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.Arrays;
+
 import org.openjfx.Sprites.Brick;
 
 import java.util.Random;
+
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
 
 /**
      * La classe Levels encapsule tout ce qui concerne les niveaux du jeu
@@ -14,30 +23,40 @@ import java.util.Random;
      * </ul>
      * 
      * @author Elias Dai
-     * @version 2.2
+     * @version 2.3
 */
 public class Levels {
     private static final int brickRows = 8;//nombre de brique sur les lignes de tous les niveaux
     private static final int brickCols = 12;//nombre de brique sur les colonnes de tous les niveaux
 
-    private static int[][][] level;//Tableaux de tous les niveaux
+    private static int[][][] level;// Tableaux de tous les niveaux
 
+    /**
+     * Méthode qui permet d'obtenir le champ statique level
+     * @return level un triple tableau d'entier représentant tous les niveaux
+     */
     public static int[][][] getLevel() {
         return level;
     }
-
+    /**
+     * Méthode qui permet d'obtenir brickCols qui est le nombre de colonnes dans un niveau
+     * @return la valeur de brickCols
+     */
     public static int getBrickCols() {
         return brickCols;
     }
-
+    /**
+     * Méthode qui permet d'obtenir brickRows qui est le nombre de lignes dans un niveau
+     * @return la valeur de brickRows
+     */
     public static int getBrickRows() {
         return brickRows;
     }
 
-    /*
-     * Entrée: un entier i qui est l'indice du Levels
-     * Cette fonction génère le Levels correspondant à l'entier
+    /**
+     * Cette méthode statique génère le Levels correspondant à l'entier i
      * et met les briques ainsi créer dans le tableau allBrick de Brick
+     * @param i un entier i entre 0 et level.length - 1 qui est l'indice du niveau à générer.
      * 
      */
     public static void generate(int i) {
@@ -92,12 +111,16 @@ public class Levels {
     }
 
     /**
-     * Methode qui génère un niveau aléatoirement selon son niveau de difficulté et le renvoie.
+     * Methode qui génère un niveau aléatoirement selon son niveau de difficulté et
+     * le renvoie.
+     * 
      * @param difficulty
      * @return un double tableau d'entiers représentant le niveau ainsi généré
      */
     public static int[][] aleaLevel(int difficulty) {
-        if(difficulty <= 0) difficulty = 1;
+        if (difficulty <= 0){
+            difficulty = 1;
+        }
 
         int[][] lvl = new int[brickRows][brickCols];
         Random r = new Random();
@@ -105,52 +128,79 @@ public class Levels {
         int b = 0;
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                for (int k = 0; k < difficulty; k++) {
-                    a = r.nextInt(3);
+                for (int k = 0; k < (int) (difficulty*1.5); k++) {
+                    a = r.nextInt(((int) (difficulty/2) == 0)? 1 : (int) (difficulty/2));
                     if (a == 0) {
                         b++;
                     }
                 }
-                if (b >= 3)
-                    b = 3;
+                if (b >= 3){
+                    if(b >= 6){
+                        b = -1;
+                    }else{
+                        b = 3;
+                    }
+                } 
                 lvl[i][j] = b;
                 b = 0;
             }
         }
         return lvl;
     }
+
     /**
      * Méthode qui génère tous les niveaux dont ceux aléatoires
      */
     public static void allLevelInit() {
-        level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;
-
-        // Génération des niveaux prédéfinies
-        level[0] = new int[][] {
-                { 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0 },
-                { 1, 0, 2, 0, 1, 0, 2, 0, 2, 0, 0, 0 },
-                { 0, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2 },
-                { 0, 2, 0, 2, 0, 0, 1, 3, 0, 0, 0, 0 },
-                { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 },
-                { 0, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2 },
-                { 0, 2, 0, 2, 0, 0, 1, 3, 0, 0, 0, 0 },
-                { 0, 0, 2, 0, 1, 0, 0, 0, 2, 0, 0, 0 }               
-        };
-        level[1] = new int[][] {
-            { 1, 3, 1, 0,3, 0, 1, 0, 0, 1, 0,-1 },
-            { 0, 0, 0, 0, 1, 0, 1, 0, 2, 1, 0,3 },
-            {3, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1 },
-            { 0,0, 0,-1, 0, 0, 1, 3, 0, 2, 0,2 },
-            { 0,2, 2, 0, 1, 0, 1, 0, 2,-1, 0, 1 },
-            {3, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1 },
-            { 0,0, 0,-1, 0, 0, 1, 3, 0, 2, 0,2 },
-            { 0,2, 2, 0, 1, 0, 1, 0, 2,-1, 0, 1 }
-
-        };
+        readLevel("levels.json", 1);
 
         // Génération des niveaux aléatoires
-        for (int i = 2; i < level.length; i++) {
+        for (int i = 5; i < level.length; i++) {
             level[i] = aleaLevel(i);
+            /*for(int[] j : level[i]){
+                System.out.println(Arrays.toString(j));
+            }System.out.println();*/
+        }
+
+    }
+    /**
+     * Méthode qui génère les niveaux préfait d'un monde se trouvant dans un fichier de niveau
+     * @param jsonFile un String qui est le nom du fichier ou sont les niveaux
+     * @param world un entier entre 1 et 3 inclus qui est numéro du monde à charger
+     */
+    private static void readLevel(String jsonFile, int world){
+        level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;
+
+        if(world < 1) world = 1;
+        if(world > 3) world = 3;
+        
+        String worldName = "monde" + world;
+        //Lire dans le fichier levels.json
+        JSONParser parser = new JSONParser();
+
+        try(FileReader reader = new FileReader("Levels/" + jsonFile)){
+
+            Object obj = parser.parse(reader);
+
+	        JSONObject jObj = (JSONObject) obj;
+            JSONObject monde = (JSONObject) jObj.get(worldName); //Récupération des niveaux du monde
+
+            for(int lvl = 1; lvl < 6; lvl++){
+                JSONArray stage = (JSONArray) parser.parse(monde.get(""+lvl).toString()); 
+                
+                for (int i = 0; i < brickRows; i++) {
+                    JSONArray line = (JSONArray) stage.get(i);
+                    for (int j = 0; j < brickCols; j++) {
+                        level[lvl - 1][i][j] = Integer.parseInt(line.get(j).toString());
+                    }
+                }
+            }reader.close();
+            
+        } catch (IOException | ParseException e) {
+	       System.out.println("Erreur: Le fichier levels.json a été déplacer ou supprimer, ou est invalide \n chargement de niveau aléatoire en remplacement");
+           for (int i = 0; i < 5; i++) {
+                level[i] = aleaLevel(i);
+            }
         }
     }
 }

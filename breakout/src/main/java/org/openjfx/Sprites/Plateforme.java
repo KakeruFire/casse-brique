@@ -74,7 +74,7 @@ public class Plateforme extends Sprite {
      * @return true si la balle entre en collision, false sinon.
      */
     // Gère la collision avec la plateforme
-    public boolean checkCollision(Balle balle, boolean isIa) {
+    public boolean checkCollision(Balle balle) {
         int balleGauche = balle.getPosX() - balle.getRad();
         int balleDroite = balle.getPosX() + balle.getRad();
         int balleHaut = balle.getPosY() - balle.getRad();
@@ -89,7 +89,7 @@ public class Plateforme extends Sprite {
         boolean collisionHorizontale = balleDroite >= posX && balleGauche <= posX + width;
         boolean collisionVerticale = balleBas >= posY && balleHaut <= posY + height;
 
-        if (collisionHorizontale && collisionVerticale && !isIa) {
+        if (collisionHorizontale && collisionVerticale) {
             // Si la balle touche les côtés de la plateforme, on inverse la vitesse
             // horizontale
             if (b > partieGauche && b < milieu) {
@@ -100,8 +100,6 @@ public class Plateforme extends Sprite {
                 balle.reboundMilieu();
             }
             return true;
-        }if(collisionHorizontale && collisionVerticale && isIa){
-            balle.reboundVertical();
         }
 
         return false;
