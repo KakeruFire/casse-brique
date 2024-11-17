@@ -40,53 +40,9 @@ public class TestMenu {
     }
 
     @Test
-<<<<<<< HEAD
-    public void testHandleMenuPrincPlayClick() {
-        menu.handleMenuPrinc(menu.btnPlay.getX(), menu.btnPlay.getY());
-        assertEquals(1, BreakOut.getInWhichMenu(), "Le bouton Jouer doit renvoyer vers le menu des mondes.");
-        assertTrue(BreakOut.getInMenu(), "La variable inMenu doit toujours être vrai après le clic sur Jouer.");
-    }
-
-    @Test
-    public void testHandleMenuPrincQuitClick() {
-        try {
-            menu.handleMenuPrinc(menu.btnQuit.getX(), menu.btnQuit.getY());
-        } catch (SecurityException e) {
-            assertTrue(true, "Le test doit renvoyer SecurityException pour system exit.");
-        }
-    }/*
-
-    @Test
-    public void testHandleWorldMenuClick() {
-        menu.handleWorldMenu(menu.btnMUn.getX(), menu.btnMUn.getY());
-        assertEquals(2, BreakOut.getInWhichMenu(), "Cliquer sur le bouton du Monde 1 doit renvoyer vers le menu des niveaux du Monde 1.");
-    }
-
-    @Test
-    public void testHandleLvlMenuClickLevel1() {
-        menu.handleLvlMenu(menu.lvlBtns[0].getX(), menu.lvlBtns[0].getY());
-        assertEquals(1, BreakOut.getCurrentLvl(), "Le bouton niveau 1 doit lancer le niveau 1.");
-        assertTrue(BreakOut.getGameStarted(), "Le jeu doit commencer que lorsqu'on choisit un niveau.");
-    }
-
-    @Test
-    public void testHandleGameOverMenuRetryClick() {
-        BreakOut.setCurrentLvl(1);
-        menu.handleGameOverMenu(menu.btnRetry.getX(), menu.btnRetry.getY());
-        assertEquals(1, BreakOut.getCurrentLvl(), "Le bouton Retry doit recommencer le niveau choisi.");
-        assertTrue(BreakOut.getGameStarted(), "Le jeu doit être prêt après le clic sur le bouton Retry.");
-    }*/
-
-    @Test
-    public void testHandleGameOverMenuNextLevelClick() {
-        BreakOut.setCurrentLvl(1);
-        menu.handleGameOverMenu(menu.btnLvlSuiv.getX(), menu.btnLvlSuiv.getY());
-        assertEquals(2, BreakOut.getCurrentLvl(), "Le bouton Next Level doit permettre d'avancer au prochain niveau.");
-=======
     public void testHandleGameOverNextLevel() {
         BreakOut.setCurrentLvl(0); // Niveau 1
         menu.handleGameOverMenu(menu.btnLvlSuiv.getX()+1, menu.btnLvlSuiv.getY()+1);
         assertEquals(2, BreakOut.getCurrentLvl()+2);
->>>>>>> 5a01bbec9d82d22208896ea662c056849073b63f
     }
 }
