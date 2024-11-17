@@ -382,6 +382,7 @@ public class Menu {
             BreakOut.setInMenu(true);
             BreakOut.setGameStarted(false);
             BreakOut.setIsPaused(false); // Sort de la pause
+            Brick.brickInit(BreakOut.getCurrentLvl());
         } else if (btnRetry.isButtonClicked(mouseX, mouseY)){
             Brick.brickInit(BreakOut.getCurrentLvl());
             BreakOut.setGameStarted(true);
