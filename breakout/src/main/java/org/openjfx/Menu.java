@@ -388,6 +388,7 @@ public class Menu {
         } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)&&BreakOut.getCurrentLvl()!=9) {
             BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
             Brick.brickInit(BreakOut.getCurrentLvl());
+            playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique du niveau suivant
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         }
