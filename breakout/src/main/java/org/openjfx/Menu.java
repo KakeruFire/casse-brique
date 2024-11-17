@@ -353,6 +353,7 @@ public class Menu {
             Button[] lvlBtns = this.lvlBtns;
             for (int i = 0; i < lvlBtns.length; i++) {
                 if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
+                    playMusicLvl(i);
                     BreakOut.setCurrentLvl(i);
                     Brick.brickInit(i);
                     BreakOut.setGameStarted(true);
@@ -422,6 +423,7 @@ public class Menu {
      * @param lvl Le numéro du niveau pour lequel la musique doit être jouée.
      */
     void playMusicLvl(int lvl) {
+        BreakOut.getOst().stopMusic(); // Stoppe toute musique en cours
         // Musique pour chaque niveau en fonction de la logique que vous aviez déjà
         if (lvl < 2) {
             BreakOut.getOst().loopMusic(2);
