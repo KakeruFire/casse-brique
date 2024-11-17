@@ -206,6 +206,7 @@ public class Balle extends Sprite {
         } else {
             this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
             this.posY = (plateforme.getPosY() - this.radius - 2) - 10;
+            this.vx = 0;
         }
     }
 
@@ -251,7 +252,7 @@ public class Balle extends Sprite {
                                                                           // a la fonctionnalité de StartWithBall
         //this.vx = Math.abs(vx);
         // Après lancement de la balle:
-        this.vx = 0;                     // Aucune vitesse horizontale
+        // Aucune vitesse horizontale
         this.vy = -Math.abs(this.speed); // Vitesse verticale dirigée vers le haut (negative)
         System.out.println("La vitesse en y est égale à " + this.vy + " la vitesse en x est égale à " + this.vx);
         setIsStuck(true);

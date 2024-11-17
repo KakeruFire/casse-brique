@@ -187,13 +187,12 @@ public class BreakOut extends Application {
         }
 
         canvas.setOnMouseMoved(e -> {
-                // Si la souris est dans l'intervalle valide, on déplace la plateforme
                 if (e.getX() - plateforme.getWidth()/4 + 5> 0 && e.getX() + plateforme.getWidth()/4 - 5< width) {
                     plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
                 }
         });
         
-        // * Configuration de la fenêtre de jeu
+        //Configuration de la fenêtre de jeu
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Cooking Brick");
@@ -269,9 +268,6 @@ public class BreakOut extends Application {
 
         } else {
             balle.resetPosition(plateforme);
-            // reset aussi le sens du mouvement !!!!
-            Balle.setIsStuck(true);
-            StartWithBalle.setIsMoving(false);
         }
     }
 
