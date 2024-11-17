@@ -136,7 +136,7 @@ public class Menu {
         gc.fillRect(0, 0, width, height);
         btnRetour.draw(gc, "Retour", "#402E2E");
         if(inWhichMenu == 4){ // Si on est dans le menu des niveaux du monde 3
-            btnBoss.setDisable(false);
+            btnBoss.setDisable(true);
             setDisableLvlBtns(true);
             btnBoss.draw(gc, "BOSS", "#402EAA");
         }else{
