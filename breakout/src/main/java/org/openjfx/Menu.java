@@ -349,6 +349,7 @@ public class Menu {
                     return;
                 }
             }
+            
             handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
         }
     }
