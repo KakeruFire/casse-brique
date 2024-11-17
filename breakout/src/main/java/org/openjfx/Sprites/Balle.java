@@ -205,8 +205,8 @@ public class Balle extends Sprite {
             this.posY += vy;
         } else {
             this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-            this.posY = (plateforme.getPosY() - this.radius - 2) - 10;
-            this.vx = 0;
+            this.posY = (plateforme.getPosY() - this.radius - 2) - 10; // Mainteant il y a un écarts de 10 pixel entre la balle et la plateforme
+            this.vx = 0; // mouvement que verticale avant tout contacte
         }
     }
 

@@ -186,6 +186,7 @@ public class BreakOut extends Application {
             canvas.setOnMouseClicked(this::handleMouseClick);
         }
 
+        //Limite de la plateforme pour pas trop dépasser l'écran
         canvas.setOnMouseMoved(e -> {
                 if (e.getX() - plateforme.getWidth()/4 + 5> 0 && e.getX() + plateforme.getWidth()/4 - 5< width) {
                     plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
