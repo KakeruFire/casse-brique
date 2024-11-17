@@ -42,7 +42,7 @@ public class Sprite extends Hitbox{
     public Sprite(int posX, int posY, int width, int height, String imageName) {
         super(posX, posY, width, height);
         this.hitbox = new Hitbox(posX, posY, width, height);
-        if(imageName != "") this.setImage(imageName);
+        if(!imageName.equals("")) this.setImage(imageName);
     }
     /**
      * Constructeur de la classe Sprite si il n'y a pas d'image et si il n'y a pas de hitbox en paramètre (sa hitbox par défaut sera constitué de sa position et de ses dimensions).
