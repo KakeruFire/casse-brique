@@ -137,8 +137,8 @@ public class Menu {
         btnRetour.draw(gc, "Retour", "#402E2E");
         if(inWhichMenu == 4){ // Si on est dans le menu des niveaux du monde 3
             btnBoss.setDisable(true);
-            setDisableLvlBtns(true);
             btnBoss.draw(gc, "BOSS", "#402EAA");
+            setDisableLvlBtns(true);
         }else{
             displayLvlBtns(gc);
             setDisableLvlBtns(false);
@@ -328,23 +328,17 @@ public class Menu {
      * @param mouseY La position Y du clic de la souris.
      */
     public void handleLvlMenu(double mouseX, double mouseY) {
-        if (btnBoss.isButtonClicked(mouseX, mouseY)){
-            BreakOut.setGameStarted(false);
-            BreakOut.setInMenu(true);
-            BreakOut.setInWhichMenu(7); // ! On sera dans le menu qui affiche pour l'instant BOSS FIGHT et qui ne fait rien
-        }else{
-            Button[] lvlBtns = this.lvlBtns;
-            for (int i = 0; i < lvlBtns.length; i++) {
-                if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
-                    BreakOut.setCurrentLvl(i);
-                    Brick.brickInit(i);
-                    BreakOut.setGameStarted(true);
-                    BreakOut.setInMenu(false);
-                    return;
-                }
+        Button[] lvlBtns = this.lvlBtns;
+        for (int i = 0; i < lvlBtns.length; i++) {
+            if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
+                BreakOut.setCurrentLvl(i);
+                Brick.brickInit(i);
+                BreakOut.setGameStarted(true);
+                BreakOut.setInMenu(false);
+                return;
             }
-            handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
         }
+        handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
     }
 
     /**
@@ -442,15 +436,6 @@ public class Menu {
             default:
                 handleLvlMenu(mouseX, mouseY);
         }
-    }
-
-    // ? à retirer après que le niveau du BOSS FIGHT sera prêt
-    public void drawBOSS(GraphicsContext gc){
-        gc.setFill(Color.web("#F499FF")); // Violet
-        gc.fillRect(0, 0, width, height);
-        gc.setFill(Color.BLACK);
-        gc.setFont(Font.font(height * 0.2));
-        gc.fillText("BOSS FIGHT", width / 2, height / 4);
     }
 
     /**
