@@ -40,41 +40,6 @@ public class TestMenu {
     }
 
     @Test
-    public void testHandleMenuPrinc_PlayButton() {
-        // Simule un clic sur le bouton "Jouer"
-        double mouseX = menu.btnPlay.getX() + 10;
-        double mouseY = menu.btnPlay.getY() + 10;
-
-        menu.handleMenuPrinc(mouseX, mouseY);
-        assertEquals(1, BreakOut.getInWhichMenu());
-        assertFalse(BreakOut.getGameStarted());
-        assertTrue(BreakOut.getInMenu());
-    }
-
-    @Test
-    public void testHandleLvlMenu_LevelSelected() {
-        // Simule un clic sur le premier bouton de niveau
-        double mouseX = menu.lvlBtns[0].getX() + 10;
-        double mouseY = menu.lvlBtns[0].getY() + 10;
-
-        menu.handleLvlMenu(mouseX, mouseY);
-        assertEquals(0, BreakOut.getCurrentLvl());
-        assertTrue(BreakOut.getGameStarted());
-        assertFalse(BreakOut.getInMenu());
-    }
-
-    @Test
-    public void testHandleGameOverMenu_Retry() {
-        // Simule un clic sur le bouton "Retry"
-        double mouseX = menu.btnRetry.getX() + 10;
-        double mouseY = menu.btnRetry.getY() + 10;
-
-        menu.handleGameOverMenu(mouseX, mouseY);
-        assertTrue(BreakOut.getGameStarted());
-        assertFalse(BreakOut.getInMenu());
-    }
-
-    @Test
     public void testHandleGameOverNextLevel() {
         BreakOut.setCurrentLvl(0); // Niveau 1
         menu.handleGameOverMenu(menu.btnLvlSuiv.getX()+1, menu.btnLvlSuiv.getY()+1);

@@ -84,9 +84,9 @@ public class BreakOut extends Application {
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
     // Initialisation du score
-    private Score sc = new Score();
+    private static Score sc = new Score();
 
-    public Score getScore() {
+    public static Score getScore() {
         return sc;
     }
 
@@ -191,7 +191,9 @@ public class BreakOut extends Application {
         finalFlash = new FinalFlash(plateforme);
 
         // * Gestion des clics de souris pour le menu principal
-        canvas.setOnMouseClicked(this::handleMouseClick);
+        if(inMenu){
+            canvas.setOnMouseClicked(this::handleMouseClick);
+        }
 
         // * Déplacement de la plateforme en fonction de la position de la souris
         if(!isPaused){
