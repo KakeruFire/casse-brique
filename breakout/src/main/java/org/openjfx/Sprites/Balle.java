@@ -217,6 +217,10 @@ public class Balle extends Sprite {
         isStuck = estBloque;
     }
 
+    public static boolean getIsStuck(){
+        return isStuck;
+    }
+
     public static void startingBall(boolean start) {
         if (start)
             release();

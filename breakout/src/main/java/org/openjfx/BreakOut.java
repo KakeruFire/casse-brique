@@ -186,9 +186,13 @@ public class BreakOut extends Application {
             canvas.setOnMouseClicked(this::handleMouseClick);
         }
 
-        // * Déplacement de la plateforme en fonction de la position de la souris
-        canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
-
+        canvas.setOnMouseMoved(e -> {
+                // Si la souris est dans l'intervalle valide, on déplace la plateforme
+                if (e.getX() - plateforme.getWidth()/4 + 5> 0 && e.getX() + plateforme.getWidth()/4 - 5< width) {
+                    plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
+                }
+        });
+        
         // * Configuration de la fenêtre de jeu
         stage.setWidth(width);
         stage.setHeight(height);
