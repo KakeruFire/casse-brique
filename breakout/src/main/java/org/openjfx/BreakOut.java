@@ -316,12 +316,19 @@ public class BreakOut extends Application {
         sc.drawScorebar(gc, width, NbDeVies);
     }
 
-    void resetGame(boolean won) {
+    public void resetGame(boolean won) {
         GameManager.resetGame(sc, allBrick, won, finalFlash);
     }
 
-    void reloadLevel(Balle balle, Plateforme plat, boolean lose) {
-        GameManager.reloadLevel(balle, plat, effect, finalFlash, lose);
+    public void reloadLevel(Balle balle, Plateforme plat, boolean lose) {
+        GameManager.reloadLevel(balle, plat, finalFlash, lose);
+    }
+
+    public void perteDeVies(){
+        NbDeVies--;
+            if(NbDeVies <= 0){
+                resetGame(false);
+            }
     }
 
     private void handleMouseClick(MouseEvent event) {
@@ -342,6 +349,7 @@ public class BreakOut extends Application {
         }
     }
 
+    
     public static void main(String[] args) {
         launch(args);
     }
