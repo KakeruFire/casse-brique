@@ -253,8 +253,6 @@ public class BreakOut extends Application {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
-        } else if (inMenu && inWhichMenu == 5) {
-            menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
         }else if (gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
@@ -264,9 +262,9 @@ public class BreakOut extends Application {
         }
         if (gameStarted) {
             loop++;
-            if(menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3 && !isPaused){
+            if((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused){
                 finalFlash.finalFlash();
-                if(finalFlash.isFinish() && !isPaused){
+                if(finalFlash.isFinish()){
                     balle.updatePosition(plateforme);
                 }
             } else {
@@ -276,7 +274,6 @@ public class BreakOut extends Application {
                 
             }
             
-
             // Dessiner de la balle, des briques et de la plateforme
             if(!Balle.isStuck() && !isPaused){
                 balle.drawAnimation(gc, loop);
@@ -286,15 +283,21 @@ public class BreakOut extends Application {
             Brick.display(gc);
             plateforme.draw(gc);
 
-            if(finalFlash.isStart() && !isPaused){
-                finalFlash.drawAnimation(gc, loop);
+            if(finalFlash.isStart()){
+                if(!isPaused){
+                    finalFlash.drawAnimation(gc, loop);
+                }else{
+                    finalFlash.draw(gc);
+                }
             }
             drawScorebar(gc);
             menu.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 menu.drawPauseMenu(gc);
             }
-
+            if (inMenu && inWhichMenu == 5) {
+                menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
+            }
             // Gérer les collisions
             CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
             CollisionManager.handlePlatformCollision(balle, plateforme);
@@ -317,8 +320,8 @@ public class BreakOut extends Application {
         GameManager.resetGame(sc, allBrick, won, finalFlash);
     }
 
-    void reloadLevel(Balle balle, Plateforme plat) {
-        GameManager.reloadLevel(balle, plat, effect, finalFlash);
+    void reloadLevel(Balle balle, Plateforme plat, boolean lose) {
+        GameManager.reloadLevel(balle, plat, effect, finalFlash, lose);
     }
 
     private void handleMouseClick(MouseEvent event) {

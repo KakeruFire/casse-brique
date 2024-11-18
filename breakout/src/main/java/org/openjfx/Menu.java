@@ -110,17 +110,202 @@ public class Menu {
     Button btnResume = new Button((width + btnWidth) / 6 + 2 * btnWidth, 500, btnWidth / 2, btnHeight / 2);
 
     /**
-     * Affiche le menu principal avec les boutons "Jouer" et "Quitter".
-     *
-     * @param gc Le contexte graphique utilisé pour dessiner le menu (principal).
+     * Vérifie si le bouton "Retour" a été cliqué en fonction des coordonnées de la
+     * souris
+     * et renvoie une valeur pour ajuster le menu en conséquence.
+     * 
+     * @param mouseX      La position X de la souris lors du clic.
+     * @param mouseY      La position Y de la souris lors du clic.
+     * @param inWhichMenu Le menu actif au moment de l'appel de la méthode.
      */
-    public void drawMenuPrinc(GraphicsContext gc) {
-        gc.setFill(Color.web("#F3B391"));
-        gc.fillRect(0, 0, width, height);
-        btnPlay.draw(gc, "Jouer", "#402E2A");
-        btnQuit.draw(gc, "Quitter", "#402E2A");
+    public int retour(double mouseX, double mouseY, int inWhichMenu) {
+        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
+            if (inWhichMenu == 3) { // On est dans le menu des niveaux du monde 2 
+                return 2;
+            } else if (inWhichMenu == 4) { // On est dans le menu des niveaux du monde 3
+                return 3;
+            }
+            return 1;
+        }
+        return 0;
     }
 
+    /**
+     * Gère les clics dans le menu principal pour démarrer le jeu ou quitter le jeu.
+     * 
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
+     */
+    public void handleMenuPrinc(double mouseX, double mouseY) {
+        if (btnPlay.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.setInWhichMenu(1); 
+            BreakOut.setGameStarted(false); // Peut-être redondant mais au cas où
+            BreakOut.setInMenu(true);
+        } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
+            System.exit(0);
+        }
+    }
+
+    /**
+     * Gère les clics dans le menu des mondes pour naviguer entre différents mondes
+     * du jeu.
+     * 
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
+     */
+    public void handleWorldMenu(double mouseX, double mouseY) {
+        Button[] worldBtns = { btnMUn, btnMDeux, btnMTrois };
+        for (int i = 0; i < worldBtns.length; i++) {
+            if (worldBtns[i].isButtonClicked(mouseX, mouseY)) {
+                BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() + i + 1);
+                inWichWorld = i + 1;
+            }
+        }
+        handleRetourClick(btnRetour, mouseX, mouseY, 1);
+    }
+
+    /**
+     * Gère le clic sur le bouton de retour pour naviguer dans les menus.
+     * 
+     * @param btnRetour Le bouton de retour.
+     * @param mouseX    La position X du clic de la souris.
+     * @param mouseY    La position Y du clic de la souris.
+     * @param menuIndex L'indice du menu actuel pour revenir en arrière.
+     */
+    public void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
+        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - retour(mouseX, mouseY, menuIndex));
+        }
+    }
+
+    /**
+     * Gère les clics de souris pour le menu de sélection des niveaux.
+     * 
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
+     */
+    public void handleLvlMenu(double mouseX, double mouseY) {
+        Button[] lvlBtns = this.lvlBtns;
+        for (int i = 0; i < lvlBtns.length; i++) {
+            if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
+                playMusicLvl(i);
+                BreakOut.setCurrentLvl(i);
+                Brick.brickInit(i);
+                BreakOut.setGameStarted(true);
+                BreakOut.setInMenu(false);
+                return;
+            }
+        }
+        handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
+    }
+
+    /**
+     * Gère les clics dans le menu Game Over pour redémarrer le niveau, revenir au
+     * menu principal
+     * ou aller au niveau suivant (si c'est possible).
+     * 
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
+     */
+    public void handleGameOverMenu(double mouseX, double mouseY) {
+        if (btnRetry.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat(), false);
+        } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
+            BreakOut.setInMenu(true);
+        } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)&&BreakOut.getCurrentLvl()!=9) {
+            //BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat());
+            BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
+            Brick.brickInit(BreakOut.getCurrentLvl());
+            playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique du niveau suivant
+            BreakOut.setInMenu(false);
+            BreakOut.setGameStarted(true);
+        }
+    }
+
+    /**
+     * Gère les actions des boutons dans le menu de pause en fonction de la position de la souris.
+     *
+     * @param mouseX Coordonnée X de la souris.
+     * @param mouseY Coordonnée Y de la souris.
+    */
+    public void handlePauseMenu(double mouseX, double mouseY) {
+        if (btnResume.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.setIsPaused(false); // Reprendre la partie
+            BreakOut.setInMenu(false);
+        } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat(), false);
+            BreakOut.setInWhichMenu(1); // Retour au menu principal
+            BreakOut.setInMenu(true);
+            BreakOut.setGameStarted(false);
+            BreakOut.setIsPaused(false); // Sort de la pause
+        } else if (btnRetry.isButtonClicked(mouseX, mouseY)){
+            BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat(), false);
+        }
+    }
+        
+
+    /**
+     * Joue la musique correspondant au niveau sélectionné, avec une logique pour
+     * chaque intervalle de niveaux.
+     * 
+     * @param lvl Le numéro du niveau pour lequel la musique doit être jouée.
+     */
+    public static void playMusicLvl(int lvl) {
+        BreakOut.getOst().stopMusic(); // Stoppe toute musique en cours
+        // Musique pour chaque niveau en fonction de la logique que vous aviez déjà
+        if (lvl < 2) {
+            BreakOut.getOst().loopMusic(2);
+        } else if (lvl < 4) {
+            BreakOut.getOst().loopMusic(3);
+        } else if (lvl < 6) {
+            BreakOut.getOst().loopMusic(4);
+        } else if (lvl < 8) {
+            BreakOut.getOst().loopMusic(5);
+        } else {
+            BreakOut.getOst().loopMusic(6);
+        }
+    }
+
+    /**
+     * Gère l'événement de clic de la souris en fonction du menu actuellement
+     * affiché.
+     * 
+     * @param mouseX La position X de la souris lors du clic.
+     * @param mouseY La position Y de la souris lors du clic.
+     */
+    public void handleClick(double mouseX, double mouseY) {
+        switch (BreakOut.getInWhichMenu()) {
+            case 0:
+                handleMenuPrinc(mouseX, mouseY);
+                break;
+            case 1:
+                handleWorldMenu(mouseX, mouseY);
+                break;
+            case 5:
+                handleGameOverMenu(mouseX, mouseY);
+                break;
+            case 6:
+                handlePauseMenu(mouseX, mouseY);
+                break;
+            default:
+                handleLvlMenu(mouseX, mouseY);
+        }
+    }
+
+    /**
+     * Désactive ou active les boutons de niveau.
+     * 
+     * @param disabled Si `true`, les boutons de niveau sont désactivés; sinon, ils sont activés.
+     */
+    public void setDisableLvlBtns(boolean disabled){
+        for (int i = 0; i < lvlBtns.length; i++) {
+            Button lvlBtn = lvlBtns[i];
+            lvlBtn.setDisable(disabled);
+        }
+    }
+
+    //! Méthode d'affichage
     /**
      * Affiche le menu de sélection des mondes avec les boutons pour chaque monde et
      * un bouton de retour.
@@ -239,46 +424,17 @@ public class Menu {
         btnRetry.draw(gc, "Retry", "#123456");
         btnResume.draw(gc, "Resume", "#654321");
     }
-
     /**
-     * Vérifie si le bouton "Retour" a été cliqué en fonction des coordonnées de la
-     * souris
-     * et renvoie une valeur pour ajuster le menu en conséquence.
-     * 
-     * @param mouseX      La position X de la souris lors du clic.
-     * @param mouseY      La position Y de la souris lors du clic.
-     * @param inWhichMenu Le menu actif au moment de l'appel de la méthode.
+     * Affiche le menu principal avec les boutons "Jouer" et "Quitter".
+     *
+     * @param gc Le contexte graphique utilisé pour dessiner le menu (principal).
      */
-    public int retour(double mouseX, double mouseY, int inWhichMenu) {
-        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            if (inWhichMenu == 3) { // On est dans le menu des niveaux du monde 2 
-                return 2;
-            } else if (inWhichMenu == 4) { // On est dans le menu des niveaux du monde 3
-                return 3;
-            }
-            return 1;
-        }
-        return 0;
+    public void drawMenuPrinc(GraphicsContext gc) {
+        gc.setFill(Color.web("#F3B391"));
+        gc.fillRect(0, 0, width, height);
+        btnPlay.draw(gc, "Jouer", "#402E2A");
+        btnQuit.draw(gc, "Quitter", "#402E2A");
     }
-
-    /**
-     * Récupère la largeur de l'écran.
-     * 
-     * @return La largeur de l'écran en pixels.
-     */
-    public int getWidth() {
-        return width;
-    }
-
-    /**
-     * Récupère la hauteur de l'écran.
-     * 
-     * @return La hauteur de l'écran en pixels.
-     */
-    public int getHeight() {
-        return height;
-    }
-
     /**
      * Affiche les boutons de niveaux.
      *
@@ -288,191 +444,6 @@ public class Menu {
         for (int i = 0; i < lvlBtns.length; i++) {
             Button lvlBtn = lvlBtns[i];
             lvlBtn.draw(gc, String.valueOf(i + 1), "#402E2A");
-        }
-    }
-
-    /**
-     * Gère les clics dans le menu principal pour démarrer le jeu ou quitter le jeu.
-     * 
-     * @param mouseX La position X du clic de la souris.
-     * @param mouseY La position Y du clic de la souris.
-     */
-    public void handleMenuPrinc(double mouseX, double mouseY) {
-        if (btnPlay.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(1); 
-            BreakOut.setGameStarted(false); // Peut-être redondant mais au cas où
-            BreakOut.setInMenu(true);
-        } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
-            System.exit(0);
-        }
-    }
-
-    /**
-     * Gère les clics dans le menu des mondes pour naviguer entre différents mondes
-     * du jeu.
-     * 
-     * @param mouseX La position X du clic de la souris.
-     * @param mouseY La position Y du clic de la souris.
-     */
-    public void handleWorldMenu(double mouseX, double mouseY) {
-        Button[] worldBtns = { btnMUn, btnMDeux, btnMTrois };
-        for (int i = 0; i < worldBtns.length; i++) {
-            if (worldBtns[i].isButtonClicked(mouseX, mouseY)) {
-                BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() + i + 1);
-                inWichWorld = i + 1;
-            }
-        }
-        handleRetourClick(btnRetour, mouseX, mouseY, 1);
-    }
-
-    /**
-     * Gère le clic sur le bouton de retour pour naviguer dans les menus.
-     * 
-     * @param btnRetour Le bouton de retour.
-     * @param mouseX    La position X du clic de la souris.
-     * @param mouseY    La position Y du clic de la souris.
-     * @param menuIndex L'indice du menu actuel pour revenir en arrière.
-     */
-    public void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
-        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - retour(mouseX, mouseY, menuIndex));
-        }
-    }
-
-    /**
-     * Gère les clics de souris pour le menu de sélection des niveaux.
-     * 
-     * @param mouseX La position X du clic de la souris.
-     * @param mouseY La position Y du clic de la souris.
-     */
-    public void handleLvlMenu(double mouseX, double mouseY) {
-        Button[] lvlBtns = this.lvlBtns;
-        for (int i = 0; i < lvlBtns.length; i++) {
-            if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
-                BreakOut.setCurrentLvl(i);
-                Brick.brickInit(i);
-                BreakOut.setGameStarted(true);
-                BreakOut.setInMenu(false);
-                return;
-            }
-        }
-        handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
-    }
-
-    /**
-     * Gère les clics dans le menu Game Over pour redémarrer le niveau, revenir au
-     * menu principal
-     * ou aller au niveau suivant (si c'est possible).
-     * 
-     * @param mouseX La position X du clic de la souris.
-     * @param mouseY La position Y du clic de la souris.
-     */
-    public void handleGameOverMenu(double mouseX, double mouseY) {
-        if (btnRetry.isButtonClicked(mouseX, mouseY)) {
-            // On stoppe la musique GameOver et on démarre celle du niveau
-            BreakOut.getOst().stopMusic(); // Stoppe toute musique en cours
-            Brick.brickInit(BreakOut.getCurrentLvl());
-            playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique pour le niveau actuel
-            BreakOut.setInMenu(false);
-            BreakOut.setGameStarted(true);
-        } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
-            BreakOut.setInMenu(true);
-        } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)&&BreakOut.getCurrentLvl()!=9) {
-            BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
-            Brick.brickInit(BreakOut.getCurrentLvl());
-            playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique du niveau suivant
-            BreakOut.setInMenu(false);
-            BreakOut.setGameStarted(true);
-        }
-    }
-
-    /**
-     * Gère les actions des boutons dans le menu de pause en fonction de la position de la souris.
-     *
-     * @param mouseX Coordonnée X de la souris.
-     * @param mouseY Coordonnée Y de la souris.
-    */
-    public void handlePauseMenu(double mouseX, double mouseY) {
-        if (btnResume.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setIsPaused(false); // Reprendre la partie
-            BreakOut.setInMenu(false);
-        } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat());
-            BreakOut.resetNbDeVies();
-            BreakOut.setInWhichMenu(1); // Retour au menu principal
-            BreakOut.setInMenu(true);
-            BreakOut.setGameStarted(false);
-            BreakOut.setIsPaused(false); // Sort de la pause
-        } else if (btnRetry.isButtonClicked(mouseX, mouseY)){
-            BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat());
-            BreakOut.resetNbDeVies();
-            BreakOut.setIsGameOver(true);
-            Brick.brickInit(BreakOut.getCurrentLvl());
-            BreakOut.setGameStarted(true);
-            BreakOut.setInMenu(false);
-            BreakOut.setIsPaused(false);
-        }
-    }
-        
-
-    /**
-     * Joue la musique correspondant au niveau sélectionné, avec une logique pour
-     * chaque intervalle de niveaux.
-     * 
-     * @param lvl Le numéro du niveau pour lequel la musique doit être jouée.
-     */
-    void playMusicLvl(int lvl) {
-        BreakOut.getOst().stopMusic(); // Stoppe toute musique en cours
-        // Musique pour chaque niveau en fonction de la logique que vous aviez déjà
-        if (lvl < 2) {
-            BreakOut.getOst().loopMusic(2);
-        } else if (lvl < 4) {
-            BreakOut.getOst().loopMusic(3);
-        } else if (lvl < 6) {
-            BreakOut.getOst().loopMusic(4);
-        } else if (lvl < 8) {
-            BreakOut.getOst().loopMusic(5);
-        } else {
-            BreakOut.getOst().loopMusic(6);
-        }
-    }
-
-    /**
-     * Gère l'événement de clic de la souris en fonction du menu actuellement
-     * affiché.
-     * 
-     * @param mouseX La position X de la souris lors du clic.
-     * @param mouseY La position Y de la souris lors du clic.
-     */
-    public void handleClick(double mouseX, double mouseY) {
-        switch (BreakOut.getInWhichMenu()) {
-            case 0:
-                handleMenuPrinc(mouseX, mouseY);
-                break;
-            case 1:
-                handleWorldMenu(mouseX, mouseY);
-                break;
-            case 5:
-                handleGameOverMenu(mouseX, mouseY);
-                break;
-            case 6:
-                handlePauseMenu(mouseX, mouseY);
-                break;
-            default:
-                handleLvlMenu(mouseX, mouseY);
-        }
-    }
-
-    /**
-     * Désactive ou active les boutons de niveau.
-     * 
-     * @param disabled Si `true`, les boutons de niveau sont désactivés; sinon, ils sont activés.
-     */
-    public void setDisableLvlBtns(boolean disabled){
-        for (int i = 0; i < lvlBtns.length; i++) {
-            Button lvlBtn = lvlBtns[i];
-            lvlBtn.setDisable(disabled);
         }
     }
 }

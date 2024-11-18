@@ -19,25 +19,36 @@ public class GameManager {
         finalFlash.reset();                     //Rénitialise le finalFlash
     }
 
-    public static void reloadLevel(Balle balle, Plateforme plateforme, Sound effect, FinalFlash finalFlash) {
-        int NbDeVies = BreakOut.getInstance().getNbDeVies() - 1;
-        BreakOut.getInstance().setNbDeVies(NbDeVies);
+    public static void reloadLevel(Balle balle, Plateforme plateforme, Sound effect, FinalFlash finalFlash, boolean lose) {
+         //remet la balle en position initiale
+         effect.playSound(3);
+         balle.pause();
+         balle.resetPosition(plateforme);
+         balle.updatePosition(plateforme);
+         Balle.setIsStuck(true);
+         StartWithBalle.setIsMoving(false);
+         balle.resume();
+         
+        if(lose){
+            BreakOut.setNbDeVies(BreakOut.getNbDeVies() - 1);
+            if(BreakOut.getNbDeVies() <= 0){
+                resetGame(BreakOut.getScore(), Brick.getAllBrick(), !lose, finalFlash);
+            }
+        }else{
+            BreakOut.resetNbDeVies();
+            BreakOut.getScore().resetScore();
 
-        if (NbDeVies == 0) {
-            // Si plus de vies, fin du jeu et retour au menu Game Over
-            BreakOut.setGameStarted(false);
-            BreakOut.getInstance().resetNbDeVies(); // Réinitialise les vies pour la prochaine partie
-            resetGame(BreakOut.getInstance().getScore(), Brick.getAllBrick(), false, finalFlash);
-        } else {
-            // Si des vies restantes, remet la balle en position initiale
-            effect.playSound(3);
-            balle.pause();
-            balle.resetPosition(plateforme);
-            balle.updatePosition(plateforme);
-            Balle.setIsStuck(true);
-            StartWithBalle.setIsMoving(false);
-            balle.resume();
-        }finalFlash.reset();
+            //Rénitialisation des attributs
+            BreakOut.resetNbDeVies();
+            Brick.brickInit(BreakOut.getCurrentLvl());
+            BreakOut.setGameStarted(true);
+            BreakOut.setInMenu(false);
+            BreakOut.setIsPaused(false);
+            Brick.brickInit(BreakOut.getCurrentLvl());
+            finalFlash.reset();
+            //Relancement de la musique
+            //Menu.playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique pour le niveau actuel
+        }
     }
 
     
