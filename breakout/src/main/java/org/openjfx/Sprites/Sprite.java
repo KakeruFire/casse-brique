@@ -42,7 +42,7 @@ public class Sprite extends Hitbox{
     public Sprite(int posX, int posY, int width, int height, String imageName) {
         super(posX, posY, width, height);
         this.hitbox = new Hitbox(posX, posY, width, height);
-        if(imageName != "") this.setImage(imageName);
+        if(!imageName.equals("")) this.setImage(imageName);
     }
     /**
      * Constructeur de la classe Sprite si il n'y a pas d'image et si il n'y a pas de hitbox en paramètre (sa hitbox par défaut sera constitué de sa position et de ses dimensions).
@@ -67,7 +67,11 @@ public class Sprite extends Hitbox{
      */
     public Sprite(int posX, int posY, int width, int height, String imageName, Hitbox hitbox){
         this(posX, posY, width, height, imageName);
-        this.hitbox = hitbox;
+        if(hitbox == null){
+            this.hitbox = new Hitbox(posX, posY, width, height);
+        }else{
+            this.hitbox = hitbox;
+        }
     }
     /**
      * Constructeur de la classe Sprite si il n'y a pas d'image
@@ -148,8 +152,8 @@ public class Sprite extends Hitbox{
     public void setImage(String imageName) {
         try {
             this.image = new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/" + imageName)));
-
         } catch (Exception e) {
+            e.getMessage();
         }
     }
     /**

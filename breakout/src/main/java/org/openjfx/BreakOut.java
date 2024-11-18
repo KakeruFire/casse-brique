@@ -216,7 +216,7 @@ public class BreakOut extends Application {
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                if (!Balle.isStuck()) {
+                if(!Balle.isStuck() && (menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3)){
                     finalFlash.cPressed(e, plateforme);
                 }
             }
@@ -255,24 +255,32 @@ public class BreakOut extends Application {
         if (gameStarted) {
             loop++;
 
-            finalFlash.finalFlash(plateforme);
-            if (finalFlash.isFinish() && !isPaused) {
+            if(menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3 && !isPaused){
+                finalFlash.finalFlash();
+                if(finalFlash.isFinish()){
+                    balle.updatePosition(plateforme);
+                }
+            }else{
                 balle.updatePosition(plateforme);
             }
+            
 
             // Dessiner de la balle, des briques et de la plateforme
-            balle.draw(gc);
+            if(!Balle.isStuck()){
+                balle.drawAnimation(gc, loop);
+            }else{
+                balle.draw(gc);
+            }
             Brick.display(gc);
             plateforme.draw(gc);
-            drawScorebar(gc);
-            menu.drawPauseButton(gc, width - 50, 10);
-            
-            if (finalFlash.isStart()) {
-                finalFlash.drawHitbox(gc);
+
+            if(finalFlash.isStart()){
+                finalFlash.drawAnimation(gc, loop);
             }
             if (isPaused) {
                 menu.drawPauseMenu(gc);
             }
+            drawScorebar(gc);
 
             // Gérer les collisions
             CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
@@ -293,11 +301,11 @@ public class BreakOut extends Application {
     }
 
     void resetGame(boolean won) {
-        GameManager.resetGame(sc, allBrick, won);
+        GameManager.resetGame(sc, allBrick, won, finalFlash);
     }
 
     void reloadLevel(Balle balle, Plateforme plat) {
-        GameManager.reloadLevel(balle, plat, effect);
+        GameManager.reloadLevel(balle, plat, effect, finalFlash);
     }
 
     private void handleMouseClick(MouseEvent event) {

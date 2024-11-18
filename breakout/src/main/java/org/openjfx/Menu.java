@@ -58,6 +58,16 @@ public class Menu {
     public final int btnWidth = width / 5;
     public final int btnHeight = height / 10;
 
+    private int inWichWorld; //Informe dans quel monde on est
+
+    /**
+     * Méthode qui permet d'obtenir la valeur de inWichWorld qui informe dans quel monde on est
+     * @return un entier étant la valeur de inWichWorld
+     */
+    public int getInWichWorld(){
+        return inWichWorld;
+    }
+
     // Création des boutons du menu principal
     Button btnPlay = new Button((width - btnWidth) / 2, 300, btnWidth, btnHeight);
     Button btnQuit = new Button((width - btnWidth) / 2, 400, btnWidth, btnHeight);
@@ -184,14 +194,14 @@ public class Menu {
         else {
             if (!isGameOver) {
                 gc.setFill(Color.BLACK);
-                gc.setFont(Font.font(height * 0.2));
-                gc.fillText("Victoire !", width / 2, height / 4);
+                gc.setFont(Font.font(btnHeight));
+                gc.fillText("Victoire !", width / 2, height / 3);
                 BreakOut.getOst().playMusic(8); // Musique de victoire
                 BreakOut.getInstance().resetNbDeVies(); // Réinitialise le nombre de vies
             } else {
                 gc.setFill(Color.BLACK);
-                gc.setFont(Font.font(height * 0.2));
-                gc.fillText("Game Over", width / 2, height / 4);
+                gc.setFont(Font.font(btnHeight));
+                gc.fillText("Game Over", width / 2, height / 3);
                 BreakOut.getOst().playMusic(7); // Musique de défaite
             }
         }
@@ -308,6 +318,7 @@ public class Menu {
         for (int i = 0; i < worldBtns.length; i++) {
             if (worldBtns[i].isButtonClicked(mouseX, mouseY)) {
                 BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() + i + 1);
+                inWichWorld = i + 1;
             }
         }
         handleRetourClick(btnRetour, mouseX, mouseY, 1);
@@ -360,6 +371,7 @@ public class Menu {
             // On stoppe la musique GameOver et on démarre celle du niveau
             BreakOut.getOst().stopMusic(); // Stoppe toute musique en cours
             Brick.brickInit(BreakOut.getCurrentLvl());
+            playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique pour le niveau actuel
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
@@ -368,6 +380,7 @@ public class Menu {
         } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)&&BreakOut.getCurrentLvl()!=9) {
             BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
             Brick.brickInit(BreakOut.getCurrentLvl());
+            playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique du niveau suivant
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         }
@@ -405,6 +418,7 @@ public class Menu {
      * @param lvl Le numéro du niveau pour lequel la musique doit être jouée.
      */
     void playMusicLvl(int lvl) {
+        BreakOut.getOst().stopMusic(); // Stoppe toute musique en cours
         // Musique pour chaque niveau en fonction de la logique que vous aviez déjà
         if (lvl < 2) {
             BreakOut.getOst().loopMusic(2);
