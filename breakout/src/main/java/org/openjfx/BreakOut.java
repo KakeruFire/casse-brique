@@ -266,7 +266,7 @@ public class BreakOut extends Application {
             loop++;
             if(menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3 && !isPaused){
                 finalFlash.finalFlash();
-                if(finalFlash.isFinish()){
+                if(finalFlash.isFinish() && !isPaused){
                     balle.updatePosition(plateforme);
                 }
             } else {
@@ -278,7 +278,7 @@ public class BreakOut extends Application {
             
 
             // Dessiner de la balle, des briques et de la plateforme
-            if(!Balle.isStuck()){
+            if(!Balle.isStuck() && !isPaused){
                 balle.drawAnimation(gc, loop);
             }else{
                 balle.draw(gc);
@@ -286,7 +286,7 @@ public class BreakOut extends Application {
             Brick.display(gc);
             plateforme.draw(gc);
 
-            if(finalFlash.isStart()){
+            if(finalFlash.isStart() && !isPaused){
                 finalFlash.drawAnimation(gc, loop);
             }
             drawScorebar(gc);
