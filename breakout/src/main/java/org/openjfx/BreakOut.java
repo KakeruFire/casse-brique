@@ -208,9 +208,11 @@ public class BreakOut extends Application {
         }
 
         // * Déplacement de la plateforme en fonction de la position de la souris
-        if(!isPaused){
-            canvas.setOnMouseMoved(e -> plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2));
-        }
+        canvas.setOnMouseMoved(e -> {
+            if(!isPaused){
+                plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
+            }
+        });
         
         // * Configuration de la fenêtre de jeu
         stage.setWidth(width);
@@ -262,16 +264,16 @@ public class BreakOut extends Application {
         }
         if (gameStarted) {
             loop++;
-
             if(menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3 && !isPaused){
                 finalFlash.finalFlash();
                 if(finalFlash.isFinish()){
                     balle.updatePosition(plateforme);
                 }
-            } else if (isPaused){
-                balle.pause();
             } else {
-                balle.updatePosition(plateforme);
+                if(!isPaused){
+                    balle.updatePosition(plateforme);
+                }
+                
             }
             
 

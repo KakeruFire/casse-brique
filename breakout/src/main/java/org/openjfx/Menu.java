@@ -397,7 +397,6 @@ public class Menu {
         if (btnResume.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setIsPaused(false); // Reprendre la partie
             BreakOut.setInMenu(false);
-            BreakOut.getInstance().getBalle().resume();
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
             BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat());
             BreakOut.resetNbDeVies();
