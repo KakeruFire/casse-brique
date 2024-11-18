@@ -6,6 +6,7 @@ import javafx.scene.text.Font;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Button;
+import org.openjfx.Sprites.FinalFlash;
 
 /**
  * La classe Menu gère les différents menus d'une application JavaFX, notamment
@@ -396,12 +397,17 @@ public class Menu {
         if (btnResume.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setIsPaused(false); // Reprendre la partie
             BreakOut.setInMenu(false);
+            BreakOut.getInstance().getBalle().resume();
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
+            BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat());
+            BreakOut.resetNbDeVies();
             BreakOut.setInWhichMenu(1); // Retour au menu principal
             BreakOut.setInMenu(true);
             BreakOut.setGameStarted(false);
             BreakOut.setIsPaused(false); // Sort de la pause
         } else if (btnRetry.isButtonClicked(mouseX, mouseY)){
+            BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat());
+            BreakOut.resetNbDeVies();
             BreakOut.setIsGameOver(true);
             Brick.brickInit(BreakOut.getCurrentLvl());
             BreakOut.setGameStarted(true);

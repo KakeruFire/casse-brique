@@ -47,18 +47,18 @@ public class BreakOut extends Application {
     private Plateforme plateforme;
 
     // Initialisation du NbDeVies
-    private int NbDeVies = 3;
+    private static int NbDeVies = 3;
 
-    public int getNbDeVies() {
+    public static int getNbDeVies() {
         return NbDeVies;
     }
 
-    public void setNbDeVies(int NbDeVies) {
-        this.NbDeVies = NbDeVies;
+    public static void setNbDeVies(int NbDeVie) {
+        NbDeVies = NbDeVie;
     }
 
-    public void resetNbDeVies() {
-        this.NbDeVies = 3;
+    public static void resetNbDeVies() {
+        NbDeVies = 3;
     }
 
     // Initialisation du menu
@@ -164,6 +164,14 @@ public class BreakOut extends Application {
         isPaused = value;
     }
 
+    public Balle getBalle(){
+        return balle;
+    }
+
+    public Plateforme getPlat(){
+        return plateforme;
+    }
+
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
@@ -260,7 +268,9 @@ public class BreakOut extends Application {
                 if(finalFlash.isFinish()){
                     balle.updatePosition(plateforme);
                 }
-            }else{
+            } else if (isPaused){
+                balle.pause();
+            } else {
                 balle.updatePosition(plateforme);
             }
             
@@ -277,10 +287,11 @@ public class BreakOut extends Application {
             if(finalFlash.isStart()){
                 finalFlash.drawAnimation(gc, loop);
             }
+            drawScorebar(gc);
+            menu.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 menu.drawPauseMenu(gc);
             }
-            drawScorebar(gc);
 
             // Gérer les collisions
             CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);

@@ -122,7 +122,7 @@ public class Button extends Sprite{
      *
      * @return la position X.
      */
-    public int getX(){
+    public double getX(){
         return this.posX;
     }
 
@@ -131,7 +131,7 @@ public class Button extends Sprite{
      *
      * @return la position Y.
      */
-    public int getY(){
+    public double getY(){
         return this.posY;
     }
 }
