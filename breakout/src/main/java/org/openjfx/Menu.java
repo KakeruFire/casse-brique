@@ -120,7 +120,13 @@ public class Menu {
      * @param inWhichMenu Le menu actif au moment de l'appel de la méthode.
      */
     public void retour(double mouseX, double mouseY) {
-        BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+        if (BreakOut.getInWhichMenu() == 3) { // On est dans Menu Monde 2 (niveaux)
+            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu()-1); // On est techniquement dans le Menu Monde 1 (niveaux)
+        } else if (BreakOut.getInWhichMenu() == 4) {
+            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu()-2);
+        }
+        BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1); // Et avec ça on sera dans le bon menu
+        System.out.println(BreakOut.getInWhichMenu());
     }
 
     /**
@@ -147,7 +153,7 @@ public class Menu {
      * @param mouseY La position Y du clic de la souris.
      */
     public void handleWorldMenu(double mouseX, double mouseY) {
-        Button[] worldBtns = { btnMUn, btnMDeux, btnMTrois };
+        Button[] worldBtns = { btnMUn, btnMDeux, btnMTrois }; // Au lieu de faire 3 if/else if, j'ai raccourci avec la boucle for
         for (int i = 0; i < worldBtns.length; i++) {
             if (worldBtns[i].isButtonClicked(mouseX, mouseY)) {
                 BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() + i + 1);
@@ -197,7 +203,6 @@ public class Menu {
      * @param mouseY La position Y du clic de la souris.
      */
     public void handleGameOverMenu(double mouseX, double mouseY) {
-
         if (btnRetry.isButtonClicked(mouseX, mouseY)) {
             GameManager.chargerNiveau();
             BreakOut.setInMenu(false);
