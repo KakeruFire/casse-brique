@@ -4,6 +4,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.util.Duration;
 
 /**
  * La classe Sound gère la lecture des fichiers audio dans une application
@@ -144,6 +145,13 @@ public class Sound {
             playMedia(trackPath, true);
         }
     }
+    public void resetMusic() {
+        if (mediaPlayer != null) {
+            mediaPlayer.seek(Duration.ZERO); // Remet la musique au début
+            mediaPlayer.play(); // Relance la musique
+        }
+    }
+
 
     /**
      * Arrête la musique en cours de lecture.

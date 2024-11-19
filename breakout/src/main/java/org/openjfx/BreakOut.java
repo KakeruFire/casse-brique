@@ -93,6 +93,9 @@ public class BreakOut extends Application {
     public static Score getScore() {
         return sc;
     }
+    public FinalFlash getFinalFlash(){
+        return finalFlash;
+    }
 
     // Initialisation du son
     private static Sound ost = new Sound(); // ! static ici
@@ -209,7 +212,7 @@ public class BreakOut extends Application {
 
         // * Déplacement de la plateforme en fonction de la position de la souris
         canvas.setOnMouseMoved(e -> {
-            if(!isPaused){
+            if (e.getX() - plateforme.getWidth()/4 + 10> 0 && e.getX() + plateforme.getWidth()/4 - 5< width) {
                 plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
             }
         });
@@ -321,7 +324,7 @@ public class BreakOut extends Application {
     }
 
     public void reloadLevel(Balle balle, Plateforme plat, boolean lose) {
-        GameManager.reloadLevel(balle, plat, finalFlash, lose);
+        GameManager.reloadLevel(balle, plat, lose);
     }
 
     public void perteDeVies(){

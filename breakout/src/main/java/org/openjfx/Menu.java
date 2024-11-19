@@ -60,7 +60,6 @@ public class Menu {
     public final int btnHeight = height / 10;
 
     private int inWichWorld; // Informe dans quel monde on est
-    private int lastMenu;
     /**
      * Méthode qui permet d'obtenir la valeur de inWichWorld qui informe dans quel
      * monde on est
@@ -191,8 +190,8 @@ public class Menu {
         Button[] lvlBtns = this.lvlBtns;
         for (int i = 0; i < lvlBtns.length; i++) {
             if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
-                GameManager.chargerNiveau(i);
-                lastMenu = i;
+                BreakOut.setCurrentLvl(i);
+                GameManager.chargerNiveau();
                 return;
             }
         }
@@ -209,16 +208,14 @@ public class Menu {
      */
     public void handleGameOverMenu(double mouseX, double mouseY) {
         if (btnRetry.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.getInstance().reloadLevel(BreakOut.getInstance().getBalle(), BreakOut.getInstance().getPlat(),
-                    false);
+            GameManager.chargerNiveau();
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
             BreakOut.setInMenu(true);
         } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)
                 && BreakOut.getCurrentLvl() != 9) {
             BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
-            Brick.brickInit(BreakOut.getCurrentLvl());
-            Sound.playMusicLvl(BreakOut.getCurrentLvl()); // Joue la musique du niveau suivant
+            GameManager.chargerNiveau();
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         }
@@ -243,7 +240,8 @@ public class Menu {
         } else if (btnRetry.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setIsPaused(false); // Reprendre la partie
             BreakOut.setInMenu(false);
-            GameManager.chargerNiveau(lastMenu);
+            GameManager.chargerNiveau();
+            BreakOut.getOst().resetMusic();
         }
     }
 
@@ -349,8 +347,6 @@ public class Menu {
                 gc.fillText("Victoire !", width / 2, height / 3);
                 btnLvlSuiv.setDisable(false); // le bouton est activé donc on peut cliquer dessus
                 btnLvlSuiv.draw(gc, "Next Level", "#FF9700"); // Orange
-                BreakOut.getOst().playMusic(8); // Musique de victoire
-                BreakOut.getInstance().resetNbDeVies();
             } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(btnHeight));

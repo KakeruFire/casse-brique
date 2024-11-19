@@ -19,7 +19,7 @@ public class GameManager {
         finalFlash.reset(); // Rénitialise le finalFlash
     }
 
-    public static void reloadLevel(Balle balle, Plateforme plateforme, FinalFlash finalFlash, boolean lose) {
+    public static void reloadLevel(Balle balle, Plateforme plateforme, boolean lose) {
         if (lose) {
             BreakOut.getInstance().perteDeVies();
             // remet la balle en position initiale
@@ -35,15 +35,32 @@ public class GameManager {
         }
     }
 
-    public static void chargerNiveau(int indiceNiveau) {
+    public static void chargerNiveau() {
         // Charger le niveau actuel
-        Sound.playMusicLvl(indiceNiveau);
-        BreakOut.setCurrentLvl(indiceNiveau);
-        Brick.brickInit(indiceNiveau);
+        int indexLvl = BreakOut.getCurrentLvl();
+        BreakOut.resetNbDeVies();
+        Sound.playMusicLvl(indexLvl);
+        Brick.brickInit(indexLvl);
+        BreakOut.getInstance().getFinalFlash().reset();
+        BreakOut.getScore().resetScore();
         if (!BreakOut.getGameStarted() && BreakOut.getInMenu()) {
             BreakOut.setGameStarted(true);
             BreakOut.setInMenu(false);
         }
+        Balle balle = BreakOut.getInstance().getBalle();
+        Plateforme plateforme = BreakOut.getInstance().getPlat();
+        balle.pause();
+        balle.resetPosition(plateforme);
+        balle.updatePosition(plateforme);
+        Balle.setIsStuck(true);
+        StartWithBalle.setIsMoving(false);
+        balle.resume();
+        
+
+    }
+
+    public static void pauseGame(){
+
 
     }
 
