@@ -80,10 +80,11 @@ public class BreakOut extends Application {
     private int speedBall = 2;
 
     // Initialisation des briques
-    private int brickRows = Levels.getBrickRows();
-    private int brickCols = Levels.getBrickCols();
+    
+    //? private int brickRows = Levels.getBrickRows();
+    //? private int brickCols = Levels.getBrickCols();
     private Brick[][] allBrick = Brick.getAllBrick();
-    private int gap = Brick.getGap();
+    //?private int gap = Brick.getGap();
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
