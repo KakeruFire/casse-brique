@@ -1,7 +1,6 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
-import javafx.scene.canvas.GraphicsContext;
 
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
@@ -10,8 +9,8 @@ public class Balle extends AnimatedSprite {
     private int vy;
     private int vx;
     private int speed;
-    private int vmin;
-    private int vmax;
+    //? private int vmin;
+    //? private int vmax;
     private static boolean isStuck = true;
 
     /**
@@ -21,8 +20,8 @@ public class Balle extends AnimatedSprite {
      */
     public Balle(int speed) {
         super((largeur / 2), (hauteur / 2), 11, 11, "balle/ballemasterclass", ".png", 6, 4);
-        this.vx = speed;
-        this.vy = speed;
+        this.vx = 0;
+        this.vy = -Math.abs(speed);
         this.speed = speed;
         this.radius = this.width;
     }
@@ -203,7 +202,7 @@ public class Balle extends AnimatedSprite {
             this.posY += vy;
         } else {
             this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-            this.posY = plateforme.getPosY() - this.radius - 2;
+            this.posY = (plateforme.getPosY() - this.radius - 2) -10;
         }
     }
 
@@ -240,9 +239,7 @@ public class Balle extends AnimatedSprite {
      */
     public void resetPosition(Plateforme plateforme) {
         this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-        this.posY = plateforme.getPosY() - this.radius - 2;
-        this.vx = Math.abs(vx);
-        this.vy = Math.abs(vy);
+        this.posY = (plateforme.getPosY() - this.radius - 2) - 10;
     }
 
     // Méthodes pour arrêter et reprendre la balle
@@ -256,4 +253,8 @@ public class Balle extends AnimatedSprite {
         this.vx = this.speed;
     }
 
+    public void replaceBall() {
+        this.vy = -Math.abs(this.speed);
+        this.vx = 0;
+    }
 }

@@ -67,7 +67,7 @@ public class TestFinalFlash {
      * Test pour voir si la méthode finalFlash fonctionne
      * Ici on suppose que le cut-in est fini.
      */
-    public void TestFinalFlash(){
+    public void TestsDuFinalFlash(){
 
         finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
         int p = finalFlash.getHitbox().getPosY();
