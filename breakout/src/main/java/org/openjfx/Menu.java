@@ -4,9 +4,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
-import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Button;
-import org.openjfx.Sprites.FinalFlash;
 
 /**
  * La classe Menu gère les différents menus d'une application JavaFX, notamment
@@ -60,6 +58,7 @@ public class Menu {
     public final int btnHeight = height / 10;
 
     private int inWichWorld; // Informe dans quel monde on est
+
     /**
      * Méthode qui permet d'obtenir la valeur de inWichWorld qui informe dans quel
      * monde on est
@@ -120,16 +119,8 @@ public class Menu {
      * @param mouseY      La position Y de la souris lors du clic.
      * @param inWhichMenu Le menu actif au moment de l'appel de la méthode.
      */
-    public int retour(double mouseX, double mouseY, int inWhichMenu) {
-        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            if (inWhichMenu == 3) { // On est dans le menu des niveaux du monde 2
-                return 2;
-            } else if (inWhichMenu == 4) { // On est dans le menu des niveaux du monde 3
-                return 3;
-            }
-            return 1;
-        }
-        return 0;
+    public void retour(double mouseX, double mouseY) {
+        BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
     }
 
     /**
@@ -141,7 +132,7 @@ public class Menu {
     public void handleMenuPrinc(double mouseX, double mouseY) {
         if (btnPlay.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setInWhichMenu(1);
-            BreakOut.setGameStarted(false); // Peut-être redondant mais au cas où
+            BreakOut.setGameStarted(false);
             BreakOut.setInMenu(true);
         } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
             System.exit(0);
@@ -176,7 +167,7 @@ public class Menu {
      */
     public void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - retour(mouseX, mouseY, menuIndex));
+            retour(mouseX, mouseY);
         }
     }
 
@@ -206,11 +197,14 @@ public class Menu {
      * @param mouseY La position Y du clic de la souris.
      */
     public void handleGameOverMenu(double mouseX, double mouseY) {
+
         if (btnRetry.isButtonClicked(mouseX, mouseY)) {
             GameManager.chargerNiveau();
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
+            GameManager.resumeGame();
+            BreakOut.setGameStarted(false);
             BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
             BreakOut.setInMenu(true);
         } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)
@@ -220,6 +214,7 @@ public class Menu {
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         }
+
     }
 
     /**
@@ -245,7 +240,6 @@ public class Menu {
             BreakOut.getOst().resetMusic();
         }
     }
-
 
     /**
      * Gère l'événement de clic de la souris en fonction du menu actuellement
@@ -286,7 +280,7 @@ public class Menu {
         }
     }
 
-    // ! Méthode d'affichage
+    // !------------------------------------------ Méthode d'affichage des menus ------------------------------------------------- 
     /**
      * Affiche le menu de sélection des mondes avec les boutons pour chaque monde et
      * un bouton de retour.
@@ -348,6 +342,7 @@ public class Menu {
                 gc.fillText("Victoire !", width / 2, height / 3);
                 btnLvlSuiv.setDisable(false); // le bouton est activé donc on peut cliquer dessus
                 btnLvlSuiv.draw(gc, "Next Level", "#FF9700"); // Orange
+                BreakOut.getOst().playMusic(8); // Musique de victoire
             } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(btnHeight));
@@ -364,7 +359,6 @@ public class Menu {
                 gc.setFont(Font.font(btnHeight));
                 gc.fillText("Victoire !", width / 2, height / 3);
                 BreakOut.getOst().playMusic(8); // Musique de victoire
-                BreakOut.resetNbDeVies(); // Réinitialise le nombre de vies
             } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(btnHeight));

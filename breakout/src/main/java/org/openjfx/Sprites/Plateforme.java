@@ -117,8 +117,4 @@ public class Plateforme extends Sprite {
                 || balle.getPosX() - balle.getVx() >= this.posX + this.width;
     }
 
-    public void pause() {
-        
-    }
-
 }

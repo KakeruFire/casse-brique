@@ -32,9 +32,11 @@ public class GameManager {
 
     public static void chargerNiveau() {
         // Charger le niveau actuel
+        resumeGame();
         int indexLvl = BreakOut.getCurrentLvl();
         BreakOut.resetNbDeVies();
         Sound.playMusicLvl(indexLvl);
+        BreakOut.getOst().resetMusic();
         Brick.brickInit(indexLvl);
         BreakOut.getInstance().getFinalFlash().reset();
         BreakOut.getScore().resetScore();
@@ -53,22 +55,10 @@ public class GameManager {
     }
 
     public static void pauseGame() {
-        // Pause the ball
-        Balle balle = BreakOut.getInstance().getBalle();
-        balle.pause();
-
-        // Pause the platform
-        Plateforme plateforme = BreakOut.getInstance().getPlat();
-        plateforme.pause();
-
-        // Pause other game elements if any
-        // For example, if there are enemies or power-ups, pause them as well
-        // pauseEnemies();
-        // pausePowerUps();
-
-        // Show the pause menu
-        BreakOut.setInMenu(true);
-        BreakOut.setInWhichMenu(2); // Assuming 2 is the pause menu
+        BreakOut.setIsPaused(true);
+    }
+    public static void resumeGame(){
+        BreakOut.setIsPaused(false);
     }
 
 }

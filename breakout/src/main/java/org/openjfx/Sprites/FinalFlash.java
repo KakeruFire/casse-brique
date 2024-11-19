@@ -1,9 +1,6 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
-import org.openjfx.Sprites.AnimatedSprite;
-import org.openjfx.Sprites.Plateforme;
-
 import javafx.scene.input.KeyEvent;
 
 /**

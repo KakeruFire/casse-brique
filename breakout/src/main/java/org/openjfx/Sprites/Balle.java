@@ -1,7 +1,6 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
-import javafx.scene.canvas.GraphicsContext;
 
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
