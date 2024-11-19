@@ -1,17 +1,16 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
-import javafx.scene.canvas.GraphicsContext;
 
-public class Balle extends Sprite {
+public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
     private static final int hauteur = BreakOut.getScreenHeight();
     private final int radius;
     private int vy;
     private int vx;
     private int speed;
-    private int vmin;
-    private int vmax;
+    //? private int vmin;
+    //? private int vmax;
     private static boolean isStuck = true;
 
     /**
@@ -20,11 +19,11 @@ public class Balle extends Sprite {
      * @param speed la vitesse initiale de la balle
      */
     public Balle(int speed) {
-        super((largeur / 2), (hauteur / 2), 16, 16, "");
-        this.vx = speed;
-        this.vy = speed;
+        super((largeur / 2), (hauteur / 2), 11, 11, "balle/ballemasterclass", ".png", 6, 4);
+        this.vx = 0;
+        this.vy = -Math.abs(speed);
         this.speed = speed;
-        this.radius = this.width / 2;
+        this.radius = this.width;
     }
     //Méthodes d'accès pour avoir la valeur de isStuck
     public static boolean isStuck(){
@@ -85,8 +84,8 @@ public class Balle extends Sprite {
      */
 
     public boolean isCollideWithSprite(Hitbox hitbox) {
-        return this.posX + radius/1.5 >= hitbox.getPosX() && this.posX + radius/2 <= hitbox.getPosX() + hitbox.getWidth() &&
-                this.posY + radius >= hitbox.getPosY() && this.posY - radius/2 <= hitbox.getPosY() + hitbox.getHeight();
+        return this.posX + radius >= hitbox.getPosX() && this.posX <= hitbox.getPosX() + hitbox.getWidth() &&
+                this.posY + radius >= hitbox.getPosY() && this.posY <= hitbox.getPosY() + hitbox.getHeight();
     }
 
     /**
@@ -106,15 +105,12 @@ public class Balle extends Sprite {
             if (this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())) {
                 this.vx = -this.vx;
                 if(b) this.vy = -this.vy;
-
-                if(this.vx == 0){
-                    if(this.isCollideWithSprite(brique.getUp())){
-                        this.vy = -Math.abs(this.vy);
-                        System.out.println(1);
-                    }else{
-                        this.vy = Math.abs(this.vy);
-                        System.out.println(1);
-                    }this.vx = -this.vx;
+            }
+            if(this.vx == 0){
+                if(this.isCollideWithSprite(brique.getUp())){
+                    this.vy = -Math.abs(this.vy);
+                }else{
+                    this.vy = Math.abs(this.vy);
                 }
             }
         }
@@ -206,7 +202,7 @@ public class Balle extends Sprite {
             this.posY += vy;
         } else {
             this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-            this.posY = plateforme.getPosY() - this.radius - 2;
+            this.posY = (plateforme.getPosY() - this.radius - 2) -10;
         }
     }
 
@@ -243,17 +239,7 @@ public class Balle extends Sprite {
      */
     public void resetPosition(Plateforme plateforme) {
         this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-        this.posY = plateforme.getPosY() - this.radius - 2;
-        this.vx = Math.abs(vx);
-        this.vy = Math.abs(vy);
-    }
-    /**
-     * Dessine la balle sur le contexte graphique
-     * 
-     * @param gc le contexte graphique pour dessiner la balle
-     */
-    public void draw(GraphicsContext gc) {
-        gc.fillOval(posX, posY, radius, radius);
+        this.posY = (plateforme.getPosY() - this.radius - 2) - 10;
     }
 
     // Méthodes pour arrêter et reprendre la balle
@@ -267,4 +253,8 @@ public class Balle extends Sprite {
         this.vx = this.speed;
     }
 
+    public void replaceBall() {
+        this.vy = -Math.abs(this.speed);
+        this.vx = 0;
+    }
 }

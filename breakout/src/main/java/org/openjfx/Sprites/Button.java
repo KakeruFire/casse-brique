@@ -79,7 +79,7 @@ public class Button extends Sprite{
         } else {
             super.draw(gc);
         }
-        gc.setFill(Color.BLACK); // Couleur du texte
+        gc.setFill(Color.WHITE); // Couleur du texte
         gc.setFont(Font.font(this.height * 0.5)); // Taille du texte
         gc.setTextAlign(TextAlignment.CENTER); // Texte au milieu du bouton
         gc.fillText(text, this.posX + this.width / 2, this.posY + this.height / 2 + (this.height * 0.2));
@@ -122,7 +122,7 @@ public class Button extends Sprite{
      *
      * @return la position X.
      */
-    public int getX(){
+    public double getX(){
         return this.posX;
     }
 
@@ -131,7 +131,7 @@ public class Button extends Sprite{
      *
      * @return la position Y.
      */
-    public int getY(){
+    public double getY(){
         return this.posY;
     }
 }
