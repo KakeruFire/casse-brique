@@ -343,10 +343,6 @@ public class Menu {
                 btnLvlSuiv.setDisable(false); // le bouton est activé donc on peut cliquer dessus
                 btnLvlSuiv.draw(gc, "Next Level", "#FF9700"); // Orange
                 BreakOut.getOst().playMusic(8); // Musique de victoire
-<<<<<<< HEAD
-                BreakOut.resetNbDeVies();
-=======
->>>>>>> 77a4444bf856f92bc95b4d43752f1852e9b6189f
             } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(btnHeight));
@@ -363,10 +359,6 @@ public class Menu {
                 gc.setFont(Font.font(btnHeight));
                 gc.fillText("Victoire !", width / 2, height / 3);
                 BreakOut.getOst().playMusic(8); // Musique de victoire
-<<<<<<< HEAD
-                BreakOut.resetNbDeVies(); // Réinitialise le nombre de vies
-=======
->>>>>>> 77a4444bf856f92bc95b4d43752f1852e9b6189f
             } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(btnHeight));
