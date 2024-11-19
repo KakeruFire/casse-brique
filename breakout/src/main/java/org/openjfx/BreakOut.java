@@ -332,7 +332,7 @@ public class BreakOut extends Application {
         if (!isPaused && gameStarted && menu.btnPause.isButtonClicked(mouseX, mouseY)) {
             isPaused = true; // Met le jeu en pause
             inMenu = true;
-            inWhichMenu = 6;
+            inWhichMenu = 6; 
         }
         if (inMenu) {
             menu.handleClick(mouseX, mouseY);

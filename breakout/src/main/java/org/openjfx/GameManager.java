@@ -20,15 +20,15 @@ public class GameManager {
     }
 
     public static void reloadLevel(Balle balle, Plateforme plateforme, Sound effect, FinalFlash finalFlash, boolean lose) {
-         //remet la balle en position initiale
-         effect.playSound(3);
-         balle.pause();
-         balle.resetPosition(plateforme);
-         balle.updatePosition(plateforme);
-         Balle.setIsStuck(true);
-         StartWithBalle.setIsMoving(false);
-         balle.resume();
-         
+        //remet la balle en position initiale
+        effect.playSound(3);
+        balle.pause();
+        balle.resetPosition(plateforme);
+        balle.updatePosition(plateforme);
+        Balle.setIsStuck(true);
+        StartWithBalle.setIsMoving(false);
+        balle.resume();
+        
         if(lose){
             BreakOut.setNbDeVies(BreakOut.getNbDeVies() - 1);
             if(BreakOut.getNbDeVies() <= 0){
