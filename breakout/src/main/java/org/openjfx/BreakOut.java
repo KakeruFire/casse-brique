@@ -98,7 +98,7 @@ public class BreakOut extends Application {
     }
 
     // Initialisation du son
-    private static Sound ost = new Sound(); // ! static ici
+    private static Sound ost = new Sound(); 
     private static Sound effect = new Sound();
 
     public static int getScreenWidth() {
@@ -320,7 +320,7 @@ public class BreakOut extends Application {
     }
 
     public void resetGame(boolean won) {
-        GameManager.resetGame(sc, allBrick, won, finalFlash);
+        GameManager.resetGame(sc, won);
     }
 
     public void reloadLevel(Balle balle, Plateforme plat, boolean lose) {

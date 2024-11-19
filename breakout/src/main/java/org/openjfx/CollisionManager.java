@@ -63,7 +63,6 @@ public class CollisionManager {
             // briques
             // ont été
             // supprimées
-            BreakOut.setGameStarted(false);
             BreakOut.getInstance().resetGame(true);
         }
     }

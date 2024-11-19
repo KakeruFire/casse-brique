@@ -200,8 +200,7 @@ public class Menu {
 
     /**
      * Gère les clics dans le menu Game Over pour redémarrer le niveau, revenir au
-     * menu principal
-     * ou aller au niveau suivant (si c'est possible).
+     * menu principal ou aller au niveau suivant (si c'est possible).
      * 
      * @param mouseX La position X du clic de la souris.
      * @param mouseY La position Y du clic de la souris.
@@ -209,6 +208,8 @@ public class Menu {
     public void handleGameOverMenu(double mouseX, double mouseY) {
         if (btnRetry.isButtonClicked(mouseX, mouseY)) {
             GameManager.chargerNiveau();
+            BreakOut.setInMenu(false);
+            BreakOut.setGameStarted(true);
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
             BreakOut.setInMenu(true);
@@ -363,7 +364,7 @@ public class Menu {
                 gc.setFont(Font.font(btnHeight));
                 gc.fillText("Victoire !", width / 2, height / 3);
                 BreakOut.getOst().playMusic(8); // Musique de victoire
-                BreakOut.getInstance().resetNbDeVies(); // Réinitialise le nombre de vies
+                BreakOut.resetNbDeVies(); // Réinitialise le nombre de vies
             } else {
                 gc.setFill(Color.BLACK);
                 gc.setFont(Font.font(btnHeight));

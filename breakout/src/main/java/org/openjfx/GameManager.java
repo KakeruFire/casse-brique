@@ -2,21 +2,17 @@ package org.openjfx;
 
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Brick;
-import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.StartWithBalle;
 
 public class GameManager {
 
-    public static void resetGame(Score score, Brick[][] allBrick, boolean won, FinalFlash finalFlash) {
+    public static void resetGame(Score score, boolean won) {
         score.onGameOver(); // Met à jour le score final
-        Brick.brickInit(0); // Réinitialise les briques
-        score.resetScore(); // Remet le score à zéro
         BreakOut.getInstance().setLoop(0); // Remet le compteur de boucle à zéro
         BreakOut.setInMenu(true); // Retourne dans le menu
         BreakOut.setInWhichMenu(5); // Passe au menu Game Over
         BreakOut.setIsGameOver(!won); // Met à jour l'état de victoire/défaite
-        finalFlash.reset(); // Rénitialise le finalFlash
     }
 
     public static void reloadLevel(Balle balle, Plateforme plateforme, boolean lose) {
@@ -53,13 +49,26 @@ public class GameManager {
         Balle.setIsStuck(true);
         StartWithBalle.setIsMoving(false);
         balle.replaceBall();
-        
 
     }
 
-    public static void pauseGame(){
+    public static void pauseGame() {
+        // Pause the ball
+        Balle balle = BreakOut.getInstance().getBalle();
+        balle.pause();
 
+        // Pause the platform
+        Plateforme plateforme = BreakOut.getInstance().getPlat();
+        plateforme.pause();
 
+        // Pause other game elements if any
+        // For example, if there are enemies or power-ups, pause them as well
+        // pauseEnemies();
+        // pausePowerUps();
+
+        // Show the pause menu
+        BreakOut.setInMenu(true);
+        BreakOut.setInWhichMenu(2); // Assuming 2 is the pause menu
     }
 
 }
