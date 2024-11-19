@@ -4,6 +4,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.util.Duration;
 
 /**
  * La classe Sound gère la lecture des fichiers audio dans une application
@@ -140,11 +141,17 @@ public class Sound {
             System.out.println("La musique est déjà en cours en boucle.");
         } else {
             // La musique est différente, on l'arrête et on la joue en boucle
-            System.out.println("NEW OST");
             stopCurrentMusic();
             playMedia(trackPath, true);
         }
     }
+    public void resetMusic() {
+        if (mediaPlayer != null) {
+            mediaPlayer.seek(Duration.ZERO); // Remet la musique au début
+            mediaPlayer.play(); // Relance la musique
+        }
+    }
+
 
     /**
      * Arrête la musique en cours de lecture.
@@ -192,14 +199,14 @@ public class Sound {
         if (mediaPlayer == null || mediaPlayer.getMedia() == null) {
             return false; // Pas de musique en cours de lecture
         }
-    
-        // Transforme le chemin du fichier en URI pour correspondre au format de la source
+
+        // Transforme le chemin du fichier en URI pour correspondre au format de la
+        // source
         String newTrackUri = Paths.get(newTrackPath).toUri().toString();
-    
+
         // Compare la source de la musique en cours et le chemin de la nouvelle musique
         return mediaPlayer.getMedia().getSource().equals(newTrackUri);
     }
-    
 
     public static void playRightMusic(Sound ost, Sound effect) {
         switch (BreakOut.getInWhichMenu()) {
@@ -211,6 +218,28 @@ public class Sound {
                     ost.loopMusic(9); // Musique du menu 1
                 }
                 break;
+        }
+    }
+
+    /**
+     * Joue la musique correspondant au niveau sélectionné, avec une logique pour
+     * chaque intervalle de niveaux.
+     * 
+     * @param lvl Le numéro du niveau pour lequel la musique doit être jouée.
+     */
+    public static void playMusicLvl(int lvl) {
+        BreakOut.getOst().stopCurrentMusic(); // Stoppe toute musique en cours
+        // Musique pour chaque niveau en fonction de la logique que vous aviez déjà
+        if (lvl < 2) {
+            BreakOut.getOst().loopMusic(2);
+        } else if (lvl < 4) {
+            BreakOut.getOst().loopMusic(3);
+        } else if (lvl < 6) {
+            BreakOut.getOst().loopMusic(4);
+        } else if (lvl < 8) {
+            BreakOut.getOst().loopMusic(5);
+        } else {
+            BreakOut.getOst().loopMusic(6);
         }
     }
 

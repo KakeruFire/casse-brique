@@ -181,9 +181,5 @@ public class Score {
         // Affichage du score actuel au centre
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText("Score: " + getScore(), width / 2, textY);
-
-        // Affichage de "Pause" à droite
-        gc.setTextAlign(TextAlignment.RIGHT);
-        gc.fillText("Pause", width - 10, textY);
     }
 }

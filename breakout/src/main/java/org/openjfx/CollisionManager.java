@@ -63,7 +63,6 @@ public class CollisionManager {
             // briques
             // ont été
             // supprimées
-            BreakOut.setGameStarted(false);
             BreakOut.getInstance().resetGame(true);
         }
     }
@@ -87,7 +86,7 @@ public class CollisionManager {
 
     public static void handleGroundCollision(Balle balle, Plateforme plateforme) {
         if (balle.checkCollisionWithGround(plateforme)) {
-            BreakOut.getInstance().reloadLevel(balle, plateforme);
+            BreakOut.getInstance().reloadLevel(balle, plateforme, true);
         }
     }
 }

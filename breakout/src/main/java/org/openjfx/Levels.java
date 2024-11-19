@@ -1,7 +1,6 @@
 package org.openjfx;
 import java.io.FileReader;
 import java.io.IOException;
-
 import org.openjfx.Sprites.Brick;
 
 import java.util.Random;
@@ -117,8 +116,9 @@ public class Levels {
      * @return un double tableau d'entiers représentant le niveau ainsi généré
      */
     public static int[][] aleaLevel(int difficulty) {
-        if (difficulty <= 0)
+        if (difficulty <= 0){
             difficulty = 1;
+        }
 
         int[][] lvl = new int[brickRows][brickCols];
         Random r = new Random();
@@ -126,14 +126,19 @@ public class Levels {
         int b = 0;
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                for (int k = 0; k < difficulty; k++) {
-                    a = r.nextInt(3);
+                for (int k = 0; k < (int) (difficulty*1.5); k++) {
+                    a = r.nextInt(((int) (difficulty/2) == 0)? 1 : (int) (difficulty/2));
                     if (a == 0) {
                         b++;
                     }
                 }
-                if (b >= 3)
-                    b = 3;
+                if (b >= 3){
+                    if(b >= 6){
+                        b = -1;
+                    }else{
+                        b = 3;
+                    }
+                } 
                 lvl[i][j] = b;
                 b = 0;
             }
@@ -150,11 +155,15 @@ public class Levels {
         // Génération des niveaux aléatoires
         for (int i = 5; i < level.length; i++) {
             level[i] = aleaLevel(i);
+            /*for(int[] j : level[i]){
+                System.out.println(Arrays.toString(j));
+            }System.out.println();*/
         }
+
     }
     /**
      * Méthode qui génère les niveaux préfait d'un monde se trouvant dans un fichier de niveau
-     * @param jsonFile un String qui est le nom du fichier ou sont les niveaux
+     * @param jsonFile un String qui est le nom du fichier où sont les niveaux
      * @param world un entier entre 1 et 3 inclus qui est numéro du monde à charger
      */
     private static void readLevel(String jsonFile, int world){
@@ -183,10 +192,13 @@ public class Levels {
                         level[lvl - 1][i][j] = Integer.parseInt(line.get(j).toString());
                     }
                 }
-            }
+            }reader.close();
             
         } catch (IOException | ParseException e) {
-	        e.printStackTrace();
+	       System.out.println("Erreur: Le fichier levels.json a été déplacer ou supprimer, ou est invalide \n chargement de niveau aléatoire en remplacement");
+           for (int i = 0; i < 5; i++) {
+                level[i] = aleaLevel(i);
+            }
         }
     }
 }

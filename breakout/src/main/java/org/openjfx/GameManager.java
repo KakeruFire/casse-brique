@@ -7,36 +7,58 @@ import org.openjfx.Sprites.StartWithBalle;
 
 public class GameManager {
 
-    public static void resetGame(Score score, Brick[][] allBrick, boolean won) {
-        score.onGameOver();                    // Met à jour le score final
-        Brick.brickInit(0);                     // Réinitialise les briques
-        score.resetScore();                     // Remet le score à zéro
-        BreakOut.getInstance().setLoop(0);      // Remet le compteur de boucle à zéro
-        BreakOut.setInMenu(true);               // Retourne dans le menu
-        BreakOut.setInWhichMenu(5);             // Passe au menu Game Over
-        BreakOut.setIsGameOver(!won);           // Met à jour l'état de victoire/défaite
+    public static void resetGame(Score score, boolean won) {
+        score.onGameOver(); // Met à jour le score final
+        BreakOut.getInstance().setLoop(0); // Remet le compteur de boucle à zéro
+        BreakOut.setInMenu(true); // Retourne dans le menu
+        BreakOut.setInWhichMenu(5); // Passe au menu Game Over
+        BreakOut.setIsGameOver(!won); // Met à jour l'état de victoire/défaite
     }
 
-    public static void reloadLevel(Balle balle, Plateforme plateforme, Sound effect) {
-        int NbDeVies = BreakOut.getInstance().getNbDeVies() - 1;
-        BreakOut.getInstance().setNbDeVies(NbDeVies);
-
-        if (NbDeVies == 0) {
-            // Si plus de vies, fin du jeu et retour au menu Game Over
-            BreakOut.setGameStarted(false);
-            BreakOut.getInstance().resetNbDeVies(); // Réinitialise les vies pour la prochaine partie
-            resetGame(BreakOut.getInstance().getScore(), Brick.getAllBrick(), false);
-        } else {
-            // Si des vies restantes, remet la balle en position initiale
-            effect.playSound(3);
-            balle.pause();
-            balle.resetPosition(plateforme);
-            balle.updatePosition(plateforme);
-            Balle.setIsStuck(true);
-            StartWithBalle.setIsMoving(false);
-            balle.resume();
+    public static void reloadLevel(Balle balle, Plateforme plateforme, boolean lose) {
+        if (lose) {
+            BreakOut.getInstance().perteDeVies();
+            // remet la balle en position initiale
+            if (BreakOut.getNbDeVies() > 0) {
+                BreakOut.getEffect().playSound(3);
+                balle.resetPosition(plateforme);
+                balle.updatePosition(plateforme);
+                Balle.setIsStuck(true);
+                StartWithBalle.setIsMoving(false);
+                balle.replaceBall();
+            }
         }
     }
 
-    
+    public static void chargerNiveau() {
+        // Charger le niveau actuel
+        resumeGame();
+        int indexLvl = BreakOut.getCurrentLvl();
+        BreakOut.resetNbDeVies();
+        Sound.playMusicLvl(indexLvl);
+        BreakOut.getOst().resetMusic();
+        Brick.brickInit(indexLvl);
+        BreakOut.getInstance().getFinalFlash().reset();
+        BreakOut.getScore().resetScore();
+        if (!BreakOut.getGameStarted() && BreakOut.getInMenu()) {
+            BreakOut.setGameStarted(true);
+            BreakOut.setInMenu(false);
+        }
+        Balle balle = BreakOut.getInstance().getBalle();
+        Plateforme plateforme = BreakOut.getInstance().getPlat();
+        balle.resetPosition(plateforme);
+        balle.updatePosition(plateforme);
+        Balle.setIsStuck(true);
+        StartWithBalle.setIsMoving(false);
+        balle.replaceBall();
+
+    }
+
+    public static void pauseGame() {
+        BreakOut.setIsPaused(true);
+    }
+    public static void resumeGame(){
+        BreakOut.setIsPaused(false);
+    }
+
 }
