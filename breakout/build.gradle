@@ -28,5 +28,5 @@ javafx {
 }
 
 application {
-    mainClass = 'org.openjfx.BreakOut'
+    mainClass = 'org.openjfx.Main.BreakOut'
 }

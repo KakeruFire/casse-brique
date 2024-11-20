@@ -4,6 +4,8 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
+import org.openjfx.Main.BreakOut;
+import org.openjfx.Main.GameManager;
 import org.openjfx.Sprites.Button;
 
 /**
@@ -67,6 +69,9 @@ public class Menu {
      */
     public int getInWichWorld() {
         return inWichWorld;
+    }
+    public Button getBtnPause() {
+        return btnPause;
     }
 
     // Création des boutons du menu principal

@@ -1,6 +1,9 @@
-package org.openjfx;
+package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
+import org.openjfx.Levels;
+import org.openjfx.Score;
+import org.openjfx.Sound;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.FinalFlash;

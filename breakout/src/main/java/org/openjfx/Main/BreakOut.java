@@ -1,8 +1,12 @@
-package org.openjfx;
+package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Levels;
+import org.openjfx.Menu;
+import org.openjfx.Score;
+import org.openjfx.Sound;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
 
@@ -347,7 +351,7 @@ public class BreakOut extends Application {
         double mouseY = event.getY();
 
         // Si on est dans le jeu, on vérifie si le bouton Pause est cliqué
-        if (!isPaused && gameStarted && menu.btnPause.isButtonClicked(mouseX, mouseY)) {
+        if (!isPaused && gameStarted && menu.getBtnPause().isButtonClicked(mouseX, mouseY)) {
             isPaused = true; // Met le jeu en pause
             inMenu = true;
             inWhichMenu = 6;
