@@ -164,15 +164,14 @@ public class FinalFlash extends AnimatedSprite {
      * true et rénitialise la position de la hitbox du Final Flash.
      * 
      */
-    private void setIsFinish() {
-        // Si la hitbox est sortie de l'écran
-        if (this.hitbox.getPosY() - this.hitbox.getHeight() <= 0) {
+    private void setIsFinish(Plateforme plateforme, ProgressBar progress){
+        //Si la hitbox est sortie de l'écran
+        if(this.hitbox.getPosY() - this.hitbox.getHeight() <= 0){
             this.reset();
+            progress.deactivate();
         }
     }
-    /**
-     * Méthode qui rénitialise les attributs du finalFlash
-     */
+
     public void reset(){
         this.finish = true;
         this.kCPressed = false;
@@ -207,39 +206,42 @@ public class FinalFlash extends AnimatedSprite {
      *                  va être tiré.
      * @return true si c'est le cas, false sinon.
      */
-    public void cPressed(KeyEvent event, Plateforme plateforme) {
-        if (event != null && event.getCode() == javafx.scene.input.KeyCode.C) {
-            if (!this.kCPressed) {
-                this.activate();
+    public void cPressed(KeyEvent event, Plateforme plateforme, ProgressBar progress) {
+        if(event != null && event.getCode() == javafx.scene.input.KeyCode.C) {
+            // Vérifie si la jauge est pleine
+            if (!this.kCPressed && progress.isFull()) {
+                this.activate(progress);
                 if (plateforme != null) {
                     this.resetHitboxPosition(plateforme);
                 }
                 this.kCPressed = true;
+                progress.reset(); // Réinitialise la jauge après activation
                 this.startPos = plateforme.getPosX();
                 this.resetCutInPos();
             }
         }
     }
-
+    
     /**
      * Méthode qui active le Final Flash
      */
-    private void activate() {
+    private void activate(ProgressBar progress){
         this.start = true;
         this.finish = false;
+        progress.setActive() ;
     }
 
     /**
      * Méthode qui fait fonctionner le Final Flash.
      * 
      */
-    public void finalFlash() {
-        if (this.start && !this.finish) {
+    public void finalFlash(Plateforme plateforme){
+        if(this.start && !this.finish){
             this.cutIn();
             if (cutIn) {
                 this.move();
             }
-            this.setIsFinish();
+            this.setIsFinish(plateforme, progress);
         }
     }
 
