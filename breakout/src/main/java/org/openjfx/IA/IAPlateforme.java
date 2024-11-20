@@ -66,13 +66,13 @@ public class IAPlateforme extends Plateforme {
      * @param balle la balle dont la position est utilisée pour guider la plateforme
      */
     private void moveIAX(Balle balle) {
-        double[] entrées = {
+        double[] entre = {
                 balle.getPosX() - this.posX, // Distance en X
                 balle.getPosY() - this.posY, // Distance en Y
                 Math.random() // Bruit aléatoire
         };
 
-        double decision = reseau.decider(entrées);
+        double decision = reseau.decider(entre);
 
         double reward = 0;
 
