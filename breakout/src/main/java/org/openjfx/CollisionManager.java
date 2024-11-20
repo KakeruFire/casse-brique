@@ -68,7 +68,7 @@ public class CollisionManager {
     }
 
     public static void handlePlatformCollision(Balle balle, Plateforme plateforme) {
-        if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
+        if (plateforme.checkCollision(balle, false)) { // gère le rebond de la balle au moment du
             // contact avec la plateforme
             balle.reboundVertical();
         }

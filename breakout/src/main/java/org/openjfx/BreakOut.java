@@ -2,9 +2,11 @@ package org.openjfx;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
+import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
+import org.openjfx.IA.IAPlateforme;
 
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
@@ -77,7 +79,7 @@ public class BreakOut extends Application {
     // Initialisation de la balle
     private Balle balle;
     private StartWithBalle startballe;
-    private int speedBall = 2;
+    private int speedBall = 3;
 
     // Initialisation des briques
     
@@ -271,6 +273,7 @@ public class BreakOut extends Application {
             gc.setFill(Color.WHITE); // affiche le jeu
         }
         if (gameStarted) {
+
             loop++;
             if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
                 finalFlash.finalFlash();

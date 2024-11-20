@@ -96,6 +96,22 @@ public class Brick extends Sprite {
     public String[] getBrickImage() {
         return brickImage;
     }
+    /**
+     *  Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible
+     * @param loop un entier étant le tour de boucle actuel
+     */
+    public void setLoopStop(long loop){
+        this.loopStop = loop + 15;
+    }
+    /**
+     * Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible
+     * @param loop un entier étant le tour de boucle actuel
+     */
+    public void setLoopStart(long loop){
+        this.loopStart = loop;
+        this.setInvincible(true);
+    }
+
 
     //Invincibilité
     /**
@@ -126,21 +142,8 @@ public class Brick extends Sprite {
     public void setInvincible(boolean b){
         this.invincible = b;
     }
-    /**
-     *  Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible
-     * @param loop un entier étant le tour de boucle actuel
-     */
-    public void setLoopStop(long loop){
-        this.loopStop = loop + 15;
-    }
-    /**
-     * Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible
-     * @param loop un entier étant le tour de boucle actuel
-     */
-    public void setLoopStart(long loop){
-        this.loopStart = loop;
-        this.setInvincible(true);
-    }
+   
+
     /**
      * Méthode qui permet d'obtenir le champ allBrick
      * @return allBrick qui est un double tableau de Brick qui sont les briques du niveau
