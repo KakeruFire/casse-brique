@@ -93,7 +93,7 @@ public class BreakOut extends Application {
     private Brick[][] allBrick = Brick.getAllBrick();
     //?private int gap = Brick.getGap();
 
-    private List<PowerUp> activePowerUps = new ArrayList<>();
+    private ArrayList<PowerUp> activePowerUps = new ArrayList<>();
 
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
@@ -194,6 +194,9 @@ public class BreakOut extends Application {
     public Plateforme getPlat() {
         return plateforme;
     }
+    public ArrayList<PowerUp> getActivePowerUps() {
+        return activePowerUps;
+    }
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
@@ -289,6 +292,7 @@ public class BreakOut extends Application {
             gc.setFill(Color.WHITE); // affiche le jeu
 
             loop++;
+            updatePowerUps(gc);
             if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
                 finalFlash.finalFlash(plateforme, progress);
                 if (finalFlash.isFinish()) {
@@ -332,8 +336,6 @@ public class BreakOut extends Application {
             CollisionManager.handlePlatformCollision(balle, plateforme);
             CollisionManager.handleWallCollisions(balle, width);
             CollisionManager.handleGroundCollision(balle, plateforme);
-
-            updatePowerUps(gc);
         } else {
             balle.resetPosition(plateforme);
             // reset aussi le sens du mouvement !!!!
@@ -383,20 +385,28 @@ public class BreakOut extends Application {
         activePowerUps.add(powerup);
     }
     
-    private void updatePowerUps(GraphicsContext gc) {
-        Iterator<PowerUp> iterator = activePowerUps.iterator();
-
-        while (iterator.hasNext()) {
-            PowerUp powerup = iterator.next();
-            powerup.updatePosition(); // Faire tomber le power-up
-            powerup.draw(gc); // Dessiner le power-up
-
-            // Vérifie la collision avec la plateforme
-            if (CollisionManager.checkCollision(plateforme, powerup)) {
-                powerup.applyEffect(this); // Applique l'effet via PowerUp
-                iterator.remove(); // Retire le power-up de la liste active
-            } else if (powerup.getPosY() > height) {
-                iterator.remove(); // Retire si le power-up tombe en dehors de l’écran
+    private void updatePowerUps(GraphicsContext gc){
+       for (int i = 0; i < activePowerUps.size(); i++) {
+            PowerUp powerup = activePowerUps.get(i);
+            if(!powerup.isUsed()){
+                powerup.draw(gc); // Dessiner le power-up
+                if(!finalFlash.isStart() && finalFlash.isFinish() && !isPaused){
+                    powerup.updatePosition(); // Faire tomber le power-up
+                    // Vérifie la collision avec la plateforme
+                    if (CollisionManager.checkCollision(plateforme, powerup)){
+                        powerup.applyEffect(loop); // Applique l'effet via PowerUp
+                    } else if (powerup.getPosY() > height) {
+                        activePowerUps.remove(powerup); // Retire si le power-up tombe en dehors de l’écran
+                    }
+                }  
+            }else{
+                if(!finalFlash.isStart() && finalFlash.isFinish() && !isPaused){
+                    if(powerup.deactivate(loop)){
+                        activePowerUps.remove(powerup);
+                    }
+                }else{
+                    powerup.setActivationTime(powerup.getActivationTime() + 1);
+                }
             }
         }
     }

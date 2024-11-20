@@ -77,12 +77,13 @@ public class PowerUp extends Sprite {
     private boolean isActive;         // Indique si le power-up est actif
     private long activationTime;      // Heure d'activation du power-up
     private PowerUpType type;         // Type de power-up
-    private static final long duration = 10 * 1000; // Durée d'activation du power-up en millisecondes (10 secondes)
+    private static final long duration = 10 * 100; // Durée d'activation du power-up en millisecondes (10 secondes)
 
      // Tableau statique pour stocker les power-ups
      private static final int MAX_POWER_UPS = 100;
      private static final PowerUp[] allPowerUps = new PowerUp[MAX_POWER_UPS];
      private static int powerUpCount = 0;
+     private boolean isUsed;
 
     /**
      * Énumération des types de power-ups disponibles.
@@ -116,10 +117,11 @@ public class PowerUp extends Sprite {
      * @param type le type de power-up
      */
     public PowerUp(int posX, int posY, int width, int height, String imgName, PowerUpType type) {
-        super(posX, posY, width, height, imgName, new Hitbox(posX, posY, width, height));
+        super(posX, posY, width, height, imgName);
         this.type = type;
         this.isActive = false;
         allPowerUps[powerUpCount++] = this;
+        isUsed = false;
     }
     
     /**
@@ -130,29 +132,57 @@ public class PowerUp extends Sprite {
     public PowerUpType getType() {
         return type;
     }
+    public boolean isUsed() {
+        return isUsed;
+    }
+    public void setUsed(boolean isUsed) {
+        this.isUsed = isUsed;
+    }
 
     /**
      * Vérifie si le power-up est actif et si sa durée n'est pas encore expirée.
      *
      * @return true si le power-up est actif et dans les temps, false sinon
      */
-    public boolean isActive() {
-        return isActive && (System.currentTimeMillis() - activationTime < duration);
+    public boolean isActive(long loop) {
+        return isActive && (loop - activationTime < duration);
     }
 
     /**
      * Active le power-up et enregistre l'heure d'activation.
      */
-    public void activate() {
+    public void activate(long loop) {
         this.isActive = true;
-        this.activationTime = System.currentTimeMillis();
+        this.activationTime = loop;
+        this.isUsed = true;
+    }
+    public long getActivationTime() {
+        return activationTime;
+    }
+    public void setActivationTime(long activationTime) {
+        this.activationTime = activationTime;
     }
 
     /**
      * Désactive le power-up.
      */
-    public void deactivate() {
-        this.isActive = false;
+    public boolean deactivate(long loop) {
+        if(this.isActive && isUsed){
+            if(loop % (duration + activationTime) == 0){
+                this.isActive = false;
+                switch (type) {
+                    case EXPAND_PLATFORM:
+                        resetExpand();
+                        break;
+                    case SHRINK_PLATFORM: 
+                        resetShrink();
+                        break;
+                    default:
+                        break;
+                }isUsed = false;
+                return true;
+            }
+        }return false;
     }
     
     /**
@@ -160,8 +190,8 @@ public class PowerUp extends Sprite {
      *
      * @return le temps restant en millisecondes
      */
-    public int getRemainingTime() {
-        return (int) (duration - (System.currentTimeMillis() - activationTime));
+    public int getRemainingTime(long loop) {
+        return (int) (duration - (loop - activationTime));
     }
 
     /**
@@ -178,8 +208,9 @@ public class PowerUp extends Sprite {
      * 
      * @param game le jeu sur lequel appliquer l'effet
      */
-    public void applyEffect(BreakOut game) {
+    public void applyEffect(long loop) {
         PowerUpType actualType = this.type;
+        activate(loop);
 
         if (this.type == PowerUp.PowerUpType.RANDOM) {
             // Sélectionner un type aléatoire parmi les autres types (excluant RANDOM)
@@ -190,17 +221,19 @@ public class PowerUp extends Sprite {
     }
         switch (actualType) {
             case EXTRA_LIFE:
-                if (game.getNbDeVies()<5)
-                    game.setNbDeVies(game.getNbDeVies() + 1); // Augmente le nombre de vies
+                if (BreakOut.getNbDeVies()<5)
+                    BreakOut.setNbDeVies(BreakOut.getNbDeVies() + 1); // Augmente le nombre de vies
                 break;
             case EXPAND_PLATFORM :
-                expand(game);
+                expand(loop);
+                System.out.println(1);
                 break;
             case SHRINK_PLATFORM :
-                shrink(game);
+                System.out.println(2);
+                shrink(loop);
                 break;
         }
-        this.activate(); // Active le power-up après avoir appliqué son effet
+        this.activate(loop); // Active le power-up après avoir appliqué son effet
     }
 
     /**
@@ -217,12 +250,25 @@ public class PowerUp extends Sprite {
         return powerUpCount;
     }
 
-    public void expand(BreakOut game){ // ! à revoir
-        game.getPlat().setPWidth(game.getPlat().getPWidth() * 2);
-        System.out.println("Plateforme expand");
+    public void expand(long loop){ // ! à revoir avec le timer
+        if(isActive && loop == activationTime){
+            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
+            System.out.println("Plateforme expand");
+        }
     }
 
-    public void shrink(BreakOut game){
-        game.getPlat().setPWidth(game.getPlat().getPWidth() / 2);
+    public void resetExpand(){
+        BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
+    }
+
+    public void resetShrink(){
+        BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
+    }
+
+    public void shrink(long loop){
+        if(isActive && loop == activationTime){
+            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
+            System.out.println("SHRINKING");
+        }
     }
 }

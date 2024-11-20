@@ -114,7 +114,7 @@ public class Levels {
                             case RANDOM -> "random.png";
                             case EXTRA_LIFE -> "Extra Life.png";
                             case EXPAND_PLATFORM -> "Expand Platform.png";
-                            case SHRINK_PLATFORM -> "Shrink Platform.png";
+                            case SHRINK_PLATFORM -> "Shrink Platform1.png";
                         };
 
                         // Créer et associer le PowerUp
