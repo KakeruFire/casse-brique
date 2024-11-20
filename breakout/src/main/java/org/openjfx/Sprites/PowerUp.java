@@ -217,8 +217,9 @@ public class PowerUp extends Sprite {
         return powerUpCount;
     }
 
-    public void expand(BreakOut game){
+    public void expand(BreakOut game){ // ! à revoir
         game.getPlat().setPWidth(game.getPlat().getPWidth() * 2);
+        System.out.println("Plateforme expand");
     }
 
     public void shrink(BreakOut game){

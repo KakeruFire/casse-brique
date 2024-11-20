@@ -224,7 +224,7 @@ public class BreakOut extends Application {
 
         // * Initialisation de l'attaque spéciale
         finalFlash = new FinalFlash(plateforme);
-        progress = new ProgressBar() ;
+        progress = new ProgressBar();
 
         // * Gestion des clics de souris pour le menu principal
         if (inMenu) {

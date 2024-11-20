@@ -235,7 +235,7 @@ public class FinalFlash extends AnimatedSprite {
      * Méthode qui fait fonctionner le Final Flash.
      * 
      */
-    public void finalFlash(Plateforme plateforme){
+    public void finalFlash(Plateforme plateforme, ProgressBar progress){
         if(this.start && !this.finish){
             this.cutIn();
             if (cutIn) {
