@@ -16,7 +16,6 @@ import org.openjfx.Sprites.Plateforme;
  * difficulté peut être spécifié,
  * bien que ce dernier ne soit pas encore utilisé dans cette version.
  * </p>
- * 
  * @author Ibrir Mohamed
  */
 
