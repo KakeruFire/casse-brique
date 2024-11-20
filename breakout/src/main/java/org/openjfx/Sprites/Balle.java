@@ -89,7 +89,7 @@ public class Balle extends AnimatedSprite {
      * @param sprite le sprite à vérifier
      * @return true si collision détectée, sinon false
      */
-    public boolean isCollideWithSprite(Sprite sprite) {
+    public boolean isCollideWithSprite(Hitbox sprite) {
         return this.posX + radius / 2 > sprite.getPosX()
                 && this.posX - radius / 2 < sprite.getPosX() + sprite.getWidth() &&
                 this.posY + radius > sprite.getPosY() && this.posY - radius / 2 < sprite.getPosY() + sprite.getHeight();
@@ -104,17 +104,17 @@ public class Balle extends AnimatedSprite {
         if (this.isCollideWithSprite(brique)) {
             // Collision avec le haut et le bas
             boolean b = false;
-            if (this.isCollideWithSprite((Sprite)brique.getUp()) || this.isCollideWithSprite((Sprite)brique.getDown())) {
+            if (this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())) {
                 this.vy = -this.vy;
                 b = true;
             }
             // Collision avec les côté
-            if (this.isCollideWithSprite((Sprite)brique.getLeft()) || this.isCollideWithSprite((Sprite)brique.getRight())) {
+            if (this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())) {
                 this.vx = -this.vx;
                 if(b) this.vy = -this.vy;
             }
             if(this.vx == 0){
-                if(this.isCollideWithSprite((Sprite)brique.getUp())){
+                if(this.isCollideWithSprite(brique.getUp())){
                     this.vy = -Math.abs(this.vy);
                 }else{
                     this.vy = Math.abs(this.vy);
