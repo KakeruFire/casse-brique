@@ -219,6 +219,7 @@ public class FinalFlash extends AnimatedSprite {
                 this.kCPressed = true;
                 this.startPos = plateforme.getPosX();
                 this.resetCutInPos();
+                progress.reset();
             }
         }
     }
