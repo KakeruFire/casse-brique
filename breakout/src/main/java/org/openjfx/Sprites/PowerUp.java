@@ -44,7 +44,8 @@ import javafx.application.Platform;
  *          PowerUp.PowerUpType[] nonRandomTypes = {
  *              PowerUp.PowerUpType.EXTRA_LIFE,
  *              PowerUp.PowerUpType.EXPAND_PLATFORM,
- *              PowerUp.PowerUpType.YOUR_NEW_POWERUP // Ajouter ici
+ *              PowerUp.PowerUpType.SHRINK_PLATFORM,
+ * 
  *          };
  *      </pre>
  *   </li>
@@ -89,6 +90,7 @@ public class PowerUp extends Sprite {
     public enum PowerUpType {
         EXTRA_LIFE,        // Ajoute une vie au joueur
         EXPAND_PLATFORM,   // Élargit la plateforme temporairement
+        SHRINK_PLATFORM,   // Contraire de Expand Platform
         RANDOM;   
 
         @Override
@@ -96,6 +98,7 @@ public class PowerUp extends Sprite {
             return switch (this) {
                 case EXTRA_LIFE -> "Extra Life";
                 case EXPAND_PLATFORM -> "Expand Platform";
+                case SHRINK_PLATFORM -> "Shrink Platform";
                 case RANDOM -> "Random Effect";
             };
         }
@@ -190,9 +193,12 @@ public class PowerUp extends Sprite {
                 if (game.getNbDeVies()<5)
                     game.setNbDeVies(game.getNbDeVies() + 1); // Augmente le nombre de vies
                 break;
-            // case EXPAND_PLATFORM :
-            //     expanding(game);
-            //     break;
+            case EXPAND_PLATFORM :
+                expand(game);
+                break;
+            case SHRINK_PLATFORM :
+                shrink(game);
+                break;
         }
         this.activate(); // Active le power-up après avoir appliqué son effet
     }
@@ -209,5 +215,13 @@ public class PowerUp extends Sprite {
      */
     public static int getPowerUpCount() {
         return powerUpCount;
+    }
+
+    public void expand(BreakOut game){
+        game.getPlat().setPWidth(game.getPlat().getPWidth() * 2);
+    }
+
+    public void shrink(BreakOut game){
+        game.getPlat().setPWidth(game.getPlat().getPWidth() / 2);
     }
 }
