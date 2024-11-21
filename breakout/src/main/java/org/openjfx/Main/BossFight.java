@@ -15,7 +15,7 @@ public class BossFight {
                                         {1,1,1,1,1}};
     private static int[][] bricksRight = {{}};
 
-    private static Brick[][] bricks = new Brick[bricksCols][bricksRows];
+    private static Brick[][] bricks = new Brick[bricksRows][bricksCols];
 
     private static  Boss boss = new Boss();
 
@@ -34,11 +34,17 @@ public class BossFight {
         return bricks;
     }
     //!---------------Méthode de fonctionnement-------------------------------
-    public static void BossFight(GraphicsContext gc){
+    public static void bossFight(GraphicsContext gc){
+        //Affichage
+        drawing(gc);
+        
+    }
+    private static void drawing(GraphicsContext gc){
         boss.draw(gc);
+        brickDraw(gc);
     }
 
-    public static void BricksInit(){
+    public static void bricksInit(){
         int posX = 0;
         int[][] t;
         for(int i = 0; i < bricksRows; i++){
@@ -48,26 +54,18 @@ public class BossFight {
                 }else{
                     t = bricksRight;
                     posX += Brick.getBrickWidth()*2;
-                }bricks[i][j] = new Brick(posX, j, i, null);
+                }bricks[i][j] = new Brick(posX, j*(Brick.getBrickHeight()), 1, "Bricks/lightBlueBrick");
                 posX++;
             }posX = 0;
         }
     }
-    public static void BrickDraw(GraphicsContext gc){
+    public static void brickDraw(GraphicsContext gc){
         for (int i = 0; i < bricksRows; i++) {
             for (int j = 0; j < bricksCols; j++) {
                 
                 if (bricks[i][j] != null && !bricks[i][j].isDead()) {
                     // Affichage de l'image de la brique
-                    gc.drawImage(bricks[i][j].image, bricks[i][j].getPosX(), bricks[i][j].posY, Brick.getBrickWidth(), Brick.getBrickHeight());
-    
-                    // Vérifier si la brique a un PowerUp
-                    if (bricks[i][j].hasPowerUp()) {
-                        PowerUp powerUp = bricks[i][j].getPowerUp();
-                        if (powerUp != null) {
-                            gc.drawImage(powerUp.getImage(), bricks[i][j].getPosX(), bricks[i][j].posY, Brick.getBrickWidth(), Brick.getBrickHeight());
-                        }
-                    }
+                    gc.drawImage(bricks[i][j].getImage(), bricks[i][j].getPosX(), bricks[i][j].getPosX(), Brick.getBrickWidth(), Brick.getBrickHeight());
                 }
             }
         }

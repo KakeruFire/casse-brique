@@ -309,7 +309,7 @@ public class BreakOut extends Application {
 
             }
             if(bossFight){
-                BossFight.BossFight(gc);
+                BossFight.bossFight(gc);
             }else{
                 Brick.display(gc);
             }
