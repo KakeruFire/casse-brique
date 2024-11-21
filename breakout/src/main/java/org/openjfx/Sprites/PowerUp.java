@@ -148,6 +148,10 @@ public class PowerUp extends Sprite {
         return isActive && (loop - activationTime < duration);
     }
 
+    public boolean equals(PowerUpType p){
+        return this.type.toString().equals(p.toString());
+    }
+
     /**
      * Active le power-up et enregistre l'heure d'activation.
      */
@@ -226,10 +230,8 @@ public class PowerUp extends Sprite {
                 break;
             case EXPAND_PLATFORM :
                 expand(loop);
-                System.out.println(1);
                 break;
             case SHRINK_PLATFORM :
-                System.out.println(2);
                 shrink(loop);
                 break;
         }
@@ -250,10 +252,16 @@ public class PowerUp extends Sprite {
         return powerUpCount;
     }
 
-    public void expand(long loop){ // ! à revoir avec le timer
+    public void expand(long loop){
         if(isActive && loop == activationTime){
             BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
-            System.out.println("Plateforme expand");
+        }
+    }
+    //Je suis presque sûr que si la dernière brique du niveau est un power up alors le power est déjà libéré à la prochaine partie.
+
+    public void shrink(long loop){
+        if(isActive && loop == activationTime){
+            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
         }
     }
 
@@ -265,10 +273,15 @@ public class PowerUp extends Sprite {
         BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
     }
 
-    public void shrink(long loop){
-        if(isActive && loop == activationTime){
-            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
-            System.out.println("SHRINKING");
+    public void verifDoublePU(){
+        for (int i = 0; i < BreakOut.getInstance().getActivePowerUps().size()-1; i++) {
+            if( (BreakOut.getInstance().getActivePowerUps().get(i).equals(PowerUpType.EXPAND_PLATFORM) &&
+            (BreakOut.getInstance().getActivePowerUps().get(i+1)).equals(PowerUpType.SHRINK_PLATFORM)) 
+            || (BreakOut.getInstance().getActivePowerUps().get(i).equals(PowerUpType.SHRINK_PLATFORM) &&
+            (BreakOut.getInstance().getActivePowerUps().get(i+1)).equals(PowerUpType.EXPAND_PLATFORM)) ){
+                BreakOut.getInstance().getPlat().setWidth(Plateforme.getPWidth());
+            }
         }
+        System.out.println("MAIS PK TU ME FAIS CA!!!");
     }
 }

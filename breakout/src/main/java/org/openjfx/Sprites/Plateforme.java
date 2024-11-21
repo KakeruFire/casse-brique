@@ -31,7 +31,7 @@ package org.openjfx.Sprites;
  */
 public class Plateforme extends Sprite {
 
-    private static int  Pwidth = 100;
+    private static int Pwidth = 100;
     private static final int Pheight = 10;
 
     public Plateforme(int posX, int posY, String imageName) {
@@ -43,7 +43,7 @@ public class Plateforme extends Sprite {
      * 
      * @return La largeur de la plateforme.
      */
-    public int getPWidth() {
+    public static int getPWidth() {
         return Pwidth;
     }
 

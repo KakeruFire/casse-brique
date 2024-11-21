@@ -14,7 +14,9 @@ public class TestPowerUp {
 
     @BeforeEach
     public void setUp(){
-        BreakOut.getPlateforme().setPWidth(100);
+        BreakOut.getInstance().getPlat().setPWidth(100);
         Breakout game = new Breakout();
     }
+
+    
 }
