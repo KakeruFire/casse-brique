@@ -79,7 +79,7 @@ public class TestProgressBar {
         for (int i = 0; i < 5; i++) {
             progressBar.incrementBricksBroken();
         }
-        assertFalse(progressBar.isFull(), "La barre de progression ne doit pas être pleine après 5 briques.");
+        assertFalse(progressBar.isFull(), "La barre de progression ne doit pas être pleine après 5 briques."); // ! ------------
 
         // Appeler fill() pour remplir immédiatement la barre
         progressBar.fill();
@@ -99,7 +99,7 @@ public class TestProgressBar {
         for (int i = 0; i < 5; i++) {
             progressBar.incrementBricksBroken();
         }
-        assertEquals(0.5, progressBar.getProgressPercentage(), "Le pourcentage de progression doit être de 50% après 5 briques.");
+        assertEquals(0.5, progressBar.getProgressPercentage(), "Le pourcentage de progression doit être de 50% après 5 briques."); // ! --------
 
         // Incrémenter de 5 briques supplémentaires pour remplir la barre
         for (int i = 0; i < 5; i++) {

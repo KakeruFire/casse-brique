@@ -292,6 +292,7 @@ public class BreakOut extends Application {
             gc.setFill(Color.WHITE); // affiche le jeu
 
             loop++;
+            PowerUp.resetAllPowerUps();
             updatePowerUps(gc);
             if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
                 finalFlash.finalFlash(plateforme, progress);
