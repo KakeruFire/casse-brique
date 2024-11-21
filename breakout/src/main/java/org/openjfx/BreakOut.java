@@ -321,9 +321,7 @@ public class BreakOut extends Application {
                 }
             }
             drawScorebar(gc);
-            if(menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3){
-                progress.drawProgressBar(gc);
-            }
+            progress.drawProgressBar(gc);
             menu.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 menu.drawPauseMenu(gc);
