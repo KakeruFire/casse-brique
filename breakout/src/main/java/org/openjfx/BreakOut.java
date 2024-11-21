@@ -194,6 +194,9 @@ public class BreakOut extends Application {
     public Plateforme getPlat() {
         return plateforme;
     }
+    public ProgressBar getProgress(){
+        return progress;
+    }
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
