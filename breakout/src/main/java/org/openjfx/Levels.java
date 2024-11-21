@@ -3,7 +3,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.PowerUp;
-import org.openjfx.Sprites.PowerUpType;
 
 import java.util.Random;
 
@@ -93,11 +92,31 @@ public class Levels {
                     Brick brick = new Brick(x, y, level[i][j][k], brickImage);
                     Brick.getAllBrick()[j][k] = brick;
 
-                    // Ajouter un PowerUp avec 20% de chance
                     if (random.nextInt(10) < 2) { // 20% de chance d'avoir un power-up
-                        PowerUpType powerUpType = PowerUpType.values()[random.nextInt(PowerUpType.values().length)]; // Choisir un type de PowerUp aléatoire
-                        String powerUpImage = powerUpType == PowerUpType.EXTRA_LIFE ? "Extra Life.png" : "Expand Platform.png"; // Choix d'image basé sur le PowerUp
-                        PowerUp powerUp = new PowerUp( x, y, 50, 50,powerUpImage, powerUpType); // Taille et image du PowerUp à adapter
+                        PowerUp.PowerUpType powerUpType;
+                        int chance = random.nextInt(100); // Générer une valeur entre 0 et 99 pour définir les probabilités
+
+                        // Définir les probabilités pour chaque type de PowerUp
+                        if (chance < 10) { // 10% de chance pour EXTRA_LIFE
+                            powerUpType = PowerUp.PowerUpType.EXTRA_LIFE;
+                        } else if (chance < 20) { // 10% de chance pour RANDOM (10% à 20%)
+                            powerUpType = PowerUp.PowerUpType.RANDOM;
+                        } else { // Le reste (20% à 100%) pour d'autres types
+                            PowerUp.PowerUpType[] otherTypes = {
+                             PowerUp.PowerUpType.EXPAND_PLATFORM
+                        };
+                            powerUpType = otherTypes[random.nextInt(otherTypes.length)];
+                        }
+
+                        // Définir l'image associée au type de power-up
+                        String powerUpImage = switch (powerUpType) {
+                            case RANDOM -> "random.png";
+                            case EXTRA_LIFE -> "Extra Life.png";
+                            case EXPAND_PLATFORM -> "Expand Platform.png";
+                        };
+
+                        // Créer et associer le PowerUp
+                        PowerUp powerUp = new PowerUp(x, y, 50, 50, powerUpImage, powerUpType);
                         brick.setPowerUp(powerUp); // Associer le PowerUp à la brique
                     }
                 }
