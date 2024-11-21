@@ -249,6 +249,7 @@ public class Menu {
         if(btnBoss.isButtonClicked(mouseX, mouseY)){
             BreakOut.setBossFight(true);
             BreakOut.setInMenu(false);
+            BreakOut.setGameStarted(true);
             GameManager.chargerNiveau();
         }
     }
@@ -268,6 +269,8 @@ public class Menu {
             case 1:
                 handleWorldMenu(mouseX, mouseY);
                 break;
+            case 4:
+                handleBossButton(mouseX, mouseY);
             case 5:
                 handleGameOverMenu(mouseX, mouseY);
                 break;

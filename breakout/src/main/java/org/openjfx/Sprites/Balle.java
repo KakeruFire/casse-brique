@@ -138,7 +138,7 @@ public class Balle extends AnimatedSprite {
      */
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY - this.radius * 2 <= 50) // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
+        if (this.posY - this.radius <= 50) // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
                                                // dans la scorebar)
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée

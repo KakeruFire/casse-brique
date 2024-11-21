@@ -86,10 +86,7 @@ public class BreakOut extends Application {
 
     // Initialisation des briques
     
-    //? private int brickRows = Levels.getBrickRows();
-    //? private int brickCols = Levels.getBrickCols();
     private Brick[][] allBrick = Brick.getAllBrick();
-    //?private int gap = Brick.getGap();
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
@@ -271,10 +268,7 @@ public class BreakOut extends Application {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
-        } else if(inMenu && inWhichMenu == 4){
-            menu.handleBossButton(loop, loop);
-        }
-        else if (gameStarted) {
+        }else if (gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -325,10 +319,12 @@ public class BreakOut extends Application {
                 menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
             }
             // Gérer les collisions
-            CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
-            CollisionManager.handlePlatformCollision(balle, plateforme);
-            CollisionManager.handleWallCollisions(balle, width);
-            CollisionManager.handleGroundCollision(balle, plateforme);
+            if(!isPaused){
+                CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect, bossFight);
+                CollisionManager.handlePlatformCollision(balle, plateforme);
+                CollisionManager.handleWallCollisions(balle, width);
+                CollisionManager.handleGroundCollision(balle, plateforme);
+            }
 
         } else {
             balle.resetPosition(plateforme);

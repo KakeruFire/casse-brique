@@ -10,8 +10,7 @@ import org.openjfx.Sprites.FinalFlash;
 
 public class CollisionManager {
 
-    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop,
-            Score sc, Sound effect) {
+    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop, Score sc, Sound effect, boolean bossFight) {
         int brickRows = Levels.getBrickRows();
         int brickCols = Levels.getBrickCols();
         boolean ff = false;

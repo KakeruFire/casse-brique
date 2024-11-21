@@ -9,7 +9,7 @@ public class Boss extends Sprite{
     private boolean invincible;
 
     public Boss(){
-        super(0, 0, 493/2, 507/2, "boss.png");
+        super(0, 50, 493/2, 507/2, "boss.png");
         this.setPosX(BreakOut.getScreenWidth()/2 - this.width/2);
     }
 
