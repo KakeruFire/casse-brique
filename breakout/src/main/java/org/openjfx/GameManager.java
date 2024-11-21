@@ -51,7 +51,6 @@ public class GameManager {
         Balle.setIsStuck(true);
         StartWithBalle.setIsMoving(false);
         balle.replaceBall();
-        BreakOut.getInstance().getProgress().reset();
 
     }
 
