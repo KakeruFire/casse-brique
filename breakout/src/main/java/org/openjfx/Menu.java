@@ -245,6 +245,13 @@ public class Menu {
             BreakOut.getOst().resetMusic();
         }
     }
+    public void handleBossButton(double mouseX, double mouseY){
+        if(btnBoss.isButtonClicked(mouseX, mouseY)){
+            BreakOut.setBossFight(true);
+            BreakOut.setInMenu(false);
+            GameManager.chargerNiveau();
+        }
+    }
 
     /**
      * Gère l'événement de clic de la souris en fonction du menu actuellement
@@ -312,7 +319,7 @@ public class Menu {
         gc.fillRect(0, 0, width, height);
         btnRetour.draw(gc, "Retour", "#402E2E");
         if (inWhichMenu == 4) { // Si on est dans le menu des niveaux du monde 3
-            btnBoss.setDisable(true);
+            btnBoss.setDisable(false);
             btnBoss.draw(gc, "BOSS", "#402EAA");
             setDisableLvlBtns(true);
         } else {

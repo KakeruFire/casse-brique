@@ -77,6 +77,7 @@ public class BreakOut extends Application {
     private static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
     private static int currentLvl = 0;
     private static boolean isPaused = false; // Variable qui permet de 'stopper' le jeu (niveau) actuellement joué
+    private static boolean bossFight = false; //Si on est dans le combat de boss
 
     // Initialisation de la balle
     private Balle balle;
@@ -182,6 +183,9 @@ public class BreakOut extends Application {
     public Plateforme getPlat() {
         return plateforme;
     }
+    public static void setBossFight(boolean bossFight) {
+        BreakOut.bossFight = bossFight;
+    }
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
@@ -267,7 +271,10 @@ public class BreakOut extends Application {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
-        } else if (gameStarted) {
+        } else if(inMenu && inWhichMenu == 4){
+            menu.handleBossButton(loop, loop);
+        }
+        else if (gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -287,6 +294,11 @@ public class BreakOut extends Application {
                 }
 
             }
+            if(bossFight){
+                BossFight.BossFight(gc);
+            }else{
+                Brick.display(gc);
+            }
 
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
@@ -294,7 +306,6 @@ public class BreakOut extends Application {
             } else {
                 balle.draw(gc);
             }
-            Brick.display(gc);
             plateforme.draw(gc);
 
             if (finalFlash.isStart()) {
