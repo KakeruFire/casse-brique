@@ -31,7 +31,7 @@ package org.openjfx.Sprites;
  */
 public class Plateforme extends Sprite {
 
-    private static final int Pwidth = 100;
+    private static int  Pwidth = 100;
     private static final int Pheight = 10;
 
     public Plateforme(int posX, int posY, String imageName) {
@@ -43,7 +43,7 @@ public class Plateforme extends Sprite {
      * 
      * @return La largeur de la plateforme.
      */
-    public static int getPWidth() {
+    public int getPWidth() {
         return Pwidth;
     }
 
@@ -54,6 +54,13 @@ public class Plateforme extends Sprite {
      */
     public static int getPHeight() {
         return Pheight;
+    }
+
+    /**
+     * Modifie la largeur de la plateforme.
+     */
+    public void setPWidth(int newWidth) {
+        Pwidth = newWidth;
     }
 
     /**
@@ -73,7 +80,6 @@ public class Plateforme extends Sprite {
      * @param balle La balle à vérifier.
      * @return true si la balle entre en collision, false sinon.
      */
-    // Gère la collision avec la plateforme
     public boolean checkCollision(Balle balle) {
         int balleGauche = balle.getPosX() - balle.getRad();
         int balleDroite = balle.getPosX() + balle.getRad();

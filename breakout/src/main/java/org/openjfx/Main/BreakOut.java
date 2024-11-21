@@ -3,12 +3,19 @@ package org.openjfx.Main;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.PowerUp;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Iterator;
+
 import org.openjfx.Levels;
 import org.openjfx.Menu;
 import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
+import org.openjfx.Sprites.ProgressBar;
 
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
@@ -88,10 +95,15 @@ public class BreakOut extends Application {
     
     private Brick[][] allBrick = Brick.getAllBrick();
 
+    private List<PowerUp> activePowerUps = new ArrayList<>();
+
+
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
+    private ProgressBar progress; 
+
     // Initialisation du score
     private static Score sc = new Score();
 
@@ -113,6 +125,10 @@ public class BreakOut extends Application {
 
     public static int getScreenHeight() {
         return height;
+    }
+
+    public Plateforme getPlateforme() {
+        return plateforme;
     }
 
     // * Getter et Setter des variables utilisées dans Menu.java
@@ -183,6 +199,9 @@ public class BreakOut extends Application {
     public static void setBossFight(boolean bossFight) {
         BreakOut.bossFight = bossFight;
     }
+    public ProgressBar getProgress(){
+        return progress;
+    }
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
@@ -213,6 +232,7 @@ public class BreakOut extends Application {
 
         // * Initialisation de l'attaque spéciale
         finalFlash = new FinalFlash(plateforme);
+        progress = new ProgressBar() ;
 
         // * Gestion des clics de souris pour le menu principal
         if (inMenu) {
@@ -242,10 +262,11 @@ public class BreakOut extends Application {
             if (!inMenu) {
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
                 if (!Balle.isStuck() && (menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3)) {
-                    finalFlash.cPressed(e, plateforme);
+                    finalFlash.cPressed(e, plateforme, progress);
                 }
             }
         });
+        
 
         // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
         canvas.requestFocus();
@@ -274,11 +295,10 @@ public class BreakOut extends Application {
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
             gc.setFill(Color.WHITE); // affiche le jeu
-        }
-        if (gameStarted) {
+
             loop++;
             if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
-                finalFlash.finalFlash();
+                finalFlash.finalFlash(progress);
                 if (finalFlash.isFinish()) {
                     balle.updatePosition(plateforme);
                 }
@@ -310,6 +330,7 @@ public class BreakOut extends Application {
                 }
             }
             drawScorebar(gc);
+            progress.drawProgressBar(gc);
             menu.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 menu.drawPauseMenu(gc);
@@ -320,12 +341,13 @@ public class BreakOut extends Application {
             }
             // Gérer les collisions
             if(!isPaused){
-                CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect, bossFight);
+                CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect, progress, bossFight);
                 CollisionManager.handlePlatformCollision(balle, plateforme);
                 CollisionManager.handleWallCollisions(balle, width);
                 CollisionManager.handleGroundCollision(balle, plateforme);
             }
 
+            updatePowerUps(gc);
         } else {
             balle.resetPosition(plateforme);
             // reset aussi le sens du mouvement !!!!
@@ -371,8 +393,29 @@ public class BreakOut extends Application {
         }
     }
 
+    public void spawnPowerUp(PowerUp powerup) {
+        activePowerUps.add(powerup);
+    }
+    
+    private void updatePowerUps(GraphicsContext gc) {
+        Iterator<PowerUp> iterator = activePowerUps.iterator();
+
+        while (iterator.hasNext()) {
+            PowerUp powerup = iterator.next();
+            powerup.updatePosition(); // Faire tomber le power-up
+            powerup.draw(gc); // Dessiner le power-up
+
+            // Vérifie la collision avec la plateforme
+            if (CollisionManager.checkCollision(plateforme, powerup)) {
+                powerup.applyEffect(this); // Applique l'effet via PowerUp
+                iterator.remove(); // Retire le power-up de la liste active
+            } else if (powerup.getPosY() > height) {
+                iterator.remove(); // Retire si le power-up tombe en dehors de l’écran
+            }
+        }
+    }
+
     public static void main(String[] args) {
         launch(args);
     }
-
 }
