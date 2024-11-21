@@ -35,6 +35,12 @@ public class GameManager {
     public static void chargerNiveau() {
         // Charger le niveau actuel
         resumeGame();
+        if(BreakOut.isBossFight()){
+            //Initialisation de la phase1 du bossFight
+            BossFight.bricksInit();
+        }else{
+            //TODO
+        }
         int indexLvl = BreakOut.getCurrentLvl();
         BreakOut.resetNbDeVies();
         Sound.playMusicLvl(indexLvl);
@@ -53,7 +59,6 @@ public class GameManager {
         Balle.setIsStuck(true);
         StartWithBalle.setIsMoving(false);
         balle.replaceBall();
-        BreakOut.getInstance().getProgress().reset();
 
     }
 

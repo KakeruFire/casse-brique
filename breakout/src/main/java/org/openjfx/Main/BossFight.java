@@ -13,7 +13,9 @@ public class BossFight {
     private static int[][] bricksLeft = {{0,0,0,1,1},
                                         {0,0,1,1,1},
                                         {1,1,1,1,1}};
-    private static int[][] bricksRight = {{}};
+    private static int[][] bricksRight = {{1,1,0,0,0},
+                                          {1,1,1,0,0},
+                                          {1,1,1,1,1}};
 
     private static Brick[][] bricks = new Brick[bricksRows][bricksCols];
 
@@ -40,24 +42,41 @@ public class BossFight {
         
     }
     private static void drawing(GraphicsContext gc){
-        boss.draw(gc);
         brickDraw(gc);
+        boss.drawH(gc);
+        boss.draw(gc);
     }
 
     public static void bricksInit(){
-        int posX = 0;
-        int[][] t;
+        //TODO default val
+        int x = 0;
+        int y = 225;
+        int[][] t = bricksLeft;
+        //Pour le côté gauche:
         for(int i = 0; i < bricksRows; i++){
-            for(int j = 0; j < bricksCols; j++){
-                if(j < bricksLeft[0].length){
-                    t = bricksLeft;
-                }else{
-                    t = bricksRight;
-                    posX += Brick.getBrickWidth()*2;
-                }bricks[i][j] = new Brick(posX, j*(Brick.getBrickHeight()), 1, "Bricks/lightBlueBrick");
-                posX++;
-            }posX = 0;
+            for(int j = 0; j < bricksCols/2; j++){
+                if(t[i][j] != 0){
+                    bricks[i][j] = new Brick(x + Brick.getGap(), y, 1, "Bricks/lightBlueBrick");
+                }x += Brick.getBrickWidth();
+            }x = 0;
+            y += Brick.getBrickHeight() + Brick.getGap();
         }
+        //Pour le côté droit
+        t = bricksRight;
+        y = 225;
+        x = boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
+        int j = bricksCols/2;
+
+        for(int i = 0; i < bricksRows; i++){
+            for(; j < bricksCols; j++){
+                if(t[i][j - bricksCols/2] != 0){
+                    bricks[i][j] = new Brick(x + Brick.getGap(), y, 1, "Bricks/RedBrick");
+                }x += Brick.getBrickWidth();
+            }x =  boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
+            y += Brick.getBrickHeight() + Brick.getGap();
+            j = bricksCols/2;
+        }
+
     }
     public static void brickDraw(GraphicsContext gc){
         for (int i = 0; i < bricksRows; i++) {
@@ -65,7 +84,7 @@ public class BossFight {
                 
                 if (bricks[i][j] != null && !bricks[i][j].isDead()) {
                     // Affichage de l'image de la brique
-                    gc.drawImage(bricks[i][j].getImage(), bricks[i][j].getPosX(), bricks[i][j].getPosX(), Brick.getBrickWidth(), Brick.getBrickHeight());
+                    gc.drawImage(bricks[i][j].getImage(), bricks[i][j].getPosX(), bricks[i][j].getPosY(), Brick.getBrickWidth(), Brick.getBrickHeight());
                 }
             }
         }
