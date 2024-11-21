@@ -283,20 +283,7 @@ public class PowerUp extends Sprite {
         }
     }
     // ! Si la dernière brique du niveau est un power up alors le power est déjà libéré à la prochaine partie
-    /**
-     * Réinitialise tous les Power-Ups actifs et utilisés.
-     * Appelée au début d'un nouveau niveau pour éviter que des Power-Ups
-     * restent actifs ou réapparaissent.
-     */
-    public static void resetAllPowerUps() {
-        for (int i = 0; i < powerUpCount; i++) {
-            if (allPowerUps[i] != null) {
-                allPowerUps[i].isActive = false; // Désactiver
-                allPowerUps[i].isUsed = false;  // Réinitialiser l'utilisation
-                allPowerUps[i].activationTime = 0; // Réinitialiser le temps d'activation
-            }
-        }
-    }
     
     // ! Limiter le nb de Power-Up de même type à 1 (pr ceux qui ont un effet de durée, juste remettre le timer à 10sec)
+    
 }
