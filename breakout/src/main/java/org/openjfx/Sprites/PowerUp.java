@@ -274,14 +274,13 @@ public class PowerUp extends Sprite {
     }
 
     public void verifDoublePU(){
-        for (int i = 0; i < BreakOut.getInstance().getActivePowerUps().size()-1; i++) {
-            if( (BreakOut.getInstance().getActivePowerUps().get(i).equals(PowerUpType.EXPAND_PLATFORM) &&
-            (BreakOut.getInstance().getActivePowerUps().get(i+1)).equals(PowerUpType.SHRINK_PLATFORM)) 
+        for (int i = BreakOut.getInstance().getActivePowerUps().size()-1; i > 0; i--) {
+            if(((BreakOut.getInstance().getActivePowerUps().get(i).equals(PowerUpType.EXPAND_PLATFORM) &&
+            (BreakOut.getInstance().getActivePowerUps().get(i-1)).equals(PowerUpType.SHRINK_PLATFORM)) 
             || (BreakOut.getInstance().getActivePowerUps().get(i).equals(PowerUpType.SHRINK_PLATFORM) &&
-            (BreakOut.getInstance().getActivePowerUps().get(i+1)).equals(PowerUpType.EXPAND_PLATFORM)) ){
+            (BreakOut.getInstance().getActivePowerUps().get(i-1)).equals(PowerUpType.EXPAND_PLATFORM)))){
                 BreakOut.getInstance().getPlat().setWidth(Plateforme.getPWidth());
             }
         }
-        System.out.println("MAIS PK TU ME FAIS CA!!!");
     }
 }

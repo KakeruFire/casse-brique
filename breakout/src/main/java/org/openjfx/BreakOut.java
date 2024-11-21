@@ -402,8 +402,8 @@ public class BreakOut extends Application {
             }else{
                 if(!finalFlash.isStart() && finalFlash.isFinish() && !isPaused){
                     if(powerup.deactivate(loop)){
-                        powerup.verifDoublePU();
                         activePowerUps.remove(powerup);
+                        powerup.verifDoublePU();
                     }
                 }else{
                     powerup.setActivationTime(powerup.getActivationTime() + 1);
