@@ -393,7 +393,7 @@ public class BreakOut extends Application {
                 if(!finalFlash.isStart() && finalFlash.isFinish() && !isPaused){
                     powerup.updatePosition(); // Faire tomber le power-up
                     // Vérifie la collision avec la plateforme
-                    if (CollisionManager.checkCollision(plateforme, powerup)){
+                    if (powerup.isCollide(plateforme)){
                         powerup.applyEffect(loop); // Applique l'effet via PowerUp
                     } else if (powerup.getPosY() > height) {
                         activePowerUps.remove(powerup); // Retire si le power-up tombe en dehors de l’écran

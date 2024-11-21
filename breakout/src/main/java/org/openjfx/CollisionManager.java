@@ -101,24 +101,4 @@ public class CollisionManager {
         }
     }
 
-    public static boolean checkCollision(Plateforme plateforme, PowerUp powerup) {
-    // Limites de la plateforme
-    double plateformeLeft = plateforme.getPosX();
-    double plateformeRight = plateformeLeft + plateforme.getWidth();
-    double plateformeTop = plateforme.getPosY();
-    double plateformeBottom = plateformeTop + plateforme.getHeight();
-
-    // Limites du power-up
-    double powerUpLeft = powerup.getPosX();
-    double powerUpRight = powerUpLeft + powerup.getWidth();
-    double powerUpTop = powerup.getPosY();
-    double powerUpBottom = powerUpTop + powerup.getHeight();
-
-    // Vérification de la collision (intersection des rectangles)
-    boolean collisionX = plateformeRight >= powerUpLeft && plateformeLeft <= powerUpRight;
-    boolean collisionY = plateformeBottom >= powerUpTop && plateformeTop <= powerUpBottom;
-
-    return collisionX && collisionY;
-}
-
 }

@@ -121,7 +121,7 @@ public class Menu {
      */
     public void retour(double mouseX, double mouseY) {
         if (BreakOut.getInWhichMenu() == 3) { // On est dans Menu Monde 2 (niveaux)
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu()-1); // On est techniquement dans le Menu Monde 1 (niveaux)
+            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu()-1); // Après cette ligne, on est techniquement dans le Menu Monde 1 (niveaux)
         } else if (BreakOut.getInWhichMenu() == 4) {
             BreakOut.setInWhichMenu(BreakOut.getInWhichMenu()-2);
         }
