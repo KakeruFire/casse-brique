@@ -1,6 +1,7 @@
 package org.openjfx;
 
 import org.openjfx.Sprites.Brick;
+import org.openjfx.IA.IAPlateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.FinalFlash;
@@ -69,6 +70,13 @@ public class CollisionManager {
 
     public static void handlePlatformCollision(Balle balle, Plateforme plateforme) {
         if (plateforme.checkCollision(balle, false)) { // gère le rebond de la balle au moment du
+            // contact avec la plateforme
+            balle.reboundVertical();
+        }
+    }
+
+    public static void handlePlatformCollisionIA(Balle balle, IAPlateforme ia) {
+        if (ia.checkCollision(balle, true)) { // gère le rebond de la balle au moment du
             // contact avec la plateforme
             balle.reboundVertical();
         }

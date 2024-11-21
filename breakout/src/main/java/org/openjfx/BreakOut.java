@@ -47,6 +47,7 @@ public class BreakOut extends Application {
 
     // Initialisation de la plateforme
     private Plateforme plateforme;
+    private IAPlateforme ia;
 
     // Initialisation du NbDeVies
     private static int NbDeVies = 3;

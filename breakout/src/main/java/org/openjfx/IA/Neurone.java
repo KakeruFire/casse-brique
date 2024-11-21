@@ -16,7 +16,7 @@ public class Neurone {
      * compris entre -0.5 et 0.5.
      */
     public Neurone() {
-        this.poids = Math.random() - 0.5;
+        this.poids = Math.random() + 0.1;
     }
 
     /**
