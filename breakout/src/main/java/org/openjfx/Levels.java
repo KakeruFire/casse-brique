@@ -2,8 +2,6 @@ package org.openjfx;
 import java.io.FileReader;
 import java.io.IOException;
 import org.openjfx.Sprites.Brick;
-import org.openjfx.Sprites.PowerUp;
-import org.openjfx.Sprites.PowerUpType;
 
 import java.util.Random;
 
@@ -60,53 +58,55 @@ public class Levels {
      * 
      */
     public static void generate(int i) {
-        if (i < 0) i = 0;
-        if (i >= level.length) i = level.length - 1;
-
-        Random random = new Random(); // Création d'un générateur de nombres aléatoires
+        if(i < 0) i = 0;
+        if(i > level.length) i = level.length - 1;
 
         for (int j = 0; j < brickRows; j++) {
+
             for (int k = 0; k < brickCols; k++) {
                 int x = k * (Brick.getBrickWidth() + Brick.getGap()) + 5;
-                int y = j * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight() + 50; //+50 pour prendre en compte la scorebar
+                int y = j * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight()+50; //+50 pour prendre en compte la scorebar
 
-                if (level[i][j][k] == 0) {
+                if(level[i][j][k] == 0){
                     Brick.getAllBrick()[j][k] = null;
-                } else if (level[i][j][k] == -1) {
+                }
+                else if(level[i][j][k] == -1){
                     Brick.getAllBrick()[j][k] = new Brick(x, y, -1, "Bricks/unbreakableBrick.png");
-                } else {
-                    // Choisir la couleur de la brique selon la ligne
+                }else{
+                    //On choisi la couleur de la brique selon la ligne
                     String brickImage = "Bricks/";
                     switch (j) {
-                        case 0: brickImage += "brown"; break;
-                        case 1: brickImage += "lightGreen"; break;
-                        case 2: brickImage += "purple"; break;
-                        case 3: brickImage += "orange"; break;
-                        case 4: brickImage += "yellow"; break;
-                        case 5: brickImage += "red"; break;
-                        case 6: brickImage += "lightBlue"; break;
-                        case 7: brickImage += "blue"; break;
-                    }
-                    brickImage += "Brick";
-
-                    // Création de la brique
-                    Brick brick = new Brick(x, y, level[i][j][k], brickImage);
-                    Brick.getAllBrick()[j][k] = brick;
-
-                    // Ajouter un PowerUp avec 20% de chance
-                    if (random.nextInt(10) < 2) { // 20% de chance d'avoir un power-up
-                        PowerUpType powerUpType = PowerUpType.values()[random.nextInt(PowerUpType.values().length)]; // Choisir un type de PowerUp aléatoire
-                        String powerUpImage = powerUpType == PowerUpType.EXTRA_LIFE ? "Extra Life.png" : "Expand Platform.png"; // Choix d'image basé sur le PowerUp
-                        PowerUp powerUp = new PowerUp( x, y, 50, 50,powerUpImage, powerUpType); // Taille et image du PowerUp à adapter
-                        brick.setPowerUp(powerUp); // Associer le PowerUp à la brique
-                    }
+                        case 0:
+                            brickImage += "brown";
+                            break;
+                        case 1:
+                            brickImage += "lightGreen";
+                            break;
+                        case 2:
+                            brickImage += "purple";
+                            break;  
+                        case 3:
+                            brickImage += "orange";
+                            break;
+                        case 4:
+                            brickImage += "yellow";
+                            break;
+                        case 5:
+                            brickImage += "red";
+                            break;
+                        case 6:
+                        brickImage += "lightBlue";
+                            break;
+                        case 7:
+                            brickImage += "blue";
+                            break; 
+                    }brickImage += "Brick";
+                    Brick.getAllBrick()[j][k] = new Brick(x, y, level[i][j][k], brickImage);
                 }
             }
         }
+
     }
-
-
-
 
     /**
      * Methode qui génère un niveau aléatoirement selon son niveau de difficulté et
