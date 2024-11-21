@@ -44,26 +44,28 @@ public class BossFight {
     private static void drawing(GraphicsContext gc){
         brickDraw(gc);
         boss.drawH(gc);
-        boss.draw(gc);
+        boss.drawHealthBar(gc);
+        //boss.draw(gc);
     }
 
     public static void bricksInit(){
         //TODO default val
         int x = 0;
-        int y = 225;
+        int defaultY = boss.getHeight() - (Brick.getBrickHeight() + Brick.getGap());
+        int y = defaultY;
         int[][] t = bricksLeft;
         //Pour le côté gauche:
         for(int i = 0; i < bricksRows; i++){
             for(int j = 0; j < bricksCols/2; j++){
                 if(t[i][j] != 0){
                     bricks[i][j] = new Brick(x + Brick.getGap(), y, 1, "Bricks/lightBlueBrick");
-                }x += Brick.getBrickWidth();
+                }x += Brick.getBrickWidth() + Brick.getGap();
             }x = 0;
             y += Brick.getBrickHeight() + Brick.getGap();
         }
         //Pour le côté droit
         t = bricksRight;
-        y = 225;
+        y = defaultY;
         x = boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
         int j = bricksCols/2;
 
