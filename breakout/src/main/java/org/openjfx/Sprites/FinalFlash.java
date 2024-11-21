@@ -164,10 +164,11 @@ public class FinalFlash extends AnimatedSprite {
      * true et rénitialise la position de la hitbox du Final Flash.
      * 
      */
-    private void setIsFinish() {
+    private void setIsFinish(ProgressBar progress) {
         // Si la hitbox est sortie de l'écran
         if (this.hitbox.getPosY() - this.hitbox.getHeight() <= 0) {
             this.reset();
+            progress.deactivate();
         }
     }
     /**
@@ -207,16 +208,18 @@ public class FinalFlash extends AnimatedSprite {
      *                  va être tiré.
      * @return true si c'est le cas, false sinon.
      */
-    public void cPressed(KeyEvent event, Plateforme plateforme) {
-        if (event != null && event.getCode() == javafx.scene.input.KeyCode.C) {
-            if (!this.kCPressed) {
-                this.activate();
+    public void cPressed(KeyEvent event, Plateforme plateforme, ProgressBar progress) {
+        if(event != null && event.getCode() == javafx.scene.input.KeyCode.C) {
+            // Vérifie si la jauge est pleine
+            if (!this.kCPressed && progress.isFull()) {
+                this.activate(progress);
                 if (plateforme != null) {
                     this.resetHitboxPosition(plateforme);
                 }
                 this.kCPressed = true;
                 this.startPos = plateforme.getPosX();
                 this.resetCutInPos();
+                progress.reset();
             }
         }
     }
@@ -224,22 +227,23 @@ public class FinalFlash extends AnimatedSprite {
     /**
      * Méthode qui active le Final Flash
      */
-    private void activate() {
+    private void activate(ProgressBar progress) {
         this.start = true;
         this.finish = false;
+        progress.setActive() ;
     }
 
     /**
      * Méthode qui fait fonctionner le Final Flash.
      * 
      */
-    public void finalFlash() {
+    public void finalFlash(ProgressBar progress) {
         if (this.start && !this.finish) {
             this.cutIn();
             if (cutIn) {
                 this.move();
             }
-            this.setIsFinish();
+            this.setIsFinish(progress);
         }
     }
 
