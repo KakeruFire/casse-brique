@@ -7,57 +7,78 @@ import javafx.scene.input.KeyEvent;
 
 public class Controler{
 
-    public boolean down, up, z, s;
-   
-    public void keyTyped(KeyEvent e) {
-        // Méthode obligatoire pour l'implémentation de la classe    
-    }
- 
-    public void keyPressed(KeyEvent e, Plateforme plateforme) {
+    private boolean up1, down1, z, s; // Variables pour contrôler les plateformes
+
+    public void keyPressed(KeyEvent e) {
         KeyCode key = e.getCode();
 
-        // Contrôles pour les touches directionnelles et Z/S
-        if (key == KeyCode.UP || key == KeyCode.DOWN) {
-            updateplayer1(plateforme);
+        // Contrôles pour les touches directionnelles et Z/S pour les plateformes
+        if (key == KeyCode.KP_UP || key == KeyCode.UP) {
+            up1 = true; // Le joueur 1 veut déplacer sa plateforme vers le haut
         }
-        if (key == KeyCode.Z || key == KeyCode.S) {
-            updateplayer2(plateforme);
+        if (key == KeyCode.KP_DOWN || key == KeyCode.DOWN) {
+            down1 = true; // Le joueur 1 veut déplacer sa plateforme vers le bas
         }
-    }
 
-    public void keyReleased(KeyEvent e, Plateforme plateforme) { // Méthode qui check les touches non appuyées et mets leurs valeur à false 
-        KeyCode key = e.getCode();
-
-        if (key == KeyCode.KP_DOWN) {
-            down = false;
-        }
-        if (key == KeyCode.KP_UP) {
-            up = false;
-        }
         if (key == KeyCode.Z) {
-            down = false;
+            z = true; // Le joueur 2 veut déplacer sa plateforme vers le haut
         }
         if (key == KeyCode.S) {
-            up = false;
+            s = true; // Le joueur 2 veut déplacer sa plateforme vers le bas
         }
     }
 
-    public void updateplayer1(Plateforme plateforme) {
-        if (up) {
+    public void keyReleased(KeyEvent e) {
+        KeyCode key = e.getCode();
+
+        // Contrôles pour les touches directionnelles et Z/S pour les plateformes
+        if (key == KeyCode.KP_UP || key == KeyCode.UP) {
+            up1 = false; // Le joueur 1 arrête de déplacer sa plateforme vers le haut
+        }
+        if (key == KeyCode.KP_DOWN || key == KeyCode.DOWN) {
+            down1 = false; // Le joueur 1 arrête de déplacer sa plateforme vers le bas
+        }
+
+        if (key == KeyCode.Z) {
+            z = false; // Le joueur 2 arrête de déplacer sa plateforme vers le haut
+        }
+        if (key == KeyCode.S) {
+            s = false; // Le joueur 2 arrête de déplacer sa plateforme vers le bas
+        }
+    }
+
+    private void updatePlayer1(Plateforme plateforme) {
+        if (up1) {
             plateforme.setPosY(plateforme.getPosY() - 5); // Déplacer la plateforme vers le haut
         }
-        if (down) {
-            plateforme.setPosY(plateforme.getPosY() - 5); // Déplacer la plateforme vers le bas
+        if (down1) {
+            plateforme.setPosY(plateforme.getPosY() + 5); // Déplacer la plateforme vers le bas
+        }
+
+        // Limites de la plateforme
+        if (plateforme.getPosY() < 0) {
+            plateforme.setPosY(0); // Limite le mouvement vers le haut
+        }
+        if (plateforme.getPosY() + plateforme.getHeight() > plateforme.getHeight()) {
+            plateforme.setPosY(plateforme.getHeight() - plateforme.getHeight()); // Limite le mouvement vers le bas
         }
     }
 
-    public void updateplayer2(Plateforme plateforme){
+    private void updatePlayer2(Plateforme plateforme) {
         if (z) {
             plateforme.setPosY(plateforme.getPosY() - 5); // Déplacer la plateforme vers le haut
         }
         if (s) {
             plateforme.setPosY(plateforme.getPosY() + 5); // Déplacer la plateforme vers le bas
         }
+
+        // Limites de la plateforme
+        if (plateforme.getPosY() < 0) {
+            plateforme.setPosY(0); // Limite le mouvement vers le haut
+        }
+        if (plateforme.getPosY() + plateforme.getHeight() > plateforme.getHeight()) {
+            plateforme.setPosY(plateforme.getHeight() - plateforme.getHeight()); // Limite le mouvement vers le bas
+        }
     }
-  
+
 }

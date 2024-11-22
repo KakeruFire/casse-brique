@@ -4,23 +4,19 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
-import org.openjfx.Sprites.StartWithBalle;
 
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import org.openjfx.Controler;
 
 public class MultiJoueur extends Application {
     private static MultiJoueur instance; // Singleton pour accéder à l'instance
@@ -175,162 +171,120 @@ public class MultiJoueur extends Application {
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
-    public void start(Stage stage) throws Exception {
-        // * Chargement et lecture de la musique d'ouverture
-        ost.loopMusic(0); // Joue la musique d'intro ou du menu principal
+public void start(Stage stage) throws Exception {
+    // * Chargement et lecture de la musique d'ouverture
+    ost.loopMusic(0); // Joue la musique d'intro ou du menu principal
 
-        // * Création de la zone de dessin
-        canvas = new Canvas(width, height);
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+    // * Création de la zone de dessin
+    canvas = new Canvas(width, height);
+    GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-        tl.setCycleCount(Timeline.INDEFINITE);
+    // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
+    Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+    tl.setCycleCount(Timeline.INDEFINITE);
 
-        // * Chargement du meilleur score à partir d'un fichier ou d'une base de données
-        System.out.println("Meilleur score chargé: " + sc.loadScore());
+    // * Initialisation des plateformes et de la balle
+    joueur1 = new Plateforme(30, height / 2, 10, 100, "newplat.png");
+    joueur2 = new Plateforme(width - 40, height / 2, 10, 100, "newplat.png");
+    balle = new Balle(speedBall);
+    balle.setPosX(width / 2);
+    balle.setPosY(height / 2);
 
-        // * Initialisation du menu principal
-        menu = new Menu();
+    // * Configuration des événements clavier
+    Scene scene = new Scene(new StackPane(canvas));
+    scene.setOnKeyPressed(e -> handleKeyPress(e));
+    scene.setOnKeyReleased(e -> handleKeyRelease(e));
 
-        // * Création de la plateforme contrôlée par le joueur
-        joueur1 = new Plateforme(30, height / 2, 10, 100, "newplat.png");
-        joueur2 = new Plateforme(height / 2, 30, 10, 100, "newplat.png");
+    // * Configuration de la fenêtre de jeu
+    stage.setWidth(width);
+    stage.setHeight(height);
+    stage.setTitle("Cooking Brick");
+    stage.setScene(scene);
+    stage.setResizable(false);
 
-        // * Initialisation de la balle
-        balle = new Balle(speedBall);
-        balle.setPosX(width / 2);
-        balle.setPosY(height / 2);
+    // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
+    canvas.requestFocus();
 
-        // * Configuration des événements clavier pour les plateformes
-        canvas.setOnKeyPressed(e -> keyPressed(e));
-        canvas.setOnKeyReleased(e -> keyReleased(e));
+    // * Affichage de la fenêtre de jeu
+    stage.show();
 
-        // * Configuration de la fenêtre de jeu
-        stage.setWidth(width);
-        stage.setHeight(height);
-        stage.setTitle("Cooking Brick");
-        stage.setScene(new Scene(new StackPane(canvas)));
-        stage.setResizable(false);
+    // * Démarrage de la boucle de jeu
+    tl.play();
+}
 
-        // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
-        canvas.requestFocus();
+// Variables pour le suivi des entrées clavier
+private boolean upPressed1 = false, downPressed1 = false; // Joueur 1
+private boolean upPressed2 = false, downPressed2 = false; // Joueur 2
 
-        // * Affichage de la fenêtre de jeu
-        stage.show();
-
-        // * Démarrage de la boucle de jeu
-        tl.play();
+private void handleKeyPress(KeyEvent e) {
+    switch (e.getCode()) {
+        case W: // Joueur 1 monte
+            upPressed1 = true;
+            break;
+        case S: // Joueur 1 descend
+            downPressed1 = true;
+            break;
+        case UP: // Joueur 2 monte
+            upPressed2 = true;
+            break;
+        case DOWN: // Joueur 2 descend
+            downPressed2 = true;
+            break;
+        default:
+            break;
     }
+}
 
-    private void run(GraphicsContext gc) {
-        gc.setFill(Color.BLACK);
-        gc.fillRect(0, 0, width, height);
-        gc.setFill(Color.WHITE);
-        gc.setFont(Font.font(25));
-
-        loop++;
-        if (!isPaused) {
-            balle.updatePosition(joueur1);
-            balle.updatePosition(joueur2);
-        }
-
-        balle.drawAnimation(gc, loop);
-        balle.draw(gc);
-
-        Brick.display(gc);
-        joueur1.draw(gc);
-        joueur2.draw(gc);
-
-        CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
-        CollisionManager.handlePlatformCollision(balle, joueur1);
-        CollisionManager.handlePlatformCollision(balle, joueur2);
-        CollisionManager.handleWallCollisions(balle, width);
-        CollisionManager.handleGroundCollision(balle, joueur1);
-        CollisionManager.handleGroundCollision(balle, joueur2);
+private void handleKeyRelease(KeyEvent e) {
+    switch (e.getCode()) {
+        case W:
+            upPressed1 = false;
+            break;
+        case S:
+            downPressed1 = false;
+            break;
+        case UP:
+            upPressed2 = false;
+            break;
+        case DOWN:
+            downPressed2 = false;
+            break;
+        default:
+            break;
     }
+}
+
+private void run(GraphicsContext gc) {
+    // Effacer l'écran
+    gc.setFill(Color.BLACK);
+    gc.fillRect(0, 0, width, height);
+
+    loop++;
+
+    // Gérer les mouvements des plateformes
+    if (upPressed1) joueur1.setPosY(joueur1.getPosY() - 5);
+    if (downPressed1) joueur1.setPosY(joueur1.getPosY() + 5);
+    if (upPressed2) joueur2.setPosY(joueur2.getPosY() - 5);
+    if (downPressed2) joueur2.setPosY(joueur2.getPosY() + 5);
+
+    // Mettre à jour la position de la balle
+    balle.updatePosition(joueur1);
+    balle.updatePosition(joueur2);
+
+    // Dessiner les éléments
+    balle.drawAnimation(gc, loop);
+    balle.draw(gc);
+    joueur1.draw(gc);
+    joueur2.draw(gc);
+
+    // Gérer les collisions
+    CollisionManager.handlePlatformCollisionMulti(balle, joueur1, joueur2);
+    CollisionManager.handleWallCollisions(balle, width);
+}
+
 
     public static void main(String[] args) {
         launch(args);
-    }
-
-    private boolean up1, down1, z, s; // Variables pour contrôler les plateformes
-
-    public void keyPressed(KeyEvent e) {
-        KeyCode key = e.getCode();
-
-        // Contrôles pour les touches directionnelles et Z/S pour les plateformes
-        if (key == KeyCode.KP_UP || key == KeyCode.UP) {
-            up1 = true; // Le joueur 1 veut déplacer sa plateforme vers le haut
-        }
-        if (key == KeyCode.KP_DOWN || key == KeyCode.DOWN) {
-            down1 = true; // Le joueur 1 veut déplacer sa plateforme vers le bas
-        }
-
-        if (key == KeyCode.Z) {
-            z = true; // Le joueur 2 veut déplacer sa plateforme vers le haut
-        }
-        if (key == KeyCode.S) {
-            s = true; // Le joueur 2 veut déplacer sa plateforme vers le bas
-        }
-    }
-
-    public void keyReleased(KeyEvent e) {
-        KeyCode key = e.getCode();
-
-        // Contrôles pour les touches directionnelles et Z/S pour les plateformes
-        if (key == KeyCode.KP_UP || key == KeyCode.UP) {
-            up1 = false; // Le joueur 1 arrête de déplacer sa plateforme vers le haut
-        }
-        if (key == KeyCode.KP_DOWN || key == KeyCode.DOWN) {
-            down1 = false; // Le joueur 1 arrête de déplacer sa plateforme vers le bas
-        }
-
-        if (key == KeyCode.Z) {
-            z = false; // Le joueur 2 arrête de déplacer sa plateforme vers le haut
-        }
-        if (key == KeyCode.S) {
-            s = false; // Le joueur 2 arrête de déplacer sa plateforme vers le bas
-        }
-    }
-
-    private void updatePlayer1(Plateforme plateforme) {
-        if (up1) {
-            plateforme.setPosY(plateforme.getPosY() - 5); // Déplacer la plateforme vers le haut
-        }
-        if (down1) {
-            plateforme.setPosY(plateforme.getPosY() + 5); // Déplacer la plateforme vers le bas
-        }
-
-        // Limites de la plateforme
-        if (plateforme.getPosY() < 0) {
-            plateforme.setPosY(0); // Limite le mouvement vers le haut
-        }
-        if (plateforme.getPosY() + plateforme.getHeight() > height) {
-            plateforme.setPosY(height - plateforme.getHeight()); // Limite le mouvement vers le bas
-        }
-    }
-
-    private void updatePlayer2(Plateforme plateforme) {
-        if (z) {
-            plateforme.setPosY(plateforme.getPosY() - 5); // Déplacer la plateforme vers le haut
-        }
-        if (s) {
-            plateforme.setPosY(plateforme.getPosY() + 5); // Déplacer la plateforme vers le bas
-        }
-
-        // Limites de la plateforme
-        if (plateforme.getPosY() < 0) {
-            plateforme.setPosY(0); // Limite le mouvement vers le haut
-        }
-        if (plateforme.getPosY() + plateforme.getHeight() > height) {
-            plateforme.setPosY(height - plateforme.getHeight()); // Limite le mouvement vers le bas
-        }
-    }
-
-    private void updatePlatforms() {
-        updatePlayer1(joueur1);
-        updatePlayer2(joueur2);
     }
 
 }
