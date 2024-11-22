@@ -43,8 +43,8 @@ public class MultiJoueur extends Application {
     private static final int height = 768;
 
     // Initialisation de la plateforme
-    private Plateforme joueur1;
-    private Plateforme joueur2;
+    private Controller joueur1;
+    private Controller joueur2;
 
     private Canvas canvas;
 
@@ -184,16 +184,19 @@ public void start(Stage stage) throws Exception {
     tl.setCycleCount(Timeline.INDEFINITE);
 
     // * Initialisation des plateformes et de la balle
-    joueur1 = new Plateforme(30, height / 2, 10, 100, "newplat.png");
-    joueur2 = new Plateforme(width - 40, height / 2, 10, 100, "newplat.png");
+    joueur1 = new Controller(200, height / 2, 10, 100, "newplat.png");
+    joueur2 = new Controller(width - 200, height / 2, 10, 100, "newplat.png");
     balle = new Balle(speedBall);
     balle.setPosX(width / 2);
     balle.setPosY(height / 2);
 
     // * Configuration des événements clavier
     Scene scene = new Scene(new StackPane(canvas));
-    scene.setOnKeyPressed(e -> handleKeyPress(e));
-    scene.setOnKeyReleased(e -> handleKeyRelease(e));
+
+    scene.setOnKeyPressed(e -> joueur1.handleKeyPressPlayer1(e));
+    scene.setOnKeyPressed(e -> joueur2.handleKeyPressPlayer2(e));
+    scene.setOnKeyReleased(e -> joueur1.handleKeyReleasePlayer1(e));
+    scene.setOnKeyReleased(e -> joueur2.handleKeyReleasePlayer2(e));
 
     // * Configuration de la fenêtre de jeu
     stage.setWidth(width);
@@ -212,48 +215,6 @@ public void start(Stage stage) throws Exception {
     tl.play();
 }
 
-// Variables pour le suivi des entrées clavier
-private boolean upPressed1 = false, downPressed1 = false; // Joueur 1
-private boolean upPressed2 = false, downPressed2 = false; // Joueur 2
-
-private void handleKeyPress(KeyEvent e) {
-    switch (e.getCode()) {
-        case W: // Joueur 1 monte
-            upPressed1 = true;
-            break;
-        case S: // Joueur 1 descend
-            downPressed1 = true;
-            break;
-        case UP: // Joueur 2 monte
-            upPressed2 = true;
-            break;
-        case DOWN: // Joueur 2 descend
-            downPressed2 = true;
-            break;
-        default:
-            break;
-    }
-}
-
-private void handleKeyRelease(KeyEvent e) {
-    switch (e.getCode()) {
-        case W:
-            upPressed1 = false;
-            break;
-        case S:
-            downPressed1 = false;
-            break;
-        case UP:
-            upPressed2 = false;
-            break;
-        case DOWN:
-            downPressed2 = false;
-            break;
-        default:
-            break;
-    }
-}
-
 private void run(GraphicsContext gc) {
     // Effacer l'écran
     gc.setFill(Color.BLACK);
@@ -262,10 +223,8 @@ private void run(GraphicsContext gc) {
     loop++;
 
     // Gérer les mouvements des plateformes
-    if (upPressed1) joueur1.setPosY(joueur1.getPosY() - 5);
-    if (downPressed1) joueur1.setPosY(joueur1.getPosY() + 5);
-    if (upPressed2) joueur2.setPosY(joueur2.getPosY() - 5);
-    if (downPressed2) joueur2.setPosY(joueur2.getPosY() + 5);
+    joueur1.updatePosController();
+    joueur2.updatePosController();
 
     // Mettre à jour la position de la balle
     balle.updatePosition(joueur1);

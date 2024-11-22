@@ -1,5 +1,7 @@
 package org.openjfx.Sprites;
 
+import javafx.scene.input.KeyEvent;
+
 /**
  * La classe Plateforme représente une plateforme dans le jeu
  * <p>
@@ -118,5 +120,4 @@ public class Plateforme extends Sprite {
         return balle.getPosX() + balle.getRad() - balle.getVx() <= this.posX
                 || balle.getPosX() - balle.getVx() >= this.posX + this.width;
     }
-
 }

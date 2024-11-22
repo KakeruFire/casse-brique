@@ -1,88 +1,75 @@
 package org.openjfx;
-import org.openjfx.Sprites.Plateforme;
 
-import javafx.scene.input.KeyCode;
+import org.openjfx.Sprites.Plateforme;
 import javafx.scene.input.KeyEvent;
 
+public class Controller extends Plateforme {
 
-public class Controller extends Plateforme{
+    private boolean up;
+    private boolean down;
 
-    public Controller (int PosX, int PosY, int width, int Height, String name){
+    public Controller(int PosX, int PosY, int width, int Height, String name) {
         super(PosX, PosY, width, Height, name);
+        this.up = false;
+        this.down = false;
     }
 
-    private boolean up1, down1, z, s; // Variables pour contrôler les plateformes
-
-    public void keyPressed(KeyEvent e) {
-        KeyCode key = e.getCode();
-
-        // Contrôles pour les touches directionnelles et Z/S pour les plateformes
-        if (key == KeyCode.KP_UP || key == KeyCode.UP) {
-            up1 = true; // Le joueur 1 veut déplacer sa plateforme vers le haut
-        }
-        if (key == KeyCode.KP_DOWN || key == KeyCode.DOWN) {
-            down1 = true; // Le joueur 1 veut déplacer sa plateforme vers le bas
-        }
-
-        if (key == KeyCode.Z) {
-            z = true; // Le joueur 2 veut déplacer sa plateforme vers le haut
-        }
-        if (key == KeyCode.S) {
-            s = true; // Le joueur 2 veut déplacer sa plateforme vers le bas
+    public void handleKeyPressPlayer2(KeyEvent e) {
+        switch (e.getCode()) {
+            case UP: // Joueur 2 monte
+                this.up = true;
+                break;
+            case DOWN: // Joueur 2 descend
+                this.down = true;
+                break;
+            default:
+                break;
         }
     }
 
-    public void keyReleased(KeyEvent e) {
-        KeyCode key = e.getCode();
+    public void handleKeyPressPlayer1(KeyEvent e) {
+        switch (e.getCode()) {
+            case Z: // Joueur 1 monte
+                this.up = true;
+                break;
+            case S: // Joueur 1 descend
+                this.down = true;
+                break;
 
-        // Contrôles pour les touches directionnelles et Z/S pour les plateformes
-        if (key == KeyCode.KP_UP || key == KeyCode.UP) {
-            up1 = false; // Le joueur 1 arrête de déplacer sa plateforme vers le haut
-        }
-        if (key == KeyCode.KP_DOWN || key == KeyCode.DOWN) {
-            down1 = false; // Le joueur 1 arrête de déplacer sa plateforme vers le bas
-        }
-
-        if (key == KeyCode.Z) {
-            z = false; // Le joueur 2 arrête de déplacer sa plateforme vers le haut
-        }
-        if (key == KeyCode.S) {
-            s = false; // Le joueur 2 arrête de déplacer sa plateforme vers le bas
         }
     }
 
-    private void updatePlayer1(Plateforme plateforme) {
-        if (up1) {
-            plateforme.setPosY(plateforme.getPosY() - 5); // Déplacer la plateforme vers le haut
-        }
-        if (down1) {
-            plateforme.setPosY(plateforme.getPosY() + 5); // Déplacer la plateforme vers le bas
-        }
-
-        // Limites de la plateforme
-        if (plateforme.getPosY() < 0) {
-            plateforme.setPosY(0); // Limite le mouvement vers le haut
-        }
-        if (plateforme.getPosY() + plateforme.getHeight() > plateforme.getHeight()) {
-            plateforme.setPosY(plateforme.getHeight() - plateforme.getHeight()); // Limite le mouvement vers le bas
+    public void handleKeyReleasePlayer1(KeyEvent e) {
+        switch (e.getCode()) {
+            case Z:
+                this.up = false;
+                break;
+            case S:
+                this.down = false;
+                break;
         }
     }
 
-    private void updatePlayer2(Plateforme plateforme) {
-        if (z) {
-            plateforme.setPosY(plateforme.getPosY() - 5); // Déplacer la plateforme vers le haut
+    public void handleKeyReleasePlayer2(KeyEvent e) {
+        switch (e.getCode()) {
+            case UP:
+                this.up = false;
+                break;
+            case DOWN:
+                this.down = false;
+                break;
+            default:
+                break;
         }
-        if (s) {
-            plateforme.setPosY(plateforme.getPosY() + 5); // Déplacer la plateforme vers le bas
-        }
+    }
 
-        // Limites de la plateforme
-        if (plateforme.getPosY() < 0) {
-            plateforme.setPosY(0); // Limite le mouvement vers le haut
-        }
-        if (plateforme.getPosY() + plateforme.getHeight() > plateforme.getHeight()) {
-            plateforme.setPosY(plateforme.getHeight() - plateforme.getHeight()); // Limite le mouvement vers le bas
-        }
+    public void updatePosController() {
+       if(this.up){
+            this.setPosY(this.getPosY() - 2);
+       }
+       if(this.down){
+        this.setPosY(this.getPosY() + 2);
+   }
     }
 
 }
