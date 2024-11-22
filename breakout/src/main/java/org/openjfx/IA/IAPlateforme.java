@@ -89,7 +89,7 @@ public class IAPlateforme extends Plateforme {
         reseau.ajusterPoids(reward);
 
         double distance = Math.abs(balle.getPosX() - this.posX);
-        double vitesse = Math.min(2, distance / 20); // Ajustement de la vitesse
+        double vitesse = Math.min(3, distance / 20); // Ajustement de la vitesse
 
         if (this.posY + this.getHeight() < balle.getPosY()) {
             if (decision > 0) {
