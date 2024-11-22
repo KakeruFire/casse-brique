@@ -291,7 +291,9 @@ public class BreakOut extends Application {
 
             }
             if(bossFight){
-                BFPhase1.bossFight(gc, loop);
+                if(BFPhase1.bossFight(gc, loop)){
+                    resetGame(true);
+                }
             }else{
                 Brick.display(gc);
             }

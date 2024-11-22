@@ -24,8 +24,6 @@ public class BFPhase1 {
     private static long duration = 100 * 5; //15 secondes
     private static long currentLoop;
 
-    private static boolean win = false; //Si on a battu le boss
-
     //!----------GETTER----------------------------------
     public static int getBrickscols() {
         return bricksCols;
@@ -43,12 +41,6 @@ public class BFPhase1 {
     public static int getSubPhase() {
         return subPhase;
     }
-    public static boolean isWin() {
-        return win;
-    }
-    public static void setWin(boolean win) {
-        BFPhase1.win = win;
-    }
     public static void setSubPhase(int subPhase) {
         if(subPhase <= 0){
             subPhase = 1;
@@ -62,19 +54,21 @@ public class BFPhase1 {
      * Méthode qui gère le combat de boss et ses mécaniques
      * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les éléments
      */
-    public static void bossFight(GraphicsContext gc, long loop){
-        //Affichage
-        drawing(gc);
-        if(boss.getHp() == 0){
-            win = true;
-        }
-        if(subPhase != 4){
-            if(boss.isInvincible() && subPhase != 4){
-                changeSubPhase(loop);
-            }else{
-                subPhaseStop();
+    public static boolean bossFight(GraphicsContext gc, long loop){
+        if(true){
+             //Affichage
+            drawing(gc);
+            if(boss.getHp() == 0){
+                return true;
             }
-        }
+            if(subPhase != 4){
+                if(boss.isInvincible() && subPhase != 4){
+                    changeSubPhase(loop);
+                }else{
+                    subPhaseStop();
+                }
+            }
+        }return false;
         
     }
     /**
