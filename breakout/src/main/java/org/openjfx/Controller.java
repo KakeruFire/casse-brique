@@ -5,7 +5,11 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 
-public class Controler{
+public class Controller extends Plateforme{
+
+    public Controller (int PosX, int PosY, int width, int Height, String name){
+        super(PosX, PosY, width, Height, name);
+    }
 
     private boolean up1, down1, z, s; // Variables pour contrôler les plateformes
 
