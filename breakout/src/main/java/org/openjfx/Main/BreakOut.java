@@ -291,7 +291,7 @@ public class BreakOut extends Application {
 
             }
             if(bossFight){
-                BossFight.bossFight(gc);
+                BFPhase1.bossFight(gc, loop);
             }else{
                 Brick.display(gc);
             }
@@ -303,7 +303,6 @@ public class BreakOut extends Application {
                 balle.draw(gc);
             }
             plateforme.draw(gc);
-            finalFlash.drawHitbox(gc);
             if (finalFlash.isStart()) {
                 if (!isPaused) {
                     finalFlash.drawAnimation(gc, loop);

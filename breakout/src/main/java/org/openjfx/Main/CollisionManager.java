@@ -17,21 +17,21 @@ public class CollisionManager {
             brickRows = Levels.getBrickRows();
             brickCols = Levels.getBrickCols();
         }else{
-            brickRows = BossFight.getBricksrows();
-            brickCols = BossFight.getBrickscols();
+            brickRows = BFPhase1.getBricksrows();
+            brickCols = BFPhase1.getBrickscols();
         }
         boolean ff = false;
         int checkNull = 0;
         //Collsion avec le boss:
         if(BreakOut.isBossFight()){
-            BossFight.handleCollision(balle, finalFlash);
+            BFPhase1.handleCollision(balle, finalFlash);
         }
         //Collision avec les briques
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 Brick brick;
                 if(BreakOut.isBossFight()){
-                    brick = BossFight.getBricks()[i][j];
+                    brick = BFPhase1.getBricks()[i][j];
                 }else{
                     brick = allBrick[i][j];
                 }
@@ -74,7 +74,7 @@ public class CollisionManager {
                 ff = false;
             }
         }
-
+        //TODO à modifier
         if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
             // les
             // briques

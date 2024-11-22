@@ -37,7 +37,8 @@ public class GameManager {
         resumeGame();
         if(BreakOut.isBossFight()){
             //Initialisation de la phase1 du bossFight
-            BossFight.bricksInit();
+            BFPhase1.bricksInit();
+            BFPhase1.getBoss().reset();
         }else{
             //TODO
         }
