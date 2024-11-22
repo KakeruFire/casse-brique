@@ -74,13 +74,14 @@ public class CollisionManager {
                 ff = false;
             }
         }
-        //TODO à modifier
-        if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
-            // les
-            // briques
-            // ont été
-            // supprimées
-            BreakOut.getInstance().resetGame(true);
+        if(!BreakOut.isBossFight()){
+            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
+                // les
+                // briques
+                // ont été
+                // supprimées
+                BreakOut.getInstance().resetGame(true);
+            }
         }
     }
 

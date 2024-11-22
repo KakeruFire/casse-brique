@@ -212,6 +212,9 @@ public class Menu {
             BreakOut.setGameStarted(false);
             BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
             BreakOut.setInMenu(true);
+            if(BreakOut.isBossFight()){
+                BreakOut.setBossFight(false);
+            }
         } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)
                 && BreakOut.getCurrentLvl() != 9) {
             BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
@@ -238,6 +241,9 @@ public class Menu {
             BreakOut.setInMenu(true);
             BreakOut.setGameStarted(false);
             BreakOut.setIsPaused(false); // Sort de la pause
+            if(BreakOut.isBossFight()){
+                BreakOut.setBossFight(false);
+            }
         } else if (btnRetry.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setIsPaused(false); // Reprendre la partie
             BreakOut.setInMenu(false);

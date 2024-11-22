@@ -9,8 +9,8 @@ import javafx.scene.paint.Color;
 
 public class Boss extends Sprite{
     
-    private int hp  = 50;
-    private int hpMax = 50;
+    private int hp  = 100;
+    private int hpMax = 100;
     private boolean invincible;
 
     //Coordonnées et dimension du boss
