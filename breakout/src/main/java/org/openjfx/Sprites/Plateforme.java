@@ -31,11 +31,11 @@ package org.openjfx.Sprites;
  */
 public class Plateforme extends Sprite {
 
-    private static final int Pwidth = 100;
-    private static final int Pheight = 10;
+    //private static final int Pwidth = 100;
+    //private static final int Pheight = 10;
 
-    public Plateforme(int posX, int posY, String imageName) {
-        super(posX, posY, Pwidth, Pheight, imageName);
+    public Plateforme(int posX, int posY, int pwidth, int pheight, String imageName) {
+        super(posX, posY, pwidth, pheight, imageName);
     }
 
     /**
@@ -43,8 +43,8 @@ public class Plateforme extends Sprite {
      * 
      * @return La largeur de la plateforme.
      */
-    public static int getPWidth() {
-        return Pwidth;
+    public int getPWidth() {
+        return width;
     }
 
     /**
@@ -52,8 +52,8 @@ public class Plateforme extends Sprite {
      * 
      * @return La hauteur de la plateforme.
      */
-    public static int getPHeight() {
-        return Pheight;
+    public int getPHeight() {
+        return height;
     }
 
     /**

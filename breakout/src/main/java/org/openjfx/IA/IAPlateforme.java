@@ -36,7 +36,7 @@ public class IAPlateforme extends Plateforme {
      */
 
     public IAPlateforme(String ImageName) { // la difficulté n'est pas encore utilisé
-        super(width / 2, height / 2, ImageName);
+        super(width / 2, height / 2, 100, 10, ImageName);
         reseau = new ReseauNeuronal(3); // Réseau avec 3 neurones
     }
 
@@ -47,7 +47,7 @@ public class IAPlateforme extends Plateforme {
      * @param balle la balle dont la position est utilisée pour guider la plateforme
      */
 
-    public void moveAI(Balle balle) {
+    public void moveIA(Balle balle) {
         // Appel des méthodes de mouvement
         if (this.posY < balle.getPosY()) {
             moveIAX(balle);

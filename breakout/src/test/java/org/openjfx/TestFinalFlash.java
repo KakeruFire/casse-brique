@@ -13,14 +13,14 @@ import org.openjfx.Sprites.Plateforme;
 import javafx.scene.input.KeyEvent;
 
 public class TestFinalFlash {
-    private Plateforme plateform = new Plateforme(10, 700, "");
+    private Plateforme plateform = new Plateforme(10, 700,100, 10, "");
     private FinalFlash finalFlash = new FinalFlash(plateform);
     private Brick brick = new Brick(10, 80, 1, "");
 
 
     @BeforeEach
     public void reset(){
-        plateform = new Plateforme(10, 700, "");
+        plateform = new Plateforme(10, 700,100, 10, "");
         finalFlash = new FinalFlash(plateform);
         brick = new Brick(0, 80, 1, "");
     }

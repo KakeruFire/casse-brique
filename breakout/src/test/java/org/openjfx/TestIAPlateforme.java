@@ -33,7 +33,7 @@ public class TestIAPlateforme {
         balle.setPosY(400);
 
         double initialPosX = iaPlateforme.getPosX();
-        iaPlateforme.moveAI(balle);
+        iaPlateforme.moveIA(balle);
 
         assertNotEquals(initialPosX, iaPlateforme.getPosX(), "La position X de la plateforme IA devrait changer en fonction de la position de la balle.");
     }
@@ -44,7 +44,7 @@ public class TestIAPlateforme {
         balle.setPosY(iaPlateforme.getPosY() - 50); // Balle au-dessus de la plateforme
 
         double initialPosX = iaPlateforme.getPosX();
-        iaPlateforme.moveAI(balle);
+        iaPlateforme.moveIA(balle);
 
         assertNotEquals(initialPosX, iaPlateforme.getPosX(), "La plateforme IA devrait bouger pour éviter la balle.");
     }
@@ -55,7 +55,7 @@ public class TestIAPlateforme {
         balle.setPosY(iaPlateforme.getPosY() + 20);
 
         double initialPosX = iaPlateforme.getPosX();
-        iaPlateforme.moveAI(balle);
+        iaPlateforme.moveIA(balle);
 
         assertNotEquals(initialPosX, iaPlateforme.getPosX(), "La méthode moveIAX devrait ajuster la position X de la plateforme.");
     }
@@ -66,7 +66,7 @@ public class TestIAPlateforme {
         balle.setPosY(iaPlateforme.getPosY() - 200); // Balle éloignée en hauteur
 
         double initialPosX = iaPlateforme.getPosX();
-        iaPlateforme.moveAI(balle);
+        iaPlateforme.moveIA(balle);
 
         assertTrue(iaPlateforme.getPosX() != initialPosX, "La méthode moveIAY devrait recentrer la plateforme si la balle n'est pas une menace immédiate.");
     }

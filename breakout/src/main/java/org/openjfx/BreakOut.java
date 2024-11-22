@@ -203,7 +203,8 @@ public class BreakOut extends Application {
         menu = new Menu();
 
         // * Création de la plateforme contrôlée par le joueur
-        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png");
+        plateforme = new Plateforme((width / 2), (height - 70),100, 10, "newplat.png");
+        ia = new IAPlateforme("newplat.png");
 
         // * Initialisation de la balle
         balle = new Balle(speedBall);
@@ -296,7 +297,10 @@ public class BreakOut extends Application {
             }
             Brick.display(gc);
             plateforme.draw(gc);
-
+            ia.draw(gc);
+            if(!Balle.getisStuck()){ 
+                ia.moveIA(balle);
+            }
             if (finalFlash.isStart()) {
                 if (!isPaused) {
                     finalFlash.drawAnimation(gc, loop);
@@ -318,6 +322,7 @@ public class BreakOut extends Application {
             CollisionManager.handlePlatformCollision(balle, plateforme);
             CollisionManager.handleWallCollisions(balle, width);
             CollisionManager.handleGroundCollision(balle, plateforme);
+            CollisionManager.handlePlatformCollisionWithIA(balle, ia);
 
         } else {
             balle.resetPosition(plateforme);

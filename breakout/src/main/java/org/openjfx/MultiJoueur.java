@@ -171,6 +171,7 @@ public class MultiJoueur extends Application {
         return joueur2;
     }
 
+        // breakout/src/main/java/org/openjfx
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
@@ -193,8 +194,8 @@ public class MultiJoueur extends Application {
         menu = new Menu();
 
         // * Création de la plateforme contrôlée par le joueur
-        joueur1 = new Plateforme((height - 70), (width / 2), "newplat.png");
-        joueur2 = new Plateforme((height - 70), (width / 2), "newplat.png");
+        joueur1 = new Plateforme((height - 70), (width / 2), 10, 100, "newplat.png");
+        joueur2 = new Plateforme((height - 70), (width / 2), 10, 100,"newplat.png");
 
         // * Initialisation de la balle
         balle = new Balle(speedBall);
