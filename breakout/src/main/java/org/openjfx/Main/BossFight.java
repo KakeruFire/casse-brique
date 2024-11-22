@@ -47,9 +47,22 @@ public class BossFight {
         boss.drawHealthBar(gc);
         //boss.draw(gc);
     }
+    public static void handleCollision(Balle balle, FinalFlash finalFlash){
+        boolean ff = false;
+        if(BreakOut.isBossFight()){
+            if(finalFlash.isCollide(boss.getBottom())){ //Collision qu'avec le bas du boss sinon le final flash peut le one shot
+                ff = true;
+            }//!ff tjr a true 
+            
+            if(balle.changeTrajectory(boss) || ff){
+                if(!boss.isInvincible()){
+                    boss.decrementHp();
+                }
+            }
+        }
+    }
 
     public static void bricksInit(){
-        //TODO default val
         int x = 0;
         int defaultY = boss.getHeight() - (Brick.getBrickHeight() + Brick.getGap());
         int y = defaultY;
@@ -66,14 +79,14 @@ public class BossFight {
         //Pour le côté droit
         t = bricksRight;
         y = defaultY;
-        x = boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
+        x = boss.getWidth() + ((Brick.getBrickWidth() + Brick.getGap())* bricksCols/2);
         int j = bricksCols/2;
 
         for(int i = 0; i < bricksRows; i++){
             for(; j < bricksCols; j++){
                 if(t[i][j - bricksCols/2] != 0){
                     bricks[i][j] = new Brick(x + Brick.getGap(), y, 1, "Bricks/RedBrick");
-                }x += Brick.getBrickWidth();
+                }x += Brick.getBrickWidth() + Brick.getGap();
             }x =  boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
             y += Brick.getBrickHeight() + Brick.getGap();
             j = bricksCols/2;

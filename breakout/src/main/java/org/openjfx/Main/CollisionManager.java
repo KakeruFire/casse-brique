@@ -24,17 +24,7 @@ public class CollisionManager {
         int checkNull = 0;
         //Collsion avec le boss:
         if(BreakOut.isBossFight()){
-            if(finalFlash.isCollide(BossFight.getBoss().getBottom())){ //Collision qu'avec le bas du boss sinon le final flash peut le one shot
-                ff = true;
-            }//!ff tjr a true 
-            
-            if(balle.changeTrajectory(BossFight.getBoss()) || ff){
-                if(!BossFight.getBoss().isInvincible()){
-                    //TODO diminution de la vie du boss
-                    //BossFight.getBoss().setHp(BossFight.getBoss().getHp() - 1);
-                }
-            }
-            ff = false;
+            BossFight.handleCollision(balle, finalFlash);
         }
         //Collision avec les briques
         for (int i = 0; i < brickRows; i++) {

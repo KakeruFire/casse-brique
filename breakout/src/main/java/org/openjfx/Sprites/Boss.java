@@ -42,6 +42,12 @@ public class Boss extends Sprite{
     public void setHp(int hp) {
         this.hp = hp;
     }
+    public void decrementHp(){
+        this.hp--;
+        if(this.hp <= 0){
+            this.hp = 0;
+        }
+    }
     public void setInvincible(boolean invincible) {
         this.invincible = invincible;
     }
