@@ -2,12 +2,12 @@ package org.openjfx;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
-import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
-import org.openjfx.IA.IAPlateforme;
 
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -20,6 +20,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import org.openjfx.Controler;
 
 public class MultiJoueur extends Application {
     private static MultiJoueur instance; // Singleton pour accéder à l'instance
@@ -64,15 +65,14 @@ public class MultiJoueur extends Application {
 
     // Initialisation de la balle
     private Balle balle;
-    private StartWithBalle startballe;
     private int speedBall = 3;
 
     // Initialisation des briques
-    
-    //? private int brickRows = Levels.getBrickRows();
-    //? private int brickCols = Levels.getBrickCols();
+
+    // ? private int brickRows = Levels.getBrickRows();
+    // ? private int brickCols = Levels.getBrickCols();
     private Brick[][] allBrick = Brick.getAllBrick();
-    //?private int gap = Brick.getGap();
+    // ?private int gap = Brick.getGap();
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
@@ -171,7 +171,7 @@ public class MultiJoueur extends Application {
         return joueur2;
     }
 
-        // breakout/src/main/java/org/openjfx
+    // breakout/src/main/java/org/openjfx
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
@@ -194,27 +194,17 @@ public class MultiJoueur extends Application {
         menu = new Menu();
 
         // * Création de la plateforme contrôlée par le joueur
-        joueur1 = new Plateforme((height - 70), (width / 2), 10, 100, "newplat.png");
-        joueur2 = new Plateforme((height - 70), (width / 2), 10, 100,"newplat.png");
+        joueur1 = new Plateforme(30, height / 2, 10, 100, "newplat.png");
+        joueur2 = new Plateforme(height / 2, 30, 10, 100, "newplat.png");
 
         // * Initialisation de la balle
         balle = new Balle(speedBall);
-        //startballe = new StartWithBalle(); à voir
+        balle.setPosX(width / 2);
+        balle.setPosY(height / 2);
 
-        // * Gestion des clics de souris pour le menu principal
-        if (inMenu) {
-            canvas.setOnMouseClicked(this::handleMouseClick);
-        }
-
-        // * Déplacement de la plateforme en fonction de la position de la souris
-        
-        // canvas.setOnMouseMoved(e -> {
-        //     if (!isPaused && e.getX() - plateforme.getWidth() / 4 + 10 > 0
-        //             && e.getX() + plateforme.getWidth() / 4 - 5 < width) {
-        //         plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
-        //     }
-        // });
-
+        // * Configuration des événements clavier pour les plateformes
+        canvas.setOnKeyPressed(e -> keyPressed(e));
+        canvas.setOnKeyReleased(e -> keyReleased(e));
 
         // * Configuration de la fenêtre de jeu
         stage.setWidth(width);
@@ -223,22 +213,8 @@ public class MultiJoueur extends Application {
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 
-        // * Initialisation de la gestion des touches pour le lancement de la balle et
-        // l'attaque spéciale
-        // canvas.setOnKeyPressed(e -> {
-        //     if (!inMenu) {
-        //         startballe.startBall(e); // Lancement de la balle uniquement en jeu
-        //         if (!Balle.isStuck() && (menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3)) {
-        //             finalFlash.cPressed(e, plateforme);
-        //         }
-        //     }
-        // });
-
         // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
         canvas.requestFocus();
-
-        // * Initialisation des niveaux de jeu
-        Levels.allLevelInit();
 
         // * Affichage de la fenêtre de jeu
         stage.show();
@@ -248,104 +224,113 @@ public class MultiJoueur extends Application {
     }
 
     private void run(GraphicsContext gc) {
+        gc.setFill(Color.BLACK);
+        gc.fillRect(0, 0, width, height);
+        gc.setFill(Color.WHITE);
+        gc.setFont(Font.font(25));
 
-        if (inMenu && inWhichMenu == 0) {
-            menu.drawMenuPrinc(gc); // affiche le menu au début
-        } else if (inMenu && inWhichMenu == 1) {
-            menu.drawWorldMenu(gc); // affiche le menu des mondes
-        } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
-            menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
-        } else if (gameStarted) {
-            gc.setFill(Color.BLACK);
-            gc.fillRect(0, 0, width, height);
-            gc.setFill(Color.WHITE);
-            gc.setFont(Font.font(25));
-            gc.setFill(Color.WHITE); // affiche le jeu
+        loop++;
+        if (!isPaused) {
+            balle.updatePosition(joueur1);
+            balle.updatePosition(joueur2);
         }
-        if (gameStarted) {
 
-            loop++;
-            // if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
-            //     finalFlash.finalFlash();
-            //     if (finalFlash.isFinish()) {
-            //         balle.updatePosition(plateforme);
-            //     }
-            // } else {
-                if (!isPaused) {
-                    balle.updatePosition(joueur1);
-                    balle.updatePosition(joueur2);
-                }
+        balle.drawAnimation(gc, loop);
+        balle.draw(gc);
 
-           // }
+        Brick.display(gc);
+        joueur1.draw(gc);
+        joueur2.draw(gc);
 
-            // Dessiner de la balle, des briques et de la plateforme
-            if (!Balle.isStuck() && !isPaused) {
-                balle.drawAnimation(gc, loop);
-            } else {
-                balle.draw(gc);
-            }
-
-            Brick.display(gc);
-            joueur1.draw(gc);
-            joueur2.draw(gc);
-
-            drawScorebar(gc);
-            menu.drawPauseButton(gc, width - 30, 10);
-            if (isPaused) {
-                menu.drawPauseMenu(gc);
-            }
-            if (inMenu && inWhichMenu == 5) {
-                GameManager.pauseGame();
-                menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
-            }
-            // Gérer les collisions
-            CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
-            CollisionManager.handlePlatformCollision(balle, joueur1);
-            CollisionManager.handlePlatformCollision(balle, joueur2);
-            CollisionManager.handleWallCollisions(balle, width);
-            CollisionManager.handleGroundCollision(balle, joueur1);
-            CollisionManager.handleGroundCollision(balle, joueur2);
-        } else {
-            balle.resetPosition(joueur1);
-            balle.resetPosition(joueur2);
-
-            // reset aussi le sens du mouvement !!!!
-            Balle.setIsStuck(true);
-            StartWithBalle.setIsMoving(false);
-        }
+        CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
+        CollisionManager.handlePlatformCollision(balle, joueur1);
+        CollisionManager.handlePlatformCollision(balle, joueur2);
+        CollisionManager.handleWallCollisions(balle, width);
+        CollisionManager.handleGroundCollision(balle, joueur1);
+        CollisionManager.handleGroundCollision(balle, joueur2);
     }
 
-    private void drawScorebar(GraphicsContext gc) {
-        sc.drawScorebar(gc, width, 0);
-    }
-
-    public void resetGame(boolean won) {
-        GameManager.resetGame(sc, won);
-    }
-
-    public void reloadLevel(Balle balle, Plateforme plat, boolean lose) {
-        GameManager.reloadLevel(balle, plat, lose);
-    }
-
-    private void handleMouseClick(MouseEvent event) {
-        double mouseX = event.getX();
-        double mouseY = event.getY();
-
-        // Si on est dans le jeu, on vérifie si le bouton Pause est cliqué
-        if (!isPaused && gameStarted && menu.btnPause.isButtonClicked(mouseX, mouseY)) {
-            isPaused = true; // Met le jeu en pause
-            inMenu = true;
-            inWhichMenu = 6;
-        }
-        if (inMenu) {
-            menu.handleClick(mouseX, mouseY);
-        } else if (!gameStarted) {
-            gameStarted = true;
-            inMenu = false;
-        }
-    }
     public static void main(String[] args) {
         launch(args);
+    }
+
+    private boolean up1, down1, z, s; // Variables pour contrôler les plateformes
+
+    public void keyPressed(KeyEvent e) {
+        KeyCode key = e.getCode();
+
+        // Contrôles pour les touches directionnelles et Z/S pour les plateformes
+        if (key == KeyCode.KP_UP || key == KeyCode.UP) {
+            up1 = true; // Le joueur 1 veut déplacer sa plateforme vers le haut
+        }
+        if (key == KeyCode.KP_DOWN || key == KeyCode.DOWN) {
+            down1 = true; // Le joueur 1 veut déplacer sa plateforme vers le bas
+        }
+
+        if (key == KeyCode.Z) {
+            z = true; // Le joueur 2 veut déplacer sa plateforme vers le haut
+        }
+        if (key == KeyCode.S) {
+            s = true; // Le joueur 2 veut déplacer sa plateforme vers le bas
+        }
+    }
+
+    public void keyReleased(KeyEvent e) {
+        KeyCode key = e.getCode();
+
+        // Contrôles pour les touches directionnelles et Z/S pour les plateformes
+        if (key == KeyCode.KP_UP || key == KeyCode.UP) {
+            up1 = false; // Le joueur 1 arrête de déplacer sa plateforme vers le haut
+        }
+        if (key == KeyCode.KP_DOWN || key == KeyCode.DOWN) {
+            down1 = false; // Le joueur 1 arrête de déplacer sa plateforme vers le bas
+        }
+
+        if (key == KeyCode.Z) {
+            z = false; // Le joueur 2 arrête de déplacer sa plateforme vers le haut
+        }
+        if (key == KeyCode.S) {
+            s = false; // Le joueur 2 arrête de déplacer sa plateforme vers le bas
+        }
+    }
+
+    private void updatePlayer1(Plateforme plateforme) {
+        if (up1) {
+            plateforme.setPosY(plateforme.getPosY() - 5); // Déplacer la plateforme vers le haut
+        }
+        if (down1) {
+            plateforme.setPosY(plateforme.getPosY() + 5); // Déplacer la plateforme vers le bas
+        }
+
+        // Limites de la plateforme
+        if (plateforme.getPosY() < 0) {
+            plateforme.setPosY(0); // Limite le mouvement vers le haut
+        }
+        if (plateforme.getPosY() + plateforme.getHeight() > height) {
+            plateforme.setPosY(height - plateforme.getHeight()); // Limite le mouvement vers le bas
+        }
+    }
+
+    private void updatePlayer2(Plateforme plateforme) {
+        if (z) {
+            plateforme.setPosY(plateforme.getPosY() - 5); // Déplacer la plateforme vers le haut
+        }
+        if (s) {
+            plateforme.setPosY(plateforme.getPosY() + 5); // Déplacer la plateforme vers le bas
+        }
+
+        // Limites de la plateforme
+        if (plateforme.getPosY() < 0) {
+            plateforme.setPosY(0); // Limite le mouvement vers le haut
+        }
+        if (plateforme.getPosY() + plateforme.getHeight() > height) {
+            plateforme.setPosY(height - plateforme.getHeight()); // Limite le mouvement vers le bas
+        }
+    }
+
+    private void updatePlatforms() {
+        updatePlayer1(joueur1);
+        updatePlayer2(joueur2);
     }
 
 }
