@@ -280,11 +280,11 @@ public class BreakOut extends Application {
             if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
                 finalFlash.finalFlash();
                 if (finalFlash.isFinish()) {
-                    balle.updatePosition(plateforme);
+                    balle.updatePosition(plateforme, false);
                 }
             } else {
                 if (!isPaused) {
-                    balle.updatePosition(plateforme);
+                    balle.updatePosition(plateforme, false);
                 }
 
             }
