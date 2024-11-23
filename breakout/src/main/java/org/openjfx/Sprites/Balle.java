@@ -25,8 +25,9 @@ public class Balle extends AnimatedSprite {
         this.speed = speed;
         this.radius = this.width;
     }
-    //Méthodes d'accès pour avoir la valeur de isStuck
-    public static boolean isStuck(){
+
+    // Méthodes d'accès pour avoir la valeur de isStuck
+    public static boolean isStuck() {
         return isStuck;
     }
 
@@ -76,6 +77,7 @@ public class Balle extends AnimatedSprite {
         return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
                                                                               // de collision sont remplies
     }
+
     /**
      * Vérifie la collision avec un sprite (comme une brique)
      * 
@@ -111,12 +113,13 @@ public class Balle extends AnimatedSprite {
             // Collision avec les côté
             if (this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())) {
                 this.vx = -this.vx;
-                if(b) this.vy = -this.vy;
+                if (b)
+                    this.vy = -this.vy;
             }
-            if(this.vx == 0){
-                if(this.isCollideWithSprite(brique.getUp())){
+            if (this.vx == 0) {
+                if (this.isCollideWithSprite(brique.getUp())) {
                     this.vy = -Math.abs(this.vy);
-                }else{
+                } else {
                     this.vy = Math.abs(this.vy);
                 }
             }
@@ -165,6 +168,14 @@ public class Balle extends AnimatedSprite {
         return false; // Retourne faux si aucune collision n'est détectée
     }
 
+    public boolean checkCollisionWithGround() {
+        // Vérifie si la balle touche le sol
+        if (this.posY > height) { // Si la balle est au niveau du sol
+            return true;
+        } // Retourne vrai si collision
+        return false; // Retourne faux si aucune collision n'est détectée
+    }
+
     // Méthode pour inverser la direction horizontale de la balle
     public void reboundHorizontal() {
         if (this.vx == 0) {
@@ -203,13 +214,17 @@ public class Balle extends AnimatedSprite {
      * @param plateforme la plateforme à laquelle la balle est liée (si elle est
      *                   bloquée)
      */
-    public void updatePosition(Plateforme plateforme) {
-        if (!isStuck) {
+    public void updatePosition(Plateforme plateforme, boolean multijoueur) {
+        if (!multijoueur) {
+            if (!isStuck) {
+                this.posX += vx;
+                this.posY += vy;
+            } else {
+                this.resetPosition(plateforme);
+            }
+        }else{
             this.posX += vx;
             this.posY += vy;
-        } else {
-            this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-            this.posY = (plateforme.getPosY() - this.radius - 2) -10;
         }
     }
 
@@ -217,7 +232,7 @@ public class Balle extends AnimatedSprite {
         isStuck = false;
     }
 
-    public static boolean getisStuck(){
+    public static boolean getisStuck() {
         return isStuck;
     }
 
@@ -257,11 +272,6 @@ public class Balle extends AnimatedSprite {
     public void pause() {
         this.vy = 0;
         this.vx = 0;
-    }
-
-    public void resume() {
-        this.vy = this.speed;
-        this.vx = this.speed;
     }
 
     public void replaceBall() {
