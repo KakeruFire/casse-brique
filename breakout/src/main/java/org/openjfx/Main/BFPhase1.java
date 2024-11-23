@@ -26,8 +26,8 @@ public class BFPhase1 {
     private static final int bricksRows = 3;
 
     private static final int[][] bricksLeft = {{0,0,0,1,1},
-                                        {0,0,1,1,1},
-                                        {1,1,1,1,1}};
+                                               {0,0,1,1,1},
+                                               {1,1,1,1,1}};
     private static final int[][] bricksRight = {{1,1,0,0,0},
                                           {1,1,1,0,0},
                                           {1,1,1,1,1}};
@@ -75,18 +75,6 @@ public class BFPhase1 {
      */
     public static int getSubPhase() {
         return subPhase;
-    }
-    /**
-     * Méthode qui permet de modifier la valeur du champ subPhase qui indique le numéro de la sous-phase actuelle
-     * @param subPhase un entier qui sera le nouveau subPhase
-     */
-    public static void setSubPhase(int subPhase) {
-        if(subPhase <= 0){
-            subPhase = 1;
-        }else if(subPhase > 3){
-            subPhase = 3;
-        }
-        BFPhase1.subPhase = subPhase;
     }
     //!---------------Méthode de fonctionnement-------------------------------
     /**
@@ -176,6 +164,14 @@ public class BFPhase1 {
                 bricks[j][i].setInvincible(false);
             }
         }
+    }
+    /**
+     * Méthode qui rénitialise le combat ou l'initialise
+     */
+    public static void reset(){
+        boss.reset();
+        bricksInit();
+        subPhase = 1;
     }
     //!----------------------Méthode d'initialisation des briques--------------------
     /**
