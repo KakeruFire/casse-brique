@@ -75,7 +75,7 @@ public class CollisionManager {
         }
     }
 
-    public static void handlePlatformCollisionMulti(Balle balle, Plateforme plateforme1, Plateforme plateforme2) {
+    public static void CollisionMulti(Balle balle, Plateforme plateforme1, Plateforme plateforme2, int width){
         if (plateforme1.checkCollision(balle, false)) { // gère le rebond de la balle au moment du
             // contact avec la plateforme
             balle.reboundVertical();
@@ -84,6 +84,11 @@ public class CollisionManager {
             // contact avec la plateforme
             balle.reboundVertical();
         }
+        /*if (balle.checkCollisionWithGround()) {// gère le rebond de la balle au moment du
+            // contact avec le sol
+            balle.reboundVertical();
+        }*/
+        handleWallCollisions(balle, width);
     }
 
     public static void handlePlatformCollisionWithIA(Balle balle, IAPlateforme ia) {

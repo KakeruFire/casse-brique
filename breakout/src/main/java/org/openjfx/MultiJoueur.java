@@ -61,7 +61,7 @@ public class MultiJoueur extends Application {
 
     // Initialisation de la balle
     private Balle balle;
-    private int speedBall = 3;
+    private int speedBall = 1;
 
     // Initialisation des briques
 
@@ -232,8 +232,8 @@ private void run(GraphicsContext gc) {
     joueur2.updatePosController();
 
     // Mettre à jour la position de la balle
-    balle.updatePosition(joueur1);
-    balle.updatePosition(joueur2);
+    balle.updatePosition(joueur1, true);
+    balle.updatePosition(joueur2, true);
 
     // Dessiner les éléments
     balle.drawAnimation(gc, loop);
@@ -242,11 +242,8 @@ private void run(GraphicsContext gc) {
     joueur2.draw(gc);
 
     // Gérer les collisions
-    CollisionManager.handlePlatformCollisionMulti(balle, joueur1, joueur2);
-    CollisionManager.handleWallCollisions(balle, width);
+    CollisionManager.CollisionMulti(balle, joueur1, joueur2, width);
 }
-
-
     public static void main(String[] args) {
         launch(args);
     }
