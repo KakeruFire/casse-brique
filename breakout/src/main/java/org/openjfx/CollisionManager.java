@@ -84,10 +84,10 @@ public class CollisionManager {
             // contact avec la plateforme
             balle.reboundVertical();
         }
-        /*if (balle.checkCollisionWithGround()) {// gère le rebond de la balle au moment du
+        if (balle.checkCollisionWithGround()) {// gère le rebond de la balle au moment du
             // contact avec le sol
             balle.reboundVertical();
-        }*/
+        }
         handleWallCollisions(balle, width);
     }
 
