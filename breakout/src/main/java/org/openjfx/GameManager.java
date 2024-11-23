@@ -21,8 +21,7 @@ public class GameManager {
             // remet la balle en position initiale
             if (BreakOut.getNbDeVies() > 0) {
                 BreakOut.getEffect().playSound(3);
-                balle.resetPosition(plateforme);
-                balle.updatePosition(plateforme);
+                balle.updatePosition(plateforme, false);
                 Balle.setIsStuck(true);
                 StartWithBalle.setIsMoving(false);
                 balle.replaceBall();
@@ -46,8 +45,7 @@ public class GameManager {
         }
         Balle balle = BreakOut.getInstance().getBalle();
         Plateforme plateforme = BreakOut.getInstance().getPlat();
-        balle.resetPosition(plateforme);
-        balle.updatePosition(plateforme);
+        balle.updatePosition(plateforme, false);
         Balle.setIsStuck(true);
         StartWithBalle.setIsMoving(false);
         balle.replaceBall();
