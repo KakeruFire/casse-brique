@@ -1,6 +1,8 @@
 package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
+import org.openjfx.Sprites.FinalFlash;
+import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Boss;
 
 import javafx.scene.canvas.GraphicsContext;
