@@ -14,62 +14,65 @@ public class Controller extends Plateforme {
         this.down = false;
     }
 
-    public void handleKeyPressPlayer2(KeyEvent e) {
-        switch (e.getCode()) {
-            case UP: // Joueur 2 monte
-                this.up = true;
-                break;
-            case DOWN: // Joueur 2 descend
-                this.down = true;
-                break;
-            default:
-                break;
+    public void handleKeyPress(KeyEvent e, boolean isPlayer1) {
+        if (isPlayer1) {
+            switch (e.getCode()) {
+                case Z:
+                    this.up = true;
+                    break;
+                case S:
+                    this.down = true;
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            switch (e.getCode()) {
+                case UP:
+                    this.up = true;
+                    break;
+                case DOWN:
+                    this.down = true;
+                    break;
+                default:
+                    break;
+            }
         }
     }
 
-    public void handleKeyPressPlayer1(KeyEvent e) {
-        switch (e.getCode()) {
-            case Z: // Joueur 1 monte
-                this.up = true;
-                break;
-            case S: // Joueur 1 descend
-                this.down = true;
-                break;
-
-        }
-    }
-
-    public void handleKeyReleasePlayer1(KeyEvent e) {
-        switch (e.getCode()) {
-            case Z:
-                this.up = false;
-                break;
-            case S:
-                this.down = false;
-                break;
-        }
-    }
-
-    public void handleKeyReleasePlayer2(KeyEvent e) {
-        switch (e.getCode()) {
-            case UP:
-                this.up = false;
-                break;
-            case DOWN:
-                this.down = false;
-                break;
-            default:
-                break;
+    public void handleKeyRelease(KeyEvent e, boolean isPlayer1) {
+        if (isPlayer1) {
+            switch (e.getCode()) {
+                case Z:
+                    this.up = false;
+                    break;
+                case S:
+                    this.down = false;
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            switch (e.getCode()) {
+                case UP:
+                    this.up = false;
+                    break;
+                case DOWN:
+                    this.down = false;
+                    break;
+                default:
+                    break;
+            }
         }
     }
 
     public void updatePosController() {
-       if(this.up){
+        if (this.up && this.getPosY() + height/4 > 0) {
             this.setPosY(this.getPosY() - 2);
-       }
-       if(this.down){
-        this.setPosY(this.getPosY() + 2);
-   }
+        }
+        if (this.down && this.getPosY() + 3*height/4 < MultiJoueur.getScreenHeight()) {
+            this.setPosY(this.getPosY() + 2);
+        }
     }
 
 }

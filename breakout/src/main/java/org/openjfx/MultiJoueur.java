@@ -193,10 +193,15 @@ public void start(Stage stage) throws Exception {
     // * Configuration des événements clavier
     Scene scene = new Scene(new StackPane(canvas));
 
-    scene.setOnKeyPressed(e -> joueur1.handleKeyPressPlayer1(e));
-    scene.setOnKeyPressed(e -> joueur2.handleKeyPressPlayer2(e));
-    scene.setOnKeyReleased(e -> joueur1.handleKeyReleasePlayer1(e));
-    scene.setOnKeyReleased(e -> joueur2.handleKeyReleasePlayer2(e));
+    scene.setOnKeyPressed(e -> {
+        joueur1.handleKeyPress(e, true);
+        joueur2.handleKeyPress(e, false);
+    });
+    
+    scene.setOnKeyReleased(e -> {
+        joueur1.handleKeyRelease(e, true);
+        joueur2.handleKeyRelease(e, false);
+    });
 
     // * Configuration de la fenêtre de jeu
     stage.setWidth(width);
