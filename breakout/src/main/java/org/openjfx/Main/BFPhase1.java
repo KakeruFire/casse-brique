@@ -21,7 +21,7 @@ public class BFPhase1 {
     private static  Boss boss = new Boss();
     private static int subPhase = 1;
     private static long loopStart;
-    private static long duration = 100 * 5; //15 secondes
+    private static long duration = 100 * 15; //15 secondes
     private static long currentLoop;
 
     //!----------GETTER----------------------------------
