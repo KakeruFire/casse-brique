@@ -168,9 +168,13 @@ public class Balle extends AnimatedSprite {
         return false; // Retourne faux si aucune collision n'est détectée
     }
 
+        //! Ce message concerne la fonction du dessus et du dessous, on fera en sorte que dans breakout quand la balle dépasse le sol
+        //! Le jeu s'arrete car la pour l'istant c'est pas le cas de breakout
+        //! laissez pour l'instant comme ça je vais m'en charger plus tard
+
     public boolean checkCollisionWithGround() {
         // Vérifie si la balle touche le sol
-        if (this.posY > height) { // Si la balle est au niveau du sol
+        if (this.posY + 2*radius > hauteur) { // Si la balle est au niveau du sol
             return true;
         } // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
