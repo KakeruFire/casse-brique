@@ -36,9 +36,9 @@ public class BFPhase1 {
 
     private static Boss boss = new Boss();
     private static int subPhase = 1; //numéro de la sous-phase
-    private static long loopStart; //
-    private static final long duration = 100 * 15; //15 secondes
-    private static long currentLoop;
+    private static long loopStart; //le tour du boucle ou le boss est devenu vulnérable
+    private static final long duration = 100 * 15; //15 secondes, la durée de la vulnérabilité du boss
+    private static long currentLoop; //Le tour de boucle interne pour savoir quand le boss ne doit plus être vulnérable
 
     //!----------GETTER----------------------------------
     /**
@@ -75,6 +75,34 @@ public class BFPhase1 {
      */
     public static int getSubPhase() {
         return subPhase;
+    }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ loopStart qui est le tour du boucle ou le boss est devenu vulnérable
+     * @return un entier qui est la valeur du champ loopStart
+     */
+    public static long getLoopStart() {
+        return loopStart;
+    }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ currentLoop qui est le tour de boucle interne actuel pour savoir quand le boss ne doit plus être vulnérable
+     * @return un entier qui est la valeur du champ currentLoop
+     */
+    public static long getCurrentLoop() {
+        return currentLoop;
+    }
+    /**
+     * Méthode qui permet de modifier le champ loopStart currentLoop qui est le tour de boucle interne actuel pour savoir quand le boss ne doit plus être vulnérable
+     * @param currentLoop un entier qui est le nouveau currentLoop
+     */
+    public static void setCurrentLoop(long currentLoop) {
+        BFPhase1.currentLoop = currentLoop;
+    }
+    /**
+     * Méthode qui permet de modifier le champ loopStart qui est le tour du boucle ou le boss est devenu vulnérable
+     * @param loopStart un entier qui est le nouveau loopStart
+     */
+    public static void setLoopStart(long loopStart) {
+        BFPhase1.loopStart = loopStart;
     }
     //!---------------Méthode de fonctionnement-------------------------------
     /**
