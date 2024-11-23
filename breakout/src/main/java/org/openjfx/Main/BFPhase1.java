@@ -1,46 +1,83 @@
 package org.openjfx.Main;
 
-import org.openjfx.Sprites.*;
+import org.openjfx.Sprites.Brick;
+import org.openjfx.Sprites.Boss;
 
 import javafx.scene.canvas.GraphicsContext;
 
+/**
+     * La classe BFPhase1 encapsule tout ce qui concerne la première phase du combat de boss
+     * 
+     * <h4>Voici les principales méthodes de la classe: </h4>
+     * <ul>
+     * <li><strong>boolean bossFight(GraphicsContext gc, long loop)</strong> :  Méthode qui gère le combat de boss et ses mécaniques</li>
+     * <li><strong>handleCollision(Balle balle, FinalFlash finalFlash)</strong> : Méthode qui gère les collisions avec le boss</li>
+     * <li><strong>bricksInit()</strong> : Méthode qui initialise toutes les briques du tableau de brique bricks</li>
+     * </ul>
+     * 
+     * @author Elias Dai
+     * @version 1.1
+*/
 public class BFPhase1 {
     
     private static final int bricksCols = 10;
     private static final int bricksRows = 3;
 
-    private static int[][] bricksLeft = {{0,0,0,1,1},
+    private static final int[][] bricksLeft = {{0,0,0,1,1},
                                         {0,0,1,1,1},
                                         {1,1,1,1,1}};
-    private static int[][] bricksRight = {{1,1,0,0,0},
+    private static final int[][] bricksRight = {{1,1,0,0,0},
                                           {1,1,1,0,0},
                                           {1,1,1,1,1}};
 
     private static Brick[][] bricks = new Brick[bricksRows][bricksCols];
 
-    private static  Boss boss = new Boss();
-    private static int subPhase = 1;
-    private static long loopStart;
-    private static long duration = 100 * 15; //15 secondes
+    private static Boss boss = new Boss();
+    private static int subPhase = 1; //numéro de la sous-phase
+    private static long loopStart; //
+    private static final long duration = 100 * 15; //15 secondes
     private static long currentLoop;
 
     //!----------GETTER----------------------------------
+    /**
+     * Méthode qui permet d'obtenir la valeur de bricksCols qui est le nombre de colonne de briques
+     * @return un entier qui est la valeur de bricksCols
+     */
     public static int getBrickscols() {
         return bricksCols;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur de bricksRows qui est le nombre de lignes de briques
+     * @return un entier qui est la valeur de bricksCols
+     */ 
     public static int getBricksrows() {
         return bricksRows;
     }
-
+    /**
+     * Méthode qui permet d'obtenir le boss
+     * @return le boss de type Boss
+     */
     public static Boss getBoss() {
         return boss;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur de bricks qui est le tableau de briques
+     * @return un double tableau de Brick 
+     */
     public static Brick[][] getBricks() {
         return bricks;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur de subPhase qui indique le numéro de la sous-phase actuelle
+     * @return un entier qui est la valeur de subPhase
+     */
     public static int getSubPhase() {
         return subPhase;
     }
+    /**
+     * Méthode qui permet de modifier la valeur du champ subPhase qui indique le numéro de la sous-phase actuelle
+     * @param subPhase un entier qui sera le nouveau subPhase
+     */
     public static void setSubPhase(int subPhase) {
         if(subPhase <= 0){
             subPhase = 1;
@@ -53,6 +90,8 @@ public class BFPhase1 {
     /**
      * Méthode qui gère le combat de boss et ses mécaniques
      * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les éléments
+     * @param loop un entier qui est le nombre de tour de boucle actuel de la partie
+     * @return true si le boss a été  battue
      */
     public static boolean bossFight(GraphicsContext gc, long loop){
         if(true){
@@ -79,17 +118,23 @@ public class BFPhase1 {
     public static void handleCollision(Balle balle, FinalFlash finalFlash){
         boolean ff = false;
         if(BreakOut.isBossFight()){
+            //Collision avec le final flash
             if(finalFlash.isCollide(boss.getBottom())){ //Collision qu'avec le bas du boss sinon le final flash peut le one shot
                 ff = true;
             }
-            
+            //Collision avec la balle
             if(balle.changeTrajectory(boss) || ff){
+                //Diminution de la vie du boss
                 if(!boss.isInvincible()){
                     boss.decrementHp();
                 }
             }
         }
     }
+    /**
+     * Méthode qui 
+     * @param loop un entier qui est le tour de boucle actuel de la partie
+     */
     public static void changeSubPhase(long loop){
         //On vérifie si les briques dans la lignes donnée se sont toutes faites détruites
         boolean isNull = true;
@@ -103,7 +148,10 @@ public class BFPhase1 {
         loopStart = loop;
         currentLoop = loop;
     }
-
+    /**
+     * Méthode qui permet après le délai de vulnérabilité du boss passé
+     * de le rendre invincible de rendre les briques de l'étage inférieur cassable
+     */
     public static void subPhaseStop(){
         currentLoop++;
         if(currentLoop == (duration + loopStart)){
@@ -113,10 +161,13 @@ public class BFPhase1 {
             }
         }
     }
-    
+    /**
+     * Méthode qui permet de rendre vincible les briques de l'étage inférieur
+     */   
     public static void stageUp(){
         int j = (bricksRows - 1) - (subPhase- 1);
         for(int i = 0; i < bricks[j].length; i++){
+
             if(bricks[j][i] != null && !bricks[j][i].isDead()){
                 bricks[j][i].setResistance(1);
                 bricks[j][i].setImage("Bricks/purpleBrick1.png");
@@ -149,7 +200,8 @@ public class BFPhase1 {
         //Pour le côté droit
         t = bricksRight;
         y = defaultY;
-        x = boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
+        int defaultX = boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
+        x = defaultX;
         int j = bricksCols/2;
 
         for(int i = 0; i < bricksRows; i++){
@@ -161,7 +213,7 @@ public class BFPhase1 {
                         bricks[i][j] = new Brick(x + Brick.getGap(), y, 1, "Bricks/redBrick");
                     }
                 }x += Brick.getBrickWidth() + Brick.getGap();
-            }x =  boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
+            }x = defaultX;
             y += Brick.getBrickHeight() + Brick.getGap();
             j = bricksCols/2;
         }
