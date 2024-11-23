@@ -6,17 +6,17 @@ import org.openjfx.Sprites.Boss;
 import javafx.scene.canvas.GraphicsContext;
 
 /**
-     * La classe BFPhase1 encapsule tout ce qui concerne la première phase du combat de boss
-     * 
-     * <h4>Voici les principales méthodes de la classe: </h4>
-     * <ul>
-     * <li><strong>boolean bossFight(GraphicsContext gc, long loop)</strong> :  Méthode qui gère le combat de boss et ses mécaniques</li>
-     * <li><strong>handleCollision(Balle balle, FinalFlash finalFlash)</strong> : Méthode qui gère les collisions avec le boss</li>
-     * <li><strong>bricksInit()</strong> : Méthode qui initialise toutes les briques du tableau de brique bricks</li>
-     * </ul>
-     * 
-     * @author Elias Dai
-     * @version 1.1
+* La classe BFPhase1 encapsule tout ce qui concerne la première phase du combat de boss
+* 
+* <h4>Voici les principales méthodes de la classe: </h4>
+* <ul>
+* <li><strong>boolean bossFight(GraphicsContext gc, long loop)</strong> :  Méthode qui gère le combat de boss et ses mécaniques</li>
+* <li><strong>handleCollision(Balle balle, FinalFlash finalFlash)</strong> : Méthode qui gère les collisions avec le boss</li>
+* <li><strong>bricksInit()</strong> : Méthode qui initialise toutes les briques du tableau de brique bricks</li>
+* </ul>
+* 
+* @author Elias Dai
+* @version 1.1
 */
 public class BFPhase1 {
     
