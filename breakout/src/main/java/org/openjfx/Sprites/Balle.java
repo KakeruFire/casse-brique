@@ -1,9 +1,8 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
-import javafx.scene.canvas.GraphicsContext;
 
-public class Balle extends Sprite {
+public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
     private static final int hauteur = BreakOut.getScreenHeight();
     private final int radius;
@@ -20,11 +19,16 @@ public class Balle extends Sprite {
      * @param speed la vitesse initiale de la balle
      */
     public Balle(int speed) {
-        super((largeur / 2), (hauteur / 2), 16, 16, "");
-        this.vx = speed;
-        this.vy = speed;
+        super((largeur / 2), (hauteur / 2), 11, 11, "balle/ballemasterclass", ".png", 6, 4);
+        this.vx = 0;
+        this.vy = -Math.abs(speed);
         this.speed = speed;
-        this.radius = this.width / 2;
+        this.radius = this.width;
+    }
+
+    // Méthodes d'accès pour avoir la valeur de isStuck
+    public static boolean isStuck() {
+        return isStuck;
     }
 
     // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
@@ -80,7 +84,14 @@ public class Balle extends Sprite {
      * @param sprite le sprite à vérifier
      * @return true si collision détectée, sinon false
      */
-    public boolean isCollideWithSprite(Sprite sprite) {
+
+    /**
+     * Vérifie la collision avec un sprite (comme une brique)
+     * 
+     * @param sprite le sprite à vérifier
+     * @return true si collision détectée, sinon false
+     */
+    public boolean isCollideWithSprite(Hitbox sprite) {
         return this.posX + radius / 2 > sprite.getPosX()
                 && this.posX - radius / 2 < sprite.getPosX() + sprite.getWidth() &&
                 this.posY + radius > sprite.getPosY() && this.posY - radius / 2 < sprite.getPosY() + sprite.getHeight();
@@ -104,6 +115,13 @@ public class Balle extends Sprite {
                 this.vx = -this.vx;
                 if (b)
                     this.vy = -this.vy;
+            }
+            if (this.vx == 0) {
+                if (this.isCollideWithSprite(brique.getUp())) {
+                    this.vy = -Math.abs(this.vy);
+                } else {
+                    this.vy = Math.abs(this.vy);
+                }
             }
         }
     }
@@ -130,7 +148,7 @@ public class Balle extends Sprite {
      */
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY - this.radius * 2 <= 50) // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
+        if (this.posY - this.radius * 2 <= 55) // Si la balle est au-dessus du plafond (55 pour qu'elle ne rentre pas
                                                // dans la scorebar)
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
@@ -145,6 +163,18 @@ public class Balle extends Sprite {
     public boolean checkCollisionWithGround(Plateforme plateforme) {
         // Vérifie si la balle touche le sol
         if (this.posY > plateforme.getPosY()) { // Si la balle est en dessous de la plateforme
+            return true;
+        } // Retourne vrai si collision
+        return false; // Retourne faux si aucune collision n'est détectée
+    }
+
+        //! Ce message concerne la fonction du dessus et du dessous, on fera en sorte que dans breakout quand la balle dépasse le sol
+        //! Le jeu s'arrete car la pour l'istant c'est pas le cas de breakout
+        //! laissez pour l'instant comme ça je vais m'en charger plus tard
+
+    public boolean checkCollisionWithGround() {
+        // Vérifie si la balle touche le sol
+        if (this.posY + 2*radius > hauteur) { // Si la balle est au niveau du sol
             return true;
         } // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
@@ -191,18 +221,26 @@ public class Balle extends Sprite {
      * @param plateforme la plateforme à laquelle la balle est liée (si elle est
      *                   bloquée)
      */
-    public void updatePosition(Plateforme plateforme) {
-        if (!isStuck) {
+    public void updatePosition(Plateforme plateforme, boolean multijoueur) {
+        if (!multijoueur) {
+            if (!isStuck) {
+                this.posX += vx;
+                this.posY += vy;
+            } else {
+                this.resetPosition(plateforme);
+            }
+        }else{
             this.posX += vx;
             this.posY += vy;
-        } else {
-            this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-            this.posY = plateforme.getPosY() - this.radius - 2;
         }
     }
 
     public static void release() {
         isStuck = false;
+    }
+
+    public static boolean getisStuck() {
+        return isStuck;
     }
 
     public static void setIsStuck(boolean estBloque) {
@@ -234,18 +272,7 @@ public class Balle extends Sprite {
      */
     public void resetPosition(Plateforme plateforme) {
         this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-        this.posY = plateforme.getPosY() - this.radius - 2;
-        this.vx = Math.abs(vx);
-        this.vy = Math.abs(vy);
-    }
-
-    /**
-     * Dessine la balle sur le contexte graphique
-     * 
-     * @param gc le contexte graphique pour dessiner la balle
-     */
-    public void draw(GraphicsContext gc) {
-        gc.fillOval(posX, posY, radius, radius);
+        this.posY = (plateforme.getPosY() - this.radius - 2) - 10;
     }
 
     // Méthodes pour arrêter et reprendre la balle
@@ -254,9 +281,8 @@ public class Balle extends Sprite {
         this.vx = 0;
     }
 
-    public void resume() {
-        this.vy = this.speed;
-        this.vx = this.speed;
+    public void replaceBall() {
+        this.vy = -Math.abs(this.speed);
+        this.vx = 0;
     }
-
 }

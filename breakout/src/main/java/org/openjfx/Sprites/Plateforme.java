@@ -1,5 +1,7 @@
 package org.openjfx.Sprites;
 
+import javafx.scene.input.KeyEvent;
+
 /**
  * La classe Plateforme représente une plateforme dans le jeu
  * <p>
@@ -31,11 +33,11 @@ package org.openjfx.Sprites;
  */
 public class Plateforme extends Sprite {
 
-    private static final int Pwidth = 100;
-    private static final int Pheight = 10;
+    //private static final int Pwidth = 100;
+    //private static final int Pheight = 10;
 
-    public Plateforme(int posX, int posY, String imageName) {
-        super(posX, posY, Pwidth, Pheight, imageName);
+    public Plateforme(int posX, int posY, int pwidth, int pheight, String imageName) {
+        super(posX, posY, pwidth, pheight, imageName);
     }
 
     /**
@@ -43,8 +45,8 @@ public class Plateforme extends Sprite {
      * 
      * @return La largeur de la plateforme.
      */
-    public static int getPWidth() {
-        return Pwidth;
+    public int getPWidth() {
+        return width;
     }
 
     /**
@@ -52,8 +54,8 @@ public class Plateforme extends Sprite {
      * 
      * @return La hauteur de la plateforme.
      */
-    public static int getPHeight() {
-        return Pheight;
+    public int getPHeight() {
+        return height;
     }
 
     /**
@@ -74,7 +76,7 @@ public class Plateforme extends Sprite {
      * @return true si la balle entre en collision, false sinon.
      */
     // Gère la collision avec la plateforme
-    public boolean checkCollision(Balle balle) {
+    public boolean checkCollision(Balle balle, boolean isIa) {
         int balleGauche = balle.getPosX() - balle.getRad();
         int balleDroite = balle.getPosX() + balle.getRad();
         int balleHaut = balle.getPosY() - balle.getRad();
@@ -89,7 +91,7 @@ public class Plateforme extends Sprite {
         boolean collisionHorizontale = balleDroite >= posX && balleGauche <= posX + width;
         boolean collisionVerticale = balleBas >= posY && balleHaut <= posY + height;
 
-        if (collisionHorizontale && collisionVerticale) {
+        if (collisionHorizontale && collisionVerticale && !isIa) {
             // Si la balle touche les côtés de la plateforme, on inverse la vitesse
             // horizontale
             if (b > partieGauche && b < milieu) {
@@ -100,6 +102,8 @@ public class Plateforme extends Sprite {
                 balle.reboundMilieu();
             }
             return true;
+        }if(collisionHorizontale && collisionVerticale && isIa){
+            balle.reboundVertical();
         }
 
         return false;
@@ -116,5 +120,4 @@ public class Plateforme extends Sprite {
         return balle.getPosX() + balle.getRad() - balle.getVx() <= this.posX
                 || balle.getPosX() - balle.getVx() >= this.posX + this.width;
     }
-
 }

@@ -6,6 +6,11 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.TextAlignment;
+
 /**
  * La classe Score gère le score actuel du joueur et le meilleur score
  * enregistré.
@@ -138,5 +143,43 @@ public class Score {
      */
     public void resetBestScore() {
         saveScore(0);
+    }
+
+    public void drawScorebar(GraphicsContext gc, double width, int NbDeVies) {
+        // Hauteur et position de la barre de score
+        double scorebarY = 20;
+        double scorebarHeight = 30;
+
+        // Couleur de fond de la barre de score
+        gc.setFill(Color.GRAY);
+        gc.fillRect(0, scorebarY, width, scorebarHeight);
+
+        // Position verticale pour centrer le texte dans la barre de score
+        double textY = scorebarY + (scorebarHeight / 2) + 5;
+
+        // Affichage du meilleur score à gauche
+        gc.setFill(Color.WHITE);
+        gc.setFont(Font.font(20));
+        gc.setTextAlign(TextAlignment.LEFT);
+        gc.fillText("Best Score: " + getBestScore(), 10, textY);
+
+        // Calcul de la position de départ des balles après le texte "Best Score"
+        double textWidth = gc.getFont().getSize() * ("Best Score: " + getBestScore()).length() * 0.5; // Approximation
+                                                                                                      // de la
+                                                                                                      // largeur du
+                                                                                                      // texte
+        double ballsXStart = 10 + textWidth + 10; // Position de départ des balles à droite du texte
+        double ballRadius = 10; // Taille de chaque balle
+        double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des balles
+
+        // Dessine les balles en fonction du nombre de vies restantes
+        for (int i = 0; i < NbDeVies; i++) {
+            double ballX = ballsXStart + (i * (ballRadius + 5)); // Espace de 5px entre chaque balle
+            gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une balle
+        }
+
+        // Affichage du score actuel au centre
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.fillText("Score: " + getScore(), width / 2, textY);
     }
 }
