@@ -186,10 +186,11 @@ public void start(Stage stage) throws Exception {
     // * Initialisation des plateformes et de la balle
     joueur1 = new Controller(200, height / 2, 10, 100, "newplat.png");
     joueur2 = new Controller(width - 200, height / 2, 10, 100, "newplat.png");
+    
     balle = new Balle(speedBall);
-    balle.setPosX(width / 2);
-    balle.setPosY(height / 2);
-
+    balle.setVx(-speedBall);
+    balle.setVy(-speedBall);
+       
     // * Configuration des événements clavier
     Scene scene = new Scene(new StackPane(canvas));
 
@@ -221,6 +222,8 @@ public void start(Stage stage) throws Exception {
 }
 
 private void run(GraphicsContext gc) {
+
+    
     // Effacer l'écran
     gc.setFill(Color.BLACK);
     gc.fillRect(0, 0, width, height);
