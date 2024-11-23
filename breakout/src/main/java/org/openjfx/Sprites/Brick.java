@@ -54,7 +54,7 @@ public class Brick extends Sprite {
     private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
 
     //Powerup
-    private PowerUp powerup ;
+    private PowerUp powerup;
 
     //Hitboxs de la Brique
     //réglages des dimensions

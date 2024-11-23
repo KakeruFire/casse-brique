@@ -63,12 +63,13 @@ public class Levels {
         if (i >= level.length) i = level.length - 1;
 
         Random random = new Random(); // Création d'un générateur de nombres aléatoires
-
+        PowerUp.setPowerUpCount(0);
         for (int j = 0; j < brickRows; j++) {
             for (int k = 0; k < brickCols; k++) {
                 int x = k * (Brick.getBrickWidth() + Brick.getGap()) + 5;
                 int y = j * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight() + 50; //+50 pour prendre en compte la scorebar
 
+                PowerUp.allPowerUpsClear();
                 if (level[i][j][k] == 0) {
                     Brick.getAllBrick()[j][k] = null;
                 } else if (level[i][j][k] == -1) {

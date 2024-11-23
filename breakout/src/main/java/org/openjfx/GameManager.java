@@ -3,6 +3,7 @@ package org.openjfx;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.PowerUp;
 import org.openjfx.Sprites.StartWithBalle;
 
 public class GameManager {
@@ -54,6 +55,8 @@ public class GameManager {
         BreakOut.getInstance().getActivePowerUps().clear();
 
         plateforme.setWidth(plateforme.getPWidth());
+        BreakOut.getActivePowerUps().clear();
+        PowerUp.reset();
 
     }
 

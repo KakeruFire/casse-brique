@@ -11,6 +11,7 @@ import java.util.Iterator;
 
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
+import org.openjfx.Sprites.PowerUp.PowerUpType;
 import org.openjfx.Sprites.ProgressBar;
 
 import javafx.scene.input.MouseEvent;
@@ -93,7 +94,7 @@ public class BreakOut extends Application {
     private Brick[][] allBrick = Brick.getAllBrick();
     //?private int gap = Brick.getGap();
 
-    private ArrayList<PowerUp> activePowerUps = new ArrayList<>();
+    private static ArrayList<PowerUp> activePowerUps = new ArrayList<>();
 
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
@@ -107,6 +108,9 @@ public class BreakOut extends Application {
 
     public static Score getScore() {
         return sc;
+    }
+    public static ArrayList<PowerUp> getActivePowerUps(){
+        return activePowerUps;
     }
 
     public FinalFlash getFinalFlash() {
@@ -193,9 +197,6 @@ public class BreakOut extends Application {
 
     public Plateforme getPlat() {
         return plateforme;
-    }
-    public ArrayList<PowerUp> getActivePowerUps() {
-        return activePowerUps;
     }
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
@@ -394,22 +395,29 @@ public class BreakOut extends Application {
                     powerup.updatePosition(); // Faire tomber le power-up
                     // Vérifie la collision avec la plateforme
                     if (powerup.isCollide(plateforme)){
-                        powerup.applyEffect(loop); // Applique l'effet via PowerUp
+                        if(powerup.getType().toString().equals("Expand Platform") || powerup.getType().toString().equals("Shrink Platform")){
+                            if(powerup.isSame(loop)){
+                                activePowerUps.remove(powerup);
+                            }
+                        }else{
+                            powerup.applyEffect(loop);
+                        }
                     } else if (powerup.getPosY() > height) {
                         activePowerUps.remove(powerup); // Retire si le power-up tombe en dehors de l’écran
                     }
-                }  
+                }
+                powerup.verifDoublePU(loop);
             }else{
                 if(!finalFlash.isStart() && finalFlash.isFinish() && !isPaused){
                     if(powerup.deactivate(loop)){
                         activePowerUps.remove(powerup);
-                        powerup.verifDoublePU();
                     }
                 }else{
                     powerup.setActivationTime(powerup.getActivationTime() + 1);
                 }
             }
         }
+        PowerUp.reset();
     }
 
     public static void main(String[] args) {
