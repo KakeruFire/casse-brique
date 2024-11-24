@@ -1,5 +1,7 @@
 package org.openjfx.Sprites;
 
+import java.util.function.BooleanSupplier;
+
 import org.openjfx.Sound;
 
 import javafx.scene.input.KeyEvent;
@@ -57,5 +59,9 @@ public class StartWithBalle extends Start {
      */
     public static void setIsMoving(boolean moving) {
         isMoving = moving;
+    }
+
+    public static boolean getIsMoving() {
+        return isMoving;
     }
 }

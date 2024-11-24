@@ -2,7 +2,6 @@ package org.openjfx;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
-import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
@@ -47,7 +46,7 @@ public class BreakOut extends Application {
 
     // Initialisation de la plateforme
     private Plateforme plateforme;
-    private IAPlateforme ia;
+    // TODO : private IAPlateforme ia; 
 
     // Initialisation du NbDeVies
     private static int NbDeVies = 3;
