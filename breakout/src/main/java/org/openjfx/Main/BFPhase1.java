@@ -104,6 +104,13 @@ public class BFPhase1 {
     public static void setLoopStart(long loopStart) {
         BFPhase1.loopStart = loopStart;
     }
+    /**
+     * Méthode qui permet de modifier le champ subPhase qui indique le numéro de la sous-phase actuelle
+     * @param subPhase un entier qui est le nouveau subPhase
+     */
+    public static void setSubPhase(int subPhase) {
+        BFPhase1.subPhase = subPhase;
+    }
     //!---------------Méthode de fonctionnement-------------------------------
     /**
      * Méthode qui gère le combat de boss et ses mécaniques
