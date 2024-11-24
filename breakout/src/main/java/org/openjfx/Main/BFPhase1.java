@@ -111,6 +111,13 @@ public class BFPhase1 {
     public static void setSubPhase(int subPhase) {
         BFPhase1.subPhase = subPhase;
     }
+    /**
+     * Méthode qui permet d'obtenir le champ duration qui est la durée d'invincibilité du boss
+     * @return un entier qui est la valeur du champ duration
+     */
+    public static long getDuration() {
+        return duration;
+    }
     //!---------------Méthode de fonctionnement-------------------------------
     /**
      * Méthode qui gère le combat de boss et ses mécaniques

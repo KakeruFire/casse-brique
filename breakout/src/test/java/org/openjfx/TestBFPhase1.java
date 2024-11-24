@@ -1,6 +1,7 @@
 package org.openjfx;
 
 import java.awt.Canvas;
+import java.time.Duration;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -53,9 +54,8 @@ public class TestBFPhase1 {
         BFPhase1.setLoopStart(10);
         BFPhase1.setCurrentLoop(10);
         BFPhase1.getBoss().setInvincible(false);
-        BFPhase1.subPhaseStop();
         //On test si le boss est redevenu invincible après 14.99 secondes
-        for (int i = 0; i < 1498; i++) {
+        for (int i = 0; i < BFPhase1.getDuration() - 1; i++) {
             BFPhase1.subPhaseStop();
             assertTrue(BFPhase1.getBoss().isInvincible() == false);
         }
