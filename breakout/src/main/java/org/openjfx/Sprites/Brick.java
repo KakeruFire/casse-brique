@@ -1,7 +1,5 @@
 package org.openjfx.Sprites;
 
-import java.util.Random;
-
 import org.openjfx.BreakOut;
 import org.openjfx.Levels;
 

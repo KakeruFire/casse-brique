@@ -2,8 +2,6 @@ package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
 
-import javafx.application.Platform;
-
 /**
  * La classe <code>PowerUp</code> représente un power-up dans le jeu.
  * Un power-up est un objet qui peut être ramassé par le joueur et qui lui
@@ -175,7 +173,7 @@ public class PowerUp extends Sprite {
     }
 
     public static void allPowerUpsClear() {
-        for (PowerUp p : allPowerUps) {
+        for (@SuppressWarnings("unused") PowerUp p : allPowerUps) {
             p = null;
         }
     }
@@ -275,6 +273,8 @@ public class PowerUp extends Sprite {
                 }
                 shrink(loop); // On l'active
                 isShrink = true;
+                break;
+            default:
                 break;
         }
         this.activate(loop); // Active le power-up après avoir appliqué son effet
