@@ -5,7 +5,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.openjfx.*;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.StartWithBalle;

@@ -3,22 +3,20 @@ package org.openjfx.Sprites;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-public class Projectile extends Rectangle {
-    private double speedX;
-    private double speedY;
+public class Projectile extends Sprite {
+    private int speedX;
+    private int speedY;
 
     // Constructeur
-    public Projectile(double x, double y, double width, double height, double speedX, double speedY) {
-        super(width, height, Color.RED); // Rectangle rouge représentant le projectile
-        this.setX(x);
-        this.setY(y);
+    public Projectile(int x, int y, int width, int height, int speedX, int speedY) {
+        super(x,y,width, height); 
         this.speedX = speedX;
         this.speedY = speedY;
     }
 
     // Méthode pour cloner le projectile
     public Projectile cloneProjectile() {
-        return new Projectile(this.getX(), this.getY(), this.getWidth(), this.getHeight(), this.speedX, this.speedY);
+        return new Projectile(Plateforme.getPWidth()/2, Plateforme, this.getWidth(), this.getHeight(), this.speedX, this.speedY);
     }
 
     // Méthode de déplacement
@@ -33,7 +31,7 @@ public class Projectile extends Rectangle {
     }
 
     // Détection si hors de l'écran
-    public boolean isOutOfScreen(double screenWidth, double screenHeight) {
+    public boolean isOutOfScreen(int screenWidth, int screenHeight) {
         return this.getX() < 0 || this.getX() > screenWidth || this.getY() < 0 || this.getY() > screenHeight;
     }
 }

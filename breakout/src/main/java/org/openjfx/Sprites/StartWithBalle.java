@@ -1,7 +1,5 @@
 package org.openjfx.Sprites;
 
-import java.util.function.BooleanSupplier;
-
 import org.openjfx.Sound;
 
 import javafx.scene.input.KeyEvent;
