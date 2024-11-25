@@ -52,9 +52,9 @@ public class GameManager {
         Balle.setIsStuck(true);
         StartWithBalle.setIsMoving(false);
         balle.replaceBall();
-        BreakOut.getInstance().getActivePowerUps().clear();
+        BreakOut.getActivePowerUps().clear();
 
-        plateforme.setWidth(plateforme.getPWidth());
+        plateforme.setWidth(Plateforme.getPWidth());
         BreakOut.getActivePowerUps().clear();
         PowerUp.reset();
 

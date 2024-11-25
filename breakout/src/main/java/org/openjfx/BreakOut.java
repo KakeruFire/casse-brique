@@ -6,12 +6,8 @@ import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.PowerUp;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Iterator;
-
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
-import org.openjfx.Sprites.PowerUp.PowerUpType;
 import org.openjfx.Sprites.ProgressBar;
 
 import javafx.scene.input.MouseEvent;
