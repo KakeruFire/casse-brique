@@ -1,7 +1,6 @@
 package org.openjfx.Sprites;
 
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
+import org.openjfx.BreakOut;
 
 public class Projectile extends Sprite {
     private int speedX;
@@ -9,29 +8,32 @@ public class Projectile extends Sprite {
 
     // Constructeur
     public Projectile(int x, int y, int width, int height, int speedX, int speedY) {
-        super(x,y,width, height); 
+        super(x, y, width, height);
         this.speedX = speedX;
         this.speedY = speedY;
     }
 
     // Méthode pour cloner le projectile
     public Projectile cloneProjectile() {
-        return new Projectile(Plateforme.getPWidth()/2, Plateforme, this.getWidth(), this.getHeight(), this.speedX, this.speedY);
+        return new Projectile(Plateforme.getPWidth() / 2 - width / 2, Plateforme.getPHeight() / 2 + height,
+                this.getWidth(), this.getHeight(), this.speedX, this.speedY);
     }
 
     // Méthode de déplacement
     public void move() {
-        this.setX(this.getX() + speedX);
-        this.setY(this.getY() + speedY);
-    }
-
-    // Détection des collisions avec une brique
-    public boolean collidesWith(Rectangle other) {
-        return this.getBoundsInParent().intersects(other.getBoundsInParent());
+        this.setPosX(this.posX + speedX);
+        this.setPosY(this.posY + speedY);
     }
 
     // Détection si hors de l'écran
-    public boolean isOutOfScreen(int screenWidth, int screenHeight) {
-        return this.getX() < 0 || this.getX() > screenWidth || this.getY() < 0 || this.getY() > screenHeight;
+    public boolean isOutOfScreen() {
+        return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
+                || this.posX > BreakOut.getScreenHeight();
     }
+
+    public void shoot() {
+        Projectile projectile = cloneProjectile();
+        projectile.add();
+    }
+
 }
