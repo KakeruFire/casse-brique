@@ -9,6 +9,47 @@ import org.openjfx.Sprites.Sprite;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+/**
+ * La classe BrickMulti est hérité de Brick et représente les briques ou une
+ * brique.
+ * 
+ * Les différents types de briques:
+ * <ul>
+ * <li><strong>Brique de n niveau de résistance</strong></li>
+ * <li><strong>Brique incassable</strong> ayant une résistance négative pour les
+ * dinstinguer des autres</li>
+ * </ul>
+ * <h4>Voici les principales méthodes de la classe:</h4>
+ * <ul>
+ * <li><strong>brickInit(int i)</strong> : rempli le tableau de brique allBrick
+ * selon l'index du niveau souhaité i</li>
+ * <li><strong>display(GraphicsContext gc)</strong> : affiche toutes les briques
+ * du tableau de brique allBrick</li>
+ * <li><strong>boolean isDead()</strong> : informe si la brique est 'morte'
+ * (détruite -> résistance à 0)</li>
+ * <li><strong>dicrease()</strong> : diminue la résistance de la brique</li>
+ * <li><strong>morph()</strong> : change l'apparence de la brique selon son
+ * niveau de résistance</li>
+ * </ul>
+ * <h5>Méthode qui empêche une brique de se faire anhiler en un coup si c'est le
+ * cas</h5>
+ * <ul>
+ * <li><strong>setLoopStart(long loop)</strong> : Methode qui fait que loopStart
+ * a la valeur du tour de boucle actuel et fait en sorte aussi que la brique
+ * devient invincible</li>
+ * <li><strong>setLoopStop(long loop)</strong> : Methode qui fait que loopStop
+ * devient le tour de boucle ou la brique doit redevenir vincible</li>
+ * <li><strong>resetInvincible()</strong> : Methode qui rend la brique vincible
+ * en renitialisant invincible, loopStart et loopStop par leur valeur par
+ * défaut</li>
+ * <li><strong>isMoment()</strong> : Methode qui calcul le moment ou la brique
+ * doit redevenir vincible. Et si ce moment est venu alors la brique redevenient
+ * vincible</li>
+ * </ul>
+ * 
+ * @author Mohamed Khatiri
+ * @version 2.5
+ */
 public class BrickMulti extends Sprites.Brick {
     private int posX, posY;
     private String imageName;

@@ -1,3 +1,5 @@
+package org.openjfx;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import org.openjfx.BrickMulti;
