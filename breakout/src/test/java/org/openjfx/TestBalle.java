@@ -1,4 +1,4 @@
-package org.openjfx.Sprites;
+package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.AfterEach;
