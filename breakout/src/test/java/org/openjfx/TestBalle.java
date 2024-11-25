@@ -4,6 +4,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openjfx.BreakOut;
+import org.openjfx.Sprites.Balle;
+import org.openjfx.Sprites.Brick;
+import org.openjfx.Sprites.Plateforme;
+
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 
@@ -30,23 +35,24 @@ public class TestBalle {
 
     @Test
     public void testCollisionAvecRaquette() {
-        Plateforme raquette = new Plateforme(200, 500, 100, 20);
+        Plateforme raquette = new Plateforme(200, 500, 100, 20, "");
         balle.setPosX(210);
         balle.setPosY(490);
-        assertTrue(balle.checkCollisionWithRaquette(raquette), "La collision avec la raquette n'est pas détectée correctement.");
+        assertTrue(balle.checkCollisionWithRaquette(raquette),
+                "La collision avec la raquette n'est pas détectée correctement.");
     }
 
     @Test
     public void testCollisionAvecBrique() {
-        Brick brique = new Brick(100, 100, 50, 20);
+        Brick brique = new Brick(100, 100, 50, "20");
         balle.setPosX(110);
         balle.setPosY(110);
-        assertTrue(balle.isCollideWithBrick(brique), "La collision avec une brique n'est pas détectée correctement.");
+        assertTrue(balle.isCollideWithSprite(brique), "La collision avec une brique n'est pas détectée correctement.");
     }
 
     @Test
     public void testChangerTrajectoireSurCollision() {
-        Brick brique = new Brick(100, 100, 50, 20);
+        var brique = new Brick(100, 100, 50, "20");
         balle.setVy(5);
         balle.changeTrajectory(brique);
         assertEquals(-5, balle.getVy(), "La trajectoire verticale après collision est incorrecte.");
@@ -55,7 +61,8 @@ public class TestBalle {
     @Test
     public void testCollisionAvecMurHorizontal() {
         balle.setPosX(0); // Position à gauche de l'écran
-        assertTrue(balle.checkCollisionWithWallHori(BreakOut.getScreenWidth()), "La collision avec le mur horizontal n'est pas détectée.");
+        assertTrue(balle.checkCollisionWithWallHori(BreakOut.getScreenWidth()),
+                "La collision avec le mur horizontal n'est pas détectée.");
     }
 
     @Test
@@ -66,9 +73,9 @@ public class TestBalle {
 
     @Test
     public void testCollisionAvecLeSol() {
-        Plateforme plateforme = new Plateforme(200, 600, 100, 20);
+        Plateforme plateforme = new Plateforme(200, 600, 100, 20, "");
         balle.setPosY(610);
-        assertTrue(balle.checkCollisionWiththeground(plateforme), "La collision avec le sol n'est pas détectée.");
+        assertTrue(balle.checkCollisionWithGround(plateforme), "La collision avec le sol n'est pas détectée.");
     }
 
     @Test
@@ -101,20 +108,26 @@ public class TestBalle {
 
     @Test
     public void testMiseAJourPosition() {
+        Plateforme raquette = new Plateforme(200, 500, 100, 20, "");
         balle.setVx(3);
         balle.setVy(4);
-        balle.updatePosition();
-        assertEquals((BreakOut.getScreenWidth() / 2) + 3, balle.getPosX(), "La position X après mise à jour est incorrecte.");
-        assertEquals((BreakOut.getScreenHeight() / 2) + 4, balle.getPosY(), "La position Y après mise à jour est incorrecte.");
+        balle.updatePosition(raquette, false);
+        assertEquals((BreakOut.getScreenWidth() / 2) + 3, balle.getPosX(),
+                "La position X après mise à jour est incorrecte.");
+        assertEquals((BreakOut.getScreenHeight() / 2) + 4, balle.getPosY(),
+                "La position Y après mise à jour est incorrecte.");
     }
 
     @Test
     public void testReinitialisationPosition() {
+        Plateforme raquette = new Plateforme(200, 500, 100, 20, "");
         balle.setPosX(100);
         balle.setPosY(100);
-        balle.resetPosition();
-        assertEquals(BreakOut.getScreenWidth() / 2, balle.getPosX(), "La position X après réinitialisation est incorrecte.");
-        assertEquals(BreakOut.getScreenHeight() / 2, balle.getPosY(), "La position Y après réinitialisation est incorrecte.");
+        balle.resetPosition(raquette);
+        assertEquals(BreakOut.getScreenWidth() / 2, balle.getPosX(),
+                "La position X après réinitialisation est incorrecte.");
+        assertEquals(BreakOut.getScreenHeight() / 2, balle.getPosY(),
+                "La position Y après réinitialisation est incorrecte.");
     }
 
     @Test
@@ -122,7 +135,7 @@ public class TestBalle {
         Canvas canvas = new Canvas(800, 600);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         try {
-            balle.drawball(gc);
+            balle.draw(gc);
             System.out.println("Test de dessin de la balle réussi.");
         } catch (Exception e) {
             fail("Erreur lors du dessin de la balle : " + e.getMessage());
