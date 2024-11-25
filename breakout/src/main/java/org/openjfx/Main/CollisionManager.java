@@ -1,6 +1,9 @@
-package org.openjfx;
+package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
+import org.openjfx.Levels;
+import org.openjfx.Score;
+import org.openjfx.Sound;
 import org.openjfx.IA.IAPlateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
@@ -8,17 +11,31 @@ import org.openjfx.Sprites.FinalFlash;
 
 public class CollisionManager {
 
-    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop,
-            Score sc, Sound effect) {
-        int brickRows = Levels.getBrickRows();
-        int brickCols = Levels.getBrickCols();
+    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop, Score sc, Sound effect) {
+        int brickCols;
+        int brickRows;
+        if(!BreakOut.isBossFight()){
+            brickRows = Levels.getBrickRows();
+            brickCols = Levels.getBrickCols();
+        }else{
+            brickRows = BFPhase1.getBricksrows();
+            brickCols = BFPhase1.getBrickscols();
+        }
         boolean ff = false;
         int checkNull = 0;
-
+        //Collsion avec le boss:
+        if(BreakOut.isBossFight()){
+            BFPhase1.handleCollision(balle, finalFlash);
+        }
+        //Collision avec les briques
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                Brick brick = allBrick[i][j];
-
+                Brick brick;
+                if(BreakOut.isBossFight()){
+                    brick = BFPhase1.getBricks()[i][j];
+                }else{
+                    brick = allBrick[i][j];
+                }
                 if (brick != null && !brick.isDead()) {
 
                     if (!brick.isInvincible() && finalFlash.isCollide(brick)) {
@@ -58,13 +75,14 @@ public class CollisionManager {
                 ff = false;
             }
         }
-
-        if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
-            // les
-            // briques
-            // ont été
-            // supprimées
-            BreakOut.getInstance().resetGame(true);
+        if(!BreakOut.isBossFight()){
+            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
+                // les
+                // briques
+                // ont été
+                // supprimées
+                BreakOut.getInstance().resetGame(true);
+            }
         }
     }
 

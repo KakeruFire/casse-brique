@@ -1,6 +1,6 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.BreakOut;
+import org.openjfx.Main.BreakOut;
 
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
@@ -122,6 +122,34 @@ public class Balle extends AnimatedSprite {
             }
         }
     }
+    /**
+     * Modifie la trajectoire de la balle en fonction de l'impact avec le boss
+     * 
+     * @param brique la brique touchée
+     * @return true si le boss a été touché et false sinon
+     */
+    public boolean changeTrajectory(Boss boss) {
+        if (this.isCollideWithSprite(boss)) {
+            // Collision avec le haut et le bas
+            boolean b = false;
+            if (this.isCollideWithSprite(boss.getUp()) || this.isCollideWithSprite(boss.getDown())) {
+                this.vy = -this.vy;
+                b = true;
+            }
+            // Collision avec les côté
+            if (this.isCollideWithSprite(boss.getLeft()) || this.isCollideWithSprite(boss.getRight())) {
+                this.vx = -this.vx;
+                if(b) this.vy = -this.vy;
+            }
+            if(this.vx == 0){
+                if(this.isCollideWithSprite(boss.getUp())){
+                    this.vy = -Math.abs(this.vy);
+                }else{
+                    this.vy = Math.abs(this.vy);
+                }
+            }return true;
+        }return false;
+    }
 
     /**
      * Vérifie la collision avec les murs horizontaux (gauche et droite)
@@ -145,7 +173,7 @@ public class Balle extends AnimatedSprite {
      */
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY - this.radius * 2 <= 55) // Si la balle est au-dessus du plafond (55 pour qu'elle ne rentre pas
+        if (this.posY <= 50) // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
                                                // dans la scorebar)
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée

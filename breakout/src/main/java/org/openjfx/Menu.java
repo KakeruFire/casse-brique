@@ -4,6 +4,8 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
+import org.openjfx.Main.BreakOut;
+import org.openjfx.Main.GameManager;
 import org.openjfx.Sprites.Button;
 
 /**
@@ -67,6 +69,9 @@ public class Menu {
      */
     public int getInWichWorld() {
         return inWichWorld;
+    }
+    public Button getBtnPause() {
+        return btnPause;
     }
 
     // Création des boutons du menu principal
@@ -207,6 +212,9 @@ public class Menu {
             BreakOut.setGameStarted(false);
             BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
             BreakOut.setInMenu(true);
+            if(BreakOut.isBossFight()){
+                BreakOut.setBossFight(false);
+            }
         } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)
                 && BreakOut.getCurrentLvl() != 9) {
             BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
@@ -233,11 +241,22 @@ public class Menu {
             BreakOut.setInMenu(true);
             BreakOut.setGameStarted(false);
             BreakOut.setIsPaused(false); // Sort de la pause
+            if(BreakOut.isBossFight()){
+                BreakOut.setBossFight(false);
+            }
         } else if (btnRetry.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setIsPaused(false); // Reprendre la partie
             BreakOut.setInMenu(false);
             GameManager.chargerNiveau();
             BreakOut.getOst().resetMusic();
+        }
+    }
+    public void handleBossButton(double mouseX, double mouseY){
+        if(btnBoss.isButtonClicked(mouseX, mouseY)){
+            BreakOut.setBossFight(true);
+            BreakOut.setInMenu(false);
+            BreakOut.setGameStarted(true);
+            GameManager.chargerNiveau();
         }
     }
 
@@ -256,6 +275,8 @@ public class Menu {
             case 1:
                 handleWorldMenu(mouseX, mouseY);
                 break;
+            case 4:
+                handleBossButton(mouseX, mouseY);
             case 5:
                 handleGameOverMenu(mouseX, mouseY);
                 break;
@@ -307,7 +328,7 @@ public class Menu {
         gc.fillRect(0, 0, width, height);
         btnRetour.draw(gc, "Retour", "#402E2E");
         if (inWhichMenu == 4) { // Si on est dans le menu des niveaux du monde 3
-            btnBoss.setDisable(true);
+            btnBoss.setDisable(false);
             btnBoss.draw(gc, "BOSS", "#402EAA");
             setDisableLvlBtns(true);
         } else {

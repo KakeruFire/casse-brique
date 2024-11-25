@@ -1,5 +1,8 @@
 package org.openjfx.Sprites;
 
+import java.util.Random;
+
+import org.openjfx.Main.BreakOut;
 import org.openjfx.Levels;
 
 import javafx.scene.canvas.GraphicsContext;

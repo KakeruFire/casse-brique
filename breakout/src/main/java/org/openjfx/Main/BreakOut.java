@@ -1,5 +1,9 @@
-package org.openjfx;
+package org.openjfx.Main;
 
+import org.openjfx.Levels;
+import org.openjfx.Menu;
+import org.openjfx.Score;
+import org.openjfx.Sound;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Button;
@@ -76,6 +80,7 @@ public class BreakOut extends Application {
     private static boolean isGameOver = true; // Permet de savoir si le joueur a perdu ou pas
     private static int currentLvl = 0;
     private static boolean isPaused = false; // Variable qui permet de 'stopper' le jeu (niveau) actuellement joué
+    private static boolean bossFight = false; //Si on est dans le combat de boss
 
     // Initialisation de la balle
     private Balle balle;
@@ -84,10 +89,7 @@ public class BreakOut extends Application {
 
     // Initialisation des briques
     
-    //? private int brickRows = Levels.getBrickRows();
-    //? private int brickCols = Levels.getBrickCols();
     private Brick[][] allBrick = Brick.getAllBrick();
-    //?private int gap = Brick.getGap();
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
@@ -102,6 +104,9 @@ public class BreakOut extends Application {
 
     public FinalFlash getFinalFlash() {
         return finalFlash;
+    }
+    public static boolean isBossFight() {
+        return bossFight;
     }
 
     // Initialisation du son
@@ -181,7 +186,9 @@ public class BreakOut extends Application {
     public Plateforme getPlat() {
         return plateforme;
     }
-
+    public static void setBossFight(boolean bossFight) {
+        BreakOut.bossFight = bossFight;
+    }
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
@@ -266,7 +273,7 @@ public class BreakOut extends Application {
             menu.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
-        } else if (gameStarted) {
+        }else if (gameStarted) {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
@@ -287,6 +294,13 @@ public class BreakOut extends Application {
                 }
 
             }
+            if(bossFight){
+                if(BFPhase1.bossFight(gc, loop)){
+                    resetGame(true);
+                }
+            }else{
+                Brick.display(gc);
+            }
 
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
@@ -294,9 +308,7 @@ public class BreakOut extends Application {
             } else {
                 balle.draw(gc);
             }
-            Brick.display(gc);
             plateforme.draw(gc);
-
             if (finalFlash.isStart()) {
                 if (!isPaused) {
                     finalFlash.drawAnimation(gc, loop);
@@ -314,10 +326,12 @@ public class BreakOut extends Application {
                 menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
             }
             // Gérer les collisions
-            CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
-            CollisionManager.handlePlatformCollision(balle, plateforme);
-            CollisionManager.handleWallCollisions(balle, width);
-            CollisionManager.handleGroundCollision(balle, plateforme);
+            if(!isPaused){
+                CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
+                CollisionManager.handlePlatformCollision(balle, plateforme);
+                CollisionManager.handleWallCollisions(balle, width);
+                CollisionManager.handleGroundCollision(balle, plateforme);
+            }
 
         } else {
             balle.resetPosition(plateforme);
@@ -351,7 +365,7 @@ public class BreakOut extends Application {
         double mouseY = event.getY();
 
         // Si on est dans le jeu, on vérifie si le bouton Pause est cliqué
-        if (!isPaused && gameStarted && menu.btnPause.isButtonClicked(mouseX, mouseY)) {
+        if (!isPaused && gameStarted && menu.getBtnPause().isButtonClicked(mouseX, mouseY)) {
             isPaused = true; // Met le jeu en pause
             inMenu = true;
             inWhichMenu = 6;

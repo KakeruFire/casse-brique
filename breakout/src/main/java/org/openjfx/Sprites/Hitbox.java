@@ -9,9 +9,11 @@ import javafx.scene.paint.Color;
  * <h3>Les principales méthodes de la classe: </h3>
  * <ul>
  * <li><strong>drawHitbox(GraphicsContext gc)</strong> Méthode qui affiche la Hitbox selon ses attributs</li>
+ * <li><strong>drawHitbox(GraphicsContext gc, String hexa)</strong> Méthode qui affiche la Hitbox selon ses attributs</li>
+ * <li><strong>boolean isCollide(Hitbox hitbox)</strong>  Méthode qui informe si this touche une autre hitbox.</li>
  * </ul>
  * @author Elias Dai
- * @version 2.2
+ * @version 2.3
  */
 public class Hitbox{
     protected int posX, posY;//position en x et en y
@@ -89,6 +91,16 @@ public class Hitbox{
         this.height = height;
     }
 
+    /**
+    * Méthode qui affiche la Hitbox selon ses attributs
+    * @param gc le GraphicsContext ou la hitbox sera affiché
+    * @param hexa un String qui est le code hexadécimal de la couleur de la Hitbox
+    */
+    public void drawHitbox(GraphicsContext gc, String hexa){
+        gc.setFill(Color.web(hexa));
+        gc.fillRect(this.posX, this.posY, this.width, this.height);
+
+    }
     /**
     * Méthode qui affiche la Hitbox selon ses attributs
     * @param gc le GraphicsContext ou la hitbox sera affiché
