@@ -399,7 +399,6 @@ public class BreakOut extends Application {
                             if(powerup.isSame(loop)){
                                 activePowerUps.remove(powerup);
                             }
-                            powerup.verifDoublePU(loop);
                         }else{
                             powerup.applyEffect(loop);
                         }
@@ -411,6 +410,7 @@ public class BreakOut extends Application {
                 if(!finalFlash.isStart() && finalFlash.isFinish() && !isPaused){
                     if(powerup.deactivate(loop)){
                         activePowerUps.remove(powerup);
+                        powerup.verifDoublePU(loop);
                     }
                 }else{
                     powerup.setActivationTime(powerup.getActivationTime() + 1);
