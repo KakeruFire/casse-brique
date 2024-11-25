@@ -1,8 +1,5 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.Sprites.Sprite;
-import org.openjfx.Sprites.Plateforme;
-
 import javafx.scene.input.KeyEvent;
 
 /**

@@ -266,7 +266,7 @@ public class Brick extends Sprite {
                     if (allBrick[i][j].hasPowerUp()) {
                         PowerUp powerUp = allBrick[i][j].getPowerUp();
                         if (powerUp != null) {
-                            gc.drawImage(powerUp.getImage(), allBrick[i][j].posX, allBrick[i][j].posY, brickWidth, brickHeight);
+                            gc.drawImage(powerUp.getImage(), allBrick[i][j].posX+30, allBrick[i][j].posY, 20, 20);
                         }
                     }
                 }

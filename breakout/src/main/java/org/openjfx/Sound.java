@@ -68,6 +68,8 @@ public class Sound {
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/gameOver.wav");// 3
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/brickHurt.mp3");// 4
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/nope.mp3");// 5
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/bombExplodes.mp3");// 6
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBomb.mp3");// 7
     }
 
     public ArrayList<String> getTracks() {

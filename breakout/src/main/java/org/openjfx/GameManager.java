@@ -21,7 +21,7 @@ public class GameManager {
         int NbDeVies = BreakOut.getInstance().getNbDeVies() - 1;
         BreakOut.getInstance().setNbDeVies(NbDeVies);
 
-        if (NbDeVies == 0) {
+        if (NbDeVies < 1) {
             // Si plus de vies, fin du jeu et retour au menu Game Over
             BreakOut.setGameStarted(false);
             BreakOut.getInstance().setNbDeVies(3); // Réinitialise les vies pour la prochaine partie

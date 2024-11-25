@@ -5,6 +5,8 @@ import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.PowerUp;
 
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Iterator;
@@ -20,6 +22,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -188,7 +191,7 @@ public class BreakOut extends Application {
         menu = new Menu();
 
         // * Création de la plateforme contrôlée par le joueur
-        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png");
+        plateforme = new Plateforme((width / 2), (height - 70), "plateform.png");
 
         // * Initialisation de la balle
         balle = new Balle(speedBall);
@@ -210,6 +213,14 @@ public class BreakOut extends Application {
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Cooking Brick");
+        try {
+            Image icon =new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/CookingBrickLogo.png")));
+            stage.getIcons().add(icon);
+        } catch (Exception e) {
+            System.out.println("Erreur lors du chargement de l'icône : " + e.getMessage());
+            e.printStackTrace();
+        }
+        
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 

@@ -1,101 +1,116 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
-
-import javafx.application.Platform;
+import org.openjfx.GameManager;
 
 /**
- * La classe <code>PowerUp</code> représente un power-up dans le jeu. 
- * Un power-up est un objet qui peut être ramassé par le joueur et qui lui accorde un avantage temporaire.
+ * La classe <code>PowerUp</code> représente un power-up dans le jeu.
+ * Un power-up est un objet qui peut être ramassé par le joueur et qui lui
+ * accorde un avantage temporaire.
  * 
  * <h3>Créer un nouveau PowerUp</h3>
  * Ce guide décrit comment ajouter un nouveau type de power-up à cette classe.
  * 
  * <h4>Étapes pour créer un nouveau power-up :</h4>
  * <ol>
- *   <li>
- *      <strong>Définir le type du PowerUp :</strong> 
- *      Ajouter une nouvelle valeur dans l'énumération <code>PowerUpType</code>.
- *      Exemple :
- *      <pre>
- *          public enum PowerUpType {
- *              EXTRA_LIFE,
- *              EXPAND_PLATFORM,
- *              YOUR_NEW_POWERUP; // Nouveau type de PowerUp
- *          }
- *      </pre>
- *   </li>
- *   <li>
- *      <strong>Gérer l'effet du PowerUp :</strong>
- *      Implémenter le comportement dans la méthode <code>applyEffect(BreakOut game)</code>.
- *      Exemple :
- *      <pre>
+ * <li>
+ * <strong>Définir le type du PowerUp :</strong>
+ * Ajouter une nouvelle valeur dans l'énumération <code>PowerUpType</code>.
+ * Exemple :
+ * 
+ * <pre>
+ * public enum PowerUpType {
+ *     EXTRA_LIFE,
+ *     EXPAND_PLATFORM,
+ *     YOUR_NEW_POWERUP; // Nouveau type de PowerUp
+ * }
+ * </pre>
+ * 
+ * </li>
+ * <li>
+ * <strong>Gérer l'effet du PowerUp :</strong>
+ * Implémenter le comportement dans la méthode
+ * <code>applyEffect(BreakOut game)</code>.
+ * Exemple :
+ * 
+ * <pre>
  *          case YOUR_NEW_POWERUP:
  *              // Implémentez l'effet ici
  *              game.activateSpecialAbility();
  *              break;
- *      </pre>
- *   </li>
- *   <li>
- *      <strong>Ajouter une probabilité :</strong>
- *      Si nécessaire, modifier le code de génération pour inclure le nouveau type et lui assigner une probabilité.
- *      Exemple :
- *      <pre>
- *          PowerUp.PowerUpType[] nonRandomTypes = {
- *              PowerUp.PowerUpType.EXTRA_LIFE,
- *              PowerUp.PowerUpType.EXPAND_PLATFORM,
- *              PowerUp.PowerUpType.YOUR_NEW_POWERUP // Ajouter ici
- *          };
- *      </pre>
- *   </li>
- *   <li>
- *      <strong>Tester le PowerUp :</strong>
- *      Vérifier que le PowerUp s'affiche correctement et que son effet fonctionne comme prévu.
- *   </li>
+ * </pre>
+ * 
+ * </li>
+ * <li>
+ * <strong>Ajouter une probabilité :</strong>
+ * Si nécessaire, modifier le code de génération pour inclure le nouveau type et
+ * lui assigner une probabilité.
+ * Exemple :
+ * 
+ * <pre>
+ * PowerUp.PowerUpType[] nonRandomTypes = {
+ *         PowerUp.PowerUpType.EXTRA_LIFE,
+ *         PowerUp.PowerUpType.EXPAND_PLATFORM,
+ *         PowerUp.PowerUpType.YOUR_NEW_POWERUP // Ajouter ici
+ * };
+ * </pre>
+ * 
+ * </li>
+ * <li>
+ * <strong>Tester le PowerUp :</strong>
+ * Vérifier que le PowerUp s'affiche correctement et que son effet fonctionne
+ * comme prévu.
+ * </li>
  * </ol>
  * 
  * <h3>Attributs de la classe :</h3>
  * <ul>
- *   <li><strong>isActive</strong> : Indique si le power-up est actif.</li>
- *   <li><strong>activationTime</strong> : Le moment où le power-up a été activé.</li>
- *   <li><strong>type</strong> : Le type de power-up (défini dans <code>PowerUpType</code>).</li>
- *   <li><strong>duration</strong> : Durée pendant laquelle le power-up reste actif (en millisecondes).</li>
+ * <li><strong>isActive</strong> : Indique si le power-up est actif.</li>
+ * <li><strong>activationTime</strong> : Le moment où le power-up a été
+ * activé.</li>
+ * <li><strong>type</strong> : Le type de power-up (défini dans
+ * <code>PowerUpType</code>).</li>
+ * <li><strong>duration</strong> : Durée pendant laquelle le power-up reste
+ * actif (en millisecondes).</li>
  * </ul>
  * 
  * <h3>Méthodes Clés :</h3>
  * <ul>
- *   <li><code>activate()</code> : Active le power-up.</li>
- *   <li><code>deactivate()</code> : Désactive le power-up.</li>
- *   <li><code>applyEffect(BreakOut game)</code> : Applique l'effet du power-up au jeu.</li>
+ * <li><code>activate()</code> : Active le power-up.</li>
+ * <li><code>deactivate()</code> : Désactive le power-up.</li>
+ * <li><code>applyEffect(BreakOut game)</code> : Applique l'effet du power-up au
+ * jeu.</li>
  * </ul>
  * 
  * @author Marc Younan
  * @version 3.0
  */
 public class PowerUp extends Sprite {
-    private boolean isActive;         // Indique si le power-up est actif
-    private long activationTime;      // Heure d'activation du power-up
-    private PowerUpType type;         // Type de power-up
+    private boolean isActive; // Indique si le power-up est actif
+    private long activationTime; // Heure d'activation du power-up
+    private PowerUpType type; // Type de power-up
     private static final long duration = 10 * 1000; // Durée d'activation du power-up en millisecondes (10 secondes)
 
-     // Tableau statique pour stocker les power-ups
-     private static final int MAX_POWER_UPS = 100;
-     private static final PowerUp[] allPowerUps = new PowerUp[MAX_POWER_UPS];
-     private static int powerUpCount = 0;
+    // Tableau statique pour stocker les power-ups
+    private static final int MAX_POWER_UPS = 100;
+    private static final PowerUp[] allPowerUps = new PowerUp[MAX_POWER_UPS];
+    private static int powerUpCount = 0;
 
     /**
      * Énumération des types de power-ups disponibles.
      */
     public enum PowerUpType {
-        EXTRA_LIFE,        // Ajoute une vie au joueur
-        EXPAND_PLATFORM,   // Élargit la plateforme temporairement
-        RANDOM;   
+        EXTRA_LIFE, // Ajoute une vie au joueur
+        EXPAND_PLATFORM, // Élargit la plateforme temporairement
+        DEATH_BOMB,
+        RANDOM;
 
         @Override
         public String toString() {
             return switch (this) {
                 case EXTRA_LIFE -> "Extra Life";
                 case EXPAND_PLATFORM -> "Expand Platform";
+                case DEATH_BOMB -> "Death Bomb";
                 case RANDOM -> "Random Effect";
             };
         }
@@ -103,14 +118,15 @@ public class PowerUp extends Sprite {
 
     /**
      * Constructeur de la classe PowerUp.
-     * Initialise les propriétés du power-up avec ses paramètres de position, taille, image et type.
+     * Initialise les propriétés du power-up avec ses paramètres de position,
+     * taille, image et type.
      *
-     * @param posX la position en X du power-up
-     * @param posY la position en Y du power-up
-     * @param width la largeur du power-up
-     * @param height la hauteur du power-up
+     * @param posX    la position en X du power-up
+     * @param posY    la position en Y du power-up
+     * @param width   la largeur du power-up
+     * @param height  la hauteur du power-up
      * @param imgName le nom du fichier d'image pour le power-up
-     * @param type le type de power-up
+     * @param type    le type de power-up
      */
     public PowerUp(int posX, int posY, int width, int height, String imgName, PowerUpType type) {
         super(posX, posY, width, height, imgName, new Hitbox(posX, posY, width, height));
@@ -118,7 +134,7 @@ public class PowerUp extends Sprite {
         this.isActive = false;
         allPowerUps[powerUpCount++] = this;
     }
-    
+
     /**
      * Renvoie le type de ce power-up.
      *
@@ -151,7 +167,7 @@ public class PowerUp extends Sprite {
     public void deactivate() {
         this.isActive = false;
     }
-    
+
     /**
      * Renvoie le temps restant avant l'expiration du power-up.
      *
@@ -181,18 +197,32 @@ public class PowerUp extends Sprite {
         if (this.type == PowerUp.PowerUpType.RANDOM) {
             // Sélectionner un type aléatoire parmi les autres types (excluant RANDOM)
             PowerUpType[] types = PowerUpType.values();
-        do {
-            actualType = types[(int) (Math.random() * types.length)];
-        } while (actualType == PowerUpType.RANDOM); // Éviter de sélectionner RANDOM lui-même
-    }
+            do {
+                actualType = types[(int) (Math.random() * types.length)];
+            } while (actualType == PowerUpType.RANDOM); // Éviter de sélectionner RANDOM lui-même
+        }
         switch (actualType) {
             case EXTRA_LIFE:
-                if (game.getNbDeVies()<5)
+                if (game.getNbDeVies() < 5)
                     game.setNbDeVies(game.getNbDeVies() + 1); // Augmente le nombre de vies
                 break;
             // case EXPAND_PLATFORM :
-            //     expanding(game);
-            //     break;
+            // expanding(game);
+            // break;
+            case DEATH_BOMB:
+                BreakOut.getEffect().playSound(6);
+                int NbDeVies = BreakOut.getInstance().getNbDeVies() - 1;
+                BreakOut.getInstance().setNbDeVies(NbDeVies);
+
+                if (NbDeVies < 1) {
+                    // Si plus de vies, fin du jeu et retour au menu Game Over
+                    BreakOut.setGameStarted(false);
+                    BreakOut.getInstance().setNbDeVies(3); // Réinitialise les vies pour la prochaine partie
+                    GameManager.resetGame(BreakOut.getInstance().getScore(), Brick.getAllBrick(), false);
+                }
+                break;
+            default:
+                break;
         }
         this.activate(); // Active le power-up après avoir appliqué son effet
     }
