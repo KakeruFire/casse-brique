@@ -263,16 +263,10 @@ public class PowerUp extends Sprite {
                     BreakOut.setNbDeVies(BreakOut.getNbDeVies() + 1); // Augmente le nombre de vies
                 break;
             case EXPAND_PLATFORM:
-                if (isExpand) { // Si le power up est déjà actif
-                    resetTimer(loop);
-                }
                 expand(loop);
                 isExpand = true; // On actualise le booléen qui indique si le power up est actif
                 break;
             case SHRINK_PLATFORM:
-                if (isShrink) { // Si le power up est déjà actif
-                    resetTimer(loop);
-                }
                 shrink(loop); // On l'active
                 isShrink = true;
                 break;
@@ -349,9 +343,5 @@ public class PowerUp extends Sprite {
                 break;
         }
         return false;
-    }
-
-    public void resetTimer(long loop){
-        activationTime = loop; // Réinitialise le temps du Power Up qui est actif
     }
 }

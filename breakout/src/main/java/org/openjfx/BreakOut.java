@@ -387,7 +387,7 @@ public class BreakOut extends Application {
     }
     
     private void updatePowerUps(GraphicsContext gc){
-       for (int i = 0; i < activePowerUps.size(); i++) {
+        for (int i = 0; i < activePowerUps.size(); i++) {
             PowerUp powerup = activePowerUps.get(i);
             if(!powerup.isUsed()){
                 powerup.draw(gc); // Dessiner le power-up
@@ -399,6 +399,7 @@ public class BreakOut extends Application {
                             if(powerup.isSame(loop)){
                                 activePowerUps.remove(powerup);
                             }
+                            powerup.verifDoublePU(loop);
                         }else{
                             powerup.applyEffect(loop);
                         }
@@ -406,7 +407,6 @@ public class BreakOut extends Application {
                         activePowerUps.remove(powerup); // Retire si le power-up tombe en dehors de l’écran
                     }
                 }
-                powerup.verifDoublePU(loop);
             }else{
                 if(!finalFlash.isStart() && finalFlash.isFinish() && !isPaused){
                     if(powerup.deactivate(loop)){
