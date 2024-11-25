@@ -31,6 +31,7 @@ public class BrickMulti extends Sprites.Brick {
     private boolean invincible;// Si la brique est invincible ou non
     private long loopStart = -1; // tour de boucle quand la balle est devenu invincible
     private long loopStop = -2; // tour de boucle quand la balle doit redevenir vincible
+    private Image image;
 
     // // Hitboxs de la Brique
     // // réglages des dimensions
