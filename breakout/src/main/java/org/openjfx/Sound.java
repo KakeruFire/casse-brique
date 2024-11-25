@@ -217,7 +217,7 @@ public class Sound {
                 ost.loopMusic(0); // Menu principal
                 break;
             case 1:
-                if (ost != null && !isSameSong(ost.mediaPlayer, ost.tracks.get(5))) {
+                if (ost != null && !isSameSong(ost.mediaPlayer, ost.tracks.get(9))) {
                     ost.loopMusic(9); // Musique du menu 1
                 }
                 break;

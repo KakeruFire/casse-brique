@@ -9,8 +9,8 @@ public class Balle extends AnimatedSprite {
     private int vy;
     private int vx;
     private int speed;
-    //? private int vmin;
-    //? private int vmax;
+    private int vmin;
+    private int vmax;
     private static boolean isStuck = true;
 
     /**
@@ -83,9 +83,16 @@ public class Balle extends AnimatedSprite {
      * @return true si collision détectée, sinon false
      */
 
-    public boolean isCollideWithSprite(Hitbox hitbox) {
-        return this.posX + radius >= hitbox.getPosX() && this.posX <= hitbox.getPosX() + hitbox.getWidth() &&
-                this.posY + radius >= hitbox.getPosY() && this.posY <= hitbox.getPosY() + hitbox.getHeight();
+    /**
+     * Vérifie la collision avec un sprite (comme une brique)
+     * 
+     * @param sprite le sprite à vérifier
+     * @return true si collision détectée, sinon false
+     */
+    public boolean isCollideWithSprite(Hitbox sprite) {
+        return this.posX + radius / 2 > sprite.getPosX()
+                && this.posX - radius / 2 < sprite.getPosX() + sprite.getWidth() &&
+                this.posY + radius > sprite.getPosY() && this.posY - radius / 2 < sprite.getPosY() + sprite.getHeight();
     }
 
     /**
@@ -236,6 +243,10 @@ public class Balle extends AnimatedSprite {
 
     public static void release() {
         isStuck = false;
+    }
+
+    public static boolean getisStuck(){
+        return isStuck;
     }
 
     public static void setIsStuck(boolean estBloque) {

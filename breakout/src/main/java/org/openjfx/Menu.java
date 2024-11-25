@@ -446,4 +446,12 @@ public class Menu {
             lvlBtn.draw(gc, String.valueOf(i + 1), "#402E2A");
         }
     }
+
+    public int getWidth(){
+        return width;
+    }
+
+    public int getHeight(){
+        return height;
+    }
 }
