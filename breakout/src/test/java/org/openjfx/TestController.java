@@ -67,7 +67,7 @@ public class TestController{
     @Test
     public void testPositionBoundaryUp() {
         // Placer player1 près de la limite supérieure
-        player1.setPosY(0);
+        player1.setPosY(player1.getHeight()/4);
 
         // Simuler l'appui sur 'Z' pour se déplacer vers le haut, mais la position ne doit pas dépasser 0
         player1.handleKeyPress(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.Z, false, false, false, false), true);
