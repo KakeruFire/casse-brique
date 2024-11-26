@@ -3,6 +3,7 @@ package org.openjfx;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Phase2.BFPhase2;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
 import javafx.scene.input.MouseEvent;
@@ -301,7 +302,9 @@ public class BreakOut extends Application {
             } else {
                 balle.draw(gc);
             }
-            Brick.display(gc);
+            if(!bossFight){
+                Brick.display(gc);
+            }
             plateforme.draw(gc);
 
             if (finalFlash.isStart()) {
@@ -312,6 +315,9 @@ public class BreakOut extends Application {
                 }
             }
             drawScorebar(gc);
+            if(isBossFight()){
+                BFPhase2.bossFight(gc, loop);
+            }
             menu.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 menu.drawPauseMenu(gc);
@@ -321,7 +327,7 @@ public class BreakOut extends Application {
                 menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
             }
             // Gérer les collisions
-            CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
+            if(!bossFight) CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
             CollisionManager.handlePlatformCollision(balle, plateforme);
             CollisionManager.handleWallCollisions(balle, width);
             CollisionManager.handleGroundCollision(balle, plateforme);
