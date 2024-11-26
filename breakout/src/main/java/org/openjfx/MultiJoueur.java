@@ -4,6 +4,7 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
+import org.openjfx.BrickMulti;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -65,10 +66,10 @@ public class MultiJoueur extends Application {
 
     // Initialisation des briques
 
-    // ? private int brickRows = Levels.getBrickRows();
-    // ? private int brickCols = Levels.getBrickCols();
-    private Brick[][] allBrick = Brick.getAllBrick();
-    // ?private int gap = Brick.getGap();
+    private int brickRows = LevelsMulti.getBrickRows();
+    private int brickCols = LevelsMulti.getBrickCols();
+    private BrickMulti[][] allBrick = BrickMulti.getAllBrick();
+    private int gap = BrickMulti.getGap();
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
@@ -171,82 +172,90 @@ public class MultiJoueur extends Application {
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
-public void start(Stage stage) throws Exception {
-    // * Chargement et lecture de la musique d'ouverture
-    ost.loopMusic(0); // Joue la musique d'intro ou du menu principal
+    public void start(Stage stage) throws Exception {
+        // * Chargement et lecture de la musique d'ouverture
+        ost.loopMusic(0); // Joue la musique d'intro ou du menu principal
 
-    // * Création de la zone de dessin
-    canvas = new Canvas(width, height);
-    GraphicsContext gc = canvas.getGraphicsContext2D();
+        // * Création de la zone de dessin
+        canvas = new Canvas(width, height);
+        GraphicsContext gc = canvas.getGraphicsContext2D();
 
-    // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
-    Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-    tl.setCycleCount(Timeline.INDEFINITE);
+        // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+        tl.setCycleCount(Timeline.INDEFINITE);
 
-    // * Initialisation des plateformes et de la balle
-    joueur1 = new Controller(200, height / 2, 10, 100, "newplat.png");
-    joueur2 = new Controller(width - 200, height / 2, 10, 100, "newplat.png");
-    
-    balle = new Balle(speedBall);
-    balle.setVx(-speedBall);
-    balle.setVy(-speedBall);
-       
-    // * Configuration des événements clavier
-    Scene scene = new Scene(new StackPane(canvas));
+        // * Initialisation des plateformes et de la balle
+        joueur1 = new Controller(200, height / 2, 10, 100, "newplat.png");
+        joueur2 = new Controller(width - 200, height / 2, 10, 100, "newplat.png");
 
-    scene.setOnKeyPressed(e -> {
-        joueur1.handleKeyPress(e, true);
-        joueur2.handleKeyPress(e, false);
-    });
-    
-    scene.setOnKeyReleased(e -> {
-        joueur1.handleKeyRelease(e, true);
-        joueur2.handleKeyRelease(e, false);
-    });
+        balle = new Balle(speedBall);
+        balle.setVx(-speedBall);
+        balle.setVy(-speedBall);
 
-    // * Configuration de la fenêtre de jeu
-    stage.setWidth(width);
-    stage.setHeight(height);
-    stage.setTitle("Cooking Brick");
-    stage.setScene(scene);
-    stage.setResizable(false);
+        // * Configuration des événements clavier
+        Scene scene = new Scene(new StackPane(canvas));
 
-    // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
-    canvas.requestFocus();
+        scene.setOnKeyPressed(e -> {
+            joueur1.handleKeyPress(e, true);
+            joueur2.handleKeyPress(e, false);
+        });
 
-    // * Affichage de la fenêtre de jeu
-    stage.show();
+        scene.setOnKeyReleased(e -> {
+            joueur1.handleKeyRelease(e, true);
+            joueur2.handleKeyRelease(e, false);
+        });
 
-    // * Démarrage de la boucle de jeu
-    tl.play();
-}
+        // * Configuration de la fenêtre de jeu
+        stage.setWidth(width);
+        stage.setHeight(height);
+        stage.setTitle("Cooking Brick");
+        stage.setScene(scene);
+        stage.setResizable(false);
 
-private void run(GraphicsContext gc) {
+        // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
+        canvas.requestFocus();
 
-    
-    // Effacer l'écran
-    gc.setFill(Color.BLACK);
-    gc.fillRect(0, 0, width, height);
+        int totalLevels = 1;
 
-    loop++;
+        // Initialisation des niveaux
+        // LevelsMulti.initLevels(totalLevels);
+        // LevelsMulti.allLevelInit();
+        // LevelsMulti.generate(0);
 
-    // Gérer les mouvements des plateformes
-    joueur1.updatePosController();
-    joueur2.updatePosController();
+        // * Affichage de la fenêtre de jeu
+        stage.show();
 
-    // Mettre à jour la position de la balle
-    balle.updatePosition(joueur1, true);
-    balle.updatePosition(joueur2, true);
+        // * Démarrage de la boucle de jeu
+        tl.play();
+    }
 
-    // Dessiner les éléments
-    balle.drawAnimation(gc, loop);
-    balle.draw(gc);
-    joueur1.draw(gc);
-    joueur2.draw(gc);
+    private void run(GraphicsContext gc) {
 
-    // Gérer les collisions
-    CollisionManager.CollisionMulti(balle, joueur1, joueur2, width);
-}
+        // Effacer l'écran
+        gc.setFill(Color.BLACK);
+        gc.fillRect(0, 0, width, height);
+
+        loop++;
+
+        // Gérer les mouvements des plateformes
+        joueur1.updatePosController();
+        joueur2.updatePosController();
+
+        // Mettre à jour la position de la balle
+        balle.updatePosition(joueur1, true);
+        balle.updatePosition(joueur2, true);
+
+        // Dessiner les éléments
+
+        balle.drawAnimation(gc, loop);
+        balle.draw(gc);
+        joueur1.draw(gc);
+        joueur2.draw(gc);
+
+        // Gérer les collisions
+        CollisionManager.CollisionMulti(balle, joueur1, joueur2, width);
+    }
+
     public static void main(String[] args) {
         launch(args);
     }

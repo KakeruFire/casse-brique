@@ -167,7 +167,7 @@ public class Levels {
      * @param jsonFile un String qui est le nom du fichier où sont les niveaux
      * @param world un entier entre 1 et 3 inclus qui est numéro du monde à charger
      */
-    private static void readLevel(String jsonFile, int world){
+    public static void readLevel(String jsonFile, int world){
         level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;
 
         if(world < 1) world = 1;

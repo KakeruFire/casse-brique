@@ -1,104 +1,140 @@
 package org.openjfx;
 
+import java.util.Random;
+
 import org.openjfx.Sprites.Brick;
 
 /**
  * La classe LevelsMulti encapsule tout ce qui concerne les niveaux du jeu
- * multijoueur
+ * multijoueur.
  * 
- * <h4>Voici les principales méthodes de la classe:</h4>
+ * <h4>Voici les principales méthodes de la classe :</h4>
  * <ul>
- * <li><strong>generate(int i)</strong> : Méthode qui génère le niveau d'index i
- * et met les briques ainsi créer dans le tableau allBrick de Brick</li>
- * <li><strong>int[][] aleaLevel(int difficulty)</strong> : Methode qui génère
- * un niveau aléatoirement selon son niveau de difficulté et le renvoie.</li>
- * <li><strong> void allLevelInit()</strong> : Méthode qui génère tous les
- * niveaux dont ceux aléatoires</li>
+ * <li><strong>generate(int i)</strong> : Génère un niveau et place les briques
+ * dans le tableau allBrick de BrickMulti.</li>
+ * <li><strong>aleaLevel(int difficulty)</strong> : Génère un niveau aléatoire
+ * selon une difficulté donnée.</li>
+ * <li><strong>allLevelInit()</strong> : Génère tous les niveaux, y compris les
+ * niveaux aléatoires.</li>
  * </ul>
  * 
  * @author Mohamed Khatiri
  * @version 2.3
  */
 public class LevelsMulti extends Levels {
-    private static final int brickRows = 8;// nombre de brique sur les lignes de tous les niveaux
-    private static final int brickCols = 12;// nombre de brique sur les colonnes de tous les niveaux
+    private static final int brickRows = 12; // Nombre de lignes de briques dans tous les niveaux
+    private static final int brickCols = 3; // Nombre de colonnes de briques dans tous les niveaux
 
-    private static int[][][] level;// Tableaux de tous les niveaux
+    private static int[][][] level; // Tableau contenant tous les niveaux
 
     /**
-     * Méthode qui permet d'obtenir le champ statique level
+     * Initialise le tableau de niveaux.
      * 
-     * @return level un triple tableau d'entier représentant tous les niveaux
+     * @param totalLevels Le nombre total de niveaux à créer.
      */
-    public static int[][][] getLevel() {
-        return level;
+    public static void initLevels(int totalLevels) {
+        if (totalLevels <= 0) {
+            throw new IllegalArgumentException("Le nombre total de niveaux doit être supérieur à 0.");
+        }
+        level = new int[totalLevels][brickRows][brickCols];
     }
 
     /**
-     * Méthode qui permet d'obtenir brickCols qui est le nombre de colonnes dans un
-     * niveau
+     * Retourne le tableau de niveaux.
      * 
-     * @return la valeur de brickCols
+     * @return Tableau de niveaux.
      */
+    public static int[][][] getLevel() {
+        if (level == null) {
+            throw new IllegalStateException("Les niveaux n'ont pas été initialisés.");
+        }
+        return level;
+    }
+
     public static int getBrickCols() {
         return brickCols;
     }
 
-    /**
-     * Méthode qui permet d'obtenir brickRows qui est le nombre de lignes dans un
-     * niveau
-     * 
-     * @return la valeur de brickRows
-     */
     public static int getBrickRows() {
         return brickRows;
     }
 
     /**
-     * Cette méthode statique génère le Levels correspondant à l'entier i
-     * et met les briques ainsi créer dans le tableau allBrick de Brick
+     * Génère le niveau d'indice i et place les briques correspondantes dans
+     * allBrick de BrickMulti.
      * 
-     * @param i un entier i entre 0 et level.length - 1 qui est l'indice du niveau à
-     *          générer.
-     * 
+     * @param i Indice du niveau à générer.
      */
     public static void generate(int i) {
-        if (i < 0)
-            i = 0;
-        if (i > level.length)
-            i = level.length - 1;
+        if (level == null) {
+            throw new IllegalStateException("Les niveaux n'ont pas été initialisés. Appelez initLevels() avant.");
+        }
+        if (i < 0 || i >= level.length) {
+            throw new IllegalArgumentException("Indice de niveau invalide : " + i);
+        }
 
         for (int j = 0; j < brickRows; j++) {
-
             for (int k = 0; k < brickCols; k++) {
                 int x = k * (Brick.getBrickWidth() + Brick.getGap()) + 5;
-                int y = (j) * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight() + 50; // +50 pour
-                                                                                                       // prendre en
-                                                                                                       // compte la
-                                                                                                       // scorebar
+                int y = j * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight() + 50;
 
-                if (level[i][j][k] == 0) {
-                    BrickMulti.getAllBrick()[j][k] = null;
-                } else if (level[i][j][k] == -1) {
-                    BrickMulti.getAllBrick()[j][k] = new BrickMulti(x, y, -1, "Bricks/unbreakableBrick.png");
-                } else {
-                    // On choisi la couleur de la brique selon la ligne
-                    String brickImage = "Bricks/";
-                    switch (j) {
-                        case 0 -> brickImage += "brown";
-                        case 1 -> brickImage += "lightGreen";
-                        case 2 -> brickImage += "purple";
-                        case 3 -> brickImage += "orange";
-                        case 4 -> brickImage += "yellow";
-                        case 5 -> brickImage += "red";
-                        case 6 -> brickImage += "lightBlue";
-                        case 7 -> brickImage += "blue";
-                    }
-                    brickImage += "Brick";
-                    Brick.getAllBrick()[j][k] = new Brick(x, y, level[i][j][k], brickImage);
+                switch (level[i][j][k]) {
+                    case 0:
+                        BrickMulti.getAllBrick()[j][k] = null;
+                        break;
+                    case -1:
+                        BrickMulti.getAllBrick()[j][k] = new BrickMulti(x, y, -1, "Bricks/unbreakableBrick.png");
+                        break;
+                    default:
+                        String[] colors = { "brown", "lightGreen", "purple", "orange", "yellow", "red", "lightBlue",
+                                "blue" };
+                        String brickImage = "Bricks/" + colors[j % colors.length] + "Brick";
+                        BrickMulti.getAllBrick()[j][k] = new BrickMulti(x, y, level[i][j][k], brickImage);
+                        break;
                 }
             }
         }
+    }
 
+    /**
+     * Génère un niveau aléatoire selon la difficulté donnée.
+     * 
+     * @param difficulty Difficulté du niveau.
+     * @return Un tableau 2D représentant le niveau généré.
+     */
+    public static int[][] aleaLevel(int difficulty) {
+        if (difficulty <= 0) {
+            difficulty = 1;
+        }
+
+        int[][] lvl = new int[brickRows][brickCols];
+        Random random = new Random();
+
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                int b = 0;
+                for (int k = 0; k < (int) (difficulty * 1.5); k++) {
+                    int a = random.nextInt(Math.max(1, difficulty / 2));
+                    if (a == 0) {
+                        b++;
+                    }
+                }
+                lvl[i][j] = b >= 6 ? -1 : (b >= 3 ? 3 : 0);
+            }
+        }
+        return lvl;
+    }
+
+    /**
+     * Génère tous les niveaux, y compris les niveaux aléatoires.
+     */
+    public static void allLevelInit() {
+        if (level == null) {
+            throw new IllegalStateException("Les niveaux n'ont pas été initialisés.");
+        }
+
+        for (int i = 5; i < level.length; i++) {
+            level[i] = aleaLevel(i);
+        }
     }
 }

@@ -3,9 +3,6 @@ package org.openjfx;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-import org.openjfx.Sprites.Hitbox;
-import org.openjfx.Sprites.Sprite;
-
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -114,7 +111,6 @@ public class BrickMulti extends Sprites.Brick {
         } else {
             brickImage = new String[] { imageName + 1 + ".png", imageName + 2 + ".png", imageName + 3 + ".png" };
         }
-        BrickId++;
     }
 
     /**
@@ -307,8 +303,8 @@ public class BrickMulti extends Sprites.Brick {
      * GraphicsContext affiché les briques
      */
     public static void display(GraphicsContext gc) {
-        for (int i = 0; i < Levels.getBrickRows(); i++) {
-            for (int j = 0; j < Levels.getBrickCols(); j++) {
+        for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
+            for (int j = 0; j < LevelsMulti.getBrickCols(); j++) {
 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
                     gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth,
