@@ -4,6 +4,7 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Boss;
+import org.openjfx.IA.IAPlateforme;
 
 import javafx.scene.canvas.GraphicsContext;
 
@@ -18,7 +19,7 @@ import javafx.scene.canvas.GraphicsContext;
 * </ul>
 * 
 * @author Elias Dai
-* @version 1.1
+* @version 1.4
 */
 public class BFPhase1 {
     
@@ -34,7 +35,8 @@ public class BFPhase1 {
 
     private static Brick[][] bricks = new Brick[bricksRows][bricksCols];
 
-    private static Boss boss = new Boss();
+    private static Boss boss = new Boss();//le boss
+    private static IAPlateforme ai = new IAPlateforme("keyboard2.png");
     private static int subPhase = 1; //numéro de la sous-phase
     private static long loopStart; //le tour du boucle ou le boss est devenu vulnérable
     private static final long duration = 100 * 15; //15 secondes, la durée de la vulnérabilité du boss
@@ -118,6 +120,13 @@ public class BFPhase1 {
     public static long getDuration() {
         return duration;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ ai qui est la plateforme piloté par intelligence artificielle
+     * @return ai de type IAPlateforme
+     */
+    public static IAPlateforme getAi() {
+        return ai;
+    }
     //!---------------Méthode de fonctionnement-------------------------------
     /**
      * Méthode qui gère le combat de boss et ses mécaniques
@@ -125,18 +134,21 @@ public class BFPhase1 {
      * @param loop un entier qui est le nombre de tour de boucle actuel de la partie
      * @return true si le boss a été  battue
      */
-    public static boolean bossFight(GraphicsContext gc, long loop){
+    public static boolean bossFight(GraphicsContext gc, long loop, Balle balle, boolean isPaused){
         if(true){
              //Affichage
             drawing(gc);
-            if(boss.getHp() == 0){
-                return true;
-            }
-            if(subPhase != 4){
-                if(boss.isInvincible() && subPhase != 4){
-                    changeSubPhase(loop);
-                }else{
-                    subPhaseStop();
+            if(!isPaused){
+                ai.moveAI(balle);
+                if(boss.getHp() == 0){
+                    return true;
+                }
+                if(subPhase != 4){
+                    if(boss.isInvincible() && subPhase != 4){
+                        changeSubPhase(loop);
+                    }else{
+                        subPhaseStop();
+                    }
                 }
             }
         }return false;
@@ -269,6 +281,7 @@ public class BFPhase1 {
         //boss.drawH(gc);
         boss.drawHealthBar(gc);
         boss.draw(gc);
+        ai.draw(gc);
     }
     /**
      * Méthode qui affiche toutes les briques du tableau de brique bricks

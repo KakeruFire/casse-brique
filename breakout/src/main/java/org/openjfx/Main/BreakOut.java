@@ -274,7 +274,7 @@ public class BreakOut extends Application {
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
         }else if (gameStarted) {
-            gc.setFill(Color.BLACK);
+            gc.setFill(Color.PINK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
@@ -295,7 +295,7 @@ public class BreakOut extends Application {
 
             }
             if(bossFight){
-                if(BFPhase1.bossFight(gc, loop)){
+                if(BFPhase1.bossFight(gc, loop, balle, isPaused)){
                     resetGame(true);
                 }
             }else{

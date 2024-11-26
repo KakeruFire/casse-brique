@@ -26,6 +26,7 @@ public class CollisionManager {
         //Collsion avec le boss:
         if(BreakOut.isBossFight()){
             BFPhase1.handleCollision(balle, finalFlash);
+            balle.checkCollisionWithRaquette(BFPhase1.getAi());
         }
         //Collision avec les briques
         for (int i = 0; i < brickRows; i++) {
