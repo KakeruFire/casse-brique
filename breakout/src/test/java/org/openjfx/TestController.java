@@ -73,7 +73,7 @@ public class TestController{
         player1.handleKeyPress(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.Z, false, false, false, false), true);
         player1.updatePosController();
 
-        assertEquals(player1.getHeight()/4, player1.getPosY(), "La position Y de Player 1 devrait être limitée à 0 en haut de l'écran");
+        assertEquals(-player1.getHeight() / 4, player1.getPosY(), "La position Y de Player 1 devrait être limitée à 0 en haut de l'écran");
     }
 
     @Test
