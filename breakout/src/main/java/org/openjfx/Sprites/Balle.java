@@ -17,6 +17,9 @@ public class Balle extends AnimatedSprite {
      * Constructeur de la classe Balle
      * 
      * @param speed la vitesse initiale de la balle
+     * 
+     * @author Khatiri Mohamed
+     * @version 2.0
      */
     public Balle(int speed) {
         super((largeur / 2), (hauteur / 2), 11, 11, "balle/ballemasterclass", ".png", 6, 4);
@@ -172,29 +175,50 @@ public class Balle extends AnimatedSprite {
         //! Le jeu s'arrete car la pour l'istant c'est pas le cas de breakout
         //! laissez pour l'instant comme ça je vais m'en charger plus tard
 
+    /**
+     * Vérifie si la balle a touché le sol.
+     * Cette méthode compare la position verticale de la balle avec la hauteur de l'écran
+     * pour déterminer si la balle est au-dessous du niveau du sol.
+     * 
+     * @return true si la balle touche le sol, sinon false.
+     */
     public boolean checkCollisionWithGround() {
         // Vérifie si la balle touche le sol
-        if (this.posY + 2*radius > hauteur) { // Si la balle est au niveau du sol
-            return true;
-        } // Retourne vrai si collision
+        if (this.posY + 2 * radius > hauteur) { // Si la balle est au niveau du sol
+            return true; // Retourne vrai si collision
+        }
         return false; // Retourne faux si aucune collision n'est détectée
     }
 
-    // Méthode pour inverser la direction horizontale de la balle
+    /**
+     * Inverse la direction horizontale de la balle, lui permettant de rebondir
+     * lorsqu'elle touche un objet ou un mur.
+     * 
+     * Si la balle est immobile horizontalement (vx == 0), elle commence à se déplacer
+     * à la vitesse de la balle (speed). Ensuite, elle inverse sa direction horizontale.
+     */
     public void reboundHorizontal() {
         if (this.vx == 0) {
-            this.vx = speed;
+            this.vx = speed; // Si la balle est immobile, elle commence à se déplacer.
         }
-        this.vx = -vx;
+        this.vx = -vx; // Inverse la direction horizontale de la balle.
     }
 
     /**
-     * Annule le mouvement horizontal de la balle.
+     * Annule le mouvement horizontal de la balle, la rendant immobile horizontalement.
+     * Cela est généralement utilisé lorsque la balle doit être stoppée ou réinitialisée
+     * dans une position spécifique.
      */
     public void reboundMilieu() {
         this.vx = 0;
     }
 
+    /**
+     * Inverse la direction horizontale de la balle vers la gauche.
+     * Si la vitesse horizontale de la balle est actuellement nulle, elle est définie
+     * sur la valeur négative de la vitesse initiale.
+     * Sinon, la vitesse horizontale est inversée pour être négative.
+     */
     public void reboundHorizontalGauche() {
         if (this.vx == 0) {
             this.vx = -speed;
@@ -203,6 +227,12 @@ public class Balle extends AnimatedSprite {
         }
     }
 
+    /**
+     * Inverse la direction horizontale de la balle vers la droite.
+     * Si la vitesse horizontale de la balle est actuellement nulle, elle est définie
+     * sur la valeur positive de la vitesse initiale.
+     * Sinon, la vitesse horizontale est inversée pour être positive.
+     */
     public void reboundHorizontalDroite() {
         if (this.vx == 0) {
             this.vx = speed;
@@ -211,15 +241,29 @@ public class Balle extends AnimatedSprite {
         }
     }
 
+    /**
+     * Inverse la direction verticale de la balle.
+     * Cela est généralement utilisé lorsqu'un impact se produit, par exemple,
+     * avec une brique ou un mur.
+     */
     public void reboundVertical() {
         this.vy = -vy;
     }
 
     /**
-     * Met à jour la position de la balle en fonction de sa vitesse
+     * Met à jour la position de la balle en fonction de sa vitesse.
      * 
-     * @param plateforme la plateforme à laquelle la balle est liée (si elle est
-     *                   bloquée)
+     * Si le jeu n'est pas en mode multijoueur et que la balle est bloquée 
+     * (`isStuck` est true), elle est repositionnée au-dessus de la plateforme.
+     * Sinon, la position de la balle est mise à jour selon ses vecteurs de vitesse
+     * horizontale (vx) et verticale (vy).
+     * 
+     * En mode multijoueur, la position de la balle est toujours mise à jour 
+     * indépendamment de l'état de `isStuck`.
+     * 
+     * @param plateforme  la plateforme utilisée pour repositionner la balle si elle
+     *                    est bloquée.
+     * @param multijoueur true si le jeu est en mode multijoueur, false sinon.
      */
     public void updatePosition(Plateforme plateforme, boolean multijoueur) {
         if (!multijoueur) {
@@ -229,28 +273,48 @@ public class Balle extends AnimatedSprite {
             } else {
                 this.resetPosition(plateforme);
             }
-        }else{
+        } else {
             this.posX += vx;
             this.posY += vy;
         }
     }
 
+    /**
+     * Libère la balle de son état bloqué sur la plateforme, permettant son mouvement.
+     */
     public static void release() {
         isStuck = false;
     }
 
+    /**
+     * Vérifie si la balle est actuellement bloquée sur la plateforme.
+     * 
+     * @return true si la balle est bloquée, false sinon.
+     */
     public static boolean getisStuck() {
         return isStuck;
     }
 
+    /**
+     * Définit l'état de la balle comme bloqué ou libéré.
+     * 
+     * @param estBloque true pour bloquer la balle sur la plateforme, false pour la libérer.
+     */
     public static void setIsStuck(boolean estBloque) {
         isStuck = estBloque;
     }
 
+    /**
+     * Lance la balle si le paramètre `start` est défini à true.
+     * Si `start` est false, aucune action n'est effectuée.
+     * 
+     * @param start true pour lancer la balle, false pour ne rien faire.
+     */
     public static void startingBall(boolean start) {
         if (start)
             release();
     }
+
 
     /**
      * Lance ou bloque la balle selon le paramètre isMoving.
@@ -275,14 +339,26 @@ public class Balle extends AnimatedSprite {
         this.posY = (plateforme.getPosY() - this.radius - 2) - 10;
     }
 
-    // Méthodes pour arrêter et reprendre la balle
+    /**
+     * Arrête le mouvement de la balle en mettant ses vitesses horizontale (vx) et verticale (vy) à zéro.
+     * 
+     * Utilisé pour mettre en pause la balle, par exemple lors d'un arrêt temporaire du jeu.
+     */
     public void pause() {
         this.vy = 0;
         this.vx = 0;
     }
 
+
+    /**
+     * Réinitialise les vitesses de la balle pour lui redonner un mouvement vertical vers le haut 
+     * et annule tout mouvement horizontal.
+     * 
+     * Utilisé lorsque la balle doit être repositionnée et relancée avec une trajectoire initiale standard.
+     */
     public void replaceBall() {
         this.vy = -Math.abs(this.speed);
         this.vx = 0;
     }
+
 }
