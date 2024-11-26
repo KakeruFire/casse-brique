@@ -67,7 +67,7 @@ public class TestController{
     @Test
     public void testPositionBoundaryUp() {
         // Placer player1 près de la limite supérieure
-        player1.setPosY(10);
+        player1.setPosY(0);
 
         // Simuler l'appui sur 'Z' pour se déplacer vers le haut, mais la position ne doit pas dépasser 0
         player1.handleKeyPress(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.Z, false, false, false, false), true);
@@ -79,13 +79,13 @@ public class TestController{
     @Test
     public void testPositionBoundaryDown() {
         // Placer player1 près de la limite inférieure (en supposant que la hauteur de l'écran est de 600)
-        player1.setPosY(580);
+        player1.setPosY(MultiJoueur.getScreenHeight());
 
         // Simuler l'appui sur 'S' pour se déplacer vers le bas, mais la position ne doit pas dépasser la hauteur de l'écran
         player1.handleKeyPress(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.S, false, false, false, false), true);
         player1.updatePosController();
 
-        assertEquals(600, player1.getPosY(), "La position Y de Player 1 devrait être limitée à la hauteur de l'écran en bas");
+        assertEquals(MultiJoueur.getScreenHeight(), player1.getPosY(), "La position Y de Player 1 devrait être limitée à la hauteur de l'écran en bas");
     }
 
     @Test
