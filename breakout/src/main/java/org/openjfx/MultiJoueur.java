@@ -218,9 +218,12 @@ public class MultiJoueur extends Application {
         int totalLevels = 1;
 
         // Initialisation des niveaux
-        // LevelsMulti.initLevels(totalLevels);
-        // LevelsMulti.allLevelInit();
-        // LevelsMulti.generate(0);
+        LevelsMulti.initLevels(totalLevels);
+
+        int[][] level = new int[brickRows][brickCols];
+        LevelsMulti.tableauInitMulti(level);
+        LevelsMulti.levelInit(level);
+        // LevelsMulti.generate(1);
 
         // * Affichage de la fenêtre de jeu
         stage.show();

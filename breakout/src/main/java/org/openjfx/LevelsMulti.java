@@ -67,9 +67,12 @@ public class LevelsMulti extends Levels {
      */
     public static void generate(int i) {
         if (level == null) {
+            System.exit(1);
             throw new IllegalStateException("Les niveaux n'ont pas été initialisés. Appelez initLevels() avant.");
+
         }
         if (i < 0 || i >= level.length) {
+            System.exit(1);
             throw new IllegalArgumentException("Indice de niveau invalide : " + i);
         }
 
@@ -128,13 +131,34 @@ public class LevelsMulti extends Levels {
     /**
      * Génère tous les niveaux, y compris les niveaux aléatoires.
      */
-    public static void allLevelInit() {
+    public static void levelInit(int[][] level) {
         if (level == null) {
             throw new IllegalStateException("Les niveaux n'ont pas été initialisés.");
         }
 
-        for (int i = 5; i < level.length; i++) {
-            level[i] = aleaLevel(i);
+        for (int i = 0; i < level.length; i++) {
+            for (int j = 0; j < level[i].length; j++) {
+                int x = j * (Brick.getBrickWidth() + Brick.getGap()) + 5;
+                int y = i * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight() + 50;
+                switch (level[i][j]) {
+                    case 0:
+                        BrickMulti.getAllBrick()[i][j] = null;
+                        break;
+                    case -1:
+                        BrickMulti.getAllBrick()[i][j] = new BrickMulti(x, y, -1, "Bricks/unbreakableBrick.png");
+                        break;
+                    default:
+                        String[] colors = { "brown", "lightGreen", "purple", "orange", "yellow", "red", "lightBlue",
+                                "blue" };
+                        String brickImage = "Bricks/" + colors[j % colors.length] + "Brick";
+                        BrickMulti.getAllBrick()[i][j] = new BrickMulti(x, y, level[i][j], brickImage);
+                        break;
+                }
+            }
         }
+    }
+
+    public static void tableauInitMulti(int[][] level) {
+        level = aleaLevel(1);
     }
 }
