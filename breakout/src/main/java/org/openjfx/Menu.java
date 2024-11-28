@@ -156,14 +156,8 @@ public class Menu {
      */
     public void handleRetourClick(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            retour();
+            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
         }
-    }
-    /**
-     * Méthode qui permet de faire fonctionner le bouton retour
-     */
-    public void retour() {
-        BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
     }
 
     /**
