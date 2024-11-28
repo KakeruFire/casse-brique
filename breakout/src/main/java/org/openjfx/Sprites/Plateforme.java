@@ -31,7 +31,7 @@ package org.openjfx.Sprites;
  */
 public class Plateforme extends Sprite {
 
-    private static int Pwidth = 100;
+    private static final int Pwidth = 100;
     private static final int Pheight = 10;
 
     public Plateforme(int posX, int posY, String imageName) {
@@ -57,13 +57,6 @@ public class Plateforme extends Sprite {
     }
 
     /**
-     * Modifie la largeur de la plateforme.
-     */
-    public void setPWidth(int newWidth) {
-        Pwidth = newWidth;
-    }
-
-    /**
      * Vérifie si le jeu est terminé en fonction de la position de la balle.
      * 
      * @param balle La balle à vérifier.
@@ -80,7 +73,8 @@ public class Plateforme extends Sprite {
      * @param balle La balle à vérifier.
      * @return true si la balle entre en collision, false sinon.
      */
-    public boolean checkCollision(Balle balle) {
+    // Gère la collision avec la plateforme
+    public boolean checkCollision(Balle balle, boolean isIa) {
         int balleGauche = balle.getPosX() - balle.getRad();
         int balleDroite = balle.getPosX() + balle.getRad();
         int balleHaut = balle.getPosY() - balle.getRad();
@@ -95,7 +89,7 @@ public class Plateforme extends Sprite {
         boolean collisionHorizontale = balleDroite >= posX && balleGauche <= posX + width;
         boolean collisionVerticale = balleBas >= posY && balleHaut <= posY + height;
 
-        if (collisionHorizontale && collisionVerticale) {
+        if (collisionHorizontale && collisionVerticale && !isIa) {
             // Si la balle touche les côtés de la plateforme, on inverse la vitesse
             // horizontale
             if (b > partieGauche && b < milieu) {
@@ -106,6 +100,8 @@ public class Plateforme extends Sprite {
                 balle.reboundMilieu();
             }
             return true;
+        }if(collisionHorizontale && collisionVerticale && isIa){
+            balle.reboundVertical();
         }
 
         return false;

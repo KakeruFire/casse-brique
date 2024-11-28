@@ -1,6 +1,7 @@
 package org.openjfx.Sprites;
+import java.util.Random;
 
-import org.openjfx.BreakOut;
+import org.openjfx.Main.BreakOut;
 import org.openjfx.Levels;
 
 import javafx.scene.canvas.GraphicsContext;
@@ -51,9 +52,6 @@ public class Brick extends Sprite {
     private long loopStart = -1; //tour de boucle quand la balle est devenu invincible
     private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
 
-    //Powerup
-    private PowerUp powerup;
-
     //Hitboxs de la Brique
     //réglages des dimensions
     private int lRWidth = this.width/8;
@@ -86,30 +84,6 @@ public class Brick extends Sprite {
             brickImage = new String[]{ imageName + 1 + ".png", imageName + 2 + ".png", imageName + 3 + ".png" };
         } 
     }
-
-    /**
-     * Constructeur de la classe Brick avec Powerup.
-     * Initialise tous les attributs d'instance de Brick et de Sprite.
-     * 
-     * @param posX un entier qui est la position en x de la brique
-     * @param posY un entier qui est la position en x de la brique
-     * @param resistance un entier qui est la resistance de la brique
-     * @param imageName un String qui est le nom de l'image de la brique
-     * @param powerup un Powerup attitre a la brique
-     */
-    public Brick(int posX, int posY, int resistance, String imageName, PowerUp powerup) {
-        super(posX, posY, brickWidth, brickHeight, (imageName.equals("Bricks/unbreakableBrick.png")? imageName : imageName + resistance +".png"));
-        if(resistance < -1){
-            resistance = -1;
-        }
-        this.resistance = resistance;
-        if (resistance == -1){
-            this.invincible = true;
-        }else{
-            brickImage = new String[]{ imageName + 1 + ".png", imageName + 2 + ".png", imageName + 3 + ".png" };
-        } 
-        this.powerup = powerup ;
-    }
     /**
      * Méthode qui permet d'obtenir gap qui est l'espace entre les briques
      * @return gap un entier
@@ -124,6 +98,22 @@ public class Brick extends Sprite {
     public String[] getBrickImage() {
         return brickImage;
     }
+    /**
+     *  Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible
+     * @param loop un entier étant le tour de boucle actuel
+     */
+    public void setLoopStop(long loop){
+        this.loopStop = loop + 15;
+    }
+    /**
+     * Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible
+     * @param loop un entier étant le tour de boucle actuel
+     */
+    public void setLoopStart(long loop){
+        this.loopStart = loop;
+        this.setInvincible(true);
+    }
+
 
     //Invincibilité
     /**
@@ -154,21 +144,8 @@ public class Brick extends Sprite {
     public void setInvincible(boolean b){
         this.invincible = b;
     }
-    /**
-     *  Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible
-     * @param loop un entier étant le tour de boucle actuel
-     */
-    public void setLoopStop(long loop){
-        this.loopStop = loop + 15;
-    }
-    /**
-     * Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible
-     * @param loop un entier étant le tour de boucle actuel
-     */
-    public void setLoopStart(long loop){
-        this.loopStart = loop;
-        this.setInvincible(true);
-    }
+   
+
     /**
      * Méthode qui permet d'obtenir le champ allBrick
      * @return allBrick qui est un double tableau de Brick qui sont les briques du niveau
@@ -244,8 +221,8 @@ public class Brick extends Sprite {
      * Fonction qui rempli le tableau de briques allBrick selon l'index du niveau souhaité
      * @param i un entier étant l'index du niveau compris entre 0 et le nombre total de niveau existant - 1
      */
-    public static void brickInit(int levelIndex) {
-        Levels.generate(levelIndex);
+    public static void brickInit(int i) {
+        Levels.generate(i);
     }
 
     /**
@@ -257,21 +234,11 @@ public class Brick extends Sprite {
             for (int j = 0; j < Levels.getBrickCols(); j++) {
                 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                    // Affichage de l'image de la brique
-                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth, brickHeight);
-    
-                    // Vérifier si la brique a un PowerUp
-                    if (allBrick[i][j].hasPowerUp()) {
-                        PowerUp powerUp = allBrick[i][j].getPowerUp();
-                        if (powerUp != null) {
-                            gc.drawImage(powerUp.getImage(), allBrick[i][j].posX, allBrick[i][j].posY, brickWidth, brickHeight);
-                        }
-                    }
+                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY , brickWidth, brickHeight); //Affichage de l'image de la brique
                 }
             }
         }
     }
-    
     /**
      * informe si  la brique est 'morte' (détruite -> résistance à 0)
      * @return true si la brique est détruite et false sinon
@@ -286,9 +253,6 @@ public class Brick extends Sprite {
         this.resistance--;
         if (this.resistance < 0){
             resistance = 0;
-            if (hasPowerUp()) {
-                BreakOut.getInstance().spawnPowerUp(releasePowerUp());
-            }
         }
     }
     /**
@@ -321,24 +285,6 @@ public class Brick extends Sprite {
         if(this.loopStart == this.loopStop){
             this.resetInvincible();
         }
-    }
-
-    public PowerUp releasePowerUp() {
-        PowerUp temp = powerup ;
-        powerup = null; // Le power-up est libéré
-        return temp;
-    }
-    
-     public boolean hasPowerUp() {
-        return powerup != null;
-    }
-
-    public void setPowerUp(PowerUp powerUp) {
-        this.powerup = powerUp;
-    }
-    
-    public PowerUp getPowerUp() {
-        return powerup;
     }
 
 }

@@ -1,6 +1,6 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.BreakOut;
+import org.openjfx.Main.BreakOut;
 
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
@@ -9,8 +9,8 @@ public class Balle extends AnimatedSprite {
     private int vy;
     private int vx;
     private int speed;
-    //? private int vmin;
-    //? private int vmax;
+    private int vmin;
+    private int vmax;
     private static boolean isStuck = true;
 
     /**
@@ -83,9 +83,16 @@ public class Balle extends AnimatedSprite {
      * @return true si collision détectée, sinon false
      */
 
-    public boolean isCollideWithSprite(Hitbox hitbox) {
-        return this.posX + radius >= hitbox.getPosX() && this.posX <= hitbox.getPosX() + hitbox.getWidth() &&
-                this.posY + radius >= hitbox.getPosY() && this.posY <= hitbox.getPosY() + hitbox.getHeight();
+    /**
+     * Vérifie la collision avec un sprite (comme une brique)
+     * 
+     * @param sprite le sprite à vérifier
+     * @return true si collision détectée, sinon false
+     */
+    public boolean isCollideWithSprite(Hitbox sprite) {
+        return this.posX + radius / 2 > sprite.getPosX()
+                && this.posX - radius / 2 < sprite.getPosX() + sprite.getWidth() &&
+                this.posY + radius > sprite.getPosY() && this.posY - radius / 2 < sprite.getPosY() + sprite.getHeight();
     }
 
     /**
@@ -115,6 +122,34 @@ public class Balle extends AnimatedSprite {
             }
         }
     }
+    /**
+     * Modifie la trajectoire de la balle en fonction de l'impact avec le boss
+     * 
+     * @param brique la brique touchée
+     * @return true si le boss a été touché et false sinon
+     */
+    public boolean changeTrajectory(Boss boss) {
+        if (this.isCollideWithSprite(boss)) {
+            // Collision avec le haut et le bas
+            boolean b = false;
+            if (this.isCollideWithSprite(boss.getUp()) || this.isCollideWithSprite(boss.getDown())) {
+                this.vy = -this.vy;
+                b = true;
+            }
+            // Collision avec les côté
+            if (this.isCollideWithSprite(boss.getLeft()) || this.isCollideWithSprite(boss.getRight())) {
+                this.vx = -this.vx;
+                if(b) this.vy = -this.vy;
+            }
+            if(this.vx == 0){
+                if(this.isCollideWithSprite(boss.getUp())){
+                    this.vy = -Math.abs(this.vy);
+                }else{
+                    this.vy = Math.abs(this.vy);
+                }
+            }return true;
+        }return false;
+    }
 
     /**
      * Vérifie la collision avec les murs horizontaux (gauche et droite)
@@ -138,7 +173,7 @@ public class Balle extends AnimatedSprite {
      */
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY - this.radius * 2 <= 50) // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
+        if (this.posY <= 50) // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
                                                // dans la scorebar)
             return true; // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée
@@ -208,6 +243,10 @@ public class Balle extends AnimatedSprite {
 
     public static void release() {
         isStuck = false;
+    }
+
+    public static boolean getisStuck(){
+        return isStuck;
     }
 
     public static void setIsStuck(boolean estBloque) {

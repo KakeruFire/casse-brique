@@ -2,6 +2,9 @@ package org.openjfx;
 
 import java.nio.file.Paths;
 import java.util.ArrayList;
+
+import org.openjfx.Main.BreakOut;
+
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
@@ -214,7 +217,7 @@ public class Sound {
                 ost.loopMusic(0); // Menu principal
                 break;
             case 1:
-                if (ost != null && !isSameSong(ost.mediaPlayer, ost.tracks.get(5))) {
+                if (ost != null && !isSameSong(ost.mediaPlayer, ost.tracks.get(9))) {
                     ost.loopMusic(9); // Musique du menu 1
                 }
                 break;
