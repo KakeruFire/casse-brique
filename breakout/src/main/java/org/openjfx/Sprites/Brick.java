@@ -145,8 +145,6 @@ public class Brick extends Sprite {
     public void setInvincible(boolean b){
         this.invincible = b;
     }
-   
-
     /**
      * Méthode qui permet d'obtenir le champ allBrick
      * @return allBrick qui est un double tableau de Brick qui sont les briques du niveau
@@ -225,6 +223,16 @@ public class Brick extends Sprite {
     public static void brickInit(int i) {
         Levels.generate(i);
     }
+    /**
+     * Méthode qui permet d'afficher les hitbox du boss
+     * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les hitbox
+     */
+    public void drawH(GraphicsContext gc){
+        up.drawHitbox(gc, "#F09000");
+        down.drawHitbox(gc, "#38F000");
+        left.drawHitbox(gc, "#0060F0");
+        right.drawHitbox(gc, "#F642FF");
+    }
 
     /**
      * affiche toutes les briques du tableau de brique allBrick
@@ -235,7 +243,8 @@ public class Brick extends Sprite {
             for (int j = 0; j < Levels.getBrickCols(); j++) {
                 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY , brickWidth, brickHeight); //Affichage de l'image de la brique
+                    //gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY , brickWidth, brickHeight); //Affichage de l'image de la brique
+                    allBrick[i][j].drawH(gc);
                 }
             }
         }

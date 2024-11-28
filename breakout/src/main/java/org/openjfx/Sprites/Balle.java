@@ -233,11 +233,11 @@ public class Balle extends AnimatedSprite {
      */
     public void updatePosition(Plateforme plateforme) {
         if (!isStuck) {
-            this.posX += vx;
-            this.posY += vy;
+            this.setPosX(posX + vx);
+            this.setPosY(posY + vy);
         } else {
-            this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-            this.posY = (plateforme.getPosY() - this.radius - 2) -10;
+            this.setPosX(plateforme.getPosX() + (plateforme.getWidth() / 2));
+            this.setPosY((plateforme.getPosY() - this.radius - 2) -10);
         }
     }
 

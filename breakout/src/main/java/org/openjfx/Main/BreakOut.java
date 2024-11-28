@@ -301,7 +301,7 @@ public class BreakOut extends Application {
             }else{
                 Brick.display(gc);
             }
-
+            balle.drawHitbox(gc);
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
                 balle.drawAnimation(gc, loop);
