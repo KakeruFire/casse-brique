@@ -2,6 +2,9 @@ package org.openjfx;
 
 import java.nio.file.Paths;
 import java.util.ArrayList;
+
+import org.openjfx.Sprites.PowerUp;
+
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
@@ -70,6 +73,9 @@ public class Sound {
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/nope.mp3");// 5
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/bombExplodes.mp3");// 6
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBomb.mp3");// 7
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/ExtraLife.mp3");// 8
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/PlatformReduction.mp3");// 9
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/PlatformExtends.mp3");// 10
     }
 
     public ArrayList<String> getTracks() {
@@ -191,14 +197,14 @@ public class Sound {
         if (mediaPlayer == null || mediaPlayer.getMedia() == null) {
             return false; // Pas de musique en cours de lecture
         }
-    
-        // Transforme le chemin du fichier en URI pour correspondre au format de la source
+
+        // Transforme le chemin du fichier en URI pour correspondre au format de la
+        // source
         String newTrackUri = Paths.get(newTrackPath).toUri().toString();
-    
+
         // Compare la source de la musique en cours et le chemin de la nouvelle musique
         return mediaPlayer.getMedia().getSource().equals(newTrackUri);
     }
-    
 
     public static void playRightMusic(Sound ost, Sound effect) {
         switch (BreakOut.getInWhichMenu()) {
@@ -212,6 +218,26 @@ public class Sound {
                 break;
             case 5:
                 effect.playSound(3); // Effet sonore spécifique
+                break;
+        }
+    }
+
+    public static void playPowerUpSound(PowerUp power) {
+        switch (power.toString()) {
+            case "Extra Life":
+                BreakOut.getEffect().playSound(8);
+                break;
+                case "Expand Platform":
+                BreakOut.getEffect().playSound(10);
+                break;
+                case "Reduce Platform":
+                BreakOut.getEffect().playSound(9);
+                break;
+                case "Death Bomb":
+                BreakOut.getEffect().playSound(7);
+                break;
+
+            default:
                 break;
         }
     }

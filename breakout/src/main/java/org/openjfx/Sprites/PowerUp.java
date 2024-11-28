@@ -2,6 +2,7 @@ package org.openjfx.Sprites;
 
 import org.openjfx.BreakOut;
 import org.openjfx.GameManager;
+import org.openjfx.Sound;
 
 /**
  * La classe <code>PowerUp</code> représente un power-up dans le jeu.
@@ -102,6 +103,7 @@ public class PowerUp extends Sprite {
     public enum PowerUpType {
         EXTRA_LIFE, // Ajoute une vie au joueur
         EXPAND_PLATFORM, // Élargit la plateforme temporairement
+        REDUCE_PLATFORM,
         DEATH_BOMB,
         RANDOM;
 
@@ -110,8 +112,10 @@ public class PowerUp extends Sprite {
             return switch (this) {
                 case EXTRA_LIFE -> "Extra Life";
                 case EXPAND_PLATFORM -> "Expand Platform";
+                case REDUCE_PLATFORM -> "Reduce Platform";
                 case DEATH_BOMB -> "Death Bomb";
                 case RANDOM -> "Random Effect";
+
             };
         }
     }
@@ -206,11 +210,13 @@ public class PowerUp extends Sprite {
                 if (game.getNbDeVies() < 5)
                     game.setNbDeVies(game.getNbDeVies() + 1); // Augmente le nombre de vies
                 break;
-            // case EXPAND_PLATFORM :
-            // expanding(game);
-            // break;
+            case EXPAND_PLATFORM:
+                expanding(game);
+                break;
+            case REDUCE_PLATFORM:
+                reducing(game);
+                break;
             case DEATH_BOMB:
-                BreakOut.getEffect().playSound(6);
                 int NbDeVies = BreakOut.getInstance().getNbDeVies() - 1;
                 BreakOut.getInstance().setNbDeVies(NbDeVies);
 
@@ -224,7 +230,62 @@ public class PowerUp extends Sprite {
             default:
                 break;
         }
+        // TODO : Sound.playPowerUpSound();
         this.activate(); // Active le power-up après avoir appliqué son effet
+    }
+
+    private void expanding(BreakOut game) {
+        // Sauvegarde de la hauteur originale
+        int originalWidth = game.getPlateforme().getWidth();
+
+        // Doubler la taille de la plateforme
+        game.getPlateforme().setWidth(originalWidth * 2);
+
+        // Activer le power-up
+        this.activate();
+
+        // Rétablir la taille après la durée spécifiée
+        new Thread(() -> {
+            try {
+                // Attendre la durée du power-up
+                Thread.sleep(duration);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            // Rétablir la taille originale et désactiver le power-up
+            if (!this.isActive()) {
+                game.getPlateforme().setWidth(game.getPlateforme().getWidth() / 2);
+                this.deactivate();
+            }
+        }).start();
+    }
+
+    private void reducing(BreakOut game) {
+        // Sauvegarde de la taile originale
+        int originalWidth = game.getPlateforme().getWidth();
+
+        // Diviser par 2 la taille de la plateforme
+        game.getPlateforme().setWidth(originalWidth / 2);
+
+        // Activer le power-up
+        this.activate();
+
+        // Rétablir la taille après la durée spécifiée
+        new Thread(() -> {
+            try {
+                // Attendre la durée du power-up
+                Thread.sleep(duration);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            // Rétablir la taille originale et désactiver le power-up
+            if (!this.isActive()) {
+                game.getPlateforme().setWidth(game.getPlateforme().getWidth() * 2);
+                this.deactivate();
+            }
+        }).start();
     }
 
     /**

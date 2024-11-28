@@ -138,7 +138,8 @@ public class Levels {
                             powerUpType = PowerUp.PowerUpType.RANDOM;
                         } else { // Le reste (20% à 100%) pour d'autres types
                             PowerUp.PowerUpType[] otherTypes = {
-                                    PowerUp.PowerUpType.EXPAND_PLATFORM, PowerUp.PowerUpType.DEATH_BOMB
+                                    PowerUp.PowerUpType.EXPAND_PLATFORM, PowerUp.PowerUpType.REDUCE_PLATFORM,
+                                    PowerUp.PowerUpType.DEATH_BOMB
                             };
                             powerUpType = otherTypes[random.nextInt(otherTypes.length)];
                         }
@@ -148,6 +149,7 @@ public class Levels {
                             case RANDOM -> "random.png";
                             case EXTRA_LIFE -> "Extra Life.png";
                             case DEATH_BOMB -> "Death Bomb.png";
+                            case REDUCE_PLATFORM -> "Reduce Platform.png";
                             case EXPAND_PLATFORM -> "Expand Platform.png";
                         };
 
