@@ -71,6 +71,14 @@ public class Balle extends AnimatedSprite {
      */
     public void changeTrajectory(Brick brique) {
         if (this.isCollide(brique)) {
+            if(this.vx == 0){
+                if(this.isCollide(brique.getUp())){
+                    this.vy = -Math.abs(this.vy);
+                }else if(this.isCollide(brique.getDown())){
+                    this.vy = Math.abs(this.vy);
+                    return;
+                }
+            }
             // Collision avec les côté
             if (this.isCollide(brique.getLeft()) || this.isCollide(brique.getRight())) {
                 this.reverseVx();
@@ -85,13 +93,6 @@ public class Balle extends AnimatedSprite {
                     this.reverseVy();
                     return;
                 }
-                if(this.vx == 0){
-                    if(this.isCollide(brique.getUp())){
-                        this.vy = -Math.abs(this.vy);
-                    }else if(this.isCollide(brique.getDown())){
-                        this.vy = Math.abs(this.vy);
-                    }
-                }
             }
         }
     }
@@ -103,24 +104,29 @@ public class Balle extends AnimatedSprite {
      */
     public boolean changeTrajectory(Boss boss) {
         if (this.isCollide(boss)) {
-            // Collision avec le haut et le bas
-            boolean b = false;
-            if (this.isCollide(boss.getUp()) || this.isCollide(boss.getDown())) {
-                this.vy = -this.vy;
-                b = true;
-            }
-            // Collision avec les côté
-            if (this.isCollide(boss.getLeft()) || this.isCollide(boss.getRight())) {
-                this.vx = -this.vx;
-                if(b) this.vy = -this.vy;
-            }
             if(this.vx == 0){
                 if(this.isCollide(boss.getUp())){
                     this.vy = -Math.abs(this.vy);
-                }else{
+                }else if(this.isCollide(boss.getDown())){
                     this.vy = Math.abs(this.vy);
+                }return true;
+            }
+            // Collision avec les côté
+            if (this.isCollide(boss.getLeft()) || this.isCollide(boss.getRight())) {
+                this.reverseVx();
+                return true;
+            }else{
+                //Collision avec les coins
+                if(this.isCollide(boss.getC1()) || this.isCollide(boss.getC2())|| this.isCollide(boss.getC3()) || this.isCollide(boss.getC4())){
+                    this.reverseVx();
+                    return true;
                 }
-            }return true;
+                // Collision avec le haut et le bas
+                if(this.isCollide(boss.getUp()) || this.isCollide(boss.getDown())) {
+                    this.reverseVy();
+                    return true;
+                }
+            }
         }return false;
     }
 

@@ -221,13 +221,32 @@ public class Brick extends Sprite {
     public Hitbox getRight(){
         return this.right;
     }
+    /**
+     * Méthode permettant d'obtenir le champ c1
+     * @return c1 de type Hitbox qui est la hitbox du coin en haut à gauche de la brique
+     */
     public Hitbox getC1() {
         return c1;
-    }public Hitbox getC2() {
+    }
+    /**
+    * Méthode permettant d'obtenir le champ c2
+    * @return c2 de type Hitbox qui est la hitbox du coin en haut à droite de la brique
+    */
+    public Hitbox getC2() {
         return c2;
-    }public Hitbox getC3() {
+    }
+    /**
+     * Méthode permettant d'obtenir le champ c3
+     * @return c3 de type Hitbox qui est la hitbox du coin en bas à gauche de la brique
+     */
+    public Hitbox getC3() {
         return c3;
-    }public Hitbox getC4() {
+    }
+    /**
+    * Méthode permettant d'obtenir le champ c4
+    * @return c4 de type Hitbox qui est la hitbox du coin en bas à droite de la brique
+    */
+    public Hitbox getC4() {
         return c4;
     }
 
@@ -262,8 +281,8 @@ public class Brick extends Sprite {
             for (int j = 0; j < Levels.getBrickCols(); j++) {
                 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                    //gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY , brickWidth, brickHeight); //Affichage de l'image de la brique
-                    allBrick[i][j].drawH(gc);
+                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY , brickWidth, brickHeight); //Affichage de l'image de la brique
+                    //allBrick[i][j].drawH(gc);
                 }
             }
         }
