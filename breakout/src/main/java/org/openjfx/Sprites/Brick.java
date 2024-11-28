@@ -55,14 +55,21 @@ public class Brick extends Sprite {
 
     //Hitboxs de la Brique
     //réglages des dimensions
-    private int lRWidth = this.width/8;
-    private int lRHeight = this.height/6;
+    private final int lRWidth = this.width/8;
+    private final int lRHeight = this.height/6;
 
     private Hitbox up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
     private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
 
     private Hitbox left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
     private Hitbox right = new Hitbox(this.posX + 7*this.lRWidth, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
+
+    //Pour les coins:
+    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth/2, this.lRHeight); //haut gauche
+    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth/2, this.posY, this.lRWidth/2, this.lRHeight); //haut droit
+    private Hitbox c3 = new Hitbox(this.posX, (this.posY + this.height) - this.lRHeight, this.lRWidth/2, this.lRHeight); //bas gauche
+    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth/2, (this.posY + this.height) - this.lRHeight, this.lRWidth/2, this.lRHeight); //bas droit
+
 
     /**
      * Constructeur de la classe Brick.
@@ -114,7 +121,6 @@ public class Brick extends Sprite {
         this.loopStart = loop;
         this.setInvincible(true);
     }
-
 
     //Invincibilité
     /**
@@ -215,6 +221,15 @@ public class Brick extends Sprite {
     public Hitbox getRight(){
         return this.right;
     }
+    public Hitbox getC1() {
+        return c1;
+    }public Hitbox getC2() {
+        return c2;
+    }public Hitbox getC3() {
+        return c3;
+    }public Hitbox getC4() {
+        return c4;
+    }
 
     /**
      * Fonction qui rempli le tableau de briques allBrick selon l'index du niveau souhaité
@@ -232,6 +247,10 @@ public class Brick extends Sprite {
         down.drawHitbox(gc, "#38F000");
         left.drawHitbox(gc, "#0060F0");
         right.drawHitbox(gc, "#F642FF");
+        c1.drawHitbox(gc, "#800AC2");
+        c2.drawHitbox(gc, "#800AC2");
+        c3.drawHitbox(gc, "#800AC2");
+        c4.drawHitbox(gc, "#800AC2");
     }
 
     /**

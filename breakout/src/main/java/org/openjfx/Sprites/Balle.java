@@ -5,7 +5,6 @@ import org.openjfx.Main.BreakOut;
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
     private static final int hauteur = BreakOut.getScreenHeight();
-    private final int radius;
     private int vy;
     private int vx;
     private int speed;
@@ -23,7 +22,6 @@ public class Balle extends AnimatedSprite {
         this.vx = 0;
         this.vy = -Math.abs(speed);
         this.speed = speed;
-        this.radius = this.width;
     }
     //Méthodes d'accès pour avoir la valeur de isStuck
     public static boolean isStuck(){
@@ -50,74 +48,49 @@ public class Balle extends AnimatedSprite {
 
     // Méthode pour récupérer le rayon de la balle
     public int getRad() {
-        return this.radius;
+        return this.width;
     }
-
-    /**
-     * Vérifie la collision avec la plateforme
-     * 
-     * @param plateforme la plateforme avec laquelle vérifier la collision
-     * @return true si collision détectée, sinon false
-     */
-    public boolean checkCollisionWithRaquette(Plateforme plateforme) {
-        // Vérifie si la balle touche la raquette
-        int raquettePosX = plateforme.getPosX(); // Position horizontale de la raquette
-        int raquettePosY = plateforme.getPosY(); // Position verticale de la raquette
-        int raquetteWidth = plateforme.getWidth(); // Largeur de la raquette
-        int raquetteHeight = plateforme.getHeight(); // Hauteur de la raquette
-
-        boolean toucheDroite = this.posX + radius >= raquettePosX; // Vérifie si la balle est à droite de la raquette
-        boolean toucheGauche = this.posX - radius <= raquettePosX + raquetteWidth; // Vérifie si la balle est à gauche
-                                                                                   // de la raquette
-        boolean toucheDessus = this.posY + radius >= raquettePosY; // Vérifie si la balle est au-dessus de la raquette
-        boolean toucheDessous = this.posY - radius <= raquettePosY + raquetteHeight; // Vérifie si la balle est
-                                                                                     // en-dessous de la raquette
-
-        return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
-                                                                              // de collision sont remplies
+    private void reverseVx(){
+        if(vx > 0){
+            this.vx = -Math.abs(this.speed);
+        }else{
+            this.vx = Math.abs(this.speed);
+        }
     }
-    /**
-     * Vérifie la collision avec un sprite (comme une brique)
-     * 
-     * @param sprite le sprite à vérifier
-     * @return true si collision détectée, sinon false
-     */
-
-    /**
-     * Vérifie la collision avec un sprite (comme une brique)
-     * 
-     * @param sprite le sprite à vérifier
-     * @return true si collision détectée, sinon false
-     */
-    public boolean isCollideWithSprite(Hitbox sprite) {
-        return this.posX + radius / 2 > sprite.getPosX()
-                && this.posX - radius / 2 < sprite.getPosX() + sprite.getWidth() &&
-                this.posY + radius > sprite.getPosY() && this.posY - radius / 2 < sprite.getPosY() + sprite.getHeight();
+    private void reverseVy(){
+        if(vy > 0){
+            this.vy = -Math.abs(this.speed);
+        }else{
+            this.vy = Math.abs(this.speed);
+        }
     }
-
     /**
      * Modifie la trajectoire de la balle en fonction de l'impact avec une brique
      * 
      * @param brique la brique touchée
      */
     public void changeTrajectory(Brick brique) {
-        if (this.isCollideWithSprite(brique)) {
-            // Collision avec le haut et le bas
-            boolean b = false;
-            if (this.isCollideWithSprite(brique.getUp()) || this.isCollideWithSprite(brique.getDown())) {
-                this.vy = -this.vy;
-                b = true;
-            }
+        if (this.isCollide(brique)) {
             // Collision avec les côté
-            if (this.isCollideWithSprite(brique.getLeft()) || this.isCollideWithSprite(brique.getRight())) {
-                this.vx = -this.vx;
-                if(b) this.vy = -this.vy;
-            }
-            if(this.vx == 0){
-                if(this.isCollideWithSprite(brique.getUp())){
-                    this.vy = -Math.abs(this.vy);
-                }else{
-                    this.vy = Math.abs(this.vy);
+            if (this.isCollide(brique.getLeft()) || this.isCollide(brique.getRight())) {
+                this.reverseVx();
+            }else{
+                //Collision avec les coins
+                if(this.isCollide(brique.getC1()) || this.isCollide(brique.getC2())|| this.isCollide(brique.getC3()) || this.isCollide(brique.getC4())){
+                    this.reverseVy();
+                    return;
+                }
+                // Collision avec le haut et le bas
+                if(this.isCollide(brique.getUp()) || this.isCollide(brique.getDown())) {
+                    this.reverseVy();
+                    return;
+                }
+                if(this.vx == 0){
+                    if(this.isCollide(brique.getUp())){
+                        this.vy = -Math.abs(this.vy);
+                    }else if(this.isCollide(brique.getDown())){
+                        this.vy = Math.abs(this.vy);
+                    }
                 }
             }
         }
@@ -129,20 +102,20 @@ public class Balle extends AnimatedSprite {
      * @return true si le boss a été touché et false sinon
      */
     public boolean changeTrajectory(Boss boss) {
-        if (this.isCollideWithSprite(boss)) {
+        if (this.isCollide(boss)) {
             // Collision avec le haut et le bas
             boolean b = false;
-            if (this.isCollideWithSprite(boss.getUp()) || this.isCollideWithSprite(boss.getDown())) {
+            if (this.isCollide(boss.getUp()) || this.isCollide(boss.getDown())) {
                 this.vy = -this.vy;
                 b = true;
             }
             // Collision avec les côté
-            if (this.isCollideWithSprite(boss.getLeft()) || this.isCollideWithSprite(boss.getRight())) {
+            if (this.isCollide(boss.getLeft()) || this.isCollide(boss.getRight())) {
                 this.vx = -this.vx;
                 if(b) this.vy = -this.vy;
             }
             if(this.vx == 0){
-                if(this.isCollideWithSprite(boss.getUp())){
+                if(this.isCollide(boss.getUp())){
                     this.vy = -Math.abs(this.vy);
                 }else{
                     this.vy = Math.abs(this.vy);
@@ -159,7 +132,7 @@ public class Balle extends AnimatedSprite {
      */
     public boolean checkCollisionWithWallHori(int largeur) {
         // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        if (this.posX - this.radius <= 0 || this.posX >= largeur - this.radius * 2) { // Si la balle est à gauche ou à
+        if (this.posX - this.width <= 0 || this.posX >= largeur - this.width * 2) { // Si la balle est à gauche ou à
             // droite de l'écran
             return true; // Retourne vrai si collision
         }
@@ -237,7 +210,7 @@ public class Balle extends AnimatedSprite {
             this.setPosY(posY + vy);
         } else {
             this.setPosX(plateforme.getPosX() + (plateforme.getWidth() / 2));
-            this.setPosY((plateforme.getPosY() - this.radius - 2) -10);
+            this.setPosY((plateforme.getPosY() - this.width - 2) -10);
         }
     }
 
@@ -277,8 +250,8 @@ public class Balle extends AnimatedSprite {
      * @param plateforme la plateforme pour positionner la balle
      */
     public void resetPosition(Plateforme plateforme) {
-        this.posX = plateforme.getPosX() + (plateforme.getWidth() / 2);
-        this.posY = (plateforme.getPosY() - this.radius - 2) - 10;
+        this.setPosX(plateforme.getPosX() + (plateforme.getWidth() / 2));
+        this.setPosY((plateforme.getPosY() - this.width - 2) - 10);
     }
 
     // Méthodes pour arrêter et reprendre la balle

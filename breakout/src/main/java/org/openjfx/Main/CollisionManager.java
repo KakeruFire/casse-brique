@@ -26,7 +26,6 @@ public class CollisionManager {
         //Collsion avec le boss:
         if(BreakOut.isBossFight()){
             BFPhase1.handleCollision(balle, finalFlash);
-            balle.checkCollisionWithRaquette(BFPhase1.getAi());
         }
         //Collision avec les briques
         for (int i = 0; i < brickRows; i++) {
@@ -42,7 +41,7 @@ public class CollisionManager {
                     if (!brick.isInvincible() && finalFlash.isCollide(brick)) {
                         ff = true;
                     }
-                    if (balle.isCollideWithSprite(brick) || ff) {
+                    if (balle.isCollide(brick) || ff) {
 
                         balle.changeTrajectory(brick);
                         if (!brick.isInvincible()) {
