@@ -89,18 +89,8 @@ public class Menu {
     int gapY = 15; // Espace entre les lignes
 
     // Création des boutons du menu des niveaux
-    Button[] lvlBtns = {
-            new Button((width + btnWidth) / 4, 200, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + btnWidth + 20, 200, btnWidth, btnHeight),
-            new Button((width + btnWidth) / 4, 200 + 15 + btnHeight, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + 15 + btnHeight, btnWidth, btnHeight),
-            new Button((width + btnWidth) / 4, 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
-            new Button((width + btnWidth) / 4, 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
-            new Button((width + btnWidth) / 4, 200 + (15 + btnHeight) * 4, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 4, btnWidth, btnHeight)
-    };
+    Button[] lvlBtns = new Button[10];
+
     Button btnBoss = new Button((width - btnWidth) / 2, height / 2, btnWidth, btnHeight);
 
     // Création des boutons pour le menu GameOver
@@ -115,6 +105,25 @@ public class Menu {
     // que le bouton next level du game over
     Button btnResume = new Button((width + btnWidth) / 6 + 2 * btnWidth, 500, btnWidth / 2, btnHeight / 2);
 
+    public Menu(){
+        generateLvlBtns();
+    }
+    public void generateLvlBtns(){
+        int posY = 200;
+        int posX = (width + btnWidth) / 4;
+        int gap = 10;
+        for(int i = 1; i < lvlBtns.length + 1; i++){
+            if(i != 1){
+                if(i %2 == 0){
+                    posX += gap + btnWidth;
+                }else{
+                    posX = (width + btnWidth) / 4;
+                    posY += gap + btnHeight;
+                }
+            }
+            lvlBtns[i - 1] = new Button(posX, posY, btnWidth, btnHeight);
+        }
+    }
     /**
      * Gère les clics dans le menu principal pour démarrer le jeu ou quitter le jeu.
      * 
