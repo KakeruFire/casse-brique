@@ -116,25 +116,6 @@ public class Menu {
     Button btnResume = new Button((width + btnWidth) / 6 + 2 * btnWidth, 500, btnWidth / 2, btnHeight / 2);
 
     /**
-     * Vérifie si le bouton "Retour" a été cliqué en fonction des coordonnées de la
-     * souris
-     * et renvoie une valeur pour ajuster le menu en conséquence.
-     * 
-     * @param mouseX      La position X de la souris lors du clic.
-     * @param mouseY      La position Y de la souris lors du clic.
-     * @param inWhichMenu Le menu actif au moment de l'appel de la méthode.
-     */
-    public void retour(double mouseX, double mouseY) {
-        if (BreakOut.getInWhichMenu() == 3) { // On est dans Menu Monde 2 (niveaux) 
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu()-1); // Après cette ligne, on est techniquement dans le Menu Monde 1 (niveaux) 
-            } else if (BreakOut.getInWhichMenu() == 4) { 
-                BreakOut.setInWhichMenu(BreakOut.getInWhichMenu()-2); 
-            } 
-        BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1); // Et avec ça on sera dans le bon menu 
-        System.out.println(BreakOut.getInWhichMenu());
-    }
-
-    /**
      * Gère les clics dans le menu principal pour démarrer le jeu ou quitter le jeu.
      * 
      * @param mouseX La position X du clic de la souris.
@@ -165,21 +146,24 @@ public class Menu {
                 inWichWorld = i + 1;
             }
         }
-        handleRetourClick(btnRetour, mouseX, mouseY, 1);
     }
 
     /**
      * Gère le clic sur le bouton de retour pour naviguer dans les menus.
      * 
-     * @param btnRetour Le bouton de retour.
      * @param mouseX    La position X du clic de la souris.
      * @param mouseY    La position Y du clic de la souris.
-     * @param menuIndex L'indice du menu actuel pour revenir en arrière.
      */
-    public void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
+    public void handleRetourClick(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            retour(mouseX, mouseY);
+            retour();
         }
+    }
+    /**
+     * Méthode qui permet de faire fonctionner le bouton retour
+     */
+    public void retour() {
+        BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
     }
 
     /**
@@ -197,7 +181,6 @@ public class Menu {
                 return;
             }
         }
-        handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
     }
 
     /**
@@ -274,6 +257,7 @@ public class Menu {
      * @param mouseY La position Y de la souris lors du clic.
      */
     public void handleClick(double mouseX, double mouseY) {
+        handleRetourClick(mouseX, mouseY);
         switch (BreakOut.getInWhichMenu()) {
             case 0:
                 handleMenuPrinc(mouseX, mouseY);
@@ -451,13 +435,5 @@ public class Menu {
             Button lvlBtn = lvlBtns[i];
             lvlBtn.draw(gc, String.valueOf(i + 1), "#402E2A");
         }
-    }
-
-    public int getWidth(){
-        return width;
-    }
-
-    public int getHeight(){
-        return height;
     }
 }
