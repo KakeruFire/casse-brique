@@ -199,7 +199,7 @@ public class FinalFlash extends AnimatedSprite {
     }
 
     /**
-     * Méthode qui inform de si la touche C a été préssé.
+     * Méthode qui informe de si la touche C a été préssé.
      * 
      * @param event     de type KeyEvent la touche qui a été préssé.
      * @param plateform de type plateforme qui est la plateforme ou le Final Flash

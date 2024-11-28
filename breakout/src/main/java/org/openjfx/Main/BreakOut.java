@@ -6,12 +6,10 @@ import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
-import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Phase2.BFPhase2;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
-import org.openjfx.IA.IAPlateforme;
-
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -43,6 +41,7 @@ public class BreakOut extends Application {
     public void setLoop(long loop) {
         this.loop = loop;
     }
+
     // * INITIALISATION DE TOUTES LES VARIABLES
 
     // Initialisation de l'écran
@@ -51,13 +50,13 @@ public class BreakOut extends Application {
 
     // Initialisation de la plateforme
     private Plateforme plateforme;
-    private IAPlateforme ia;
+    // TODO : private IAPlateforme ia;
 
     // Initialisation du NbDeVies
     private static int NbDeVies = 3;
 
-
     private Canvas canvas;
+
     public static int getNbDeVies() {
         return NbDeVies;
     }
@@ -105,13 +104,12 @@ public class BreakOut extends Application {
     public FinalFlash getFinalFlash() {
         return finalFlash;
     }
-    public static boolean isBossFight() {
-        return bossFight;
-    }
 
     // Initialisation du son
     private static Sound ost = new Sound();
     private static Sound effect = new Sound();
+
+    private static boolean bossFight = false; // Si on est dans le combat de boss
 
     public static int getScreenWidth() {
         return width;
@@ -186,9 +184,15 @@ public class BreakOut extends Application {
     public Plateforme getPlat() {
         return plateforme;
     }
+
     public static void setBossFight(boolean bossFight) {
         BreakOut.bossFight = bossFight;
     }
+
+    public static boolean isBossFight() {
+        return bossFight;
+    }
+
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
@@ -225,14 +229,13 @@ public class BreakOut extends Application {
         }
 
         // * Déplacement de la plateforme en fonction de la position de la souris
-        
+
         canvas.setOnMouseMoved(e -> {
             if (!isPaused && e.getX() - plateforme.getWidth() / 4 + 10 > 0
                     && e.getX() + plateforme.getWidth() / 4 - 5 < width) {
                 plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
             }
         });
-
 
         // * Configuration de la fenêtre de jeu
         stage.setWidth(width);
@@ -308,6 +311,9 @@ public class BreakOut extends Application {
             } else {
                 balle.draw(gc);
             }
+            if(!bossFight){
+                Brick.display(gc);
+            }
             plateforme.draw(gc);
             if (finalFlash.isStart()) {
                 if (!isPaused) {
@@ -317,6 +323,9 @@ public class BreakOut extends Application {
                 }
             }
             drawScorebar(gc);
+            if(isBossFight()){
+                BFPhase2.bossFight(gc, loop);
+            }
             menu.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 menu.drawPauseMenu(gc);
@@ -327,7 +336,7 @@ public class BreakOut extends Application {
             }
             // Gérer les collisions
             if(!isPaused){
-                CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
+                if(!bossFight) CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
                 CollisionManager.handlePlatformCollision(balle, plateforme);
                 CollisionManager.handleWallCollisions(balle, width);
                 CollisionManager.handleGroundCollision(balle, plateforme);
