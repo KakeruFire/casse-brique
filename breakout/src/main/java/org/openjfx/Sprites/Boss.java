@@ -21,7 +21,7 @@ import javafx.scene.paint.Color;
 * @author Elias Dai
 * @version 1.2
 */
-public class Boss extends Sprite implements BallCollider{
+public class Boss extends Sprite{
     
     private int hp  = 100; //Point de vie du boss
     private int hpMax = 100; //Point de vie max du boss

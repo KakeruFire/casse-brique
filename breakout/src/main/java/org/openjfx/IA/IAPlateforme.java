@@ -25,7 +25,7 @@ import javafx.scene.canvas.GraphicsContext;
  * @author Ibrir Mohamed
  */
 
-public class IAPlateforme extends Sprite implements BallCollider{
+public class IAPlateforme extends Sprite{
 
     private static final int screenWidth = BreakOut.getScreenWidth();
     private static final int screenHeight = BreakOut.getScreenHeight();
