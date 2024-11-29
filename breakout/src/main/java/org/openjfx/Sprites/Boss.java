@@ -7,10 +7,24 @@ import org.openjfx.Main.BreakOut;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
+/**
+* La classe Boss hérite de Sprite et permet de représenter le boss du jeu
+* 
+* <h4>Voici les principales méthodes de la classe: </h4>
+* <ul>
+* <li><strong>resetHp()</strong> :  Méthode qui permet de rénitialiser les points de vie du boss</li>
+* <li><strong>reset()</strong> : Méthode qui permet de rénitialiser les points de vie du boss et son invincibilité</li>
+* <li><strong>drawH(GraphicsContext gc)</strong> : Méthode qui permet d'afficher les hitbox du boss</li>
+* <li><strong>drawHealthBar(GraphicsContext gc)</strong> : Méthode qui permet d'afficher la barre de vie du boss</li>
+* </ul>
+* 
+* @author Elias Dai
+* @version 1.2
+*/
 public class Boss extends Sprite{
     
-    private int hp  = 100;
-    private int hpMax = 100;
+    private int hp  = 100; //Point de vie du boss
+    private int hpMax = 100; //Point de vie max du boss
     private boolean invincible;
 
     //Coordonnées et dimension du boss
@@ -18,16 +32,6 @@ public class Boss extends Sprite{
     private static final int width = 379/2;
     private static final int posX = BreakOut.getScreenWidth()/2 - width/2;
     private static final int height = 489/2;
-
-    //Hitboxs du boss
-    //réglages des dimensions
-    private int lRWidth = width/8;
-
-    private Hitbox up = new Hitbox(posX, posY, width, height/2);
-    private Hitbox down = new Hitbox(posX, posY + height/2, width, height/2);
-
-    private Hitbox left = new Hitbox(posX, posY, this.lRWidth, height);
-    private Hitbox right = new Hitbox(posX + 7*this.lRWidth + 5, posY, this.lRWidth, height);
 
     private static final int bh = 10; //hauteur de bottom, si on l'augmente le final flash met plus de dégât au boss
     private Hitbox bottom = new Hitbox(posX, posY + height - bh, width,bh);//Hitbox pour le final flash
@@ -38,70 +42,83 @@ public class Boss extends Sprite{
     }
 
     //!------------------------------GETTER ET SETTER---------------------------------------------
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ hp qui est le nombre de point de vie du boss
+     * @return un entier qui est la valeur du champ hp
+     */
     public int getHp() {
         return hp;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ hpMax qui est le nombre de point de vie max du boss
+     * @return un entier qui est la valeur du champ hpMax
+     */
+    public int getHpMax() {
+        return hpMax;
+    }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ invincible qui informe de si le boss est invincible ou non
+     * @return un booléen qui est la valeur du champ invincible
+     */
     public boolean isInvincible() {
         return invincible;
     }
+    /**
+     * Méthode qui permet de modifier le champ hp qui est le nombre de point de vie du boss
+     * NB: il est impossible que les pv du boss soient négatif ou supérieur à hpMax
+     * @param hp
+     */
     public void setHp(int hp) {
+        if(hp < 0){
+            hp = 0;
+        }
+        if(hp > hpMax){
+            hp = hpMax;
+        }
         this.hp = hp;
     }
+    /**
+     * Méthode qui permet de diminuer les points de vie de 1 point
+     * NB: impossible de mettre ses points de vie à une valeur négative
+     */
     public void decrementHp(){
         this.hp--;
         if(this.hp <= 0){
             this.hp = 0;
         }
     }
+    /**
+     * Méthode qui permet de modifier le champ invincible qui permet de rendre le boss invincible
+     * @param invincible un booléen qui est la nouvelle valeur de invincible
+     */
     public void setInvincible(boolean invincible) {
         this.invincible = invincible;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ up
-     * @return up de type Hitbox qui est la hitbox de la partie supérieure du boss
-     */
-    public Hitbox getUp(){
-        return this.up;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ down
-     * @return down de type Hitbox qui est la hitbox de la partie inférieure du boss
-     */
-    public Hitbox getDown(){
-        return this.down;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ left
-     * @return left de type Hitbox qui est la hitbox de la partie gauche du boss
-     */
-    public Hitbox getLeft(){
-        return this.left;
     }
     /**
      * Méthode permettant d'obtenir le champ right
      * @return right de type Hitbox qui est la hitbox de la partie droite du boss
      */
-    public Hitbox getRight(){
-        return this.right;
-    }
     public Hitbox getBottom() {
         return bottom;
     }
+    /**
+     * Méthode qui permet de rénitialiser les points de vie du boss
+     */
     public void resetHp(){
         this.hp = this.hpMax;
     }
+    /**
+     * Méthode qui permet de rénitialiser les points de vie du boss et son invincibilité
+     */
     public void reset(){
         resetHp();
         this.invincible = true;
     }
     //!---------------------------Méthode d'affichage-------------------------------------
-    public void drawH(GraphicsContext gc){
-        up.drawHitbox(gc, "#F09000");
-        down.drawHitbox(gc, "#38F000");
-        left.drawHitbox(gc, "#0060F0");
-        right.drawHitbox(gc, "#F642FF");
-        bottom.drawHitbox(gc, "#4BFCFF");
-    }
+    /**
+     * Méthode qui permet d'afficher la barre de vie du boss
+     * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché la barre de vie
+     */
     public void drawHealthBar(GraphicsContext gc){
         int x = BreakOut.getScreenWidth() - 220;
         int y = BreakOut.getScreenHeight() - 40;

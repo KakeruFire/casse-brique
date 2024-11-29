@@ -9,7 +9,6 @@ import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
-
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -49,6 +48,7 @@ public class BreakOut extends Application {
 
     // Initialisation de la plateforme
     private Plateforme plateforme;
+    //private IAPlateforme ia;
 
     // Initialisation du NbDeVies
     private static int NbDeVies = 3;
@@ -82,7 +82,7 @@ public class BreakOut extends Application {
     // Initialisation de la balle
     private Balle balle;
     private StartWithBalle startballe;
-    private int speedBall = 2;
+    private int speedBall = 3;
 
     // Initialisation des briques
     
@@ -271,13 +271,14 @@ public class BreakOut extends Application {
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
             menu.drawLvlMenu(gc, inWhichMenu); // affiche le menu des niveaux
         }else if (gameStarted) {
-            gc.setFill(Color.BLACK);
+            gc.setFill(Color.PINK);
             gc.fillRect(0, 0, width, height);
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
             gc.setFill(Color.WHITE); // affiche le jeu
         }
         if (gameStarted) {
+
             loop++;
             if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
                 finalFlash.finalFlash();
@@ -291,11 +292,13 @@ public class BreakOut extends Application {
 
             }
             if(bossFight){
-                BFPhase1.bossFight(gc, loop);
+                if(BFPhase1.bossFight(gc, loop, balle, isPaused)){
+                    resetGame(true);
+                }
             }else{
                 Brick.display(gc);
             }
-
+            balle.drawHitbox(gc);
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
                 balle.drawAnimation(gc, loop);

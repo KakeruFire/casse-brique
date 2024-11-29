@@ -40,7 +40,7 @@ public class CollisionManager {
                     if (!brick.isInvincible() && finalFlash.isCollide(brick)) {
                         ff = true;
                     }
-                    if (balle.isCollideWithSprite(brick) || ff) {
+                    if (balle.isCollide(brick) || ff) {
 
                         balle.changeTrajectory(brick);
                         if (!brick.isInvincible()) {
@@ -74,18 +74,19 @@ public class CollisionManager {
                 ff = false;
             }
         }
-        //TODO à modifier
-        if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
-            // les
-            // briques
-            // ont été
-            // supprimées
-            BreakOut.getInstance().resetGame(true);
+        if(!BreakOut.isBossFight()){
+            if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
+                // les
+                // briques
+                // ont été
+                // supprimées
+                BreakOut.getInstance().resetGame(true);
+            }
         }
     }
 
     public static void handlePlatformCollision(Balle balle, Plateforme plateforme) {
-        if (plateforme.checkCollision(balle)) { // gère le rebond de la balle au moment du
+        if (plateforme.checkCollision(balle, false)) { // gère le rebond de la balle au moment du
             // contact avec la plateforme
             balle.reboundVertical();
         }

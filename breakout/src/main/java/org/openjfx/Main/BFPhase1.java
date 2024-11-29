@@ -1,80 +1,157 @@
 package org.openjfx.Main;
 
-import org.openjfx.Sprites.*;
+import org.openjfx.Sprites.Brick;
+import org.openjfx.Sprites.FinalFlash;
+import org.openjfx.Sprites.Balle;
+import org.openjfx.Sprites.Boss;
+import org.openjfx.IA.IAPlateforme;
 
 import javafx.scene.canvas.GraphicsContext;
 
+/**
+* La classe BFPhase1 encapsule tout ce qui concerne la première phase du combat de boss
+* 
+* <h4>Voici les principales méthodes de la classe: </h4>
+* <ul>
+* <li><strong>boolean bossFight(GraphicsContext gc, long loop)</strong> :  Méthode qui gère le combat de boss et ses mécaniques</li>
+* <li><strong>handleCollision(Balle balle, FinalFlash finalFlash)</strong> : Méthode qui gère les collisions avec le boss</li>
+* <li><strong>bricksInit()</strong> : Méthode qui initialise toutes les briques du tableau de brique bricks</li>
+* </ul>
+* 
+* @author Elias Dai
+* @version 1.4
+*/
 public class BFPhase1 {
     
     private static final int bricksCols = 10;
     private static final int bricksRows = 3;
 
-    private static int[][] bricksLeft = {{0,0,0,1,1},
-                                        {0,0,1,1,1},
-                                        {1,1,1,1,1}};
-    private static int[][] bricksRight = {{1,1,0,0,0},
+    private static final int[][] bricksLeft = {{0,0,0,1,1},
+                                               {0,0,1,1,1},
+                                               {1,1,1,1,1}};
+    private static final int[][] bricksRight = {{1,1,0,0,0},
                                           {1,1,1,0,0},
                                           {1,1,1,1,1}};
 
     private static Brick[][] bricks = new Brick[bricksRows][bricksCols];
 
-    private static  Boss boss = new Boss();
-    private static int subPhase = 1;
-    private static long loopStart;
-    private static long duration = 100 * 5; //15 secondes
-    private static long currentLoop;
-
-    private static boolean win = false; //Si on a battu le boss
+    private static Boss boss = new Boss();//le boss
+    private static IAPlateforme ai = new IAPlateforme(100, 20,"keyboard2.png");
+    private static int subPhase = 1; //numéro de la sous-phase
+    private static long loopStart; //le tour du boucle ou le boss est devenu vulnérable
+    private static final long duration = 100 * 15; //15 secondes, la durée de la vulnérabilité du boss
+    private static long currentLoop; //Le tour de boucle interne pour savoir quand le boss ne doit plus être vulnérable
 
     //!----------GETTER----------------------------------
+    /**
+     * Méthode qui permet d'obtenir la valeur de bricksCols qui est le nombre de colonne de briques
+     * @return un entier qui est la valeur de bricksCols
+     */
     public static int getBrickscols() {
         return bricksCols;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur de bricksRows qui est le nombre de lignes de briques
+     * @return un entier qui est la valeur de bricksCols
+     */ 
     public static int getBricksrows() {
         return bricksRows;
     }
-
+    /**
+     * Méthode qui permet d'obtenir le boss
+     * @return le boss de type Boss
+     */
     public static Boss getBoss() {
         return boss;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur de bricks qui est le tableau de briques
+     * @return un double tableau de Brick 
+     */
     public static Brick[][] getBricks() {
         return bricks;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur de subPhase qui indique le numéro de la sous-phase actuelle
+     * @return un entier qui est la valeur de subPhase
+     */
     public static int getSubPhase() {
         return subPhase;
     }
-    public static boolean isWin() {
-        return win;
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ loopStart qui est le tour du boucle ou le boss est devenu vulnérable
+     * @return un entier qui est la valeur du champ loopStart
+     */
+    public static long getLoopStart() {
+        return loopStart;
     }
-    public static void setWin(boolean win) {
-        BFPhase1.win = win;
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ currentLoop qui est le tour de boucle interne actuel pour savoir quand le boss ne doit plus être vulnérable
+     * @return un entier qui est la valeur du champ currentLoop
+     */
+    public static long getCurrentLoop() {
+        return currentLoop;
     }
+    /**
+     * Méthode qui permet de modifier le champ loopStart currentLoop qui est le tour de boucle interne actuel pour savoir quand le boss ne doit plus être vulnérable
+     * @param currentLoop un entier qui est le nouveau currentLoop
+     */
+    public static void setCurrentLoop(long currentLoop) {
+        BFPhase1.currentLoop = currentLoop;
+    }
+    /**
+     * Méthode qui permet de modifier le champ loopStart qui est le tour du boucle ou le boss est devenu vulnérable
+     * @param loopStart un entier qui est le nouveau loopStart
+     */
+    public static void setLoopStart(long loopStart) {
+        BFPhase1.loopStart = loopStart;
+    }
+    /**
+     * Méthode qui permet de modifier le champ subPhase qui indique le numéro de la sous-phase actuelle
+     * @param subPhase un entier qui est le nouveau subPhase
+     */
     public static void setSubPhase(int subPhase) {
-        if(subPhase <= 0){
-            subPhase = 1;
-        }else if(subPhase > 3){
-            subPhase = 3;
-        }
         BFPhase1.subPhase = subPhase;
+    }
+    /**
+     * Méthode qui permet d'obtenir le champ duration qui est la durée d'invincibilité du boss
+     * @return un entier qui est la valeur du champ duration
+     */
+    public static long getDuration() {
+        return duration;
+    }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ ai qui est la plateforme piloté par intelligence artificielle
+     * @return ai de type IAPlateforme
+     */
+    public static IAPlateforme getAi() {
+        return ai;
     }
     //!---------------Méthode de fonctionnement-------------------------------
     /**
      * Méthode qui gère le combat de boss et ses mécaniques
      * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les éléments
+     * @param loop un entier qui est le nombre de tour de boucle actuel de la partie
+     * @return true si le boss a été  battue
      */
-    public static void bossFight(GraphicsContext gc, long loop){
-        //Affichage
-        drawing(gc);
-        if(boss.getHp() == 0){
-            win = true;
-        }
-        if(subPhase != 4){
-            if(boss.isInvincible() && subPhase != 4){
-                changeSubPhase(loop);
-            }else{
-                subPhaseStop();
+    public static boolean bossFight(GraphicsContext gc, long loop, Balle balle, boolean isPaused){
+        if(true){
+             //Affichage
+            drawing(gc);
+            if(!isPaused){
+                ai.moveAI(balle);
+                if(boss.getHp() == 0){
+                    return true;
+                }
+                if(subPhase != 4){
+                    if(boss.isInvincible() && subPhase != 4){
+                        changeSubPhase(loop);
+                    }else{
+                        subPhaseStop();
+                    }
+                }
             }
-        }
+        }return false;
         
     }
     /**
@@ -85,23 +162,26 @@ public class BFPhase1 {
     public static void handleCollision(Balle balle, FinalFlash finalFlash){
         boolean ff = false;
         if(BreakOut.isBossFight()){
+            //Collision avec le final flash
             if(finalFlash.isCollide(boss.getBottom())){ //Collision qu'avec le bas du boss sinon le final flash peut le one shot
                 ff = true;
             }
-            
+            //Collision avec la balle
             if(balle.changeTrajectory(boss) || ff){
+                //Diminution de la vie du boss
                 if(!boss.isInvincible()){
                     boss.decrementHp();
                 }
             }
         }
     }
+    /**
+     * Méthode qui 
+     * @param loop un entier qui est le tour de boucle actuel de la partie
+     */
     public static void changeSubPhase(long loop){
-        //On vérifie si les briques dans la lignes donnée se sont toutes faites détruites
-        boolean isNull = true;
         for(Brick brick : bricks[(bricksRows - 1) - (subPhase - 1)]){
             if(brick != null && !brick.isDead()){
-                isNull = false;
                 return;
             }
         }subPhase++;
@@ -109,7 +189,10 @@ public class BFPhase1 {
         loopStart = loop;
         currentLoop = loop;
     }
-
+    /**
+     * Méthode qui permet après le délai de vulnérabilité du boss passé
+     * de le rendre invincible de rendre les briques de l'étage inférieur cassable
+     */
     public static void subPhaseStop(){
         currentLoop++;
         if(currentLoop == (duration + loopStart)){
@@ -119,16 +202,27 @@ public class BFPhase1 {
             }
         }
     }
-    
+    /**
+     * Méthode qui permet de rendre vincible les briques de l'étage inférieur
+     */   
     public static void stageUp(){
         int j = (bricksRows - 1) - (subPhase- 1);
         for(int i = 0; i < bricks[j].length; i++){
+
             if(bricks[j][i] != null && !bricks[j][i].isDead()){
                 bricks[j][i].setResistance(1);
                 bricks[j][i].setImage("Bricks/purpleBrick1.png");
                 bricks[j][i].setInvincible(false);
             }
         }
+    }
+    /**
+     * Méthode qui rénitialise le combat ou l'initialise
+     */
+    public static void reset(){
+        boss.reset();
+        bricksInit();
+        subPhase = 1;
     }
     //!----------------------Méthode d'initialisation des briques--------------------
     /**
@@ -155,7 +249,8 @@ public class BFPhase1 {
         //Pour le côté droit
         t = bricksRight;
         y = defaultY;
-        x = boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
+        int defaultX = boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
+        x = defaultX;
         int j = bricksCols/2;
 
         for(int i = 0; i < bricksRows; i++){
@@ -167,7 +262,7 @@ public class BFPhase1 {
                         bricks[i][j] = new Brick(x + Brick.getGap(), y, 1, "Bricks/redBrick");
                     }
                 }x += Brick.getBrickWidth() + Brick.getGap();
-            }x =  boss.getWidth() + (Brick.getBrickWidth() * bricksCols/2) + Brick.getGap();
+            }x = defaultX;
             y += Brick.getBrickHeight() + Brick.getGap();
             j = bricksCols/2;
         }
@@ -183,6 +278,7 @@ public class BFPhase1 {
         boss.drawH(gc);
         boss.drawHealthBar(gc);
         //boss.draw(gc);
+        ai.draw(gc);
     }
     /**
      * Méthode qui affiche toutes les briques du tableau de brique bricks
