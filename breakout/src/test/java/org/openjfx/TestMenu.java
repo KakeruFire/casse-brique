@@ -18,7 +18,6 @@ public class TestMenu {
         BreakOut.setInWhichMenu(3);
         int menuActuel = BreakOut.getInWhichMenu();
         System.out.println(menuActuel);
-        menu.retour(10, 150); // Position du bouton Retour dans le menu de niveaux (monde 2)
         menuActuel = BreakOut.getInWhichMenu();
         System.out.println(menuActuel);
         assertEquals(2, menuActuel, "Retour depuis le menu des niveaux doit afficher le menu des mondes.");

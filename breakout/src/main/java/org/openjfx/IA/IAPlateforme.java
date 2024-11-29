@@ -1,7 +1,8 @@
 package org.openjfx.IA;
 
+import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Balle;
-import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.Sprite;
 
 /**
  * La classe {@code IAPlateforme} représente une plateforme contrôlée par une
@@ -20,10 +21,10 @@ import org.openjfx.Sprites.Plateforme;
  * @author Ibrir Mohamed
  */
 
-public class IAPlateforme extends Plateforme {
+public class IAPlateforme extends Sprite {
 
-    private static final int width = 1024;
-    private static final int height = 768;
+    private static final int screenWidth = BreakOut.getScreenWidth();
+    private static final int screenHeight = BreakOut.getScreenHeight();
 
     private ReseauNeuronal reseau;
 
@@ -35,9 +36,16 @@ public class IAPlateforme extends Plateforme {
      * @param difficulty le niveau de difficulté (1 à 3)
      */
 
-    public IAPlateforme(String ImageName) { // la difficulté n'est pas encore utilisé
-        super(width / 2, height / 2, ImageName);
+    public IAPlateforme(int width, int height, String ImageName) { // la difficulté n'est pas encore utilisé
+        super(screenWidth / 2, screenHeight / 2, width, height, ImageName);
         reseau = new ReseauNeuronal(3); // Réseau avec 3 neurones
+
+    }
+    private void moveLeft(int vitesse){
+        this.setPosX(this.posX - vitesse);
+    }
+    private void moveRight(int vitesse){
+        this.setPosX(this.posX + vitesse);
     }
 
     /**
@@ -76,9 +84,9 @@ public class IAPlateforme extends Plateforme {
 
         double reward = 0;
 
-        if (Math.abs((balle.getPosX() + getWidth()) / 2 - this.posX) > balle.getPosX()) {
+        if (Math.abs((balle.getPosX() + this.width) / 2 - this.posX) > balle.getPosX()) {
             reward = 1; // Récompense positive
-        } else if (Math.abs((balle.getPosX() + getWidth()) / 2 - this.posX) > balle.getPosX() + 30) {
+        } else if (Math.abs((balle.getPosX() + this.width) / 2 - this.posX) > balle.getPosX() + 30) {
             reward = 0.5; // Récompense positive
         } else {
             reward = -0.5; // Récompense négative
@@ -88,28 +96,28 @@ public class IAPlateforme extends Plateforme {
 
         reseau.ajusterPoids(reward);
 
-        double distance = Math.abs(balle.getPosX() - this.posX);
-        double vitesse = Math.min(2, distance / 20); // Ajustement de la vitesse
+        int distance = Math.abs(balle.getPosX() - this.posX);
+        int vitesse = Math.min(2, distance / 20); // Ajustement de la vitesse
 
         if (this.posY + this.getHeight() < balle.getPosY()) {
             if (decision > 0) {
-                this.posX -= vitesse; // Se déplace à gauche
+                this.moveLeft(vitesse); // Se déplace à gauche
             } else {
-                this.posX += vitesse; // Se déplace à droite
+                this.moveRight(vitesse); // Se déplace à droite
             }
         } else {
             if (decision > 0) {
-                this.posX += vitesse; // Se déplace à droite
+                this.moveRight(vitesse); // Se déplace à droite
             } else {
-                this.posX -= vitesse; // Se déplace à gauche
+                this.moveLeft(vitesse);// Se déplace à gauche
             }
         }
 
         
         if (this.posX < 0)
-            this.posX = 0;
-        if (this.posX + getPWidth() > width)
-            this.posX = width - getPWidth();
+            this.setPosX(0);
+        if (this.posX + this.width > screenWidth)
+            this.setPosX(screenWidth - this.width);
     }
 
     /**
@@ -122,8 +130,8 @@ public class IAPlateforme extends Plateforme {
      */
 
      private void moveIAY(Balle balle) {
-        double positionCentrale = width / 2 - getPWidth() / 2; // Centre de l'écran
-        double vitesseMax = 5; // Vitesse maximale pour éviter
+        int positionCentrale = screenWidth / 2 - this.width / 2; // Centre de l'écran
+        int vitesseMax = 5; // Vitesse maximale pour éviter
         double seuilProximiteX = 40; // Seuil de proximité pour éviter en X
         double seuilProximiteY = 150; // Limite de proximité verticale pour éviter en Y
     
@@ -131,25 +139,25 @@ public class IAPlateforme extends Plateforme {
         if (Math.abs(balle.getPosX() - this.posX) < seuilProximiteX && balle.getPosY() < this.posY && balle.getPosY() > this.posY - seuilProximiteY) {
             // Se déplace pour éviter la balle
             if (balle.getPosX() < this.posX ) {
-                this.posX += vitesseMax; // Balle à gauche, déplacer à droite
+                this.moveRight(vitesseMax); // Balle à gauche, déplacer à droite
             } else {
-                this.posX -= vitesseMax; // Balle à droite, déplacer à gauche
+                this.moveLeft(vitesseMax); // Balle à droite, déplacer à gauche
             }
         } else {
             // Recentrer la plateforme si la balle n'est pas une menace immédiate
             if (this.posX < positionCentrale) {
-                this.posX += Math.min(vitesseMax, positionCentrale - this.posX);
+                this.setPosX(this.posX + Math.min(vitesseMax, positionCentrale - this.posX));
             } else if (this.posX > positionCentrale) {
-                this.posX -= Math.min(vitesseMax, this.posX - positionCentrale);
+                this.setPosX(this.posX - Math.min(vitesseMax, - this.posX - positionCentrale));
             }
         }
     
        
         if (this.posX < 0) {
-            this.posX = 0;
+            this.setPosX(0);
         }
-        if (this.posX + getPWidth() > width) {
-            this.posX = width - getPWidth();
+        if (this.posX + this.width > screenWidth) {
+            this.setPosX(screenWidth - this.width);
         }
     }
     
@@ -179,28 +187,28 @@ public class IAPlateforme extends Plateforme {
         aiDelayCounter = aiDelay;
 
         // Calcul de balle.posX en fonction de l'IA
-        int cibleX = balle.getPosX() - getPWidth() / 2;
-        int cibleY = balle.getPosY() - getPHeight() / 2;
+        int cibleX = balle.getPosX() - this.width / 2;
+        int cibleY = balle.getPosY() - this.width / 2;
 
         // La plateforme se rapproche de la balle si elle est dessus
         if (cibleX < this.posX && cibleY > this.posY) {
-            this.posX -= 1; // Bouge à gauche
+            this.moveLeft(1); // Bouge à gauche
         } else if (cibleX > this.posX && cibleY > this.posY) {
-            this.posX += 1; // Bouge à droite
+            this.moveRight(1); // Bouge à droite
         }
 
         // La plateforme s'éloigne de la balle si elle est dessous
         if (cibleX < this.posX && cibleY < this.posY) {
-            this.posX += 2; // Bouge à droite
+            this.moveRight(2); // Bouge à droite
         } else if (cibleX > this.posX && cibleY < this.posY) {
-            this.posX -= 2; // Bouge à gauche
+            this.moveLeft(2); // Bouge à gauche
         }
 
         // Ne dépasse pas les côtés
         if (this.posX < 0) {
-            this.posX = 0;
-        } else if (this.posX + getPWidth() > width) {
-            this.posX = width - getPWidth();
+            this.setPosX(0);
+        } else if (this.posX + this.width > screenWidth) {
+            this.setPosX(screenWidth - this.width);
         }
     }
 

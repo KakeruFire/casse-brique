@@ -1,8 +1,5 @@
 package org.openjfx.Sprites;
 
-import java.util.Random;
-
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Levels;
 
 import javafx.scene.canvas.GraphicsContext;
@@ -52,23 +49,6 @@ public class Brick extends Sprite {
     private boolean invincible;//Si la brique est invincible ou non
     private long loopStart = -1; //tour de boucle quand la balle est devenu invincible
     private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
-
-    //Hitboxs de la Brique
-    //réglages des dimensions
-    private final int lRWidth = this.width/8;
-    private final int lRHeight = this.height/6;
-
-    private Hitbox up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
-    private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
-
-    private Hitbox left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
-    private Hitbox right = new Hitbox(this.posX + 7*this.lRWidth, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
-
-    //Pour les coins:
-    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth/2, this.lRHeight); //haut gauche
-    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth/2, this.posY, this.lRWidth/2, this.lRHeight); //haut droit
-    private Hitbox c3 = new Hitbox(this.posX, (this.posY + this.height) - this.lRHeight, this.lRWidth/2, this.lRHeight); //bas gauche
-    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth/2, (this.posY + this.height) - this.lRHeight, this.lRWidth/2, this.lRHeight); //bas droit
 
 
     /**
@@ -193,62 +173,6 @@ public class Brick extends Sprite {
     public static void setAllBrick(Brick[][] allBrick) {
         Brick.allBrick = allBrick;
     }
-    /**
-     * Méthode permettant d'obtenir le champ up
-     * @return up de type Hitbox qui est la hitbox de la partie supérieure de la brique
-     */
-    public Hitbox getUp(){
-        return this.up;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ down
-     * @return down de type Hitbox qui est la hitbox de la partie inférieure de la brique
-     */
-    public Hitbox getDown(){
-        return this.down;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ left
-     * @return left de type Hitbox qui est la hitbox de la partie gauche de la brique
-     */
-    public Hitbox getLeft(){
-        return this.left;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ right
-     * @return right de type Hitbox qui est la hitbox de la partie droite de la brique
-     */
-    public Hitbox getRight(){
-        return this.right;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ c1
-     * @return c1 de type Hitbox qui est la hitbox du coin en haut à gauche de la brique
-     */
-    public Hitbox getC1() {
-        return c1;
-    }
-    /**
-    * Méthode permettant d'obtenir le champ c2
-    * @return c2 de type Hitbox qui est la hitbox du coin en haut à droite de la brique
-    */
-    public Hitbox getC2() {
-        return c2;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ c3
-     * @return c3 de type Hitbox qui est la hitbox du coin en bas à gauche de la brique
-     */
-    public Hitbox getC3() {
-        return c3;
-    }
-    /**
-    * Méthode permettant d'obtenir le champ c4
-    * @return c4 de type Hitbox qui est la hitbox du coin en bas à droite de la brique
-    */
-    public Hitbox getC4() {
-        return c4;
-    }
 
     /**
      * Fonction qui rempli le tableau de briques allBrick selon l'index du niveau souhaité
@@ -256,20 +180,6 @@ public class Brick extends Sprite {
      */
     public static void brickInit(int i) {
         Levels.generate(i);
-    }
-    /**
-     * Méthode qui permet d'afficher les hitbox du boss
-     * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les hitbox
-     */
-    public void drawH(GraphicsContext gc){
-        up.drawHitbox(gc, "#F09000");
-        down.drawHitbox(gc, "#38F000");
-        left.drawHitbox(gc, "#0060F0");
-        right.drawHitbox(gc, "#F642FF");
-        c1.drawHitbox(gc, "#800AC2");
-        c2.drawHitbox(gc, "#800AC2");
-        c3.drawHitbox(gc, "#800AC2");
-        c4.drawHitbox(gc, "#800AC2");
     }
 
     /**

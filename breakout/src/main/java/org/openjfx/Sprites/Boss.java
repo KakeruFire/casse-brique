@@ -33,23 +33,6 @@ public class Boss extends Sprite{
     private static final int posX = BreakOut.getScreenWidth()/2 - width/2;
     private static final int height = 489/2;
 
-    //Hitboxs du boss
-    //réglages des dimensions
-    private int lRWidth = width/16;
-    private int lRHeight = height/5;
-
-    private Hitbox up = new Hitbox(posX, posY, width, height/2);
-    private Hitbox down = new Hitbox(posX, posY + height/2, width, height/2);
-
-    private Hitbox left = new Hitbox(posX, posY + this.lRHeight/5, this.lRWidth, height - (int) 1.25*this.lRHeight/3);
-    private Hitbox right = new Hitbox(posX + 16*this.lRWidth + 2, posY + this.lRHeight/5, this.lRWidth, height - (int) 1.25*this.lRHeight/3);
-
-    //Pour les coins:
-    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth, this.lRHeight/5); //haut gauche
-    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth, this.posY, this.lRWidth, this.lRHeight/5); //haut droit
-    private Hitbox c3 = new Hitbox(this.posX, (this.posY + this.height) - this.lRHeight/5, this.lRWidth, this.lRHeight/5); //bas gauche
-    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth, (this.posY + this.height) - this.lRHeight/5, this.lRWidth, this.lRHeight/5); //bas droit
-
     private static final int bh = 10; //hauteur de bottom, si on l'augmente le final flash met plus de dégât au boss
     private Hitbox bottom = new Hitbox(posX, posY + height - bh, width,bh);//Hitbox pour le final flash
 
@@ -112,62 +95,6 @@ public class Boss extends Sprite{
         this.invincible = invincible;
     }
     /**
-     * Méthode permettant d'obtenir le champ up
-     * @return up de type Hitbox qui est la hitbox de la partie supérieure du boss
-     */
-    public Hitbox getUp(){
-        return this.up;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ down
-     * @return down de type Hitbox qui est la hitbox de la partie inférieure du boss
-     */
-    public Hitbox getDown(){
-        return this.down;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ left
-     * @return left de type Hitbox qui est la hitbox de la partie gauche du boss
-     */
-    public Hitbox getLeft(){
-        return this.left;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ right
-     * @return right de type Hitbox qui est la hitbox de la partie droite du boss
-     */
-    public Hitbox getRight(){
-        return this.right;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ c1
-     * @return c1 de type Hitbox qui est la hitbox du coin en haut à gauche de la brique
-     */
-    public Hitbox getC1() {
-        return c1;
-    }
-    /**
-    * Méthode permettant d'obtenir le champ c2
-    * @return c2 de type Hitbox qui est la hitbox du coin en haut à droite de la brique
-    */
-    public Hitbox getC2() {
-        return c2;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ c3
-     * @return c3 de type Hitbox qui est la hitbox du coin en bas à gauche de la brique
-     */
-    public Hitbox getC3() {
-        return c3;
-    }
-    /**
-    * Méthode permettant d'obtenir le champ c4
-    * @return c4 de type Hitbox qui est la hitbox du coin en bas à droite de la brique
-    */
-    public Hitbox getC4() {
-        return c4;
-    }
-    /**
      * Méthode permettant d'obtenir le champ right
      * @return right de type Hitbox qui est la hitbox de la partie droite du boss
      */
@@ -188,20 +115,6 @@ public class Boss extends Sprite{
         this.invincible = true;
     }
     //!---------------------------Méthode d'affichage-------------------------------------
-    /**
-     * Méthode qui permet d'afficher les hitbox du boss
-     * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les hitbox
-     */
-    public void drawH(GraphicsContext gc){
-        up.drawHitbox(gc, "#F09000");
-        down.drawHitbox(gc, "#38F000");
-        left.drawHitbox(gc, "#0060F0");
-        right.drawHitbox(gc, "#F642FF");
-        c1.drawHitbox(gc, "#800AC2");
-        c2.drawHitbox(gc, "#800AC2");
-        c3.drawHitbox(gc, "#800AC2");
-        c4.drawHitbox(gc, "#800AC2");
-    }
     /**
      * Méthode qui permet d'afficher la barre de vie du boss
      * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché la barre de vie

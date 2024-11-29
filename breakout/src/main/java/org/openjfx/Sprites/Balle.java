@@ -8,8 +8,8 @@ public class Balle extends AnimatedSprite {
     private int vy;
     private int vx;
     private int speed;
-    private int vmin;
-    private int vmax;
+    //private int vmin;
+    //private int vmax;
     private static boolean isStuck = true;
 
     /**
@@ -65,67 +65,32 @@ public class Balle extends AnimatedSprite {
         }
     }
     /**
-     * Modifie la trajectoire de la balle en fonction de l'impact avec une brique
+     * Modifie la trajectoire de la balle en fonction de l'impact avec un sprite
      * 
-     * @param brique la brique touchée
+     * @param sprite de type Sprite
      */
-    public void changeTrajectory(Brick brique) {
-        if (this.isCollide(brique)) {
+    public boolean changeTrajectory(Sprite sprite) {
+        if (this.isCollide(sprite)) {
             if(this.vx == 0){
-                if(this.isCollide(brique.getUp())){
+                if(this.isCollide(sprite.getUp())){
                     this.vy = -Math.abs(this.vy);
-                }else if(this.isCollide(brique.getDown())){
-                    this.vy = Math.abs(this.vy);
-                    return;
-                }
-            }
-            // Collision avec les côté
-            if (this.isCollide(brique.getLeft()) || this.isCollide(brique.getRight())) {
-                this.reverseVx();
-            }else{
-                //Collision avec les coins
-                if(this.isCollide(brique.getC1()) || this.isCollide(brique.getC2())|| this.isCollide(brique.getC3()) || this.isCollide(brique.getC4())){
-                    this.reverseVy();
-                    return;
-                }
-                // Collision avec le haut et le bas
-                if(this.isCollide(brique.getUp()) || this.isCollide(brique.getDown())) {
-                    this.reverseVy();
-                    return;
-                }
-            }
-        }
-    }
-    /**
-     * Modifie la trajectoire de la balle en fonction de l'impact avec le boss
-     * 
-     * @param brique la brique touchée
-     * @return true si le boss a été touché et false sinon
-     */
-    public boolean changeTrajectory(Boss boss) {
-        if (this.isCollide(boss)) {
-            if(this.vx == 0){
-                if(this.isCollide(boss.getUp())){
-                    this.vy = -Math.abs(this.vy);
-                }else if(this.isCollide(boss.getDown())){
+                }else if(this.isCollide(sprite.getDown())){
                     this.vy = Math.abs(this.vy);
                 }return true;
             }
             // Collision avec les côté
-            if (this.isCollide(boss.getLeft()) || this.isCollide(boss.getRight())) {
+            if (this.isCollide(sprite.getLeft()) || this.isCollide(sprite.getRight())) {
                 this.reverseVx();
-                return true;
             }else{
                 //Collision avec les coins
-                if(this.isCollide(boss.getC1()) || this.isCollide(boss.getC2())|| this.isCollide(boss.getC3()) || this.isCollide(boss.getC4())){
-                    this.reverseVx();
-                    return true;
-                }
-                // Collision avec le haut et le bas
-                if(this.isCollide(boss.getUp()) || this.isCollide(boss.getDown())) {
+                if(this.isCollide(sprite.getC1()) || this.isCollide(sprite.getC2())|| this.isCollide(sprite.getC3()) || this.isCollide(sprite.getC4())){
                     this.reverseVy();
                     return true;
                 }
+                // Collision avec le haut et le bas
+                if(this.isCollide(sprite.getUp()) || this.isCollide(sprite.getDown())) {
+                    this.reverseVy();
+                }return true;
             }
         }return false;
     }

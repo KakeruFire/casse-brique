@@ -36,7 +36,7 @@ public class BFPhase1 {
     private static Brick[][] bricks = new Brick[bricksRows][bricksCols];
 
     private static Boss boss = new Boss();//le boss
-    private static IAPlateforme ai = new IAPlateforme("keyboard2.png");
+    private static IAPlateforme ai = new IAPlateforme(100, 20,"keyboard2.png");
     private static int subPhase = 1; //numéro de la sous-phase
     private static long loopStart; //le tour du boucle ou le boss est devenu vulnérable
     private static final long duration = 100 * 15; //15 secondes, la durée de la vulnérabilité du boss
@@ -180,11 +180,8 @@ public class BFPhase1 {
      * @param loop un entier qui est le tour de boucle actuel de la partie
      */
     public static void changeSubPhase(long loop){
-        //On vérifie si les briques dans la lignes donnée se sont toutes faites détruites
-        boolean isNull = true;
         for(Brick brick : bricks[(bricksRows - 1) - (subPhase - 1)]){
             if(brick != null && !brick.isDead()){
-                isNull = false;
                 return;
             }
         }subPhase++;

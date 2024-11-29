@@ -16,7 +16,7 @@ public class TestIAPlateforme {
 
     @BeforeEach
     void setUp() {
-        iaPlateforme = new IAPlateforme("plateforme.png");
+        iaPlateforme = new IAPlateforme(100, 10,"plateforme.png");
         balle = new Balle(speed); // Position initiale et rayon de la balle
     }
 

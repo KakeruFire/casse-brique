@@ -6,12 +6,9 @@ import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
-import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
-import org.openjfx.IA.IAPlateforme;
-
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -51,7 +48,7 @@ public class BreakOut extends Application {
 
     // Initialisation de la plateforme
     private Plateforme plateforme;
-    private IAPlateforme ia;
+    //private IAPlateforme ia;
 
     // Initialisation du NbDeVies
     private static int NbDeVies = 3;
