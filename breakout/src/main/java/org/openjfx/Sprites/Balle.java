@@ -25,8 +25,9 @@ public class Balle extends AnimatedSprite {
         this.speed = speed;
         this.radius = this.width;
     }
-    //Méthodes d'accès pour avoir la valeur de isStuck
-    public static boolean isStuck(){
+
+    // Méthodes d'accès pour avoir la valeur de isStuck
+    public static boolean isStuck() {
         return isStuck;
     }
 
@@ -76,6 +77,7 @@ public class Balle extends AnimatedSprite {
         return toucheDroite && toucheGauche && toucheDessus && toucheDessous; // Retourne vrai si toutes les conditions
                                                                               // de collision sont remplies
     }
+
     /**
      * Vérifie la collision avec un sprite (comme une brique)
      * 
