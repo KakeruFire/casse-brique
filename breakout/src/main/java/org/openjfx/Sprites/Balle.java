@@ -65,30 +65,60 @@ public class Balle extends AnimatedSprite {
         }
     }
     /**
-     * Modifie la trajectoire de la balle en fonction de l'impact avec un sprite
+     * Modifie la trajectoire de la balle en fonction de l'impact avec une brique
      * 
-     * @param sprite de type Sprite
+     * @param brique de type Brick
      */
-    public boolean changeTrajectory(Sprite sprite) {
-        if (this.isCollide(sprite)) {
+    public boolean changeTrajectory(Brick brique) {
+        if (this.isCollide(brique)) {
             if(this.vx == 0){
-                if(this.isCollide(sprite.getUp())){
+                if(this.isCollide(brique.getUp())){
                     this.vy = -Math.abs(this.vy);
-                }else if(this.isCollide(sprite.getDown())){
+                }else if(this.isCollide(brique.getDown())){
                     this.vy = Math.abs(this.vy);
                 }return true;
             }
             // Collision avec les côté
-            if (this.isCollide(sprite.getLeft()) || this.isCollide(sprite.getRight())) {
+            if (this.isCollide(brique.getLeft()) || this.isCollide(brique.getRight())) {
                 this.reverseVx();
             }else{
                 //Collision avec les coins
-                if(this.isCollide(sprite.getC1()) || this.isCollide(sprite.getC2())|| this.isCollide(sprite.getC3()) || this.isCollide(sprite.getC4())){
+                if(this.isCollide(brique.getC1()) || this.isCollide(brique.getC2())|| this.isCollide(brique.getC3()) || this.isCollide(brique.getC4())){
                     this.reverseVy();
                     return true;
                 }
                 // Collision avec le haut et le bas
-                if(this.isCollide(sprite.getUp()) || this.isCollide(sprite.getDown())) {
+                if(this.isCollide(brique.getUp()) || this.isCollide(brique.getDown())) {
+                    this.reverseVy();
+                }return true;
+            }
+        }return false;
+    }
+    /**
+     * Modifie la trajectoire de la balle en fonction de l'impact avec une brique
+     * 
+     * @param brique de type Brick
+     */
+    public boolean changeTrajectory(Boss boss) {
+        if (this.isCollide(boss)) {
+            if(this.vx == 0){
+                if(this.isCollide(boss.getUp())){
+                    this.vy = -Math.abs(this.vy);
+                }else if(this.isCollide(boss.getDown())){
+                    this.vy = Math.abs(this.vy);
+                }return true;
+            }
+            // Collision avec les côté
+            if (this.isCollide(boss.getLeft()) || this.isCollide(boss.getRight())) {
+                this.reverseVx();
+            }else{
+                //Collision avec les coins
+                if(this.isCollide(boss.getC1()) || this.isCollide(boss.getC2())|| this.isCollide(boss.getC3()) || this.isCollide(boss.getC4())){
+                    this.reverseVy();
+                    return true;
+                }
+                // Collision avec le haut et le bas
+                if(this.isCollide(boss.getUp()) || this.isCollide(boss.getDown())) {
                     this.reverseVy();
                 }return true;
             }

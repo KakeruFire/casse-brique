@@ -31,23 +31,6 @@ public class Sprite extends Hitbox{
 
     private static ArrayList<Sprite> group = new ArrayList<Sprite>(); //Le groupe de Sprite. Pour en gérer plusieurs
 
-    //Hitboxs
-    //réglages des dimensions
-    private int lRWidth;
-    private int lRHeight;
-
-    private Hitbox up;
-    private Hitbox down;
-
-    private Hitbox left;
-    private Hitbox right;
-
-    //Pour les coins:
-    private Hitbox c1; //haut gauche
-    private Hitbox c2; //haut droit
-    private Hitbox c3; //bas gauche
-    private Hitbox c4; //bas droit
-
 
     /**
      * Constructeur de la classe Sprite.
@@ -62,17 +45,6 @@ public class Sprite extends Hitbox{
         super(posX, posY, width, height);
         this.hitbox = new Hitbox(posX, posY, width, height);
         if(!imageName.equals("")) this.setImage(imageName);
-
-        up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
-        down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
-
-        left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
-        right = new Hitbox(this.posX + 7*this.lRWidth, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
-
-        c1 = new Hitbox(this.posX, this.posY, this.lRWidth/2, this.lRHeight); //haut gauche
-        c2 = new Hitbox((this.posX + this.width) - this.lRWidth/2, this.posY, this.lRWidth/2, this.lRHeight); //haut droit
-        c3 = new Hitbox(this.posX, (this.posY + this.height) - this.lRHeight, this.lRWidth/2, this.lRHeight); //bas gauche
-        c4 = new Hitbox((this.posX + this.width) - this.lRWidth/2, (this.posY + this.height) - this.lRHeight, this.lRWidth/2, this.lRHeight); //bas droit
     }
     /**
      * Constructeur de la classe Sprite si il n'y a pas d'image et si il n'y a pas de hitbox en paramètre (sa hitbox par défaut sera constitué de sa position et de ses dimensions).
@@ -159,62 +131,6 @@ public class Sprite extends Hitbox{
     public Hitbox getHitbox() {
         return hitbox;
     }
-    /**
-     * Méthode permettant d'obtenir le champ up
-     * @return up de type Hitbox qui est la hitbox de la partie supérieure de la brique
-     */
-    public Hitbox getUp(){
-        return this.up;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ down
-     * @return down de type Hitbox qui est la hitbox de la partie inférieure de la brique
-     */
-    public Hitbox getDown(){
-        return this.down;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ left
-     * @return left de type Hitbox qui est la hitbox de la partie gauche de la brique
-     */
-    public Hitbox getLeft(){
-        return this.left;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ right
-     * @return right de type Hitbox qui est la hitbox de la partie droite de la brique
-     */
-    public Hitbox getRight(){
-        return this.right;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ c1
-     * @return c1 de type Hitbox qui est la hitbox du coin en haut à gauche de la brique
-     */
-    public Hitbox getC1() {
-        return c1;
-    }
-    /**
-    * Méthode permettant d'obtenir le champ c2
-    * @return c2 de type Hitbox qui est la hitbox du coin en haut à droite de la brique
-    */
-    public Hitbox getC2() {
-        return c2;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ c3
-     * @return c3 de type Hitbox qui est la hitbox du coin en bas à gauche de la brique
-     */
-    public Hitbox getC3() {
-        return c3;
-    }
-    /**
-    * Méthode permettant d'obtenir le champ c4
-    * @return c4 de type Hitbox qui est la hitbox du coin en bas à droite de la brique
-    */
-    public Hitbox getC4() {
-        return c4;
-    }
 
     /**
     * Méthode qui affiche le sprite selon ses attributs
@@ -270,19 +186,5 @@ public class Sprite extends Hitbox{
     @Override
     public boolean isCollide(Hitbox hitbox){
         return this.hitbox.isCollide(hitbox);
-    }
-    /**
-     * Méthode qui permet d'afficher les hitbox du boss
-     * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les hitbox
-     */
-    public void drawH(GraphicsContext gc){
-        up.drawHitbox(gc, "#F09000");
-        down.drawHitbox(gc, "#38F000");
-        left.drawHitbox(gc, "#0060F0");
-        right.drawHitbox(gc, "#F642FF");
-        c1.drawHitbox(gc, "#800AC2");
-        c2.drawHitbox(gc, "#800AC2");
-        c3.drawHitbox(gc, "#800AC2");
-        c4.drawHitbox(gc, "#800AC2");
     }
 }
