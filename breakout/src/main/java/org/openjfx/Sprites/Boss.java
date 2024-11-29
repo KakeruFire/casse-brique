@@ -35,20 +35,21 @@ public class Boss extends Sprite{
 
     //Hitboxs du boss
     //réglages des dimensions
-    private int lRWidth = width/8;
+    private int lRWidth = width/16;
     private int lRHeight = height/5;
 
     private Hitbox up = new Hitbox(posX, posY, width, height/2);
     private Hitbox down = new Hitbox(posX, posY + height/2, width, height/2);
 
     private Hitbox left = new Hitbox(posX, posY + this.lRHeight/5, this.lRWidth, height - (int) 1.25*this.lRHeight/3);
-    private Hitbox right = new Hitbox(posX + 7*this.lRWidth + 5, posY + this.lRHeight/5, this.lRWidth, height - (int) 1.25*this.lRHeight/3);
+    private Hitbox right = new Hitbox(posX + 16*this.lRWidth + 2, posY + this.lRHeight/5, this.lRWidth, height - (int) 1.25*this.lRHeight/3);
 
-    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth, this.lRHeight/2);
-    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth, this.posY, this.lRWidth, this.lRHeight/2);
-    private Hitbox c3 = new Hitbox(this.posX, this.posY, this.lRWidth, this.lRHeight/2);
-    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth, this.posY, this.lRWidth, this.lRHeight/2);
-
+    //Pour les coins:
+    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth, this.lRHeight/5); //haut gauche
+    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth, this.posY, this.lRWidth, this.lRHeight/5); //haut droit
+    private Hitbox c3 = new Hitbox(this.posX, (this.posY + this.height) - this.lRHeight/5, this.lRWidth, this.lRHeight/5); //bas gauche
+    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth, (this.posY + this.height) - this.lRHeight/5, this.lRWidth, this.lRHeight/5); //bas droit
+    
     private static final int bh = 10; //hauteur de bottom, si on l'augmente le final flash met plus de dégât au boss
     private Hitbox bottom = new Hitbox(posX, posY + height - bh, width,bh);//Hitbox pour le final flash
 

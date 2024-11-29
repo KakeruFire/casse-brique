@@ -52,8 +52,8 @@ public class Brick extends Sprite {
 
     //Hitboxs de la Brique
     //réglages des dimensions
-    private int lRWidth = this.width/8;
-    private int lRHeight = this.height/6;
+    private final int lRWidth = this.width/8;
+    private final int lRHeight = this.height/6;
 
     private Hitbox up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
     private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
@@ -61,10 +61,12 @@ public class Brick extends Sprite {
     private Hitbox left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
     private Hitbox right = new Hitbox(this.posX + 7*this.lRWidth, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
 
-    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth/2, this.lRHeight/2);
-    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth/2, this.posY, this.lRWidth/2, this.lRHeight/2);
-    private Hitbox c3 = new Hitbox(this.posX, this.posY, this.lRWidth/2, this.lRHeight/2);
-    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth/2, this.posY, this.lRWidth/2, this.lRHeight/2);
+    //Pour les coins:
+    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth/2, this.lRHeight); //haut gauche
+    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth/2, this.posY, this.lRWidth/2, this.lRHeight); //haut droit
+    private Hitbox c3 = new Hitbox(this.posX, (this.posY + this.height) - this.lRHeight, this.lRWidth/2, this.lRHeight); //bas gauche
+    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth/2, (this.posY + this.height) - this.lRHeight, this.lRWidth/2, this.lRHeight); //bas droit
+
 
     /**
      * Constructeur de la classe Brick.
