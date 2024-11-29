@@ -16,6 +16,7 @@ public class BFPhase2 {
     private static Boss boss = new Boss();
     private List<Enemy> enemies = new ArrayList<>();
     private List<Projectile> enemiesProjectiles = new ArrayList<>();
+    private List<Projectile> bossProjectiles = new ArrayList<>();
 
     // ! GETTER
 
@@ -27,8 +28,24 @@ public class BFPhase2 {
         return origin;
     }
 
+    public List<Projectile> getBossProjectiles() {
+        return bossProjectiles;
+    }
+
+    public List<Projectile> getEnemiesProjectiles() {
+        return enemiesProjectiles;
+    }
+
+    public List<Enemy> getEnemies() {
+        return enemies;
+    }
+
     public static void draw(GraphicsContext gc){
         origin.drawHitbox(gc);
+    }
+
+    public static void drawBoss(GraphicsContext gc){
+        boss.drawHitbox(gc);
     }
 
     // ? Est ce qu'on va garder les minions?
@@ -39,7 +56,7 @@ public class BFPhase2 {
     }
 
     public static void bossFight(GraphicsContext gc, long loop){
-        if(loop %20 == 0){
+        if(loop % 20 == 0){
             origin.shoot();
         }
         for(int i = 0; i < Projectile.getAllProjectile().size(); i++){
@@ -52,9 +69,13 @@ public class BFPhase2 {
                 }
             }
         }
+        boss.updateProjectiles(gc);
+        boss.draw(gc);
+
+        if(boss.is)
     }
 
-    public void update(GraphicsContext gc, long currentTime, List<KeyCode> activeKeys){
+    public void update(GraphicsContext gc, long currentTime){ // currentTime = loop
         // Mettre à jour les ennemis
         for (Enemy enemy : enemies) {
             enemy.moveDown();                 // Déplacer les ennemis
@@ -81,8 +102,10 @@ public class BFPhase2 {
         }
 
         // Dessiner les projectiles
-        for (Projectile projectile : projectiles) {
+        for (Projectile projectile : enemiesProjectiles) {
             gc.fillRect(projectile.getPosX(), projectile.getPosY(), 5, 10); // Représentation simple
         }
     }
+
+
 }

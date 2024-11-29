@@ -80,6 +80,7 @@ public class BreakOut extends Application {
     private static int currentLvl = 0;
     private static boolean isPaused = false; // Variable qui permet de 'stopper' le jeu (niveau) actuellement joué
     private static boolean bossFight = false; //Si on est dans le combat de boss
+    private static boolean bossSpace = false; // Si on gagne le combat de boss, on passe au space shooter
 
     // Initialisation de la balle
     private Balle balle;
@@ -108,8 +109,6 @@ public class BreakOut extends Application {
     // Initialisation du son
     private static Sound ost = new Sound();
     private static Sound effect = new Sound();
-
-    private static boolean bossFight = false; // Si on est dans le combat de boss
 
     public static int getScreenWidth() {
         return width;
@@ -191,6 +190,14 @@ public class BreakOut extends Application {
 
     public static boolean isBossFight() {
         return bossFight;
+    }
+
+    public static boolean isBossSpace() {
+        return bossSpace;
+    }
+
+    public static void setBossSpace(boolean bossSpace) {
+        BreakOut.bossSpace = bossSpace;
     }
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
@@ -305,6 +312,14 @@ public class BreakOut extends Application {
                 Brick.display(gc);
             }
 
+            if(!bossFight && bossSpace){
+                if(BFPhase2.bossFight(gc, loop)){
+                    ;
+                }
+            }else{
+
+            }
+
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
                 balle.drawAnimation(gc, loop);
@@ -390,5 +405,4 @@ public class BreakOut extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
 }

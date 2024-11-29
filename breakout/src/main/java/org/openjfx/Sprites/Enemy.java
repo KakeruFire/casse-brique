@@ -1,5 +1,7 @@
 package org.openjfx.Sprites;
 
+import java.util.List;
+
 import org.openjfx.Sprites.Sprite;
 
 public class Enemy extends Sprite {
@@ -26,5 +28,16 @@ public class Enemy extends Sprite {
 
     public void moveDown(){
         this.setPosY(getPosY() + speed);
+    }
+
+    public void shoot(long loop, List<Projectile> projectiles){
+        if (loop - lastShootLoop >= shootInterval){
+            Projectile proj = new Projectile(
+                this.getPosX() + this.getWidth() / 2 - 5, // Centrer le projectile
+                this.getPosY() + this.getHeight()
+            );
+            projectiles.add(proj);
+            lastShootLoop = loop; // Met à jour la dernière loop du tir
+        }
     }
 }
