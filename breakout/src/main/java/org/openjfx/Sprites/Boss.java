@@ -21,7 +21,7 @@ import javafx.scene.paint.Color;
 * @author Elias Dai
 * @version 1.2
 */
-public class Boss extends Sprite{
+public class Boss extends Sprite implements BallCollider{
     
     private int hp  = 100; //Point de vie du boss
     private int hpMax = 100; //Point de vie max du boss
@@ -41,15 +41,15 @@ public class Boss extends Sprite{
     private Hitbox up = new Hitbox(posX, posY, width, height/2);
     private Hitbox down = new Hitbox(posX, posY + height/2, width, height/2);
 
-    private Hitbox left = new Hitbox(posX, posY + this.lRHeight/5, this.lRWidth, height - (int) 1.25*this.lRHeight/3);
-    private Hitbox right = new Hitbox(posX + 16*this.lRWidth + 2, posY + this.lRHeight/5, this.lRWidth, height - (int) 1.25*this.lRHeight/3);
+    private Hitbox left = new Hitbox(posX, posY + this.lRHeight/6, this.lRWidth, height - (int) 1.25*this.lRHeight/3);
+    private Hitbox right = new Hitbox(posX + 16*this.lRWidth + 2, posY + this.lRHeight/6, this.lRWidth, height - (int) 1.25*this.lRHeight/3);
 
     //Pour les coins:
-    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth, this.lRHeight/5); //haut gauche
-    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth, this.posY, this.lRWidth, this.lRHeight/5); //haut droit
-    private Hitbox c3 = new Hitbox(this.posX, (this.posY + this.height) - this.lRHeight/5, this.lRWidth, this.lRHeight/5); //bas gauche
-    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth, (this.posY + this.height) - this.lRHeight/5, this.lRWidth, this.lRHeight/5); //bas droit
-    
+    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth, this.lRHeight/6); //haut gauche
+    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth, this.posY, this.lRWidth, this.lRHeight/6); //haut droit
+    private Hitbox c3 = new Hitbox(this.posX, (this.posY + this.height) - this.lRHeight/6, this.lRWidth, this.lRHeight/6); //bas gauche
+    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth, (this.posY + this.height) - this.lRHeight/6, this.lRWidth, this.lRHeight/6); //bas droit
+
     private static final int bh = 10; //hauteur de bottom, si on l'augmente le final flash met plus de dégât au boss
     private Hitbox bottom = new Hitbox(posX, posY + height - bh, width,bh);//Hitbox pour le final flash
 

@@ -279,6 +279,7 @@ public class BFPhase1 {
         boss.drawHealthBar(gc);
         //boss.draw(gc);
         ai.draw(gc);
+        ai.drawH(gc);
     }
     /**
      * Méthode qui affiche toutes les briques du tableau de brique bricks

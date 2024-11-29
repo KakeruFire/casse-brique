@@ -32,7 +32,7 @@ import javafx.scene.canvas.GraphicsContext;
      * @version 2.5
 */
 
-public class Brick extends Sprite {
+public class Brick extends Sprite implements BallCollider{
 
     // Constante
     private static final int brickWidth = 80;//Longueur d'une brique. 80 de base

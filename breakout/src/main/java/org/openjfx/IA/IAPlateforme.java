@@ -1,6 +1,7 @@
 package org.openjfx.IA;
 
 import org.openjfx.Main.BreakOut;
+import org.openjfx.Sprites.BallCollider;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Hitbox;
 import org.openjfx.Sprites.Sprite;
@@ -24,7 +25,7 @@ import javafx.scene.canvas.GraphicsContext;
  * @author Ibrir Mohamed
  */
 
-public class IAPlateforme extends Sprite {
+public class IAPlateforme extends Sprite implements BallCollider{
 
     private static final int screenWidth = BreakOut.getScreenWidth();
     private static final int screenHeight = BreakOut.getScreenHeight();
@@ -33,19 +34,19 @@ public class IAPlateforme extends Sprite {
 
     //Hitboxs de la Brique
     //réglages des dimensions
-    private int lRWidth = this.width/8;
-    private int lRHeight = this.height/6;
+    private int lRWidth;
+    private int lRHeight;
 
-    private Hitbox up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
-    private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
+    private Hitbox up;
+    private Hitbox down;
 
-    private Hitbox left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
-    private Hitbox right = new Hitbox(this.posX + 7*this.lRWidth, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
+    private Hitbox left;
+    private Hitbox right;
 
-    private Hitbox c1 = new Hitbox(this.posX, this.posY, this.lRWidth, this.lRHeight/2);
-    private Hitbox c2 = new Hitbox((this.posX + this.width) - this.lRWidth, this.posY, this.lRWidth, this.lRHeight/2);
-    private Hitbox c3 = new Hitbox(this.posX, this.posY, this.lRWidth, this.lRHeight/2);
-    private Hitbox c4 = new Hitbox((this.posX + this.width) - this.lRWidth, this.posY, this.lRWidth, this.lRHeight/2);
+    private Hitbox c1;
+    private Hitbox c2;
+    private Hitbox c3;
+    private Hitbox c4;
 
 
     /**
@@ -59,7 +60,18 @@ public class IAPlateforme extends Sprite {
     public IAPlateforme(int width, int height, String ImageName) { // la difficulté n'est pas encore utilisé
         super(screenWidth / 2, screenHeight / 2, width, height, ImageName);
         reseau = new ReseauNeuronal(3); // Réseau avec 3 neurones
+        this.initHitboxes();
 
+    }
+    @Override
+    public void setPosX(int posX){
+        super.setPosX(posX);
+        this.initHitboxes();
+    }
+    @Override
+    public void setPosY(int posY){
+        super.setPosY(posY);
+        this.initHitboxes();
     }
     /**
      * Méthode permettant d'obtenir le champ up
@@ -117,11 +129,39 @@ public class IAPlateforme extends Sprite {
     public Hitbox getC4() {
         return c4;
     }
-    private void moveLeft(int vitesse){
-        this.setPosX(this.posX - vitesse);
+    public void initHitboxes(){
+        //Hitboxs de la Brique
+        //réglages des dimensions
+        lRWidth = this.width/10;
+        lRHeight = this.height/6;
+        int cWidth = lRWidth/2;
+        int c = (this.posX + this.width) - cWidth;
+        int d = (this.posY + this.height) - this.lRHeight;
+
+        up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
+        down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
+
+        left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
+        right = new Hitbox(this.posX + 9*this.lRWidth, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
+
+        c1 = new Hitbox(this.posX, this.posY, cWidth, this.lRHeight);
+        c2 = new Hitbox(c, this.posY, cWidth, this.lRHeight);
+        c3 = new Hitbox(this.posX, d, cWidth, this.lRHeight);
+        c4 = new Hitbox(c, d, cWidth, this.lRHeight);
     }
-    private void moveRight(int vitesse){
-        this.setPosX(this.posX + vitesse);
+    /**
+     * Méthode permettant de déplacer la plateforme à gauche
+     * @param speed un entier qui est la vitesse du déplacement
+     */
+    private void moveLeft(int speed){
+        this.setPosX(this.posX - speed);
+    }
+    /**
+     * Méthode permettant de déplacer la plateforme à droite
+     * @param speed un entier qui est la vitesse du déplacement
+     */
+    private void moveRight(int speed){
+        this.setPosX(this.posX + speed);
     }
 
     /**

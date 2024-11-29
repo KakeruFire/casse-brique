@@ -67,58 +67,28 @@ public class Balle extends AnimatedSprite {
     /**
      * Modifie la trajectoire de la balle en fonction de l'impact avec une brique
      * 
-     * @param brique de type Brick
+     * @param collider un sprite implémentant l'interface BallCollider
      */
-    public boolean changeTrajectory(Brick brique) {
-        if (this.isCollide(brique)) {
+    public boolean changeTrajectory(BallCollider collider) {
+        if (this.isCollide(collider)) {
             if(this.vx == 0){
-                if(this.isCollide(brique.getUp())){
+                if(this.isCollide(collider.getUp())){
                     this.vy = -Math.abs(this.vy);
-                }else if(this.isCollide(brique.getDown())){
+                }else if(this.isCollide(collider.getDown())){
                     this.vy = Math.abs(this.vy);
                 }return true;
             }
             // Collision avec les côté
-            if (this.isCollide(brique.getLeft()) || this.isCollide(brique.getRight())) {
+            if (this.isCollide(collider.getLeft()) || this.isCollide(collider.getRight())) {
                 this.reverseVx();
             }else{
                 //Collision avec les coins
-                if(this.isCollide(brique.getC1()) || this.isCollide(brique.getC2())|| this.isCollide(brique.getC3()) || this.isCollide(brique.getC4())){
+                if(this.isCollide(collider.getC1()) || this.isCollide(collider.getC2())|| this.isCollide(collider.getC3()) || this.isCollide(collider.getC4())){
                     this.reverseVy();
                     return true;
                 }
                 // Collision avec le haut et le bas
-                if(this.isCollide(brique.getUp()) || this.isCollide(brique.getDown())) {
-                    this.reverseVy();
-                }return true;
-            }
-        }return false;
-    }
-    /**
-     * Modifie la trajectoire de la balle en fonction de l'impact avec une brique
-     * 
-     * @param brique de type Brick
-     */
-    public boolean changeTrajectory(Boss boss) {
-        if (this.isCollide(boss)) {
-            if(this.vx == 0){
-                if(this.isCollide(boss.getUp())){
-                    this.vy = -Math.abs(this.vy);
-                }else if(this.isCollide(boss.getDown())){
-                    this.vy = Math.abs(this.vy);
-                }return true;
-            }
-            // Collision avec les côté
-            if (this.isCollide(boss.getLeft()) || this.isCollide(boss.getRight())) {
-                this.reverseVx();
-            }else{
-                //Collision avec les coins
-                if(this.isCollide(boss.getC1()) || this.isCollide(boss.getC2())|| this.isCollide(boss.getC3()) || this.isCollide(boss.getC4())){
-                    this.reverseVy();
-                    return true;
-                }
-                // Collision avec le haut et le bas
-                if(this.isCollide(boss.getUp()) || this.isCollide(boss.getDown())) {
+                if(this.isCollide(collider.getUp()) || this.isCollide(collider.getDown())) {
                     this.reverseVy();
                 }return true;
             }
