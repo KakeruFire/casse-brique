@@ -140,6 +140,7 @@ public class BFPhase1 {
             drawing(gc);
             if(!isPaused){
                 ai.moveAI(balle);
+                balle.changeTrajectory(ai);
                 if(boss.getHp() == 0){
                     return true;
                 }
