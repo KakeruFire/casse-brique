@@ -405,6 +405,7 @@ public class BreakOut extends Application {
         Iterator<PowerUp> iterator = activePowerUps.iterator();
 
         while (iterator.hasNext()) {
+            System.out.println("yeah");
             PowerUp powerup = iterator.next();
             powerup.updatePosition(); // Faire tomber le power-up
             powerup.draw(gc); // Dessiner le power-up

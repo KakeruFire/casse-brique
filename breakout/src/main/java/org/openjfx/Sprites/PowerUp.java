@@ -2,6 +2,7 @@ package org.openjfx.Sprites;
 
 import org.openjfx.Main.BreakOut;
 import org.openjfx.Main.GameManager;
+import org.openjfx.Levels;
 import org.openjfx.Sound;
 
 /**
@@ -93,7 +94,7 @@ public class PowerUp extends Sprite {
     private static final long duration = 10 * 1000; // Durée d'activation du power-up en millisecondes (10 secondes)
 
     // Tableau statique pour stocker les power-ups
-    private static final int MAX_POWER_UPS = 100;
+    private static final int MAX_POWER_UPS = Levels.getBrickCols() * Levels.getBrickRows();
     private static final PowerUp[] allPowerUps = new PowerUp[MAX_POWER_UPS];
     private static int powerUpCount = 0;
 
@@ -137,6 +138,9 @@ public class PowerUp extends Sprite {
         this.type = type;
         this.isActive = false;
         allPowerUps[powerUpCount++] = this;
+    }
+    public static void resetPowerUpCount(){
+        powerUpCount = 0;
     }
 
     /**

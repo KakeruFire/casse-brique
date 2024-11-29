@@ -80,7 +80,7 @@ public class Levels {
         }
 
         Random random = new Random(); // Création d'un générateur de nombres aléatoires
-
+        PowerUp.resetPowerUpCount();
         for (int j = 0; j < brickRows; j++) {
 
             for (int k = 0; k < brickCols; k++) {
