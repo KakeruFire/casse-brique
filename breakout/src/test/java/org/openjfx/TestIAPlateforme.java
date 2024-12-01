@@ -77,7 +77,7 @@ public class TestIAPlateforme {
         balle.setPosY(400);
 
         int initialPosX = iaPlateforme.getPosX();
-        iaPlateforme.moveCP(balle); // Déplacement avec délai actif
+        iaPlateforme.moveCP(balle,2); // Déplacement avec délai actif
 
         assertEquals(initialPosX, iaPlateforme.getPosX(), 
             "La position X ne doit pas changer si le délai n'est pas écoulé.");
