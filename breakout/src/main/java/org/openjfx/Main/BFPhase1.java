@@ -36,7 +36,7 @@ public class BFPhase1 {
     private static Brick[][] bricks = new Brick[bricksRows][bricksCols];
 
     private static Boss boss = new Boss();//le boss
-    private static IAPlateforme ai = new IAPlateforme(100, 20,"keyboard2.png");
+    private static IAPlateforme ai = new IAPlateforme(100, 33,"keyboard2.png");
     private static int subPhase = 1; //numéro de la sous-phase
     private static long loopStart; //le tour du boucle ou le boss est devenu vulnérable
     private static final long duration = 100 * 15; //15 secondes, la durée de la vulnérabilité du boss
@@ -292,7 +292,7 @@ public class BFPhase1 {
                 
                 if (bricks[i][j] != null && !bricks[i][j].isDead()) {
                     // Affichage de l'image de la brique
-                    //gc.drawImage(bricks[i][j].getImage(), bricks[i][j].getPosX(), bricks[i][j].getPosY(), Brick.getBrickWidth(), Brick.getBrickHeight());
+                    gc.drawImage(bricks[i][j].getImage(), bricks[i][j].getPosX(), bricks[i][j].getPosY(), Brick.getBrickWidth(), Brick.getBrickHeight());
                     bricks[i][j].drawH(gc);
                 }
             }

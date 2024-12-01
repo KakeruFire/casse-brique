@@ -16,19 +16,20 @@ import javafx.scene.canvas.GraphicsContext;
 */
 public abstract class BallCollider extends Sprite{
     
+    protected static final int lRWidth = 10;
+    protected static final int lRHeight = 3;
+
     //Hitboxs du ballCollider
-    protected static int lRWidth = 10;
+    protected Hitbox up; //Celle pour le haut
+    protected Hitbox down; //Le bas
 
-    protected Hitbox up;
-    protected Hitbox down;
+    protected Hitbox left; //le côté gauche
+    protected Hitbox right; //le côté droit
 
-    protected Hitbox left;
-    protected Hitbox right;
-
-    protected Hitbox c1;
-    protected Hitbox c2;
-    protected Hitbox c3;
-    protected Hitbox c4;
+    protected Hitbox c1; //Le coin en haut à gauche
+    protected Hitbox c2; //en haut à droite
+    protected Hitbox c3; //en bas à gauche
+    protected Hitbox c4; //en bas à droite
 
     /**
      * Constructeur de la classe BallCollider qui initialise certains des attributs de Sprite
@@ -48,16 +49,17 @@ public abstract class BallCollider extends Sprite{
     public void initHitboxes(){
         //Hitboxs du ballCollider
         //réglages des dimensions
-        int lRHeight = 3;
-        int cWidth = lRWidth/2;
+        int w = Math.max(lRWidth, this.width/4);
+        
+        int cWidth = w/2;
         int c = (this.posX + this.width) - cWidth;
         int d = (this.posY + this.height) - lRHeight;
 
         up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
         down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
 
-        left = new Hitbox(this.posX, this.posY + lRHeight, lRWidth, this.height - 2*lRHeight);
-        right = new Hitbox(this.posX + (this.width - lRWidth), this.posY + lRHeight, lRWidth, this.height - 2*lRHeight);
+        left = new Hitbox(this.posX, this.posY + lRHeight, w, this.height - 2*lRHeight);
+        right = new Hitbox(this.posX + (this.width - w), this.posY + lRHeight, w, this.height - 2*lRHeight);
 
         c1 = new Hitbox(this.posX, this.posY, cWidth, lRHeight);
         c2 = new Hitbox(c, this.posY, cWidth, lRHeight);

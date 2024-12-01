@@ -136,7 +136,7 @@ public class IAPlateforme extends BallCollider{
         reseau.ajusterPoids(reward);
 
         int distance = Math.abs(balle.getPosX() - this.posX);
-        int vitesse = Math.min(2, distance / 20); // Ajustement de la vitesse
+        int vitesse = Math.min(3, distance / 20); // Ajustement de la vitesse
 
         if (this.posY + this.getHeight() < balle.getPosY()) {
             if (decision > 0) {
@@ -165,7 +165,7 @@ public class IAPlateforme extends BallCollider{
 
      private void moveIAY(Balle balle) {
         int positionCentrale = screenWidth / 2 - this.width / 2; // Centre de l'écran
-        int vitesseMax = 5; // Vitesse maximale pour éviter
+        int vitesseMax = 3; // Vitesse maximale pour éviter
         double seuilProximiteX = 40; // Seuil de proximité pour éviter en X
         double seuilProximiteY = 150; // Limite de proximité verticale pour éviter en Y
     

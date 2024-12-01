@@ -82,7 +82,7 @@ public class BreakOut extends Application {
     // Initialisation de la balle
     private Balle balle;
     private StartWithBalle startballe;
-    private int speedBall = 3;
+    private int speedBall = 2;
 
     // Initialisation des briques
     
@@ -298,7 +298,6 @@ public class BreakOut extends Application {
             }else{
                 Brick.display(gc);
             }
-            balle.drawHitbox(gc);
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
                 balle.drawAnimation(gc, loop);
