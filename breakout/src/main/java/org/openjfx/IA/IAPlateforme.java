@@ -210,7 +210,7 @@ public class IAPlateforme extends Sprite{
 
         double reward = 0;
 
-        if (Math.abs((balle.getPosX() + this.width/2) / 2 - this.posX) > balle.getPosX()) {
+        if (Math.abs((balle.getPosX() + this.width) / 2 - this.posX) > balle.getPosX()) {
             reward = 1; // Récompense positive
         } else if (Math.abs((balle.getPosX() + this.width) / 2 - this.posX) > balle.getPosX() + 30) {
             reward = 0.5; // Récompense positive
@@ -265,11 +265,12 @@ public class IAPlateforme extends Sprite{
                 this.moveLeft(vitesseMax); // Balle à droite, déplacer à gauche
             }
         } else {
+            System.out.println(1);
             // Recentrer la plateforme si la balle n'est pas une menace immédiate
             if (this.posX < positionCentrale) {
-                this.setPosX(this.posX + Math.min(vitesseMax, positionCentrale - this.posX));
+                this.moveRight(Math.min(vitesseMax, positionCentrale - this.posX));
             } else if (this.posX > positionCentrale) {
-                this.setPosX(this.posX - Math.min(vitesseMax, this.posX - positionCentrale));
+                this.moveLeft(Math.min(vitesseMax, this.posX - positionCentrale));
             }
         }
         outOfBound();
