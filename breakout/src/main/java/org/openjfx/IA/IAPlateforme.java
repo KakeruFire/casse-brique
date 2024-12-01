@@ -162,6 +162,17 @@ public class IAPlateforme extends Sprite{
     private void moveRight(int speed){
         this.setPosX(this.posX + speed);
     }
+    /**
+     * Méthode pour empêcher la plateforme de dépasser les côtés
+     */
+    private void outOfBound(){
+        if (this.posX < 0){
+            this.setPosX(0);
+        }
+        if (this.posX + this.width > screenWidth){
+            this.setPosX(screenWidth - this.width);
+        }
+    }
 
     /**
      * Effectue le déplacement de la plateforme en fonction de la position de la
@@ -199,7 +210,7 @@ public class IAPlateforme extends Sprite{
 
         double reward = 0;
 
-        if (Math.abs((balle.getPosX() + this.width) / 2 - this.posX) > balle.getPosX()) {
+        if (Math.abs((balle.getPosX() + this.width/2) / 2 - this.posX) > balle.getPosX()) {
             reward = 1; // Récompense positive
         } else if (Math.abs((balle.getPosX() + this.width) / 2 - this.posX) > balle.getPosX() + 30) {
             reward = 0.5; // Récompense positive
@@ -227,12 +238,7 @@ public class IAPlateforme extends Sprite{
                 this.moveLeft(vitesse);// Se déplace à gauche
             }
         }
-
-        
-        if (this.posX < 0)
-            this.setPosX(0);
-        if (this.posX + this.width > screenWidth)
-            this.setPosX(screenWidth - this.width);
+        outOfBound();
     }
 
     /**
@@ -263,17 +269,10 @@ public class IAPlateforme extends Sprite{
             if (this.posX < positionCentrale) {
                 this.setPosX(this.posX + Math.min(vitesseMax, positionCentrale - this.posX));
             } else if (this.posX > positionCentrale) {
-                this.setPosX(this.posX - Math.min(vitesseMax, - this.posX - positionCentrale));
+                this.setPosX(this.posX - Math.min(vitesseMax, this.posX - positionCentrale));
             }
         }
-    
-       
-        if (this.posX < 0) {
-            this.setPosX(0);
-        }
-        if (this.posX + this.width > screenWidth) {
-            this.setPosX(screenWidth - this.width);
-        }
+        outOfBound();
     }
     
 
@@ -289,9 +288,10 @@ public class IAPlateforme extends Sprite{
      *
      * @param balle la balle dont la position est utilisée pour ajuster la position
      *              de la plateforme
+     * @param speed la vitesse du déplacement de la plateforme
      */
 
-    public void moveCP(Balle balle) {
+    public void moveCP(Balle balle, int speed) {
         // Temps de réaction
         if (aiDelayCounter > 0) {
             aiDelayCounter--;
@@ -307,24 +307,18 @@ public class IAPlateforme extends Sprite{
 
         // La plateforme se rapproche de la balle si elle est dessus
         if (cibleX < this.posX && cibleY > this.posY) {
-            this.moveLeft(1); // Bouge à gauche
+            this.moveLeft(speed); // Bouge à gauche
         } else if (cibleX > this.posX && cibleY > this.posY) {
-            this.moveRight(1); // Bouge à droite
+            this.moveRight(speed); // Bouge à droite
         }
 
         // La plateforme s'éloigne de la balle si elle est dessous
         if (cibleX < this.posX && cibleY < this.posY) {
-            this.moveRight(2); // Bouge à droite
+            this.moveRight(speed + 1); // Bouge à droite
         } else if (cibleX > this.posX && cibleY < this.posY) {
-            this.moveLeft(2); // Bouge à gauche
+            this.moveLeft(speed + 1); // Bouge à gauche
         }
-
-        // Ne dépasse pas les côtés
-        if (this.posX < 0) {
-            this.setPosX(0);
-        } else if (this.posX + this.width > screenWidth) {
-            this.setPosX(screenWidth - this.width);
-        }
+        outOfBound();
     }
     /**
      * Méthode qui permet d'afficher les hitbox de la plateforme
