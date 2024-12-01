@@ -68,88 +68,28 @@ public class Balle extends AnimatedSprite {
     /**
      * Modifie la trajectoire de la balle en fonction de l'impact avec une brique
      * 
-     * @param brick de type Brick qui est la brique qui se fait heurté par la balle
+     * @param collider de type BallCollider qui est le sprite qui se fait heurté par la balle
      */
-    public boolean changeTrajectory(Brick brick) {
-        if (this.isCollide(brick)) {
+    public boolean changeTrajectory(BallCollider collider) {
+        if (this.isCollide(collider)) {
             if(this.vx == 0){
-                if(this.isCollide(brick.getUp())){
+                if(this.isCollide(collider.getUp())){
                     this.vy = -Math.abs(this.vy);
-                }else if(this.isCollide(brick.getDown())){
+                }else if(this.isCollide(collider.getDown())){
                     this.vy = Math.abs(this.vy);
                 }return true;
             }
             // Collision avec les côté
-            if (this.isCollide(brick.getLeft()) || this.isCollide(brick.getRight())) {
+            if (this.isCollide(collider.getLeft()) || this.isCollide(collider.getRight())) {
                 this.reverseVx();
             }else{
                 //Collision avec les coins
-                if(this.isCollide(brick.getC1()) || this.isCollide(brick.getC2())|| this.isCollide(brick.getC3()) || this.isCollide(brick.getC4())){
+                if(this.isCollide(collider.getC1()) || this.isCollide(collider.getC2())|| this.isCollide(collider.getC3()) || this.isCollide(collider.getC4())){
                     this.reverseVy();
                     return true;
                 }
                 // Collision avec le haut et le bas
-                if(this.isCollide(brick.getUp()) || this.isCollide(brick.getDown())) {
-                    this.reverseVy();
-                }return true;
-            }
-        }return false;
-    }
-    /**
-     * Modifie la trajectoire de la balle en fonction de l'impact avec une brique
-     * 
-     * @param brick de type Boss qui est le boss qui se fait heurté par la balle
-     */
-    public boolean changeTrajectory(Boss boss) {
-        if (this.isCollide(boss)) {
-            if(this.vx == 0){
-                if(this.isCollide(boss.getUp())){
-                    this.vy = -Math.abs(this.vy);
-                }else if(this.isCollide(boss.getDown())){
-                    this.vy = Math.abs(this.vy);
-                }return true;
-            }
-            // Collision avec les côté
-            if (this.isCollide(boss.getLeft()) || this.isCollide(boss.getRight())) {
-                this.reverseVx();
-            }else{
-                //Collision avec les coins
-                if(this.isCollide(boss.getC1()) || this.isCollide(boss.getC2())|| this.isCollide(boss.getC3()) || this.isCollide(boss.getC4())){
-                    this.reverseVy();
-                    return true;
-                }
-                // Collision avec le haut et le bas
-                if(this.isCollide(boss.getUp()) || this.isCollide(boss.getDown())) {
-                    this.reverseVy();
-                }return true;
-            }
-        }return false;
-    }
-    /**
-     * Modifie la trajectoire de la balle en fonction de l'impact avec une brique
-     * 
-     * @param ia de type IAPlateforme qui est l'ia qui se fait heurté par la balle
-     */
-    public boolean changeTrajectory(IAPlateforme ia) {
-        if (this.isCollide(ia)) {
-            if(this.vx == 0){
-                if(this.isCollide(ia.getUp())){
-                    this.vy = -Math.abs(this.vy);
-                }else if(this.isCollide(ia.getDown())){
-                    this.vy = Math.abs(this.vy);
-                }return true;
-            }
-            // Collision avec les côté
-            if (this.isCollide(ia.getLeft()) || this.isCollide(ia.getRight())) {
-                this.reverseVx();
-            }else{
-                //Collision avec les coins
-                if(this.isCollide(ia.getC1()) || this.isCollide(ia.getC2())|| this.isCollide(ia.getC3()) || this.isCollide(ia.getC4())){
-                    this.reverseVy();
-                    return true;
-                }
-                // Collision avec le haut et le bas
-                if(this.isCollide(ia.getUp()) || this.isCollide(ia.getDown())) {
+                if(this.isCollide(collider.getUp()) || this.isCollide(collider.getDown())) {
                     this.reverseVy();
                 }return true;
             }

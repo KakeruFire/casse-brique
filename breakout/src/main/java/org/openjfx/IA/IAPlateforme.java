@@ -1,11 +1,8 @@
 package org.openjfx.IA;
 
 import org.openjfx.Main.BreakOut;
+import org.openjfx.Sprites.BallCollider;
 import org.openjfx.Sprites.Balle;
-import org.openjfx.Sprites.Hitbox;
-import org.openjfx.Sprites.Sprite;
-
-import javafx.scene.canvas.GraphicsContext;
 
 /**
  * La classe {@code IAPlateforme} représente une plateforme contrôlée par une
@@ -24,29 +21,12 @@ import javafx.scene.canvas.GraphicsContext;
  * @author Ibrir Mohamed
  */
 
-public class IAPlateforme extends Sprite{
+public class IAPlateforme extends BallCollider{
 
     private static final int screenWidth = BreakOut.getScreenWidth();
     private static final int screenHeight = BreakOut.getScreenHeight();
 
     private ReseauNeuronal reseau;
-
-    //Hitboxs de la Brique
-    //réglages des dimensions
-    private int lRWidth;
-    private int lRHeight;
-
-    private Hitbox up;
-    private Hitbox down;
-
-    private Hitbox left;
-    private Hitbox right;
-
-    private Hitbox c1;
-    private Hitbox c2;
-    private Hitbox c3;
-    private Hitbox c4;
-
 
     /**
      * Initialise une nouvelle instance d'{@code IAPlateforme} avec le nom de
@@ -59,76 +39,9 @@ public class IAPlateforme extends Sprite{
     public IAPlateforme(int width, int height, String ImageName) { // la difficulté n'est pas encore utilisé
         super(screenWidth / 2, screenHeight / 2, width, height, ImageName);
         reseau = new ReseauNeuronal(3); // Réseau avec 3 neurones
-        this.initHitboxes();
 
     }
-    @Override
-    public void setPosX(int posX){
-        super.setPosX(posX);
-        this.initHitboxes();
-    }
-    @Override
-    public void setPosY(int posY){
-        super.setPosY(posY);
-        this.initHitboxes();
-    }
-    /**
-     * Méthode permettant d'obtenir le champ up
-     * @return up de type Hitbox qui est la hitbox de la partie supérieure de la brique
-     */
-    public Hitbox getUp(){
-        return this.up;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ down
-     * @return down de type Hitbox qui est la hitbox de la partie inférieure de la brique
-     */
-    public Hitbox getDown(){
-        return this.down;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ left
-     * @return left de type Hitbox qui est la hitbox de la partie gauche de la brique
-     */
-    public Hitbox getLeft(){
-        return this.left;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ right
-     * @return right de type Hitbox qui est la hitbox de la partie droite de la brique
-     */
-    public Hitbox getRight(){
-        return this.right;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ c1
-     * @return c1 de type Hitbox qui est la hitbox du coin en haut à gauche de la brique
-     */
-    public Hitbox getC1() {
-        return c1;
-    }
-    /**
-    * Méthode permettant d'obtenir le champ c2
-    * @return c2 de type Hitbox qui est la hitbox du coin en haut à droite de la brique
-    */
-    public Hitbox getC2() {
-        return c2;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ c3
-     * @return c3 de type Hitbox qui est la hitbox du coin en bas à gauche de la brique
-     */
-    public Hitbox getC3() {
-        return c3;
-    }
-    /**
-    * Méthode permettant d'obtenir le champ c4
-    * @return c4 de type Hitbox qui est la hitbox du coin en bas à droite de la brique
-    */
-    public Hitbox getC4() {
-        return c4;
-    }
-    public void initHitboxes(){
+    /*public void initHitboxes()){
         //Hitboxs de la Brique
         //réglages des dimensions
         lRWidth = this.width/10;
@@ -147,7 +60,7 @@ public class IAPlateforme extends Sprite{
         c2 = new Hitbox(c, this.posY, cWidth, this.lRHeight);
         c3 = new Hitbox(this.posX, d, cWidth, this.lRHeight);
         c4 = new Hitbox(c, d, cWidth, this.lRHeight);
-    }
+    }*/
     /**
      * Méthode permettant de déplacer la plateforme à gauche
      * @param speed un entier qui est la vitesse du déplacement
@@ -265,7 +178,6 @@ public class IAPlateforme extends Sprite{
                 this.moveLeft(vitesseMax); // Balle à droite, déplacer à gauche
             }
         } else {
-            System.out.println(1);
             // Recentrer la plateforme si la balle n'est pas une menace immédiate
             if (this.posX < positionCentrale) {
                 this.moveRight(Math.min(vitesseMax, positionCentrale - this.posX));
@@ -320,20 +232,6 @@ public class IAPlateforme extends Sprite{
             this.moveLeft(speed + 1); // Bouge à gauche
         }
         outOfBound();
-    }
-    /**
-     * Méthode qui permet d'afficher les hitbox de la plateforme
-     * @param gc de type GraphicsContext qui permet de savoir sur quel GraphicsContext affiché les hitbox
-     */
-    public void drawH(GraphicsContext gc){
-        up.drawHitbox(gc, "#F09000");
-        down.drawHitbox(gc, "#38F000");
-        left.drawHitbox(gc, "#0060F0");
-        right.drawHitbox(gc, "#F642FF");
-        c1.drawHitbox(gc, "#800AC2");
-        c2.drawHitbox(gc, "#800AC2");
-        c3.drawHitbox(gc, "#800AC2");
-        c4.drawHitbox(gc, "#800AC2");
     }
 
 }
