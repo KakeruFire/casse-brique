@@ -286,7 +286,6 @@ public class BreakOut extends Application {
         if (gameStarted) {
 
             loop++;
-            plateforme.move(); //déplacement de la plateforme
 
             if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
                 finalFlash.finalFlash();
@@ -324,17 +323,17 @@ public class BreakOut extends Application {
             menu.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 menu.drawPauseMenu(gc);
-            }
-            if (inMenu && inWhichMenu == 5) {
-                GameManager.pauseGame();
-                menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
-            }
-            // Gérer les collisions
-            if(!isPaused){
+            }else{
+                plateforme.move(); //déplacement de la plateforme
+                // Gérer les collisions
                 CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
                 CollisionManager.handlePlatformCollision(balle, plateforme);
                 CollisionManager.handleWallCollisions(balle, width);
                 CollisionManager.handleGroundCollision(balle, plateforme);
+            }
+            if (inMenu && inWhichMenu == 5) {
+                GameManager.pauseGame();
+                menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
             }
 
         } else {
