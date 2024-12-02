@@ -73,6 +73,13 @@ public class Balle extends AnimatedSprite {
     public boolean changeTrajectory(BallCollider collider) {
         if (this.isCollide(collider)) {
             if(this.vx == 0){
+                if(this.isCollide(collider.getLeft())){
+                    this.vx = -Math.abs(this.vx);
+                    return true;
+                }else if(this.isCollide(collider.getRight())){
+                    this.vx = Math.abs(this.vx);
+                    return true;
+                }
                 if(this.isCollide(collider.getUp())){
                     this.vy = -Math.abs(this.vy);
                 }else if(this.isCollide(collider.getDown())){
@@ -125,14 +132,13 @@ public class Balle extends AnimatedSprite {
     }
 
     /**
-     * Vérifie si la balle est tombée au sol (sous la plateforme)
+     * Vérifie si la balle est tombée au sol
      * 
-     * @param plateforme la plateforme du jeu
      * @return true si la balle est sous la plateforme, sinon false
      */
-    public boolean checkCollisionWithGround(Plateforme plateforme) {
+    public boolean checkCollisionWithGround() {
         // Vérifie si la balle touche le sol
-        if (this.posY > plateforme.getPosY()) { // Si la balle est en dessous de la plateforme
+        if (this.posY > BreakOut.getScreenHeight()) {
             return true;
         } // Retourne vrai si collision
         return false; // Retourne faux si aucune collision n'est détectée

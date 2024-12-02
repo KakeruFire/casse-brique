@@ -86,10 +86,7 @@ public class CollisionManager {
     }
 
     public static void handlePlatformCollision(Balle balle, Plateforme plateforme) {
-        if (plateforme.checkCollision(balle, false)) { // gère le rebond de la balle au moment du
-            // contact avec la plateforme
-            balle.reboundVertical();
-        }
+        plateforme.collision(balle);
     }
 
     public static void handleWallCollisions(Balle balle, int width) {
@@ -103,7 +100,7 @@ public class CollisionManager {
     }
 
     public static void handleGroundCollision(Balle balle, Plateforme plateforme) {
-        if (balle.checkCollisionWithGround(plateforme)) {
+        if (balle.checkCollisionWithGround()) {
             BreakOut.getInstance().reloadLevel(balle, plateforme, true);
         }
     }

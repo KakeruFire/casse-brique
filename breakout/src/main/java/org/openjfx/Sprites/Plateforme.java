@@ -36,8 +36,8 @@ import javafx.scene.input.KeyEvent;
 public class Plateforme extends BallCollider {
 
     private static final int Pwidth = 100;
-    private static final int Pheight = 10;
-    private static int speed = 3;
+    private static final int Pheight = 20;
+    private static int speed = BreakOut.getSpeedBall()*2;
     private boolean keyLeft = false;
     private boolean keyRight = false;
 
@@ -88,8 +88,6 @@ public class Plateforme extends BallCollider {
     private void moveLeft(){
         if(this.posX >= 0){
             this.setPosX(this.posX - speed);
-        }else{
-            this.setPosX(this.posX + speed);
         }
     }
     /**
@@ -97,10 +95,8 @@ public class Plateforme extends BallCollider {
      * @param speed un entier qui est la vitesse du déplacement
      */
     private void moveRight(){
-        if(this.posX <= BreakOut.getScreenWidth()){
+        if(this.posX + this.width <= BreakOut.getScreenWidth()){
             this.setPosX(this.posX + speed);
-        }else{
-            this.setPosX(this.posX - speed);
         }
     }
     /**
@@ -149,66 +145,44 @@ public class Plateforme extends BallCollider {
     }
 
     /**
-     * Vérifie si le jeu est terminé en fonction de la position de la balle.
-     * 
-     * @param balle La balle à vérifier.
-     * @return true si la balle est en dessous de la plateforme, false sinon.
-     */
-    // Vérifie si la balle est sortie du jeu (descend sous la raquette)
-    public boolean endgame(Balle balle) {
-        return balle.getPosY() + balle.getRad() >= posY + height / 2;
-    }
-
-    /**
      * Vérifie si la balle entre en collision avec la plateforme.
      * 
      * @param balle La balle à vérifier.
      * @return true si la balle entre en collision, false sinon.
      */
     // Gère la collision avec la plateforme
-    public boolean checkCollision(Balle balle, boolean isIa) {
-        int balleGauche = balle.getPosX() - balle.getRad();
-        int balleDroite = balle.getPosX() + balle.getRad();
-        int balleHaut = balle.getPosY() - balle.getRad();
-        int balleBas = balle.getPosY() + balle.getRad();
-
+    public void collision(Balle balle) {
+        balle.changeTrajectory(this);
         int b = balle.getPosX();
 
         int partieGauche = this.posX;
         int milieu = this.posX + this.width / 3;
         int partieDroite = this.posX + (2 * this.width) / 3;
-        // Vérifie si la balle touche la plateforme
-        boolean collisionHorizontale = balleDroite >= posX && balleGauche <= posX + width;
-        boolean collisionVerticale = balleBas >= posY && balleHaut <= posY + height;
 
-        if (collisionHorizontale && collisionVerticale && !isIa) {
-            // Si la balle touche les côtés de la plateforme, on inverse la vitesse
-            // horizontale
-            if (b > partieGauche && b < milieu) {
+        if(balle.isCollide(this.right) || balle.isCollide(this.c3)){
+            if(keyRight){
+                balle.setVx(speed);
+            }else{
+                balle.setVx(speed/2);
+            }
+            
+            return;
+        }else if(balle.isCollide(this.left) || balle.isCollide(this.c4)){
+            if(keyLeft){
+                balle.setVx(-speed);
+            }else{
+                balle.setVx(speed/2);
+            }
+            return;
+        }
+        if (balle.isCollide(this.up) || balle.isCollide(this.c1) || balle.isCollide(this.c2)) {
+            if (b >= partieGauche && b <= milieu) {
                 balle.reboundHorizontalGauche();
-            } else if (b > partieGauche && b > partieDroite) {
+            } else if (b >= partieGauche && b >= partieDroite) {
                 balle.reboundHorizontalDroite();
-            } else if (b > milieu && b < partieDroite) {
+            } else if (b >= milieu && b <= partieDroite) {
                 balle.reboundMilieu();
             }
-            return true;
-        }if(collisionHorizontale && collisionVerticale && isIa){
-            balle.reboundVertical();
         }
-
-        return false;
     }
-
-    /**
-     * Vérifie si la balle se trouve en dehors de la plateforme horizontalement.
-     * 
-     * @param balle La balle à vérifier.
-     * @return true si la balle est en dehors de la plateforme horizontalement,
-     *         false sinon.
-     */
-    public boolean checkCollisionHeight(Balle balle) {
-        return balle.getPosX() + balle.getRad() - balle.getVx() <= this.posX
-                || balle.getPosX() - balle.getVx() >= this.posX + this.width;
-    }
-
 }

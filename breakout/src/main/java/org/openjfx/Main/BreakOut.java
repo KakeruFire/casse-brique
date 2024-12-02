@@ -82,7 +82,7 @@ public class BreakOut extends Application {
     // Initialisation de la balle
     private Balle balle;
     private StartWithBalle startballe;
-    private int speedBall = 2;
+    private static int speedBall = 2;
 
     // Initialisation des briques
     
@@ -97,6 +97,9 @@ public class BreakOut extends Application {
 
     public static Score getScore() {
         return sc;
+    }
+    public static int getSpeedBall() {
+        return speedBall;
     }
 
     public FinalFlash getFinalFlash() {
@@ -312,6 +315,8 @@ public class BreakOut extends Application {
                 balle.draw(gc);
             }
             plateforme.draw(gc);
+            plateforme.drawH(gc);
+
             if (finalFlash.isStart()) {
                 if (!isPaused) {
                     finalFlash.drawAnimation(gc, loop);
