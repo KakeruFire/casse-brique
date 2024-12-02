@@ -1,5 +1,9 @@
 package org.openjfx.Sprites;
 
+import org.openjfx.Main.BreakOut;
+
+import javafx.scene.input.KeyEvent;
+
 /**
  * La classe Plateforme représente une plateforme dans le jeu
  * <p>
@@ -29,10 +33,13 @@ package org.openjfx.Sprites;
  * @author Marc Younan
  * @version 2.0
  */
-public class Plateforme extends Sprite {
+public class Plateforme extends BallCollider {
 
     private static final int Pwidth = 100;
     private static final int Pheight = 10;
+    private static int speed = 3;
+    private boolean keyLeft = false;
+    private boolean keyRight = false;
 
     public Plateforme(int posX, int posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
@@ -54,6 +61,91 @@ public class Plateforme extends Sprite {
      */
     public static int getPHeight() {
         return Pheight;
+    }
+    public static int getSpeed() {
+        return speed;
+    }
+    public static void setSpeed(int speed) {
+        Plateforme.speed = speed;
+    }
+    public boolean isKeyLeft() {
+        return keyLeft;
+    }
+    public boolean isKeyRight() {
+        return keyRight;
+    }
+    public void setKeyLeft(boolean keyLeft) {
+        this.keyLeft = keyLeft;
+    }
+    public void setKeyRight(boolean keyRight) {
+        this.keyRight = keyRight;
+    }
+    
+    /**
+     * Méthode permettant de déplacer la plateforme à gauche
+     * @param speed un entier qui est la vitesse du déplacement
+     */
+    private void moveLeft(){
+        if(this.posX >= 0){
+            this.setPosX(this.posX - speed);
+        }else{
+            this.setPosX(this.posX + speed);
+        }
+    }
+    /**
+     * Méthode permettant de déplacer la plateforme à droite
+     * @param speed un entier qui est la vitesse du déplacement
+     */
+    private void moveRight(){
+        if(this.posX <= BreakOut.getScreenWidth()){
+            this.setPosX(this.posX + speed);
+        }else{
+            this.setPosX(this.posX - speed);
+        }
+    }
+    /**
+     * Méthode permettant de faire bouger la plateforme selon la touche qui a été préssé
+     */
+    public void move(){
+        if(this.keyLeft){
+            this.moveLeft();
+        }else if(this.keyRight){
+            this.moveRight();
+        }
+        
+    }
+    public void handleKeyPressed(KeyEvent event){
+        switch (event.getCode()) {
+            case LEFT:
+                this.keyLeft = true;
+                break;
+            case RIGHT:
+                this.keyRight = true;
+                break;
+            default:
+                break;
+        }
+
+    }
+    public void handleKeyRelease(KeyEvent event){
+        switch (event.getCode()) {
+            case LEFT:
+                this.keyLeft = false;
+                break;
+            case RIGHT:
+                this.keyRight = false;
+                break;
+            default:
+                break;
+        }
+
+    }
+    /**
+     * Méthode permettant de remettre les attributs keyLeft et keyRight à false
+     */
+    public void reset(){
+        this.keyLeft = false;
+        this.keyRight = false;
     }
 
     /**

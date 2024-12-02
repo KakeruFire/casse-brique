@@ -220,7 +220,7 @@ public class BreakOut extends Application {
         if (inMenu) {
             canvas.setOnMouseClicked(this::handleMouseClick);
         }
-
+        /*
         // * Déplacement de la plateforme en fonction de la position de la souris
         
         canvas.setOnMouseMoved(e -> {
@@ -228,7 +228,7 @@ public class BreakOut extends Application {
                     && e.getX() + plateforme.getWidth() / 4 - 5 < width) {
                 plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
             }
-        });
+        });*/
 
 
         // * Configuration de la fenêtre de jeu
@@ -242,10 +242,16 @@ public class BreakOut extends Application {
         // l'attaque spéciale
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
+                plateforme.handleKeyPressed(e);
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
                 if (!Balle.isStuck() && (menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3)) {
                     finalFlash.cPressed(e, plateforme);
                 }
+            }
+        });
+        canvas.setOnKeyReleased(e -> {
+            if(!inMenu){
+                plateforme.handleKeyRelease(e);
             }
         });
 
@@ -280,6 +286,8 @@ public class BreakOut extends Application {
         if (gameStarted) {
 
             loop++;
+            plateforme.move(); //déplacement de la plateforme
+
             if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
                 finalFlash.finalFlash();
                 if (finalFlash.isFinish()) {
