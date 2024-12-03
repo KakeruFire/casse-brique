@@ -127,7 +127,7 @@ public class Plateforme extends BallCollider {
     public void move(){
         if(this.keyLeft){
             this.moveLeft();
-        }else if(this.keyRight){
+        }if(this.keyRight){
             this.moveRight();
         }
         
@@ -137,15 +137,17 @@ public class Plateforme extends BallCollider {
      * @param event de type KeyEvent qui est l'évènement clavier à gérer
      */
     public void handleKeyPressed(KeyEvent event){
-        switch (event.getCode()) {
-            case LEFT:
-                this.keyLeft = true;
-                break;
-            case RIGHT:
-                this.keyRight = true;
-                break;
-            default:
-                break;
+        if(event != null){
+            switch (event.getCode()) {
+                case LEFT:
+                    this.keyLeft = true;
+                    break;
+                case RIGHT:
+                    this.keyRight = true;
+                    break;
+                default:
+                    break;
+            }
         }
 
     }
@@ -154,15 +156,17 @@ public class Plateforme extends BallCollider {
      * @param event de type KeyEvent qui est l'évènement clavier à gérer
      */
     public void handleKeyRelease(KeyEvent event){
-        switch (event.getCode()) {
-            case LEFT:
-                this.keyLeft = false;
-                break;
-            case RIGHT:
-                this.keyRight = false;
-                break;
-            default:
-                break;
+        if(event != null){
+            switch (event.getCode()) {
+                case LEFT:
+                    this.keyLeft = false;
+                    break;
+                case RIGHT:
+                    this.keyRight = false;
+                    break;
+                default:
+                    break;
+            }
         }
 
     }
