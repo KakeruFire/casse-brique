@@ -73,13 +73,6 @@ public class Balle extends AnimatedSprite {
     public boolean changeTrajectory(BallCollider collider) {
         if (this.isCollide(collider)) {
             if(this.vx == 0){
-                if(this.isCollide(collider.getLeft())){
-                    this.vx = -Math.abs(this.vx);
-                    return true;
-                }else if(this.isCollide(collider.getRight())){
-                    this.vx = Math.abs(this.vx);
-                    return true;
-                }
                 if(this.isCollide(collider.getUp())){
                     this.vy = -Math.abs(this.vy);
                 }else if(this.isCollide(collider.getDown())){
@@ -154,14 +147,15 @@ public class Balle extends AnimatedSprite {
 
     public void reboundMilieu() {
         this.vx = 0;
+        this.vy = -this.vy;
     }
 
     public void reboundHorizontalGauche() {
         if (this.vx == 0) {
             this.vx = -speed;
         } else {
-            this.vx = -Math.abs(vx);
-        } // Assure que la vitesse horizontale est positive (vers la gauche)
+            this.vx = -Math.abs(vx); // Assure que la vitesse horizontale est positive (vers la gauche)
+        }this.vy = -this.vy;
     }
 
     public void reboundHorizontalDroite() {
@@ -169,7 +163,7 @@ public class Balle extends AnimatedSprite {
             this.vx = speed;
         } else {
             this.vx = Math.abs(vx);// Assure que la vitesse horizontale est négative (vers la droite)
-        }
+        }this.vy = -this.vy;
     }
 
     public void reboundVertical() {

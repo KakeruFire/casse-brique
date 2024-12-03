@@ -36,7 +36,7 @@ import javafx.scene.input.KeyEvent;
 public class Plateforme extends BallCollider {
 
     private static final int Pwidth = 100;
-    private static final int Pheight = 20;
+    private static final int Pheight = 15;
     private static int speed = BreakOut.getSpeedBall()*2;
     private boolean keyLeft = false;
     private boolean keyRight = false;
@@ -152,34 +152,51 @@ public class Plateforme extends BallCollider {
      */
     // Gère la collision avec la plateforme
     public void collision(Balle balle) {
-        balle.changeTrajectory(this);
         int b = balle.getPosX();
 
         int partieGauche = this.posX;
         int milieu = this.posX + this.width / 3;
         int partieDroite = this.posX + (2 * this.width) / 3;
 
-        if(balle.isCollide(this.right) || balle.isCollide(this.c3)){
+        if((balle.isCollide(this.right) || balle.isCollide(this.c4) || balle.isCollide(this.down)) && !balle.isCollide(this.c2)){
             if(keyRight){
+                System.out.println("o");
                 balle.setVx(speed);
             }else{
-                balle.setVx(speed/2);
+                balle.reboundHorizontal();
             }
             
             return;
-        }else if(balle.isCollide(this.left) || balle.isCollide(this.c4)){
+        }else if((balle.isCollide(this.left) || balle.isCollide(this.c3) || balle.isCollide(this.down)) && !balle.isCollide(this.c1)){
             if(keyLeft){
-                balle.setVx(-speed);
+                System.out.println("v");
+                balle.setVx(-Math.abs(speed));
             }else{
-                balle.setVx(speed/2);
+                System.out.println("vv");
+                balle.reboundHorizontal();
             }
             return;
         }
         if (balle.isCollide(this.up) || balle.isCollide(this.c1) || balle.isCollide(this.c2)) {
+            if(balle.getVx() == 0){
+                if(balle.isCollide(this.c1)){
+                    if(this.keyLeft || this.keyRight){
+                        balle.setVx(-speed);
+                        return;
+                    }
+                }if(balle.isCollide(this.c2)){
+                    if(this.keyRight || this.keyLeft){
+                        balle.setVx(speed);
+                        return;
+                    }
+                }
+            }
             if (b >= partieGauche && b <= milieu) {
                 balle.reboundHorizontalGauche();
+                System.out.println("what");
             } else if (b >= partieGauche && b >= partieDroite) {
                 balle.reboundHorizontalDroite();
+                System.out.println("yeah");
             } else if (b >= milieu && b <= partieDroite) {
                 balle.reboundMilieu();
             }

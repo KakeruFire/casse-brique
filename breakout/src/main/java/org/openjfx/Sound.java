@@ -121,7 +121,7 @@ public class Sound {
         // Comparer la musique en cours avec celle que l'on veut jouer
         if (mediaPlayer != null && isSameSong(mediaPlayer, trackPath)) {
             // La musique est déjà en cours de lecture, on ne fait rien
-            System.out.println("La musique est déjà en cours.");
+            //System.out.println("La musique est déjà en cours.");
         } else {
             // La musique est différente, on l'arrête et on joue la nouvelle musique
             stopCurrentMusic();
