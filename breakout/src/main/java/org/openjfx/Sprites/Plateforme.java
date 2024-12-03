@@ -192,20 +192,20 @@ public class Plateforme extends BallCollider {
 
         if((balle.isCollide(this.right) || balle.isCollide(this.c4) || balle.isCollide(this.down)) && !balle.isCollide(this.c2)){
             if(keyRight){
-                System.out.println("o");
                 balle.setVx(speed);
             }else{
-                System.out.println("oo");
-                balle.setVx(-speed/2);
+                if(balle.getVx() != 0){
+                    balle.setVx(-speed/2);
+                }else{
+                    balle.reboundHorizontalGauche();
+                }
             }
             
             return;
         }else if((balle.isCollide(this.left) || balle.isCollide(this.c3) || balle.isCollide(this.down)) && !balle.isCollide(this.c1)){
             if(keyLeft){
-                System.out.println("v");
                 balle.setVx(-Math.abs(speed));
             }else{
-                System.out.println("vv");
                 balle.setVx(-speed/2);
             }
             return;
@@ -213,10 +213,8 @@ public class Plateforme extends BallCollider {
         if (balle.isCollide(this.up) || balle.isCollide(this.c1) || balle.isCollide(this.c2)) {
             if (b >= partieGauche && b <= milieu) {
                 balle.reboundHorizontalGauche();
-                System.out.println("what");
-            } else if (b >= partieGauche && b >= partieDroite) {
+            } else if (b >= partieGauche && b > partieDroite) {
                 balle.reboundHorizontalDroite();
-                System.out.println("yeah");
             } else if (b >= milieu && b <= partieDroite) {
                 balle.reboundMilieu();
             }
