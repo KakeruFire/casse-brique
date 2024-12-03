@@ -138,18 +138,10 @@ public class IAPlateforme extends BallCollider{
         int distance = Math.abs(balle.getPosX() - this.posX);
         int vitesse = Math.min(3, distance / 20); // Ajustement de la vitesse
 
-        if (this.posY + this.getHeight() < balle.getPosY()) {
-            if (decision > 0) {
-                this.moveLeft(vitesse); // Se déplace à gauche
-            } else {
-                this.moveRight(vitesse); // Se déplace à droite
-            }
+        if (decision > 0) {
+            this.moveLeft(vitesse); // Se déplace à gauche
         } else {
-            if (decision > 0) {
-                this.moveRight(vitesse); // Se déplace à droite
-            } else {
-                this.moveLeft(vitesse);// Se déplace à gauche
-            }
+            this.moveRight(vitesse); // Se déplace à droite
         }
         outOfBound();
     }
