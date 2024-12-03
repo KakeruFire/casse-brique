@@ -195,7 +195,8 @@ public class Plateforme extends BallCollider {
                 System.out.println("o");
                 balle.setVx(speed);
             }else{
-                balle.reboundHorizontal();
+                System.out.println("oo");
+                balle.setVx(-speed/2);
             }
             
             return;
@@ -205,24 +206,11 @@ public class Plateforme extends BallCollider {
                 balle.setVx(-Math.abs(speed));
             }else{
                 System.out.println("vv");
-                balle.reboundHorizontal();
+                balle.setVx(-speed/2);
             }
             return;
         }
         if (balle.isCollide(this.up) || balle.isCollide(this.c1) || balle.isCollide(this.c2)) {
-            if(balle.getVx() == 0){
-                if(balle.isCollide(this.c1)){
-                    if(this.keyLeft || this.keyRight){
-                        balle.setVx(-speed);
-                        return;
-                    }
-                }if(balle.isCollide(this.c2)){
-                    if(this.keyRight || this.keyLeft){
-                        balle.setVx(speed);
-                        return;
-                    }
-                }
-            }
             if (b >= partieGauche && b <= milieu) {
                 balle.reboundHorizontalGauche();
                 System.out.println("what");
