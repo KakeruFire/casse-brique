@@ -22,16 +22,14 @@ import javafx.scene.input.KeyEvent;
  * <li><strong>getPWidth()</strong> : retourne la largeur de la plateforme.</li>
  * <li><strong>getPHeight()</strong> : retourne la hauteur de la
  * plateforme.</li>
- * <li><strong>Endgame(Balle balle)</strong> : vérifie si la balle est tombée
- * en dessous de la plateforme, ce qui indique la fin du jeu.</li>
- * <li><strong>checkCollision(Balle balle)</strong> : vérifie si la balle entre
- * en collision avec la plateforme.</li>
- * <li><strong>checkCollisionHeight(Balle balle)</strong> : vérifie si la
- * balle est en dehors des limites horizontales de la plateforme.</li>
+ * <li><strong>handleKeyPressed(KeyEvent event)</strong> : Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite</li>
+ * <li><strong>handleKeyRelease(KeyEvent event)</strong> : Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite</li>
+ * <li><strong>reset()</strong> : Méthode permettant de remettre les attributs keyLeft et keyRight à false</li>
+ * <li><strong>collision(Balle balle)</strong> : Gère la collision entre la balle et la plateforme</li>
  * </ul>
  * 
  * @author Marc Younan
- * @version 2.0
+ * @version 3.3
  */
 public class Plateforme extends BallCollider {
 
@@ -62,21 +60,45 @@ public class Plateforme extends BallCollider {
     public static int getPHeight() {
         return Pheight;
     }
+    /**
+     * Méthode qui renvoie l'argument speed qui est la vitesse de la plateforme
+     * @return un entier qui est la valeur de l'argument speed
+     */
     public static int getSpeed() {
         return speed;
     }
+    /**
+     * Méthode qui permet de modifié l'argument speed qui est la vitesse de la plateforme
+     * @param speed un entier qui est le nouveau speed
+     */
     public static void setSpeed(int speed) {
         Plateforme.speed = speed;
     }
+    /**
+     * Méthode qui renvoie l'argument keyLeft qui informe si la touche gauche a été préssé
+     * @return un booléen qui est un entier qui est la valeur de l'argument keyLeft
+     */
     public boolean isKeyLeft() {
         return keyLeft;
     }
+    /**
+     * Méthode qui renvoie l'argument keyRight qui informe si la touche droite a été préssé
+     * @return un booléen qui est un entier qui est la valeur de l'argument keyRight
+     */
     public boolean isKeyRight() {
         return keyRight;
     }
+    /**
+     * Méthode qui permet de modifié l'argument keyLeft qui informe si la touche gauche a été préssé
+     * @param keyLeft un booléen qui est le nouveau keyLeft
+     */
     public void setKeyLeft(boolean keyLeft) {
         this.keyLeft = keyLeft;
     }
+    /**
+     * Méthode qui permet de modifié l'argument keyRight qui informe si la touche droite a été préssé
+     * @param keyLeft un booléen qui est le nouveau keyRight
+     */
     public void setKeyRight(boolean keyRight) {
         this.keyRight = keyRight;
     }
@@ -110,6 +132,10 @@ public class Plateforme extends BallCollider {
         }
         
     }
+    /**
+     * Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite
+     * @param event de type KeyEvent qui est l'évènement clavier à gérer
+     */
     public void handleKeyPressed(KeyEvent event){
         switch (event.getCode()) {
             case LEFT:
@@ -123,6 +149,10 @@ public class Plateforme extends BallCollider {
         }
 
     }
+    /**
+     * Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite
+     * @param event de type KeyEvent qui est l'évènement clavier à gérer
+     */
     public void handleKeyRelease(KeyEvent event){
         switch (event.getCode()) {
             case LEFT:
@@ -145,12 +175,10 @@ public class Plateforme extends BallCollider {
     }
 
     /**
-     * Vérifie si la balle entre en collision avec la plateforme.
+     * Gère la collision entre la balle et la plateforme
      * 
      * @param balle La balle à vérifier.
-     * @return true si la balle entre en collision, false sinon.
      */
-    // Gère la collision avec la plateforme
     public void collision(Balle balle) {
         int b = balle.getPosX();
 

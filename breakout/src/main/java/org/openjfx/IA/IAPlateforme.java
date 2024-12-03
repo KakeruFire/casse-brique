@@ -41,26 +41,6 @@ public class IAPlateforme extends BallCollider{
         reseau = new ReseauNeuronal(3); // Réseau avec 3 neurones
 
     }
-    /*public void initHitboxes()){
-        //Hitboxs de la Brique
-        //réglages des dimensions
-        lRWidth = this.width/10;
-        lRHeight = this.height/6;
-        int cWidth = lRWidth/2;
-        int c = (this.posX + this.width) - cWidth;
-        int d = (this.posY + this.height) - this.lRHeight;
-
-        up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
-        down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
-
-        left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
-        right = new Hitbox(this.posX + 9*this.lRWidth, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
-
-        c1 = new Hitbox(this.posX, this.posY, cWidth, this.lRHeight);
-        c2 = new Hitbox(c, this.posY, cWidth, this.lRHeight);
-        c3 = new Hitbox(this.posX, d, cWidth, this.lRHeight);
-        c4 = new Hitbox(c, d, cWidth, this.lRHeight);
-    }*/
     /**
      * Méthode permettant de déplacer la plateforme à gauche
      * @param speed un entier qui est la vitesse du déplacement
@@ -173,7 +153,7 @@ public class IAPlateforme extends BallCollider{
             // Recentrer la plateforme si la balle n'est pas une menace immédiate
             if (this.posX < positionCentrale) {
                 this.moveRight(Math.min(vitesseMax, positionCentrale - this.posX));
-            } else if (this.posX > positionCentrale) {
+            } else if (this.posX >= positionCentrale) {
                 this.moveLeft(Math.min(vitesseMax, this.posX - positionCentrale));
             }
         }
