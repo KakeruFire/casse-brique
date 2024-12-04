@@ -169,7 +169,9 @@ public class BFPhase1 {
             //Affichage
             drawing(gc);
             if(!isPaused){
-                bomb(loop);
+                if(!BreakOut.getInstance().getFinalFlash().isStart()){
+                    bomb(loop);
+                }
                 ai.moveAI(balle);
                 balle.changeTrajectory(ai);
                 if(boss.getHp() == 0){
@@ -195,7 +197,7 @@ public class BFPhase1 {
         boolean ff = false;
         if(BreakOut.isBossFight()){
             //Si la bombe touche la plateforme
-            if(BFPhase1.getBomb().isCollide(BreakOut.getInstance().getPlat())){
+            if(BFPhase1.getBomb().isCollide(BreakOut.getInstance().getPlat()) && !finalFlash.isStart()){
                 BreakOut.getInstance().perteDeVies();
                 BFPhase1.setBombActive(false);
                 BFPhase1.getBomb().setPosY(-50);
