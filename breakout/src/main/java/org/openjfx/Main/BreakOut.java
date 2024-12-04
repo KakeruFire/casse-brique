@@ -8,6 +8,14 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.PowerUp;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Iterator;
+
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
 import org.openjfx.IA.IAPlateforme;
@@ -19,6 +27,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -97,6 +106,8 @@ public class BreakOut extends Application {
     private FinalFlash finalFlash;
     // Initialisation du score
     private static Score sc = new Score();
+
+    private List<PowerUp> activePowerUps = new ArrayList<>();
 
     public static Score getScore() {
         return sc;
@@ -210,7 +221,7 @@ public class BreakOut extends Application {
         menu = new Menu();
 
         // * Création de la plateforme contrôlée par le joueur
-        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png");
+        plateforme = new Plateforme((width / 2), (height - 70), "plateform.png");
 
         // * Initialisation de la balle
         balle = new Balle(speedBall);
@@ -238,6 +249,14 @@ public class BreakOut extends Application {
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Cooking Brick");
+        try {
+            Image icon =new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/CookingBrickLogo.png")));
+            stage.getIcons().add(icon);
+        } catch (Exception e) {
+            System.out.println("Erreur lors du chargement de l'icône : " + e.getMessage());
+            e.printStackTrace();
+        }
+        
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 
@@ -300,8 +319,8 @@ public class BreakOut extends Application {
                 }
             }else{
                 Brick.display(gc);
+                updatePowerUps(gc);
             }
-            balle.drawHitbox(gc);
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
                 balle.drawAnimation(gc, loop);
@@ -377,6 +396,29 @@ public class BreakOut extends Application {
             inMenu = false;
         }
     }
+    public void spawnPowerUp(PowerUp powerup) {
+        activePowerUps.add(powerup);
+    }
+    
+    private void updatePowerUps(GraphicsContext gc) {
+        Iterator<PowerUp> iterator = activePowerUps.iterator();
+
+        while (iterator.hasNext()) {
+            PowerUp powerup = iterator.next();
+            powerup.draw(gc); // Dessiner le power-up
+            if(!finalFlash.isStart()){
+                powerup.updatePosition(); // Faire tomber le power-up
+                // Vérifie la collision avec la plateforme
+                if (plateforme.isCollide(powerup)) {
+                    powerup.applyEffect(this); // Applique l'effet via PowerUp
+                    iterator.remove(); // Retire le power-up de la liste active
+                } else if (powerup.getPosY() > height) {
+                    iterator.remove(); // Retire si le power-up tombe en dehors de l’écran
+                }
+            }
+        }
+    }
+
 
     public static void main(String[] args) {
         launch(args);
