@@ -262,13 +262,18 @@ public class BFPhase1 {
         bricksInit();
         subPhase = 1;
     }
-    public static void bomb(long loop){
+    /**
+     * Méthode qui permet de faire fonctionner la bombe
+     * @param loop un entier qui est le tour de boucle actuel
+     */
+    private static void bomb(long loop){
         //On fait 'réapparaitre la bombe'
         if(loop % 500 == 0){
             bomb.setPosY(0 - bomb.getHeight());
             bomb.setPosX(rand.nextInt(BreakOut.getScreenWidth() - bomb.getWidth()));
             bombActive = true;
         }if(bombActive){
+            //On la fait tomber
             bomb.setPosY(bomb.getPosY() + 3);
             if(bomb.getPosY() == BreakOut.getScreenHeight()){
                 bombActive = false;
