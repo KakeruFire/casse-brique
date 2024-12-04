@@ -2,8 +2,12 @@ package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
+import org.openjfx.Sprites.Sprite;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Boss;
+
+import java.util.Random;
+
 import org.openjfx.IA.IAPlateforme;
 
 import javafx.scene.canvas.GraphicsContext;
@@ -19,7 +23,7 @@ import javafx.scene.canvas.GraphicsContext;
 * </ul>
 * 
 * @author Elias Dai
-* @version 1.4
+* @version 1.6
 */
 public class BFPhase1 {
     
@@ -37,10 +41,15 @@ public class BFPhase1 {
 
     private static Boss boss = new Boss();//le boss
     private static IAPlateforme ai = new IAPlateforme(100, 33,"keyboard2.png");
+    private static Sprite bomb = new Sprite(0, 0, 50, 50, "cake.png");
+
     private static int subPhase = 1; //numéro de la sous-phase
     private static long loopStart; //le tour du boucle ou le boss est devenu vulnérable
     private static final long duration = 100 * 15; //15 secondes, la durée de la vulnérabilité du boss
     private static long currentLoop; //Le tour de boucle interne pour savoir quand le boss ne doit plus être vulnérable
+    private static boolean bombActive = false;
+
+    private static Random rand = new Random();
 
     //!----------GETTER----------------------------------
     /**
@@ -127,6 +136,27 @@ public class BFPhase1 {
     public static IAPlateforme getAi() {
         return ai;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ bomb qui est la bombe qui tombe
+     * @return bomb de type Sprite
+     */
+    public static Sprite getBomb() {
+        return bomb;
+    }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ bombActive qui informe si la bombe est apparu ou non
+     * @return la valeur du champ bombActive de type boolean
+     */
+    public static boolean isBombActive() {
+        return bombActive;
+    }
+    /**
+     * Méthode qui permet de modifier le champ bombActive qui informe si la bombe est apparu ou non
+     * @param bombActive un booleen qui est le nouveau bombActive
+     */
+    public static void setBombActive(boolean bombActive) {
+        BFPhase1.bombActive = bombActive;
+    }
     //!---------------Méthode de fonctionnement-------------------------------
     /**
      * Méthode qui gère le combat de boss et ses mécaniques
@@ -136,9 +166,10 @@ public class BFPhase1 {
      */
     public static boolean bossFight(GraphicsContext gc, long loop, Balle balle, boolean isPaused){
         if(true){
-             //Affichage
+            //Affichage
             drawing(gc);
             if(!isPaused){
+                bomb(loop);
                 ai.moveAI(balle);
                 balle.changeTrajectory(ai);
                 if(boss.getHp() == 0){
@@ -163,6 +194,12 @@ public class BFPhase1 {
     public static void handleCollision(Balle balle, FinalFlash finalFlash){
         boolean ff = false;
         if(BreakOut.isBossFight()){
+            //Si la bombe touche la plateforme
+            if(BFPhase1.getBomb().isCollide(BreakOut.getInstance().getPlat())){
+                BreakOut.getInstance().perteDeVies();
+                BFPhase1.setBombActive(false);
+                BFPhase1.getBomb().setPosY(-50);
+            }
             //Collision avec le final flash
             if(finalFlash.isCollide(boss.getBottom())){ //Collision qu'avec le bas du boss sinon le final flash peut le one shot
                 ff = true;
@@ -225,6 +262,19 @@ public class BFPhase1 {
         bricksInit();
         subPhase = 1;
     }
+    public static void bomb(long loop){
+        //On fait 'réapparaitre la bombe'
+        if(loop % 500 == 0){
+            bomb.setPosY(0 - bomb.getHeight());
+            bomb.setPosX(rand.nextInt(BreakOut.getScreenWidth() - bomb.getWidth()));
+            bombActive = true;
+        }if(bombActive){
+            bomb.setPosY(bomb.getPosY() + 3);
+            if(bomb.getPosY() == BreakOut.getScreenHeight()){
+                bombActive = false;
+            }
+        }
+    }
     //!----------------------Méthode d'initialisation des briques--------------------
     /**
      * Méthode qui initialise toutes les briques du tableau de brique bricks
@@ -278,9 +328,12 @@ public class BFPhase1 {
         brickDraw(gc);
         //boss.drawH(gc);
         boss.drawHealthBar(gc);
-        boss.draw(gc);
+        //boss.draw(gc);
         ai.draw(gc);
         //ai.drawH(gc);
+        if(bombActive){
+            bomb.draw(gc);
+        }
     }
     /**
      * Méthode qui affiche toutes les briques du tableau de brique bricks

@@ -33,12 +33,12 @@ public class BreakOut extends Application {
         return instance;
     }
 
-    public long getLoop() {
+    public static long getLoop() {
         return loop;
     }
 
-    public void setLoop(long loop) {
-        this.loop = loop;
+    public static void setLoop(long nloop) {
+        loop = nloop;
     }
     // * INITIALISATION DE TOUTES LES VARIABLES
 
@@ -88,7 +88,7 @@ public class BreakOut extends Application {
     
     private Brick[][] allBrick = Brick.getAllBrick();
 
-    long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
+    private static long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;

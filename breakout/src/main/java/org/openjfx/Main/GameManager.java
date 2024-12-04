@@ -61,6 +61,7 @@ public class GameManager {
         StartWithBalle.setIsMoving(false);
         balle.replaceBall();
         plateforme.reset();
+        BreakOut.setLoop(0);
 
     }
 
