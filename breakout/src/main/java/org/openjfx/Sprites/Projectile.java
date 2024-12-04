@@ -53,7 +53,7 @@ public class Projectile extends Sprite {
     // Détection si hors de l'écran
     public boolean isOutOfScreen() {
         return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
-                || this.posX > BreakOut.getScreenHeight();
+                || this.posY > BreakOut.getScreenHeight();
     }
     /**
      * Méthode qui permet de clôné le projectile actuel dans allProjectile

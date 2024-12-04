@@ -173,14 +173,18 @@ public class BFPhase1 {
             drawing(gc);
             //Test
 
-            if(loop % 10 == 0){
-                pro.shoot(BreakOut.getScreenWidth(), BreakOut.getScreenHeight()/2);
+            if(loop % 20 == 0){
+                pro.shoot(BreakOut.getScreenWidth()/2, BreakOut.getScreenHeight()/2 - 200);
             }
-            for (Projectile pr : Projectile.getAllProjectile()) {
-                pr.draw(gc);
-                pr.move(10);
-                if(pr.isOutOfScreen()){
-                    pr.kill();
+            for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
+                Projectile pr = Projectile.getAllProjectile().get(i);
+                if(pr != null){
+                    pr.draw(gc);
+                    pr.move();
+                    //pr.move(10);
+                    if(pr.isOutOfScreen()){
+                        pr.kill();
+                    }
                 }
             }
 
