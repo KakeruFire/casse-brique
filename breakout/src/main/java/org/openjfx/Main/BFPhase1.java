@@ -50,7 +50,8 @@ public class BFPhase1 {
     private static long currentLoop; //Le tour de boucle interne pour savoir quand le boss ne doit plus être vulnérable
     private static boolean bombActive = false;
 
-    public static Projectile pro = new Projectile(0, 0, 20, 20, 5, "cake.png");
+    public static Projectile pro = new Projectile(0, -20, 20, 20, 3, 0, "cake.png");
+    public static Projectile pro2 = new Projectile(0, -20, 20, 20, 3, 0, "boss.png");
 
     private static Random rand = new Random();
 
@@ -170,18 +171,22 @@ public class BFPhase1 {
     public static boolean bossFight(GraphicsContext gc, long loop, Balle balle, boolean isPaused){
         if(true){
             //Affichage
-            drawing(gc);
+            //drawing(gc);
             //Test
 
-            if(loop % 20 == 0){
-                pro.shoot(BreakOut.getScreenWidth()/2, BreakOut.getScreenHeight()/2 - 200);
+            if(loop % 50 == 0){
+                pro.circle(30, BreakOut.getScreenWidth()/2, BreakOut.getScreenHeight()/2);
+                pro2.circle(15, BreakOut.getScreenWidth()/2, BreakOut.getScreenHeight()/2, 20);
             }
             for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
                 Projectile pr = Projectile.getAllProjectile().get(i);
                 if(pr != null){
+                    if(i == 0){
+                        System.out.println(pr.getPosX());
+                    }
                     pr.draw(gc);
                     pr.move();
-                    //pr.move(10);
+                    
                     if(pr.isOutOfScreen()){
                         pr.kill();
                     }
@@ -190,7 +195,7 @@ public class BFPhase1 {
 
             if(!isPaused){
                 if(!BreakOut.getInstance().getFinalFlash().isStart()){
-                    bomb(loop);
+                    //bomb(loop);
                 }
                 ai.moveAI(balle);
                 balle.changeTrajectory(ai);

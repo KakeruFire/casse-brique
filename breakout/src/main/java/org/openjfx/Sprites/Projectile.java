@@ -8,30 +8,43 @@ public class Projectile extends Sprite {
     private int vx = 0;
     private int vy = 0;
     private int speed;
+    private int angle = 0;
     private static ArrayList<Projectile> allProjectile = new ArrayList<Projectile>();
 
     // Constructeur
-    public Projectile(int posX, int posY, int width, int height, int speed, String imageName) {
+    public Projectile(int posX, int posY, int width, int height, int speed, int angle, String imageName) {
         super(posX, posY, width, height, imageName);
         this.speed = speed;
         this.vx = speed;
         this.vy = speed;
+        this.angle = angle;
     }
     public static ArrayList<Projectile> getAllProjectile() {
         return allProjectile;
     }
+    public int getSpeed() {
+        return speed;
+    }
+    public int getAngle() {
+        return angle;
+    }
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+    public void setAngle(int angle) {
+        this.angle = angle;
+    }
 
     // Méthode pour cloner le projectile
     public Projectile cloneProjectile() {
-        Projectile ret = new Projectile(this.posX, this.posY, this.width, this.height, this.speed, "");
+        Projectile ret = new Projectile(this.posX, this.posY, this.width, this.height, this.speed, this.angle, "");
         ret.setImage(this.image);
         return ret;
     }
 
     // Méthode de déplacement
     public void move() {
-        this.setPosX(this.posX + vx);
-        this.setPosY(this.posY + vy);
+        this.move(this.angle);
     }
     /**
      * Méthode qui fait bouger le projectile en fonction de l'angle donné.
@@ -42,12 +55,13 @@ public class Projectile extends Sprite {
         double angleRad = Math.toRadians(angle);
 
         // Calcul des nouvelles composantes de vitesse
-        int vitesse = (int) Math.sqrt(vx * vx + vy * vy); // Magnitude actuelle de la vitesse
-        this.vx = (int) (vitesse * Math.cos(angleRad));
-        this.vy = (int) (vitesse * Math.sin(angleRad));
+        //int vitesse = (int) Math.sqrt(vx * vx + vy * vy); // Magnitude actuelle de la vitesse
+        this.vx = (int) (speed * Math.cos(angleRad));
+        this.vy = (int) (speed * Math.sin(angleRad));
 
         // Mise à jour de la position
-        move();
+        this.setPosX(this.posX + this.vx);
+        this.setPosY(this.posY + this.vy);
     }
 
     // Détection si hors de l'écran
@@ -84,6 +98,53 @@ public class Projectile extends Sprite {
      */
     public void kill(){
         allProjectile.remove(this);
+    }
+    /**
+     * Méthode permettant de créer des projectiles en forme de cercle à partir du projectile appelant cette méthode
+     * @param nb le nombre de projectile à créer
+     */
+    public void circle(int nb){
+        if(nb != 0){
+            int agl = 360/nb; //L'angle
+            //Création de nb projectile
+            for (int i = 0; i < nb; i++) {
+                this.shoot();
+                allProjectile.get(allProjectile.size() - 1).setAngle(i*agl); //On change l'angle du dernier projectile qui a été créer
+            }
+        }
+    }
+    /**
+    * Méthode permettant de créer des projectiles en forme de cercle à partir du projectile appelant cette méthode
+    * @param nb le nombre de projectile à créer
+    * @param x un entier qui est la position en x ou sera les nouveaux projectiles
+    * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+    */
+    public void circle(int nb, int x, int y){
+        if(nb != 0){
+            int agl = 360/nb; //L'angle
+            //Création de nb projectile
+            for (int i = 0; i < nb; i++) {
+                this.shoot(x,y);
+                allProjectile.get(allProjectile.size() - 1).setAngle(i*agl); //On change l'angle du dernier projectile qui a été créer
+            }
+        }
+    }
+    /**
+    * Méthode permettant de créer des projectiles en forme de cercle à partir du projectile appelant cette méthode
+    * @param nb le nombre de projectile à créer
+    * @param x un entier qui est la position en x ou sera les nouveaux projectiles
+    * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+    * @param stAngle l'angle de départ
+    */
+    public void circle(int nb, int x, int y, int stAngle){
+        if(nb != 0){
+            int agl = 360/nb; //L'angle
+            //Création de nb projectile
+            for (int i = 0; i < nb; i++) {
+                this.shoot(x,y);
+                allProjectile.get(allProjectile.size() - 1).setAngle(i*(agl + stAngle)); //On change l'angle du dernier projectile qui a été créer
+            }
+        }
     }
 
     
