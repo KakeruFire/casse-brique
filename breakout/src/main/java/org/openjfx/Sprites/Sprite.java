@@ -159,6 +159,13 @@ public class Sprite extends Hitbox{
         }
     }
     /**
+     * Méthode qui change le champ image du sprite
+     * @param imageName de type Image qui est la nouvelle image
+     */
+    public void setImage(Image image){
+        this.image = image;
+    }
+    /**
      * Méthode qui ajoute le sprite dans group
      */
     public void add(){
