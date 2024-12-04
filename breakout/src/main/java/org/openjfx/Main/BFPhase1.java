@@ -2,6 +2,7 @@ package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
+import org.openjfx.Sprites.Projectile;
 import org.openjfx.Sprites.Sprite;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Boss;
@@ -48,6 +49,8 @@ public class BFPhase1 {
     private static final long duration = 100 * 15; //15 secondes, la durée de la vulnérabilité du boss
     private static long currentLoop; //Le tour de boucle interne pour savoir quand le boss ne doit plus être vulnérable
     private static boolean bombActive = false;
+
+    public static Projectile pro = new Projectile(0, 0, 20, 20, 5, "cake.png");
 
     private static Random rand = new Random();
 
@@ -168,6 +171,19 @@ public class BFPhase1 {
         if(true){
             //Affichage
             drawing(gc);
+            //Test
+
+            if(loop % 10 == 0){
+                pro.shoot(BreakOut.getScreenWidth(), BreakOut.getScreenHeight()/2);
+            }
+            for (Projectile pr : Projectile.getAllProjectile()) {
+                pr.draw(gc);
+                pr.move(10);
+                if(pr.isOutOfScreen()){
+                    pr.kill();
+                }
+            }
+
             if(!isPaused){
                 if(!BreakOut.getInstance().getFinalFlash().isStart()){
                     bomb(loop);
