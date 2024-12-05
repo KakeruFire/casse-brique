@@ -1,43 +1,61 @@
 package org.openjfx.Sprites;
 
-import java.util.List;
+import java.util.ArrayList;
 
+import org.openjfx.Main.BreakOut;
+import org.openjfx.Phase2.BFPhase2;
 import org.openjfx.Sprites.Sprite;
+
+import javafx.scene.canvas.GraphicsContext;
 
 public class Enemy extends Sprite {
     private int speed;
-    private long lastShootLoop; // La dernier fois (temps) qu'un ennemi a tiré
-    private long shootInterval; // Intervalle entre les tirs
+    private static ArrayList<Enemy> allEnemies = new ArrayList<Enemy>();
 
     // Constructeur
-    public Enemy(int x, int y, int width, int height, String image, int speed, long shootInterval){
+    public Enemy(int x, int y, int width, int height, String image, int speed){
         super(x, y, width, height, image);
         this.speed = speed;
-        this.shootInterval = shootInterval;
-        this.lastShootLoop = 0;
     }
 
     // ! GETTER ET SETTER
-    public int getSpeed() {
-        return speed;
+    public static ArrayList<Enemy> getAllEnemies() {
+        return allEnemies;
     }
 
-    public void setSpeed(int speed) {
-        this.speed = speed;
+    public int getSpeed() {
+        return speed;
     }
 
     public void moveDown(){
         this.setPosY(getPosY() + speed);
     }
 
-    public void shoot(long loop, List<Projectile> projectiles){
-        if (loop - lastShootLoop >= shootInterval){
-            Projectile proj = new Projectile(
-                this.getPosX() + this.getWidth() / 2 - 5, // Centrer le projectile
-                this.getPosY() + this.getHeight()
-            );
-            projectiles.add(proj);
-            lastShootLoop = loop; // Met à jour la dernière loop du tir
+    public boolean isOutOfScreen(){
+        return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
+                || this.posX > BreakOut.getScreenHeight();
+    }
+
+    public static void drawEnemies(GraphicsContext gc) {
+        // Efface l'écran
+        gc.clearRect(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight());
+        // Dessiner les ennemis
+        for (Enemy enemy : BFPhase2.getEnemies()) {
+            enemy.draw(gc);
         }
     }
+
+    public static void updateEnemies(GraphicsContext gc, long currentTime, ArrayList<Enemy> e){ // currentTime = loop
+        // Mettre à jour les ennemis
+        for (Enemy enemy : BFPhase2.getEnemies()) {
+            enemy.moveDown(); // Déplacer les ennemis
+            if(enemy.isOutOfScreen()){
+                enemy.kill();
+            }
+        }
+        // Dessiner tous les éléments
+        Enemy.drawEnemies(gc);
+    }
+
+
 }

@@ -258,7 +258,7 @@ public class Menu {
     }
     public void handleBossButton(double mouseX, double mouseY){
         if(btnBoss.isButtonClicked(mouseX, mouseY)){
-            BreakOut.setBossFight(true);
+            BreakOut.setBossSpace(true);
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
             GameManager.chargerNiveau();

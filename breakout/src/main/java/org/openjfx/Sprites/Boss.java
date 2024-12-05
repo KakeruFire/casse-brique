@@ -202,14 +202,4 @@ public class Boss extends Sprite{
         gc.setFill(Color.rgb(255 - (this.hp*2), Math.max(this.hp*2, 0),0));
         gc.fillRect(x, y, this.hp*2 , h);
     }
-
-    public void updateProjectiles(GraphicsContext gc){
-        for (Projectile p : bossProjectiles) {
-            if(p.isOutOfScreen()){
-                p.kill();
-            } else {
-                p.shoot();
-            }
-        }
-    }
 }

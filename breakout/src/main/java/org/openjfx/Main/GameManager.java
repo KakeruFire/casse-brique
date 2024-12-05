@@ -105,8 +105,6 @@ public class GameManager {
         balle.replaceBall(); // Réinitialise la position de la balle        BreakOut.getActivePowerUps().clear();
 
         plateforme.setWidth(Plateforme.getPWidth());
-        BreakOut.getActivePowerUps().clear();
-        PowerUp.reset();
 
     }
 

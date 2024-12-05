@@ -2,7 +2,7 @@ package org.openjfx.Sprites;
 
 import java.util.ArrayList;
 
-import org.openjfx.BreakOut;
+import org.openjfx.Main.BreakOut;
 
 public class Projectile extends Sprite {
     private static int width = 5;
@@ -53,5 +53,4 @@ public class Projectile extends Sprite {
         allProjectile.remove(this);
     }
 
-    
 }
