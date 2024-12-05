@@ -50,8 +50,8 @@ public class BFPhase1 {
     private static long currentLoop; //Le tour de boucle interne pour savoir quand le boss ne doit plus être vulnérable
     private static boolean bombActive = false;
 
-    public static Projectile pro = new Projectile(0, -20, 20, 20, 3, 0, "cake.png");
-    public static Projectile pro2 = new Projectile(0, -20, 20, 20, 3, 0, "boss.png");
+    public static Projectile pro = new Projectile(0, -20, 20, 20, 6, 0, "cake.png");
+    public static Projectile pro2 = new Projectile(0, -20, 20, 20, 1, 0, "boss.png");
 
     private static Random rand = new Random();
 
@@ -175,17 +175,15 @@ public class BFPhase1 {
             //Test
 
             if(loop % 50 == 0){
-                pro.circle(30, BreakOut.getScreenWidth()/2, BreakOut.getScreenHeight()/2);
-                pro2.circle(15, BreakOut.getScreenWidth()/2, BreakOut.getScreenHeight()/2, 20);
+                pro.circle(10, BreakOut.getScreenWidth()/2, BreakOut.getScreenHeight()/2);
             }
             for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
                 Projectile pr = Projectile.getAllProjectile().get(i);
                 if(pr != null){
-                    if(i == 0){
-                        System.out.println(pr.getPosX());
-                    }
                     pr.draw(gc);
-                    pr.move();
+                    if(loop % 2 == 0){
+                        pr.move();
+                    }//pr.move();
                     
                     if(pr.isOutOfScreen()){
                         pr.kill();

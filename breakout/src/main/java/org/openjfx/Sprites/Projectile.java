@@ -56,8 +56,8 @@ public class Projectile extends Sprite {
 
         // Calcul des nouvelles composantes de vitesse
         //int vitesse = (int) Math.sqrt(vx * vx + vy * vy); // Magnitude actuelle de la vitesse
-        this.vx = (int) (speed * Math.cos(angleRad));
-        this.vy = (int) (speed * Math.sin(angleRad));
+        this.vx = (int) Math.ceil((speed * Math.cos(angleRad)));
+        this.vy = (int) Math.ceil((speed * Math.sin(angleRad)));
 
         // Mise à jour de la position
         this.setPosX(this.posX + this.vx);
@@ -100,7 +100,7 @@ public class Projectile extends Sprite {
         allProjectile.remove(this);
     }
     /**
-     * Méthode permettant de créer des projectiles en forme de cercle à partir du projectile appelant cette méthode
+     * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
      * @param nb le nombre de projectile à créer
      */
     public void circle(int nb){
@@ -114,7 +114,22 @@ public class Projectile extends Sprite {
         }
     }
     /**
-    * Méthode permettant de créer des projectiles en forme de cercle à partir du projectile appelant cette méthode
+     * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
+     * @param nb le nombre de projectile à créer
+     * @param stAngle l'angle de départ
+     */
+    public void circle(int nb, int stAngle){
+        if(nb != 0){
+            int agl = 360/nb; //L'angle
+            //Création de nb projectile
+            for (int i = 0; i < nb; i++) {
+                this.shoot();
+                allProjectile.get(allProjectile.size() - 1).setAngle(stAngle + i*agl); //On change l'angle du dernier projectile qui a été créer
+            }
+        }
+    }
+    /**
+    * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
     * @param nb le nombre de projectile à créer
     * @param x un entier qui est la position en x ou sera les nouveaux projectiles
     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
@@ -130,7 +145,7 @@ public class Projectile extends Sprite {
         }
     }
     /**
-    * Méthode permettant de créer des projectiles en forme de cercle à partir du projectile appelant cette méthode
+    * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
     * @param nb le nombre de projectile à créer
     * @param x un entier qui est la position en x ou sera les nouveaux projectiles
     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
@@ -142,9 +157,39 @@ public class Projectile extends Sprite {
             //Création de nb projectile
             for (int i = 0; i < nb; i++) {
                 this.shoot(x,y);
-                allProjectile.get(allProjectile.size() - 1).setAngle(i*(agl + stAngle)); //On change l'angle du dernier projectile qui a été créer
+                allProjectile.get(allProjectile.size() - 1).setAngle(stAngle + i*agl); //On change l'angle du dernier projectile qui a été créer
             }
         }
+    }
+    /**
+     * Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode
+     */
+    public void cross(){
+        circle(4);
+    }
+    /**
+     * Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode
+     * @param x un entier qui est la position en x ou sera les nouveaux projectiles
+     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+     */
+    public void cross(int x, int y){
+        circle(4, x, y);
+    }
+    /**
+     * Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode
+     * @param x un entier qui est la position en x ou sera les nouveaux projectiles
+     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+     * @param stAngle l'angle de départ
+     */
+    public void cross(int x, int y, int stAngle){
+        circle(4, x, y, stAngle);
+    }
+    /**
+     * Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode
+     * @param stAngle l'angle de départ
+     */
+    public void cross(int stAngle){
+        circle(4, stAngle);
     }
 
     
