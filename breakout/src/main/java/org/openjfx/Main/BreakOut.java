@@ -315,6 +315,7 @@ public class BreakOut extends Application {
                 balle.draw(gc);
             }
             plateforme.draw(gc);
+            plateforme.drawH(gc);
 
             if (finalFlash.isStart()) {
                 if (!isPaused) {

@@ -23,8 +23,8 @@ import javafx.scene.paint.Color;
 */
 public class Boss extends BallCollider{
     
-    private int hp  = 100; //Point de vie du boss
-    private int hpMax = 100; //Point de vie max du boss
+    private int hp  = 50; //Point de vie du boss
+    private int hpMax = 50; //Point de vie max du boss
     private boolean invincible;
 
     //Coordonnées et dimension du boss
@@ -149,7 +149,7 @@ public class Boss extends BallCollider{
         gc.setFill(Color.web("#445B64"));
         gc.fillRect(x, y, 2*this.hpMax, h);
         //Barre de vie
-        gc.setFill(Color.rgb(255 - (this.hp*2), Math.max(this.hp*2, 0),0));
-        gc.fillRect(x, y, this.hp*2 , h);
+        gc.setFill(Color.rgb(255 - (this.hp*4), Math.max(this.hp*4, 0),0));
+        gc.fillRect(x, y, this.hp*4 , h);
     }
 }
