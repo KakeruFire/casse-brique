@@ -6,10 +6,8 @@ import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
-import org.openjfx.Sprites.Button;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.PowerUp;
-
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -45,7 +43,7 @@ public class BreakOut extends Application {
         return instance;
     }
 
-    public long getLoop() {
+    public static long getLoop() {
         return loop;
     }
 
@@ -100,7 +98,7 @@ public class BreakOut extends Application {
     
     private Brick[][] allBrick = Brick.getAllBrick();
 
-    long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
+    private static long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
@@ -119,6 +117,7 @@ public class BreakOut extends Application {
     public static boolean isBossFight() {
         return bossFight;
     }
+    
 
     // Initialisation du son
     private static Sound ost = new Sound();
@@ -130,6 +129,9 @@ public class BreakOut extends Application {
 
     public static int getScreenHeight() {
         return height;
+    }
+    public List<PowerUp> getActivePowerUps() {
+        return activePowerUps;
     }
 
     // * Getter et Setter des variables utilisées dans Menu.java
@@ -200,6 +202,7 @@ public class BreakOut extends Application {
     public static void setBossFight(boolean bossFight) {
         BreakOut.bossFight = bossFight;
     }
+    
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
@@ -319,7 +322,7 @@ public class BreakOut extends Application {
                 }
             }else{
                 Brick.display(gc);
-                updatePowerUps(gc);
+                PowerUp.updatePowerUps(gc);
             }
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
@@ -398,25 +401,6 @@ public class BreakOut extends Application {
     }
     public void spawnPowerUp(PowerUp powerup) {
         activePowerUps.add(powerup);
-    }
-    
-    private void updatePowerUps(GraphicsContext gc) {
-        Iterator<PowerUp> iterator = activePowerUps.iterator();
-
-        while (iterator.hasNext()) {
-            PowerUp powerup = iterator.next();
-            powerup.draw(gc); // Dessiner le power-up
-            if(!finalFlash.isStart()){
-                powerup.updatePosition(); // Faire tomber le power-up
-                // Vérifie la collision avec la plateforme
-                if (plateforme.isCollide(powerup)) {
-                    powerup.applyEffect(this); // Applique l'effet via PowerUp
-                    iterator.remove(); // Retire le power-up de la liste active
-                } else if (powerup.getPosY() > height) {
-                    iterator.remove(); // Retire si le power-up tombe en dehors de l’écran
-                }
-            }
-        }
     }
 
 

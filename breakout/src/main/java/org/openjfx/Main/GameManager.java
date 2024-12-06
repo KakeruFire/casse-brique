@@ -54,6 +54,8 @@ public class GameManager {
         }
         Balle balle = BreakOut.getInstance().getBalle();
         Plateforme plateforme = BreakOut.getInstance().getPlat();
+        plateforme.setWidth(Plateforme.getPWidth());
+        BreakOut.getInstance().getActivePowerUps().clear();
         balle.resetPosition(plateforme);
         balle.updatePosition(plateforme);
         Balle.setIsStuck(true);

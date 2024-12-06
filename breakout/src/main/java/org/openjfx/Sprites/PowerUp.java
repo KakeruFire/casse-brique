@@ -2,6 +2,11 @@ package org.openjfx.Sprites;
 
 import org.openjfx.Main.BreakOut;
 import org.openjfx.Main.GameManager;
+
+import javafx.scene.canvas.GraphicsContext;
+
+import java.util.Iterator;
+
 import org.openjfx.Levels;
 import org.openjfx.Sound;
 
@@ -32,13 +37,13 @@ import org.openjfx.Sound;
  * <li>
  * <strong>Gérer l'effet du PowerUp :</strong>
  * Implémenter le comportement dans la méthode
- * <code>applyEffect(BreakOut game)</code>.
+ * <code>applyEffect(BreakOut BreakOut)</code>.
  * Exemple :
  * 
  * <pre>
  *          case YOUR_NEW_POWERUP:
  *              // Implémentez l'effet ici
- *              game.activateSpecialAbility();
+ *              BreakOut.activateSpecialAbility();
  *              break;
  * </pre>
  * 
@@ -80,7 +85,8 @@ import org.openjfx.Sound;
  * <ul>
  * <li><code>activate()</code> : Active le power-up.</li>
  * <li><code>deactivate()</code> : Désactive le power-up.</li>
- * <li><code>applyEffect(BreakOut game)</code> : Applique l'effet du power-up au
+ * <li><code>applyEffect(BreakOut BreakOut)</code> : Applique l'effet du
+ * power-up au
  * jeu.</li>
  * </ul>
  * 
@@ -88,10 +94,11 @@ import org.openjfx.Sound;
  * @version 3.0
  */
 public class PowerUp extends Sprite {
+    private long loopStart;
+    private long loopStop;
     private boolean isActive; // Indique si le power-up est actif
-    private long activationTime; // Heure d'activation du power-up
     private PowerUpType type; // Type de power-up
-    private static final long duration = 10 * 1000; // Durée d'activation du power-up en millisecondes (10 secondes)
+    private static final long duration = 5 * 100; // Durée d'activation du power-up en centiseconde
 
     // Tableau statique pour stocker les power-ups
     private static final int MAX_POWER_UPS = Levels.getBrickCols() * Levels.getBrickRows();
@@ -139,7 +146,8 @@ public class PowerUp extends Sprite {
         this.isActive = false;
         allPowerUps[powerUpCount++] = this;
     }
-    public static void resetPowerUpCount(){
+
+    public static void resetPowerUpCount() {
         powerUpCount = 0;
     }
 
@@ -158,15 +166,16 @@ public class PowerUp extends Sprite {
      * @return true si le power-up est actif et dans les temps, false sinon
      */
     public boolean isActive() {
-        return isActive && (System.currentTimeMillis() - activationTime < duration);
+        return isActive;
     }
 
     /**
      * Active le power-up et enregistre l'heure d'activation.
      */
-    public void activate() {
+    public void activate(long loop) {
         this.isActive = true;
-        this.activationTime = System.currentTimeMillis();
+        this.loopStart = loop;
+        this.loopStop = loop + duration;
     }
 
     /**
@@ -174,15 +183,6 @@ public class PowerUp extends Sprite {
      */
     public void deactivate() {
         this.isActive = false;
-    }
-
-    /**
-     * Renvoie le temps restant avant l'expiration du power-up.
-     *
-     * @return le temps restant en millisecondes
-     */
-    public int getRemainingTime() {
-        return (int) (duration - (System.currentTimeMillis() - activationTime));
     }
 
     /**
@@ -197,9 +197,8 @@ public class PowerUp extends Sprite {
      * Applique l'effet du power-up sur le jeu en fonction de son type.
      * Par exemple, le power-up "EXTRA_LIFE" ajoute une vie au joueur.
      * 
-     * @param game le jeu sur lequel appliquer l'effet
      */
-    public void applyEffect(BreakOut game) {
+    public void applyEffect() {
         PowerUpType actualType = this.type;
 
         if (this.type == PowerUp.PowerUpType.RANDOM) {
@@ -211,14 +210,8 @@ public class PowerUp extends Sprite {
         }
         switch (actualType) {
             case EXTRA_LIFE:
-                if (game.getNbDeVies() < 5)
-                    game.setNbDeVies(game.getNbDeVies() + 1); // Augmente le nombre de vies
-                break;
-            case EXPAND_PLATFORM:
-                expanding(game);
-                break;
-            case REDUCE_PLATFORM:
-                reducing(game);
+                if (BreakOut.getNbDeVies() < 5)
+                    BreakOut.setNbDeVies(BreakOut.getNbDeVies() + 1); // Augmente le nombre de vies
                 break;
             case DEATH_BOMB:
                 int NbDeVies = BreakOut.getNbDeVies() - 1;
@@ -235,61 +228,39 @@ public class PowerUp extends Sprite {
                 break;
         }
         // TODO : Sound.playPowerUpSound();
-        this.activate(); // Active le power-up après avoir appliqué son effet
     }
 
-    private void expanding(BreakOut game) {
-        // Sauvegarde de la hauteur originale
-        int originalWidth = game.getPlat().getWidth();
-
-        // Doubler la taille de la plateforme
-        game.getPlat().setWidth(originalWidth * 2);
-
-        // Activer le power-up
-        this.activate();
-
-        // Rétablir la taille après la durée spécifiée
-        new Thread(() -> {
-            try {
-                // Attendre la durée du power-up
-                Thread.sleep(duration);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-
-            // Rétablir la taille originale et désactiver le power-up
-            if (!this.isActive()) {
-                game.getPlat().setWidth(game.getPlat().getWidth() / 2);
+    public boolean expanding(long loop) {
+        if (!this.isActive) {
+            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
+            this.activate(loop);
+            return false;
+        } else {
+            loopStart++;
+            if (this.loopStart == (this.loopStop + duration)) {
                 this.deactivate();
+                BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
+                return true;
             }
-        }).start();
+            return false;
+        }
     }
 
-    private void reducing(BreakOut game) {
-        // Sauvegarde de la taile originale
-        int originalWidth = game.getPlat().getWidth();
-
-        // Diviser par 2 la taille de la plateforme
-        game.getPlat().setWidth(originalWidth / 2);
-
-        // Activer le power-up
-        this.activate();
-
-        // Rétablir la taille après la durée spécifiée
-        new Thread(() -> {
-            try {
-                // Attendre la durée du power-up
-                Thread.sleep(duration);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-
-            // Rétablir la taille originale et désactiver le power-up
-            if (!this.isActive()) {
-                game.getPlat().setWidth(game.getPlat().getWidth() * 2);
+    public boolean reducing(long loop) {
+        if (!this.isActive) {
+            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
+            this.activate(loop);
+            return false;
+        } else {
+            loopStart++;
+            System.out.println(loopStart);
+            if (this.loopStart == (this.loopStop + duration)) {
                 this.deactivate();
+                BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
+                return true;
             }
-        }).start();
+            return false;
+        }
     }
 
     /**
@@ -304,5 +275,53 @@ public class PowerUp extends Sprite {
      */
     public static int getPowerUpCount() {
         return powerUpCount;
+    }
+
+    public static void updatePowerUps(GraphicsContext gc) {
+        Iterator<PowerUp> iterator = BreakOut.getInstance().getActivePowerUps().iterator();
+        // System.out.println(activePowerUps.size());
+
+        while (iterator.hasNext()) {
+            PowerUp powerup = iterator.next();
+            if (!powerup.isActive()) {
+                powerup.draw(gc); // Dessiner le power-up
+            }
+            if (!BreakOut.getInstance().getFinalFlash().isStart() && !BreakOut.getIsPaused()) {
+                if (!powerup.isActive()) {
+                    powerup.updatePosition(); // Faire tomber le power-up
+
+                    // Vérifie la collision avec la plateforme
+                    if (BreakOut.getInstance().getPlat().isCollide(powerup)) {
+
+                        if (powerup.getType().toString().equals("Expand Platform")
+                                || powerup.getType().toString().equals("Reduce Platform")) {
+                            if (powerup.getType().toString().equals("Expand Platform")) {
+                                powerup.expanding(BreakOut.getLoop());
+                            } else {
+                                if (powerup.reducing(BreakOut.getLoop()))
+                                    ;
+                            }
+                        } else {
+                            powerup.applyEffect(); // Applique l'effet via PowerUp
+                            iterator.remove();
+                        }
+                    } else {
+                        if (powerup.getPosY() > BreakOut.getScreenHeight() && !powerup.isActive()) {
+                            iterator.remove(); // Retire si le power-up tombe en dehors de l’écran
+                        }
+                    }
+                } else {
+                    if (powerup.getType().toString().equals("Expand Platform")) {
+                        if (powerup.expanding(BreakOut.getLoop())) {
+                            iterator.remove();
+                        }
+                    } else {
+                        if (powerup.reducing(BreakOut.getLoop())) {
+                            iterator.remove();
+                        }
+                    }
+                }
+            }
+        }
     }
 }
