@@ -14,7 +14,7 @@ import javafx.scene.canvas.GraphicsContext;
 public class BFPhase2 {
     private static Projectile origin = new Projectile(-10, -68);
     private static Boss boss = new Boss();
-    private static ArrayList<Enemy> enemies = new ArrayList<>();
+    private static ArrayList<Enemy> enemies = Enemy.getAllEnemies();
 
     // ! GETTER
 
@@ -62,7 +62,7 @@ public class BFPhase2 {
         if(loop % 150 == 0){
             initializeEnemies();
         }
-        Enemy.updateEnemies(gc, loop, enemies);
+        Enemy.updateEnemies(gc, loop);
         boss.draw(gc);
     }
 }

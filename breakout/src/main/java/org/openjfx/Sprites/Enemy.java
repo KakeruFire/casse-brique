@@ -31,31 +31,32 @@ public class Enemy extends Sprite {
         this.setPosY(getPosY() + speed);
     }
 
+    public void moveRight(){
+        this.setPosX(getPosX() + speed);
+    }
+
+    public void moveLeft(){
+        this.setPosX(getPosX() - speed);
+    }
+
     public boolean isOutOfScreen(){
         return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
                 || this.posY > BreakOut.getScreenHeight();
     }
 
-    public static void drawEnemies(GraphicsContext gc) {
-        // Efface l'écran
-        gc.clearRect(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight());
-        // Dessiner les ennemis
-        for (Enemy enemy : BFPhase2.getEnemies()) {
-            enemy.draw(gc);
-        }
-    }
 
-    public static void updateEnemies(GraphicsContext gc, long currentTime, ArrayList<Enemy> e){ // currentTime = loop
+    public static void updateEnemies(GraphicsContext gc, long currentTime){ // currentTime = loop
         // Mettre à jour les ennemis
         for (Enemy enemy : BFPhase2.getEnemies()) {
+            enemy.draw(gc);
             enemy.moveDown(); // Déplacer les ennemis
             if(enemy.isOutOfScreen()){
                 enemy.kill();
             }
         }
-        // Dessiner tous les éléments
-        Enemy.drawEnemies(gc);
     }
 
-
+    public void moveEnemiesOutOfScreen(GraphicsContext gc, long currentTime){
+        
+    }
 }
