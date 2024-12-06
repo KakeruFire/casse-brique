@@ -2,6 +2,7 @@ package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
+import org.openjfx.Sprites.Hitbox;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.Sprites.Sprite;
 import org.openjfx.Sprites.Balle;
@@ -49,9 +50,6 @@ public class BFPhase1 {
     private static final long duration = 100 * 15; //15 secondes, la durée de la vulnérabilité du boss
     private static long currentLoop; //Le tour de boucle interne pour savoir quand le boss ne doit plus être vulnérable
     private static boolean bombActive = false;
-
-    public static Projectile pro = new Projectile(0, -20, 15, 15, 6, 0, "projectile/orb.png");
-    public static Projectile pro2 = new Projectile(0, -20, 20, 20, 1, 0, "boss.png");
 
     private static Random rand = new Random();
 
@@ -171,29 +169,11 @@ public class BFPhase1 {
     public static boolean bossFight(GraphicsContext gc, long loop, Balle balle, boolean isPaused){
         if(true){
             //Affichage
-            //drawing(gc);
-            //Test
-
-            if(loop % 50 == 0){
-                pro.circle(10, BreakOut.getScreenWidth()/2, BreakOut.getScreenHeight()/2);
-            }
-            for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
-                Projectile pr = Projectile.getAllProjectile().get(i);
-                if(pr != null){
-                    pr.draw(gc);
-                    if(loop % 2 == 0){
-                        pr.move();
-                    }//pr.move();
-                    
-                    if(pr.isOutOfScreen()){
-                        pr.kill();
-                    }
-                }
-            }
+            drawing(gc);
 
             if(!isPaused){
                 if(!BreakOut.getInstance().getFinalFlash().isStart()){
-                    //bomb(loop);
+                    bomb(loop);
                 }
                 ai.moveAI(balle);
                 balle.changeTrajectory(ai);
@@ -356,7 +336,7 @@ public class BFPhase1 {
      */
     private static void drawing(GraphicsContext gc){
         brickDraw(gc);
-        //boss.drawH(gc);
+        boss.drawH(gc);
         boss.drawHealthBar(gc);
         //boss.draw(gc);
         ai.draw(gc);

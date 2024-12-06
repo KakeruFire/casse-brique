@@ -196,8 +196,30 @@ public class Projectile extends Sprite {
      * @param target la cible
      */
     public void track(Hitbox target){
-        
+         track(this.posX, this.posY, target);
     }
+    /**
+     * Méthode pour changer l'angle du projectile actuel pour qu'il suive la direction d'une cible
+     * @param target la cible
+     * @param x la position en x ou est le projectile tiré
+     * @param y la position en y ou est le projectile tiré
+     */
+    public void track(int x, int y, Hitbox target){
+        // Calcul des distances horizontale et verticale entre le projectile et la cible
+        int dx = target.posX - x;
+        int dy = target.posY - y;
+
+        // Calcul de l'angle en radians
+       double angleRad = Math.atan2(dy, dx);
+
+       // Conversion en degrés
+       int angleDeg = (int) Math.toDegrees(angleRad);
+
+       // Normalisation de l'angle pour qu'il soit compris entre 0° et 360°
+       if (angleDeg < 0) {
+           angleDeg += 360;
+       }this.angle = angleDeg;
+   }
 
     
 }
