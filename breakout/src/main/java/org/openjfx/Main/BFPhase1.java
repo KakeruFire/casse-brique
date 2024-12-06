@@ -172,8 +172,10 @@ public class BFPhase1 {
                 if(!BreakOut.getInstance().getFinalFlash().isStart()){
                     bomb(loop);
                 }
-                ai.moveAI(balle);
-                balle.changeTrajectory(ai);
+                /*if(boss.isInvincible()){
+                    ai.moveAI(balle);
+                    balle.changeTrajectory(ai);
+                }*/
                 if(boss.getHp() == 0){
                     return true;
                 }
@@ -333,11 +335,13 @@ public class BFPhase1 {
      */
     private static void drawing(GraphicsContext gc){
         brickDraw(gc);
-        //boss.drawH(gc);
+        boss.drawH(gc);
         boss.drawHealthBar(gc);
-        boss.draw(gc);
-        ai.draw(gc);
-        //ai.drawH(gc);
+        //boss.draw(gc);
+        /*if(boss.isInvincible()){
+            ai.draw(gc);
+            //ai.drawH(gc);
+        }*/
         if(bombActive){
             bomb.draw(gc);
         }

@@ -116,7 +116,7 @@ public class IAPlateforme extends BallCollider{
         reseau.ajusterPoids(reward);
 
         int distance = Math.abs(balle.getPosX() - this.posX);
-        int vitesse = Math.min(3, distance / 20); // Ajustement de la vitesse
+        int vitesse = Math.min(2, distance / 20); // Ajustement de la vitesse
 
         if (decision > 0) {
             this.moveLeft(vitesse); // Se déplace à gauche
