@@ -68,7 +68,8 @@ public class MultiJoueur extends Application {
 
     private int brickRows = LevelsMulti.getBrickRows();
     private int brickCols = LevelsMulti.getBrickCols();
-    private BrickMulti[][] allBrick = BrickMulti.getAllBrick();
+    private BrickMulti[][] Bricks1 = BrickMulti.getBricks1();
+    private BrickMulti[][] Bricks2 = BrickMulti.getBricks2();
     private int gap = BrickMulti.getGap();
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
@@ -220,10 +221,7 @@ public class MultiJoueur extends Application {
         // Initialisation des niveaux
         LevelsMulti.initLevels(totalLevels);
 
-        int[][] level = new int[brickRows][brickCols];
-        LevelsMulti.tableauInitMulti(level);
-        LevelsMulti.levelInit(level);
-        // LevelsMulti.generate(1);
+        LevelsMulti.levelInit(LevelsMulti.tableauInitMulti1(), LevelsMulti.tableauInitMulti2());
 
         // * Affichage de la fenêtre de jeu
         stage.show();
@@ -239,7 +237,7 @@ public class MultiJoueur extends Application {
         gc.fillRect(0, 0, width, height);
 
         loop++;
-
+        BrickMulti.display(gc);
         // Gérer les mouvements des plateformes
         joueur1.updatePosController();
         joueur2.updatePosController();

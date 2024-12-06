@@ -59,12 +59,12 @@ public class Brick extends Sprite {
                                                                                                  // briques
 
     // Attribut d'instance
-    private int resistance;
+    protected int resistance;
     // Rendre la brique invicible pendant une fraction de seconde pour éviter un
     // soucis de collision:
-    private boolean invincible;// Si la brique est invincible ou non
-    private long loopStart = -1; // tour de boucle quand la balle est devenu invincible
-    private long loopStop = -2; // tour de boucle quand la balle doit redevenir vincible
+    protected boolean invincible;// Si la brique est invincible ou non
+    protected long loopStart = -1; // tour de boucle quand la balle est devenu invincible
+    protected long loopStop = -2; // tour de boucle quand la balle doit redevenir vincible
 
     // Hitboxs de la Brique
     // réglages des dimensions

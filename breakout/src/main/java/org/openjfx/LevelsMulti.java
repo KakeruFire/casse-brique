@@ -2,6 +2,8 @@ package org.openjfx;
 
 import java.util.Random;
 
+import javax.xml.validation.Validator;
+
 import org.openjfx.Sprites.Brick;
 
 /**
@@ -60,46 +62,6 @@ public class LevelsMulti extends Levels {
     }
 
     /**
-     * Génère le niveau d'indice i et place les briques correspondantes dans
-     * allBrick de BrickMulti.
-     * 
-     * @param i Indice du niveau à générer.
-     */
-    public static void generate(int i) {
-        if (level == null) {
-            System.exit(1);
-            throw new IllegalStateException("Les niveaux n'ont pas été initialisés. Appelez initLevels() avant.");
-
-        }
-        if (i < 0 || i >= level.length) {
-            System.exit(1);
-            throw new IllegalArgumentException("Indice de niveau invalide : " + i);
-        }
-
-        for (int j = 0; j < brickRows; j++) {
-            for (int k = 0; k < brickCols; k++) {
-                int x = k * (Brick.getBrickWidth() + Brick.getGap()) + 5;
-                int y = j * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight() + 50;
-
-                switch (level[i][j][k]) {
-                    case 0:
-                        BrickMulti.getAllBrick()[j][k] = null;
-                        break;
-                    case -1:
-                        BrickMulti.getAllBrick()[j][k] = new BrickMulti(x, y, -1, "Bricks/unbreakableBrick.png");
-                        break;
-                    default:
-                        String[] colors = { "brown", "lightGreen", "purple", "orange", "yellow", "red", "lightBlue",
-                                "blue" };
-                        String brickImage = "Bricks/" + colors[j % colors.length] + "Brick";
-                        BrickMulti.getAllBrick()[j][k] = new BrickMulti(x, y, level[i][j][k], brickImage);
-                        break;
-                }
-            }
-        }
-    }
-
-    /**
      * Génère un niveau aléatoire selon la difficulté donnée.
      * 
      * @param difficulty Difficulté du niveau.
@@ -131,34 +93,61 @@ public class LevelsMulti extends Levels {
     /**
      * Génère tous les niveaux, y compris les niveaux aléatoires.
      */
-    public static void levelInit(int[][] level) {
+    public static void levelInit(int[][] levelJ1, int[][] levelJ2) {
         if (level == null) {
             throw new IllegalStateException("Les niveaux n'ont pas été initialisés.");
         }
-
-        for (int i = 0; i < level.length; i++) {
-            for (int j = 0; j < level[i].length; j++) {
-                int x = j * (Brick.getBrickWidth() + Brick.getGap()) + 5;
-                int y = i * (Brick.getBrickHeight() + Brick.getGap()) + Brick.getBrickHeight() + 50;
-                switch (level[i][j]) {
-                    case 0:
-                        BrickMulti.getAllBrick()[i][j] = null;
-                        break;
-                    case -1:
-                        BrickMulti.getAllBrick()[i][j] = new BrickMulti(x, y, -1, "Bricks/unbreakableBrick.png");
-                        break;
-                    default:
-                        String[] colors = { "brown", "lightGreen", "purple", "orange", "yellow", "red", "lightBlue",
-                                "blue" };
-                        String brickImage = "Bricks/" + colors[j % colors.length] + "Brick";
-                        BrickMulti.getAllBrick()[i][j] = new BrickMulti(x, y, level[i][j], brickImage);
-                        break;
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                int x = j * (BrickMulti.getBrickWidth() + BrickMulti.getGap());
+                int y = i * (BrickMulti.getBrickHeight() + BrickMulti.getGap()) + BrickMulti.getBrickHeight() + 50;
+                String brickImage1 = "Bricks/redBrick";
+                if (levelJ1[i][j] == 0) {
+                    BrickMulti.getBricks1()[i][j] = null;
                 }
+                BrickMulti.getBricks1()[i][j] = new BrickMulti(x, y, levelJ1[i][j], brickImage1);
+
+                int z = (BreakOut.getScreenWidth() - j) * (BrickMulti.getBrickWidth() + BrickMulti.getGap());
+                int t = (BreakOut.getScreenHeight() - i) * (BrickMulti.getBrickHeight() + BrickMulti.getGap())
+                        + BrickMulti.getBrickHeight() + 50;
+                String brickImage2 = "Bricks/blueBrick";
+                if (levelJ2[i][j] == 0) {
+                    BrickMulti.getBricks2()[i][j] = null;
+                }
+                BrickMulti.getBricks2()[i][j] = new BrickMulti(z, t, levelJ2[i][j], brickImage2);
             }
         }
     }
 
-    public static void tableauInitMulti(int[][] level) {
-        level = aleaLevel(1);
+    public static int[][] tableauInitMulti1() {
+        int[][] ret = { { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 3, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 } };
+        return ret;
+    }
+
+    public static int[][] tableauInitMulti2() {
+        int[][] ret = { { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 3, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 },
+                { 1, 0, 1 } };
+        return ret;
     }
 }
