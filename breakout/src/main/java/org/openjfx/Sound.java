@@ -3,8 +3,6 @@ package org.openjfx;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 
-import org.openjfx.Sprites.PowerUp;
-
 
 import org.openjfx.Main.BreakOut;
 
@@ -246,25 +244,6 @@ public class Sound {
             BreakOut.getOst().loopMusic(5);
         } else {
             BreakOut.getOst().loopMusic(6);
-        }
-    }
-    public static void playPowerUpSound(PowerUp power) {
-        switch (power.toString()) {
-            case "Extra Life":
-                BreakOut.getEffect().playSound(8);
-                break;
-                case "Expand Platform":
-                BreakOut.getEffect().playSound(10);
-                break;
-                case "Reduce Platform":
-                BreakOut.getEffect().playSound(9);
-                break;
-                case "Death Bomb":
-                BreakOut.getEffect().playSound(7);
-                break;
-
-            default:
-                break;
         }
     }
 }

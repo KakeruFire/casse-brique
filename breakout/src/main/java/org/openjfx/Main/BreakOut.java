@@ -8,7 +8,6 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Phase2.BFPhase2;
-import org.openjfx.Sprites.PowerUp;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -106,8 +105,6 @@ public class BreakOut extends Application {
     private FinalFlash finalFlash;
     // Initialisation du score
     private static Score sc = new Score();
-
-    private List<PowerUp> activePowerUps = new ArrayList<>();
 
     public static Score getScore() {
         return sc;
@@ -332,7 +329,6 @@ public class BreakOut extends Application {
             }
             else{
                 Brick.display(gc);
-                updatePowerUps(gc);
             }
 
 
@@ -412,28 +408,6 @@ public class BreakOut extends Application {
         } else if (!gameStarted) {
             gameStarted = true;
             inMenu = false;
-        }
-    }
-    public void spawnPowerUp(PowerUp powerup) {
-        activePowerUps.add(powerup);
-    }
-    
-    private void updatePowerUps(GraphicsContext gc) {
-        Iterator<PowerUp> iterator = activePowerUps.iterator();
-
-        while (iterator.hasNext()) {
-            System.out.println("yeah");
-            PowerUp powerup = iterator.next();
-            powerup.updatePosition(); // Faire tomber le power-up
-            powerup.draw(gc); // Dessiner le power-up
-
-            // Vérifie la collision avec la plateforme
-            if (plateforme.isCollide(powerup)) {
-                powerup.applyEffect(this); // Applique l'effet via PowerUp
-                iterator.remove(); // Retire le power-up de la liste active
-            } else if (powerup.getPosY() > height) {
-                iterator.remove(); // Retire si le power-up tombe en dehors de l’écran
-            }
         }
     }
 

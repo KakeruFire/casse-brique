@@ -5,7 +5,6 @@ import org.openjfx.Sound;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
-import org.openjfx.Sprites.PowerUp;
 import org.openjfx.Sprites.StartWithBalle;
 
 /**

@@ -33,7 +33,7 @@ public class Enemy extends Sprite {
 
     public boolean isOutOfScreen(){
         return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
-                || this.posX > BreakOut.getScreenHeight();
+                || this.posY > BreakOut.getScreenHeight();
     }
 
     public static void drawEnemies(GraphicsContext gc) {

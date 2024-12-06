@@ -15,7 +15,6 @@ public class BFPhase2 {
     private static Projectile origin = new Projectile(-10, -68);
     private static Boss boss = new Boss();
     private static ArrayList<Enemy> enemies = new ArrayList<>();
-    private static ArrayList<Projectile> bossProjectiles = new ArrayList<>();
 
     // ! GETTER
 
@@ -25,10 +24,6 @@ public class BFPhase2 {
 
     public static Projectile getOrigin() {
         return origin;
-    }
-
-    public static ArrayList<Projectile> getBossProjectiles() {
-        return bossProjectiles;
     }
 
     public static ArrayList<Enemy> getEnemies() {

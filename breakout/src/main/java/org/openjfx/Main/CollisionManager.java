@@ -7,7 +7,6 @@ import org.openjfx.Sound;
 import org.openjfx.IA.IAPlateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
-import org.openjfx.Sprites.PowerUp;
 import org.openjfx.Sprites.FinalFlash;
 
 /**
@@ -91,11 +90,6 @@ public class CollisionManager {
                                 brick.morph(); // Transforme la brique si nécessaire
                             } else {
                                 effect.playSound(2);
-                                if (brick.hasPowerUp()) {
-                                    PowerUp powerup = brick.getPowerUp();
-                                    // Ajoute ce power-up à la liste active
-                                    BreakOut.getInstance().spawnPowerUp(powerup); // Ajoute le power-up à la liste active
-                                }
 
                             }
                             brick.setLoopStart(loop);
