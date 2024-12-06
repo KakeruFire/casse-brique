@@ -57,6 +57,10 @@ public class Enemy extends Sprite {
     }
 
     public void moveEnemiesOutOfScreen(GraphicsContext gc, long currentTime){
-        
+        if (posX < BreakOut.getScreenWidth()/2 && posX > 0) {
+            this.moveLeft();
+        } else if (posX > BreakOut.getScreenWidth()/2 && posX < BreakOut.getScreenWidth()) {
+            this.moveRight();
+        }
     }
 }

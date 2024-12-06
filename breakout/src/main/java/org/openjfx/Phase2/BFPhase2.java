@@ -15,11 +15,15 @@ public class BFPhase2 {
     private static Projectile origin = new Projectile(-10, -68);
     private static Boss boss = new Boss();
     private static ArrayList<Enemy> enemies = Enemy.getAllEnemies();
+    private static long currentTime = 0;
 
     // ! GETTER
 
     public static Boss getBoss() {
         return boss;
+    }
+    public static void setCurrentTime(long currentTime) {
+        BFPhase2.currentTime = currentTime;
     }
 
     public static Projectile getOrigin() {
@@ -45,8 +49,9 @@ public class BFPhase2 {
         enemies.add(new Enemy(200, 50, 50, 50, "enemy.png", 2)); 
     }
 
-    public static void bossFight(GraphicsContext gc, long loop){
-        if(loop % 20 == 0){
+    public static void bossFight(GraphicsContext gc){
+        currentTime++;
+        if(currentTime % 20 == 0){
             origin.shoot();
         }
         for(int i = 0; i < Projectile.getAllProjectile().size(); i++){
@@ -59,10 +64,10 @@ public class BFPhase2 {
                 }
             }
         }
-        if(loop % 150 == 0){
+        if(currentTime % 150 == 0){
             initializeEnemies();
         }
-        Enemy.updateEnemies(gc, loop);
+        Enemy.updateEnemies(gc, currentTime);
         boss.draw(gc);
     }
 }

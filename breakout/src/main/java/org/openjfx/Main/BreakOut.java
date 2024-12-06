@@ -325,7 +325,7 @@ public class BreakOut extends Application {
                     resetGame(true);
                 }
             }else if(bossSpace){
-                BFPhase2.bossFight(gc, loop);
+                BFPhase2.bossFight(gc);
             }
             else{
                 Brick.display(gc);
@@ -347,9 +347,6 @@ public class BreakOut extends Application {
                 }
             }
             drawScorebar(gc);
-            if(isBossFight()){
-                BFPhase2.bossFight(gc, loop);
-            }
             menu.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 menu.drawPauseMenu(gc);
