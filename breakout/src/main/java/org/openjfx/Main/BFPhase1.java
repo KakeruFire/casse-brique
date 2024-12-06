@@ -50,7 +50,7 @@ public class BFPhase1 {
     private static long currentLoop; //Le tour de boucle interne pour savoir quand le boss ne doit plus être vulnérable
     private static boolean bombActive = false;
 
-    public static Projectile pro = new Projectile(0, -20, 20, 20, 6, 0, "cake.png");
+    public static Projectile pro = new Projectile(0, -20, 15, 15, 6, 0, "projectile/orb.png");
     public static Projectile pro2 = new Projectile(0, -20, 20, 20, 1, 0, "boss.png");
 
     private static Random rand = new Random();

@@ -191,6 +191,13 @@ public class Projectile extends Sprite {
     public void cross(int stAngle){
         circle(4, stAngle);
     }
+    /**
+     * Méthode pour changer l'angle du projectile actuel pour qu'il suive la direction d'une cible
+     * @param target la cible
+     */
+    public void track(Hitbox target){
+        
+    }
 
     
 }
