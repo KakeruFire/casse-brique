@@ -97,57 +97,61 @@ public class LevelsMulti extends Levels {
         if (level == null) {
             throw new IllegalStateException("Les niveaux n'ont pas été initialisés.");
         }
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                int x = j * (BrickMulti.getBrickWidth() + BrickMulti.getGap());
-                int y = i * (BrickMulti.getBrickHeight() + BrickMulti.getGap()) + BrickMulti.getBrickHeight() + 50;
+        for (int i = 0; i < levelJ1.length; i++) {
+            for (int j = 0; j < levelJ1[i].length; j++) {
+                int x = j * (BrickMulti.getBrickWidth() + BrickMulti.getGap() + 25) + 25;
+                int y = i * (BrickMulti.getBrickHeight() + BrickMulti.getGap()) + BrickMulti.getBrickHeight();
                 String brickImage1 = "Bricks/redBrick";
                 if (levelJ1[i][j] == 0) {
                     BrickMulti.getBricks1()[i][j] = null;
                 }
                 BrickMulti.getBricks1()[i][j] = new BrickMulti(x, y, levelJ1[i][j], brickImage1);
-
-                int z = (BreakOut.getScreenWidth() - j) * (BrickMulti.getBrickWidth() + BrickMulti.getGap());
-                int t = (BreakOut.getScreenHeight() - i) * (BrickMulti.getBrickHeight() + BrickMulti.getGap())
-                        + BrickMulti.getBrickHeight() + 50;
-                String brickImage2 = "Bricks/blueBrick";
-                if (levelJ2[i][j] == 0) {
-                    BrickMulti.getBricks2()[i][j] = null;
-                }
-                BrickMulti.getBricks2()[i][j] = new BrickMulti(z, t, levelJ2[i][j], brickImage2);
             }
         }
+        for (int k = 0; k < levelJ2.length; k++) {
+            for (int l = 0; l < levelJ2[k].length; l++) {
+                int z = (BreakOut.getScreenWidth() - k) * (BrickMulti.getBrickWidth() + BrickMulti.getGap() + 25) + 25;
+                int t = (BreakOut.getScreenHeight() - l) * (BrickMulti.getBrickHeight() + BrickMulti.getGap())
+                        + BrickMulti.getBrickHeight();
+                String brickImage2 = "Bricks/blueBrick";
+                if (levelJ2[k][l] == 0) {
+                    BrickMulti.getBricks2()[k][l] = null;
+                }
+                BrickMulti.getBricks2()[k][l] = new BrickMulti(z, t, levelJ2[k][l], brickImage2);
+            }
+        }
+
     }
 
+    /*
+     * Initialise un tableau modélisant les briques du Joueur 1
+     */
     public static int[][] tableauInitMulti1() {
-        int[][] ret = { { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 3, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 } };
+        int[][] ret = { { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+        };
         return ret;
     }
 
+    /*
+     * Initialise un tableau modélisant les briques du Joueur 2
+     */
     public static int[][] tableauInitMulti2() {
-        int[][] ret = { { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 3, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 },
-                { 1, 0, 1 } };
+        int[][] ret = { { 3, 2, 1 },
+                { 3, 2, 1 },
+                { 3, 2, 1 },
+                { 3, 2, 1 },
+                { 3, 2, 1 },
+                { 3, 2, 1 },
+                { 3, 2, 1 },
+                { 3, 2, 1 },
+        };
         return ret;
     }
 }

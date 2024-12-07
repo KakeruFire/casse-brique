@@ -52,7 +52,7 @@ import javafx.scene.image.Image;
 public class BrickMulti extends Brick {
 
     private int BrickId;
-    private static final int brickWidth = 20;// Longueur d'une brique. 20 de base
+    private static final int brickWidth = 25;// Longueur d'une brique. 20 de base
     private static final int brickHeight = 80;// Hauteur d'une brique. 80 de base
     private static final int gap = 2;// Espace qu'il y a entre les briques
     private String[] brickImage = new String[3];// Images des briques classiques
@@ -193,7 +193,6 @@ public class BrickMulti extends Brick {
         for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
             for (int j = 0; j < LevelsMulti.getBrickCols(); j++) {
                 if (Bricks1[i][j] != null && !Bricks1[i][j].isDead()) {
-                    System.out.println(".()");
                     Bricks1[i][j].draw(gc);
                 }
             }
