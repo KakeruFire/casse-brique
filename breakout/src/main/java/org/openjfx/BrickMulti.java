@@ -195,8 +195,12 @@ public class BrickMulti extends Brick {
                 if (Bricks1[i][j] != null && !Bricks1[i][j].isDead()) {
                     Bricks1[i][j].draw(gc);
                 }
+                if (Bricks2[i][j] != null && !Bricks2[i][j].isDead()) {
+                    Bricks2[i][j].draw(gc);
+                }
             }
         }
+
     }
 
     /**
