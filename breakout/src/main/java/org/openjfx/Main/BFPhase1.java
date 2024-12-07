@@ -2,8 +2,15 @@ package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
+import org.openjfx.Sprites.Hitbox;
+import org.openjfx.Sprites.Projectile;
+import org.openjfx.Sprites.Sprite;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Boss;
+
+import java.util.Random;
+
+import org.openjfx.IA.IAPlateforme;
 
 import javafx.scene.canvas.GraphicsContext;
 
@@ -18,7 +25,7 @@ import javafx.scene.canvas.GraphicsContext;
 * </ul>
 * 
 * @author Elias Dai
-* @version 1.1
+* @version 1.6
 */
 public class BFPhase1 {
     
@@ -34,11 +41,17 @@ public class BFPhase1 {
 
     private static Brick[][] bricks = new Brick[bricksRows][bricksCols];
 
-    private static Boss boss = new Boss();
+    private static Boss boss = new Boss();//le boss
+    private static IAPlateforme ai = new IAPlateforme(100, 33,"keyboard2.png");
+    private static Sprite bomb = new Sprite(0, 0, 50, 50, "cake.png");
+
     private static int subPhase = 1; //numéro de la sous-phase
     private static long loopStart; //le tour du boucle ou le boss est devenu vulnérable
     private static final long duration = 100 * 15; //15 secondes, la durée de la vulnérabilité du boss
     private static long currentLoop; //Le tour de boucle interne pour savoir quand le boss ne doit plus être vulnérable
+    private static boolean bombActive = false;
+
+    private static Random rand = new Random();
 
     //!----------GETTER----------------------------------
     /**
@@ -118,6 +131,34 @@ public class BFPhase1 {
     public static long getDuration() {
         return duration;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ ai qui est la plateforme piloté par intelligence artificielle
+     * @return ai de type IAPlateforme
+     */
+    public static IAPlateforme getAi() {
+        return ai;
+    }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ bomb qui est la bombe qui tombe
+     * @return bomb de type Sprite
+     */
+    public static Sprite getBomb() {
+        return bomb;
+    }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ bombActive qui informe si la bombe est apparu ou non
+     * @return la valeur du champ bombActive de type boolean
+     */
+    public static boolean isBombActive() {
+        return bombActive;
+    }
+    /**
+     * Méthode qui permet de modifier le champ bombActive qui informe si la bombe est apparu ou non
+     * @param bombActive un booleen qui est le nouveau bombActive
+     */
+    public static void setBombActive(boolean bombActive) {
+        BFPhase1.bombActive = bombActive;
+    }
     //!---------------Méthode de fonctionnement-------------------------------
     /**
      * Méthode qui gère le combat de boss et ses mécaniques
@@ -125,18 +166,28 @@ public class BFPhase1 {
      * @param loop un entier qui est le nombre de tour de boucle actuel de la partie
      * @return true si le boss a été  battue
      */
-    public static boolean bossFight(GraphicsContext gc, long loop){
+    public static boolean bossFight(GraphicsContext gc, long loop, Balle balle, boolean isPaused){
         if(true){
-             //Affichage
+            //Affichage
             drawing(gc);
-            if(boss.getHp() == 0){
-                return true;
-            }
-            if(subPhase != 4){
-                if(boss.isInvincible() && subPhase != 4){
-                    changeSubPhase(loop);
-                }else{
-                    subPhaseStop();
+
+            if(!isPaused){
+                if(!BreakOut.getInstance().getFinalFlash().isStart()){
+                    bomb(loop);
+                }
+                /*if(boss.isInvincible()){
+                    ai.moveAI(balle);
+                    balle.changeTrajectory(ai);
+                }*/
+                if(boss.getHp() == 0){
+                    return true;
+                }
+                if(subPhase != 4){
+                    if(boss.isInvincible() && subPhase != 4){
+                        changeSubPhase(loop);
+                    }else{
+                        subPhaseStop();
+                    }
                 }
             }
         }return false;
@@ -150,6 +201,12 @@ public class BFPhase1 {
     public static void handleCollision(Balle balle, FinalFlash finalFlash){
         boolean ff = false;
         if(BreakOut.isBossFight()){
+            //Si la bombe touche la plateforme
+            if(BFPhase1.getBomb().isCollide(BreakOut.getInstance().getPlat()) && !finalFlash.isStart()){
+                BreakOut.getInstance().perteDeVies();
+                BFPhase1.setBombActive(false);
+                BFPhase1.getBomb().setPosY(-50);
+            }
             //Collision avec le final flash
             if(finalFlash.isCollide(boss.getBottom())){ //Collision qu'avec le bas du boss sinon le final flash peut le one shot
                 ff = true;
@@ -168,11 +225,8 @@ public class BFPhase1 {
      * @param loop un entier qui est le tour de boucle actuel de la partie
      */
     public static void changeSubPhase(long loop){
-        //On vérifie si les briques dans la lignes donnée se sont toutes faites détruites
-        boolean isNull = true;
         for(Brick brick : bricks[(bricksRows - 1) - (subPhase - 1)]){
             if(brick != null && !brick.isDead()){
-                isNull = false;
                 return;
             }
         }subPhase++;
@@ -214,6 +268,24 @@ public class BFPhase1 {
         boss.reset();
         bricksInit();
         subPhase = 1;
+    }
+    /**
+     * Méthode qui permet de faire fonctionner la bombe
+     * @param loop un entier qui est le tour de boucle actuel
+     */
+    private static void bomb(long loop){
+        //On fait 'réapparaitre la bombe'
+        if(loop % 500 == 0){
+            bomb.setPosY(0 - bomb.getHeight());
+            bomb.setPosX(rand.nextInt(BreakOut.getScreenWidth() - bomb.getWidth()));
+            bombActive = true;
+        }if(bombActive){
+            //On la fait tomber
+            bomb.setPosY(bomb.getPosY() + 3);
+            if(bomb.getPosY() == BreakOut.getScreenHeight()){
+                bombActive = false;
+            }
+        }
     }
     //!----------------------Méthode d'initialisation des briques--------------------
     /**
@@ -266,9 +338,16 @@ public class BFPhase1 {
      */
     private static void drawing(GraphicsContext gc){
         brickDraw(gc);
-        //boss.drawH(gc);
+        boss.drawH(gc);
         boss.drawHealthBar(gc);
-        boss.draw(gc);
+        //boss.draw(gc);
+        /*if(boss.isInvincible()){
+            ai.draw(gc);
+            //ai.drawH(gc);
+        }*/
+        if(bombActive){
+            bomb.draw(gc);
+        }
     }
     /**
      * Méthode qui affiche toutes les briques du tableau de brique bricks
@@ -281,6 +360,7 @@ public class BFPhase1 {
                 if (bricks[i][j] != null && !bricks[i][j].isDead()) {
                     // Affichage de l'image de la brique
                     gc.drawImage(bricks[i][j].getImage(), bricks[i][j].getPosX(), bricks[i][j].getPosY(), Brick.getBrickWidth(), Brick.getBrickHeight());
+                    //bricks[i][j].drawH(gc);
                 }
             }
         }

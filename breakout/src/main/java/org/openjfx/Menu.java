@@ -89,18 +89,8 @@ public class Menu {
     int gapY = 15; // Espace entre les lignes
 
     // Création des boutons du menu des niveaux
-    Button[] lvlBtns = {
-            new Button((width + btnWidth) / 4, 200, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + btnWidth + 20, 200, btnWidth, btnHeight),
-            new Button((width + btnWidth) / 4, 200 + 15 + btnHeight, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + 15 + btnHeight, btnWidth, btnHeight),
-            new Button((width + btnWidth) / 4, 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 2, btnWidth, btnHeight),
-            new Button((width + btnWidth) / 4, 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 3, btnWidth, btnHeight),
-            new Button((width + btnWidth) / 4, 200 + (15 + btnHeight) * 4, btnWidth, btnHeight),
-            new Button(((width + btnWidth) / 4) + (btnWidth + 20), 200 + (15 + btnHeight) * 4, btnWidth, btnHeight)
-    };
+    Button[] lvlBtns = new Button[10];
+
     Button btnBoss = new Button((width - btnWidth) / 2, height / 2, btnWidth, btnHeight);
 
     // Création des boutons pour le menu GameOver
@@ -115,6 +105,26 @@ public class Menu {
     // que le bouton next level du game over
     Button btnResume = new Button((width + btnWidth) / 6 + 2 * btnWidth, 500, btnWidth / 2, btnHeight / 2);
 
+    public Menu(){
+        generateLvlBtns();
+    }
+    public void generateLvlBtns(){
+        int posY = 200;
+        int posX = (width + btnWidth) / 4;
+        int gap = 10;
+        for(int i = 1; i < lvlBtns.length + 1; i++){
+            if(i != 1){
+                if(i %2 == 0){
+                    posX += gap + btnWidth;
+                }else{
+                    posX = (width + btnWidth) / 4;
+                    posY += gap + btnHeight;
+                }
+            }
+            lvlBtns[i - 1] = new Button(posX, posY, btnWidth, btnHeight);
+        }
+    }
+    
     /**
      * Vérifie si le bouton "Retour" a été cliqué en fonction des coordonnées de la
      * souris
@@ -165,20 +175,17 @@ public class Menu {
                 inWichWorld = i + 1;
             }
         }
-        handleRetourClick(btnRetour, mouseX, mouseY, 1);
     }
 
     /**
      * Gère le clic sur le bouton de retour pour naviguer dans les menus.
      * 
-     * @param btnRetour Le bouton de retour.
      * @param mouseX    La position X du clic de la souris.
      * @param mouseY    La position Y du clic de la souris.
-     * @param menuIndex L'indice du menu actuel pour revenir en arrière.
      */
-    public void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
+    public void handleRetourClick(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            retour(mouseX, mouseY);
+            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
         }
     }
 
@@ -197,7 +204,6 @@ public class Menu {
                 return;
             }
         }
-        handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
     }
 
     /**
@@ -274,6 +280,7 @@ public class Menu {
      * @param mouseY La position Y de la souris lors du clic.
      */
     public void handleClick(double mouseX, double mouseY) {
+        handleRetourClick(mouseX, mouseY);
         switch (BreakOut.getInWhichMenu()) {
             case 0:
                 handleMenuPrinc(mouseX, mouseY);
@@ -451,13 +458,5 @@ public class Menu {
             Button lvlBtn = lvlBtns[i];
             lvlBtn.draw(gc, String.valueOf(i + 1), "#402E2A");
         }
-    }
-
-    public int getWidth(){
-        return width;
-    }
-
-    public int getHeight(){
-        return height;
     }
 }

@@ -67,6 +67,7 @@ public class GameManager {
                 Balle.setIsStuck(true); // La balle reste collée à la plateforme
                 StartWithBalle.setIsMoving(false); // La balle n'est pas en mouvement
                 balle.replaceBall(); // Réinitialise la position de la balle
+                plateforme.reset();
             }
         }
     }
@@ -101,9 +102,9 @@ public class GameManager {
         balle.updatePosition(plateforme); // Synchronise la position de la balle avec la plateforme
         Balle.setIsStuck(true); // La balle reste collée à la plateforme
         StartWithBalle.setIsMoving(false); // La balle n'est pas en mouvement
-        balle.replaceBall(); // Réinitialise la position de la balle        BreakOut.getActivePowerUps().clear();
-
-        plateforme.setWidth(Plateforme.getPWidth());
+        balle.replaceBall(); // Réinitialise la position de la balle 
+        plateforme.reset();
+        BreakOut.setLoop(0);
 
     }
 

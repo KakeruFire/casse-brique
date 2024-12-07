@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.IA;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -16,7 +16,7 @@ public class TestIAPlateforme {
 
     @BeforeEach
     void setUp() {
-        iaPlateforme = new IAPlateforme("plateforme.png");
+        iaPlateforme = new IAPlateforme(100, 10,"plateforme.png");
         balle = new Balle(speed); // Position initiale et rayon de la balle
     }
 
@@ -77,7 +77,7 @@ public class TestIAPlateforme {
         balle.setPosY(400);
 
         int initialPosX = iaPlateforme.getPosX();
-        iaPlateforme.moveCP(balle); // Déplacement avec délai actif
+        iaPlateforme.moveCP(balle,2); // Déplacement avec délai actif
 
         assertEquals(initialPosX, iaPlateforme.getPosX(), 
             "La position X ne doit pas changer si le délai n'est pas écoulé.");

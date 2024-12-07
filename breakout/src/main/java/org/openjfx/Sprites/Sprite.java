@@ -31,6 +31,7 @@ public class Sprite extends Hitbox{
 
     private static ArrayList<Sprite> group = new ArrayList<Sprite>(); //Le groupe de Sprite. Pour en gérer plusieurs
 
+
     /**
      * Constructeur de la classe Sprite.
      * Initialise tous les attributs d'instance de Sprite si il n'y a pas de hitbox en paramètre (sa hitbox par défaut sera constitué de sa position et de ses dimensions).
@@ -156,6 +157,13 @@ public class Sprite extends Hitbox{
         } catch (Exception e) {
             e.getMessage();
         }
+    }
+    /**
+     * Méthode qui change le champ image du sprite
+     * @param imageName de type Image qui est la nouvelle image
+     */
+    public void setImage(Image image){
+        this.image = image;
     }
     /**
      * Méthode qui ajoute le sprite dans group

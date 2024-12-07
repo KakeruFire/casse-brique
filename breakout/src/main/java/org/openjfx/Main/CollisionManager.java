@@ -4,7 +4,6 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Levels;
 import org.openjfx.Score;
 import org.openjfx.Sound;
-import org.openjfx.IA.IAPlateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.FinalFlash;
@@ -81,7 +80,8 @@ public class CollisionManager {
                     if (!brick.isInvincible() && finalFlash.isCollide(brick)) {
                         ff = true;
                     }
-                    if (balle.isCollideWithSprite(brick) || ff) {
+                    if (balle.isCollide(brick) || ff) {
+
                         balle.changeTrajectory(brick);
                         if (!brick.isInvincible()) {
                             brick.dicrease();
@@ -130,32 +130,9 @@ public class CollisionManager {
      * @param plateforme La plateforme contrôlée par le joueur.
      */
     public static void handlePlatformCollision(Balle balle, Plateforme plateforme) {
-        if (plateforme.checkCollision(balle, false)) {
-            balle.reboundVertical(); // Rebond vertical
-        }
+        plateforme.collision(balle);
     }
 
-    /**
-     * Gère la collision entre la balle et une plateforme contrôlée par une IA.
-     * La balle rebondit verticalement en cas de collision.
-     *
-     * @param balle La balle du jeu.
-     * @param ia    La plateforme contrôlée par l'IA.
-     */
-    public static void handlePlatformCollisionWithIA(Balle balle, IAPlateforme ia) {
-        if (ia.checkCollision(balle, true)) {
-            balle.reboundVertical(); // Rebond vertical
-        }
-    }
-
-    /**
-     * Gère les collisions entre la balle et les murs du niveau.
-     * Les rebonds sont calculés en fonction de la position de collision (mur
-     * horizontal ou vertical).
-     *
-     * @param balle La balle du jeu.
-     * @param width La largeur de la fenêtre du jeu.
-     */
     public static void handleWallCollisions(Balle balle, int width) {
         if (balle.checkCollisionWithWallHori(width)) {
             balle.reboundHorizontal(); // Rebond horizontal
@@ -173,8 +150,8 @@ public class CollisionManager {
      * @param plateforme La plateforme contrôlée par le joueur.
      */
     public static void handleGroundCollision(Balle balle, Plateforme plateforme) {
-        if (balle.checkCollisionWithGround(plateforme)) {
-            BreakOut.getInstance().reloadLevel(balle, plateforme, true); // Recharge le niveau après une perte de vie
+        if (balle.checkCollisionWithGround()) {
+            BreakOut.getInstance().reloadLevel(balle, plateforme, true);
         }
     }
 }
