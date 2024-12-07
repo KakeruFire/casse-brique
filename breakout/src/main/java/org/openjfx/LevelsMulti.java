@@ -143,14 +143,14 @@ public class LevelsMulti extends Levels {
      * Initialise un tableau modélisant les briques du Joueur 2
      */
     public static int[][] tableauInitMulti2() {
-        int[][] ret = { { 3, 2, 1 },
-                { 3, 2, 1 },
-                { 3, 2, 1 },
-                { 3, 2, 1 },
-                { 3, 2, 1 },
-                { 3, 2, 1 },
-                { 3, 2, 1 },
-                { 3, 2, 1 },
+        int[][] ret = { { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
+                { 1, 2, 3 },
         };
         return ret;
     }
