@@ -91,7 +91,8 @@ public class Menu {
     // Création des boutons du menu des niveaux
     Button[] lvlBtns = new Button[10];
 
-    Button btnBoss = new Button((width - btnWidth) / 2, height / 2, btnWidth, btnHeight);
+    Button btnBoss = new Button((width - btnWidth) / 2, height / 2 - btnHeight - gapY, btnWidth, btnHeight);
+    Button btnBoss2 = new Button((width - btnWidth) / 2, height / 2 + btnHeight + gapY, btnWidth, btnHeight);
 
     // Création des boutons pour le menu GameOver
     Button btnMenuPrinc = new Button((width - width / 2) / 2 + (gapX * 2), 500, btnWidth / 2, btnHeight / 2);
@@ -265,6 +266,11 @@ public class Menu {
     public void handleBossButton(double mouseX, double mouseY){
         if(btnBoss.isButtonClicked(mouseX, mouseY)){
             //Modif ici
+            BreakOut.setBossFight(true);
+            BreakOut.setInMenu(false);
+            BreakOut.setGameStarted(true);
+            GameManager.chargerNiveau();
+        }else if(btnBoss2.isButtonClicked(mouseX, mouseY)){
             BreakOut.setBossSpace(true);
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
@@ -342,7 +348,9 @@ public class Menu {
         btnRetour.draw(gc, "Retour", "#402E2E");
         if (inWhichMenu == 4) { // Si on est dans le menu des niveaux du monde 3
             btnBoss.setDisable(false);
-            btnBoss.draw(gc, "BOSS", "#402EAA");
+            btnBoss2.setDisable(false);
+            btnBoss.draw(gc, "Phase 1", "#402EAA");
+            btnBoss2.draw(gc, "Phase 2", "#402EAA");
             setDisableLvlBtns(true);
         } else {
             displayLvlBtns(gc);

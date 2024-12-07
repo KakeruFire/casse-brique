@@ -27,6 +27,7 @@ public class Enemy extends Sprite {
         return speed;
     }
 
+    // * Méthodes de mouvements
     public void moveDown(){
         this.setPosY(getPosY() + speed);
     }
@@ -39,6 +40,7 @@ public class Enemy extends Sprite {
         this.setPosX(getPosX() - speed);
     }
 
+    // * 
     public boolean isOutOfScreen(){
         return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
                 || this.posY > BreakOut.getScreenHeight();

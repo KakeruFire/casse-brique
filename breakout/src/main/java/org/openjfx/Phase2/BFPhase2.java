@@ -12,7 +12,7 @@ import org.openjfx.Sprites.Sprite;
 import javafx.scene.canvas.GraphicsContext;
 
 public class BFPhase2 {
-    private static Projectile origin = new Projectile(-10, -68);
+    private static Projectile origin = new Projectile(-10, -68, 10, 10, 1, 90, "");
     private static Boss boss = new Boss();
     private static ArrayList<Enemy> enemies = Enemy.getAllEnemies();
     private static long currentTime = 0;
