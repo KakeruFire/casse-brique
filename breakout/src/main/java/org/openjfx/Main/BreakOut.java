@@ -248,8 +248,8 @@ public class BreakOut extends Application {
         //Déplacement du joueur de la phase 2 du combat de boss selon le curseur de la souris
         canvas.setOnMouseMoved(e -> {
             if(!isPaused && bossSpace){
-                BFPhase2.getPlayer().setPosX((int) e.getX());
-                BFPhase2.getPlayer().setPosY((int) e.getY());
+                BFPhase2.getPlayer().setPosX((int) e.getX() - BFPhase2.getPlayer().getWidth()/2);
+                BFPhase2.getPlayer().setPosY((int) e.getY() - BFPhase2.getPlayer().getHeight()/2);
             }
         });
 
