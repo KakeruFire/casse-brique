@@ -245,15 +245,13 @@ public class BreakOut extends Application {
         if (inMenu) {
             canvas.setOnMouseClicked(this::handleMouseClick);
         }
-        /*
-        // * Déplacement de la plateforme en fonction de la position de la souris
-
+        //Déplacement du joueur de la phase 2 du combat de boss selon le curseur de la souris
         canvas.setOnMouseMoved(e -> {
-            if (!isPaused && e.getX() - plateforme.getWidth() / 4 + 10 > 0
-                    && e.getX() + plateforme.getWidth() / 4 - 5 < width) {
-                plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
+            if(!isPaused && bossSpace){
+                BFPhase2.getPlayer().setPosX((int) e.getX());
+                BFPhase2.getPlayer().setPosY((int) e.getY());
             }
-        });*/
+        });
 
         // * Configuration de la fenêtre de jeu
         stage.setWidth(width);
@@ -343,14 +341,14 @@ public class BreakOut extends Application {
 
 
             // Dessiner de la balle, des briques et de la plateforme
-            if (!Balle.isStuck() && !isPaused) {
-                balle.drawAnimation(gc, loop);
-            } else {
-                balle.draw(gc);
+            if(!bossSpace){
+                if (!Balle.isStuck() && !isPaused) {
+                    balle.drawAnimation(gc, loop);
+                } else {
+                    balle.draw(gc);
+                }
+                plateforme.draw(gc);
             }
-            plateforme.draw(gc);
-            plateforme.drawH(gc);
-
             if (finalFlash.isStart()) {
                 if (!isPaused) {
                     finalFlash.drawAnimation(gc, loop);
@@ -362,21 +360,15 @@ public class BreakOut extends Application {
             menu.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 menu.drawPauseMenu(gc);
-            }
-            if (inMenu && inWhichMenu == 5) {
-                GameManager.pauseGame();
-                menu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
-            }
-            // Gérer les collisions
-            if(!isPaused){
-                if(!bossFight) CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
             }else{
                 plateforme.move(); //déplacement de la plateforme
                 // Gérer les collisions
-                CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
-                CollisionManager.handlePlatformCollision(balle, plateforme);
-                CollisionManager.handleWallCollisions(balle, width);
-                CollisionManager.handleGroundCollision(balle, plateforme);
+                if(!bossSpace){
+                    CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
+                    CollisionManager.handlePlatformCollision(balle, plateforme);
+                    CollisionManager.handleWallCollisions(balle, width);
+                    CollisionManager.handleGroundCollision(balle, plateforme);
+                }
             }
             if (inMenu && inWhichMenu == 5) {
                 GameManager.pauseGame();

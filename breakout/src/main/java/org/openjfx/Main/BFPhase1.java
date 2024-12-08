@@ -340,7 +340,7 @@ public class BFPhase1 {
         brickDraw(gc);
         boss.drawH(gc);
         boss.drawHealthBar(gc);
-        //boss.draw(gc);
+        boss.draw(gc);
         /*if(boss.isInvincible()){
             ai.draw(gc);
             //ai.drawH(gc);

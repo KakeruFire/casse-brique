@@ -70,7 +70,7 @@ public class TestFinalFlash {
      */
     public void TestsDuFinalFlash(){
 
-        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform, progress);
+        finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
         int p = finalFlash.getHitbox().getPosY();
         int p2 = finalFlash.getHitbox().getPosX();
         finalFlash.setCutIn(true);
@@ -123,7 +123,7 @@ public class TestFinalFlash {
     //Cette méthode test si la méthode cutIn fonctionne
     public void testCutIn(){
          //On mime le fait qu'on ait activé correctement la méthode cPressed:
-         finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform, progress);
+         finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
          finalFlash.resetCutInPos();
          assertFalse(finalFlash.isCutIn());
          assertTrue(isCutIn());
@@ -132,13 +132,13 @@ public class TestFinalFlash {
 
          //Test:
         while(!finalFlash.isComplete() && !finalFlash.isCutIn()){
-            finalFlash.finalFlash(plateform, progress);
+            finalFlash.finalFlash();
             finalFlash.setCurrentFrame(finalFlash.getCurrentFrame() + 1);//On simule le fait que l'animation est jouée
             assertFalse(finalFlash.isCutIn());
             assertFalse(isFF());
             assertTrue(isCutIn());
         }
-         finalFlash.finalFlash(plateform, progress);
+         finalFlash.finalFlash();
 
          //Le cut-in doit être fini
          assertTrue(isFF()); //On teste si FF a été appelé ou non
