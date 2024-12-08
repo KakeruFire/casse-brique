@@ -18,11 +18,11 @@ public class Shooter {
 
     //Les informations des projectiles
     private static final int projectileDimension = 15; //Taille des projectiles
-    private static final int projectileSpeed = 2;
-    private static final int[] bossCord ={boss.getPosX() + boss.getWidth()/2, boss.getPosY() + boss.getHeight()/2};//L'endroit ou commencer les tirs du boss
+    private static final int projectileSpeed = 40;
+    private static final double[] bossCord ={boss.getPosX() + boss.getWidth()/2, boss.getPosY() + boss.getHeight()/2};//L'endroit ou commencer les tirs du boss
 
     //Les différents types de projectile
-    private static Projectile projectPlayer = new Projectile(0, 0, projectileDimension/4, projectileDimension, 4, 270, "null");
+    private static Projectile projectPlayer = new Projectile(0, 0, projectileDimension/4, projectileDimension, projectileSpeed*3, 270, "null");
 
     private static Projectile cross = new Projectile(0, 0, projectileDimension, projectileDimension, projectileSpeed*4, 0, "projectile/orb.png");
     private static Projectile circle = new Projectile(0, 0, projectileDimension, projectileDimension, projectileSpeed, 0, "projectile/orb2.png");
@@ -74,7 +74,7 @@ public class Shooter {
             if(currentTime % 20 == 0){
                 cross.cross(bossCord[0], bossCord[1], 45);
             }if(currentTime >= 500){
-                if(currentTime % 30 == 0){
+                if(currentTime % 50 == 0){
                     circle.circle(25, bossCord[0], bossCord[1], 20);
                 }
             }
@@ -86,7 +86,7 @@ public class Shooter {
         for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
             Projectile project = Projectile.getAllProjectile().get(i);
             project.draw(gc);
-            
+
             if(true){
                 project.move();
             }

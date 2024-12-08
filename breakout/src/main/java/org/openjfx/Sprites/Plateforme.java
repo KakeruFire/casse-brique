@@ -184,11 +184,11 @@ public class Plateforme extends BallCollider {
      * @param balle La balle à vérifier.
      */
     public void collision(Balle balle) {
-        int b = balle.getPosX();
+        double b = balle.getPosX();
 
-        int partieGauche = this.posX;
-        int milieu = this.posX + this.width / 3;
-        int partieDroite = this.posX + (2 * this.width) / 3;
+        double partieGauche = this.posX;
+        double milieu = this.posX + this.width / 3;
+        double partieDroite = this.posX + (2 * this.width) / 3;
 
         if((balle.isCollide(this.right) || balle.isCollide(this.c4) || balle.isCollide(this.down)) && !balle.isCollide(this.c2)){
             if(keyRight){

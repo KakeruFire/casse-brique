@@ -12,7 +12,7 @@ public class Projectile extends Sprite {
     private static ArrayList<Projectile> allProjectile = new ArrayList<Projectile>();
 
     // Constructeur
-    public Projectile(int posX, int posY, int width, int height, int speed, int angle, String imageName) {
+    public Projectile(double posX, double posY, int width, int height, int speed, int angle, String imageName) {
         super(posX, posY, width, height, imageName);
         this.speed = speed;
         this.vx = speed;
@@ -51,17 +51,23 @@ public class Projectile extends Sprite {
      * @param angle l'angle en degrés, où 0 correspond à un mouvement horizontal vers la droite.
      */
     public void move(int angle) {
-        // Conversion de l'angle en radians pour les calculs trigonométriques
+
         double angleRad = Math.toRadians(angle);
 
-        // Calcul des nouvelles composantes de vitesse
-        //int vitesse = (int) Math.sqrt(vx * vx + vy * vy); // Magnitude actuelle de la vitesse
-        this.vx = (int) Math.ceil((speed * Math.cos(angleRad)));
-        this.vy = (int) Math.ceil((speed * Math.sin(angleRad)));
+        double dx = Math.cos(angleRad);
+        double dy = Math.sin(angleRad);
 
-        // Mise à jour de la position
-        this.setPosX(this.posX + this.vx);
-        this.setPosY(this.posY + this.vy);
+        double vitesse = Math.max(1, Math.sqrt(vx * vx + vy * vy));
+
+        double deplacementX = dx * vitesse / 100.0;
+        double deplacementY = dy * vitesse / 100.0;
+
+        //On fait bouger le projectile
+        this.setPosX(this.posX + deplacementX);
+        this.setPosY(this.posY + deplacementY);
+
+        vx = (int) Math.round(vitesse * dx);
+        vy = (int) Math.round(vitesse * dy);
     }
 
     // Détection si hors de l'écran
@@ -81,7 +87,7 @@ public class Projectile extends Sprite {
      * @param x un entier qui est la position en x ou sera le nouveau projectile
      * @param y un entier qui est la position en y ou sera le nouveau projectile
      */
-    public void shoot(int x, int y){
+    public void shoot(double x, double y){
         Projectile projectile = cloneProjectile();
         projectile.setPosX(x);
         projectile.setPosY(y);
@@ -101,7 +107,7 @@ public class Projectile extends Sprite {
      * @param y un entier qui est la position en y ou sera le nouveau projectile
      * @param list de type ArrayList<Projectile> qui est l'arraylist de projectile ou sera ajouté le projectile clôné
      */
-    public void shoot(int x, int y, ArrayList<Projectile> list){
+    public void shoot(double x, double y, ArrayList<Projectile> list){
         Projectile projectile = cloneProjectile();
         projectile.setPosX(x);
         projectile.setPosY(y);
@@ -161,7 +167,7 @@ public class Projectile extends Sprite {
     * @param x un entier qui est la position en x ou sera les nouveaux projectiles
     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
     */
-    public void circle(int nb, int x, int y){
+    public void circle(int nb, double x, double y){
         if(nb != 0){
             int agl = 360/nb; //L'angle
             //Création de nb projectile
@@ -178,7 +184,7 @@ public class Projectile extends Sprite {
     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
     * @param stAngle l'angle de départ
     */
-    public void circle(int nb, int x, int y, int stAngle){
+    public void circle(int nb, double x, double y, int stAngle){
         if(nb != 0){
             int agl = 360/nb; //L'angle
             //Création de nb projectile
@@ -199,7 +205,7 @@ public class Projectile extends Sprite {
      * @param x un entier qui est la position en x ou sera les nouveaux projectiles
      * @param y un entier qui est la position en y ou sera les nouveaux projectiles
      */
-    public void cross(int x, int y){
+    public void cross(double x, double y){
         circle(4, x, y);
     }
     /**
@@ -208,7 +214,7 @@ public class Projectile extends Sprite {
      * @param y un entier qui est la position en y ou sera les nouveaux projectiles
      * @param stAngle l'angle de départ
      */
-    public void cross(int x, int y, int stAngle){
+    public void cross(double x, double y, int stAngle){
         circle(4, x, y, stAngle);
     }
     /**
@@ -231,10 +237,10 @@ public class Projectile extends Sprite {
      * @param x la position en x ou est le projectile tiré
      * @param y la position en y ou est le projectile tiré
      */
-    public void track(int x, int y, Hitbox target){
+    public void track(double x, double y, Hitbox target){
         // Calcul des distances horizontale et verticale entre le projectile et la cible
-        int dx = target.posX - x;
-        int dy = target.posY - y;
+        double dx = target.posX - x;
+        double dy = target.posY - y;
 
         // Calcul de l'angle en radians
        double angleRad = Math.atan2(dy, dx);

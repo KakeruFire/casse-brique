@@ -41,7 +41,7 @@ public class Sprite extends Hitbox{
      * @param height La hauteur du Sprite
      * @param imageName le nom de son image
      */
-    public Sprite(int posX, int posY, int width, int height, String imageName) {
+    public Sprite(double posX, double posY, int width, int height, String imageName) {
         super(posX, posY, width, height);
         this.hitbox = new Hitbox(posX, posY, width, height);
         if(!imageName.equals("")) this.setImage(imageName);
@@ -54,7 +54,7 @@ public class Sprite extends Hitbox{
      * @param width La longueur du Sprite
      * @param height La hauteur du Sprite
      */
-    public Sprite(int posX, int posY, int width, int height){
+    public Sprite(double posX, double posY, int width, int height){
         this(posX, posY, width, height, "");
     }
     /**
@@ -67,7 +67,7 @@ public class Sprite extends Hitbox{
      * @param imageName le nom de son image
      * @param hitbox sa hitbox
      */
-    public Sprite(int posX, int posY, int width, int height, String imageName, Hitbox hitbox){
+    public Sprite(double posX, double posY, int width, int height, String imageName, Hitbox hitbox){
         this(posX, posY, width, height, imageName);
         if(hitbox == null){
             this.hitbox = new Hitbox(posX, posY, width, height);
@@ -84,7 +84,7 @@ public class Sprite extends Hitbox{
      * @param height La hauteur du Sprite
      * @param hitbox sa hitbox
      */
-    public Sprite(int posX, int posY, int width, int height, Hitbox hitbox){
+    public Sprite(double posX, double posY, int width, int height, Hitbox hitbox){
         this(posX, posY, width, height, "", hitbox);
     }
 
@@ -94,8 +94,8 @@ public class Sprite extends Hitbox{
      * @param posX un entier qui est la nouvelle position en x
      */
     @Override
-    public void setPosX(int posX) {
-        int diff = this.hitbox.getPosX() - this.posX;
+    public void setPosX(double posX) {
+        double diff = this.hitbox.getPosX() - this.posX;
         super.setPosX(posX);
         hitbox.posX = diff + posX;
     }
@@ -104,8 +104,8 @@ public class Sprite extends Hitbox{
      * @param posY un entier qui est la nouvelle position en y
      */
     @Override
-    public void setPosY(int posY) {
-        int diff = this.hitbox.getPosY() - this.posY;
+    public void setPosY(double posY) {
+        double diff = this.hitbox.getPosY() - this.posY;
         super.setPosY(posY);
         hitbox.posY = diff + posY;
     }

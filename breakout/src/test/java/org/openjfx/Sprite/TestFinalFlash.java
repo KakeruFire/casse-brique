@@ -71,8 +71,8 @@ public class TestFinalFlash {
     public void TestsDuFinalFlash(){
 
         finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
-        int p = finalFlash.getHitbox().getPosY();
-        int p2 = finalFlash.getHitbox().getPosX();
+        double p = finalFlash.getHitbox().getPosY();
+        double p2 = finalFlash.getHitbox().getPosX();
         finalFlash.setCutIn(true);
         finalFlash.resetFF();
 
