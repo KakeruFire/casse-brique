@@ -88,6 +88,26 @@ public class Projectile extends Sprite {
         projectile.add();
     }
     /**
+     * Méthode qui permet de clôné le projectile actuel dans l'arrayList de Projectile passé en paramètre
+     * @param list de type ArrayList<Projectile> qui est l'arraylist de projectile ou sera ajouté le projectile clôné
+     */
+    public void shoot(ArrayList<Projectile> list){
+        Projectile projectile = cloneProjectile();
+        list.add(projectile);
+    }
+    /**
+     * Méthode qui permet de clôné le projectile actuel dans l'arrayList de Projectile passé en paramètre
+     * @param x un entier qui est la position en x ou sera le nouveau projectile
+     * @param y un entier qui est la position en y ou sera le nouveau projectile
+     * @param list de type ArrayList<Projectile> qui est l'arraylist de projectile ou sera ajouté le projectile clôné
+     */
+    public void shoot(int x, int y, ArrayList<Projectile> list){
+        Projectile projectile = cloneProjectile();
+        projectile.setPosX(x);
+        projectile.setPosY(y);
+        list.add(projectile);
+    }
+    /**
      * Méthode qui ajoute le sprite dans allProjectile
      */
     public void add(){

@@ -60,8 +60,6 @@ public class BFPhase2 {
     public static void bossFight(GraphicsContext gc){
         currentTime++;
         draw(gc);
-        Shooter.shooter(gc);
-        /*
         if(currentTime % 20 == 0){
             origin.shoot();
         }
@@ -78,6 +76,6 @@ public class BFPhase2 {
         if(currentTime % 150 == 0){
             initializeEnemies();
         }
-        Enemy.updateEnemies(gc, currentTime);*/
+        Enemy.updateEnemies(gc, currentTime);
     }
 }
