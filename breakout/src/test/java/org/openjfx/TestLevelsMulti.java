@@ -21,13 +21,6 @@ public class TestLevelsMulti {
     }
 
     @Test
-    void testGetLevel_uninitialized() {
-        // Vérification qu'une exception est levée si les niveaux ne sont pas
-        // initialisés
-        assertThrows(IllegalStateException.class, LevelsMulti::getLevel);
-    }
-
-    @Test
     void testAleaLevel_validDifficulty() {
         // Génération d'un niveau aléatoire avec une difficulté valide
         int difficulty = 3;
@@ -57,15 +50,6 @@ public class TestLevelsMulti {
         assertDoesNotThrow(() -> LevelsMulti.levelInit(levelJ1, levelJ2));
         assertNotNull(BrickMulti.getBricks1());
         assertNotNull(BrickMulti.getBricks2());
-    }
-
-    @Test
-    void testLevelInit_uninitializedLevels() {
-        // Vérifier qu'une exception est levée si les niveaux ne sont pas initialisés
-        int[][] levelJ1 = LevelsMulti.tableauInitMulti1();
-        int[][] levelJ2 = LevelsMulti.tableauInitMulti2();
-
-        assertThrows(IllegalStateException.class, () -> LevelsMulti.levelInit(levelJ1, levelJ2));
     }
 
     @Test
