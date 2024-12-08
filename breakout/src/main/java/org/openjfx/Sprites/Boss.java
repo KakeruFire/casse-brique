@@ -23,8 +23,8 @@ import javafx.scene.paint.Color;
 */
 public class Boss extends BallCollider{
     
-    private int hp  = 50; //Point de vie du boss
-    private int hpMax = 50; //Point de vie max du boss
+    protected int hp  = 50; //Point de vie du boss
+    protected int hpMax = 50; //Point de vie max du boss
     private boolean invincible;
     private boolean dead = false; // si le boss a été tué
 
