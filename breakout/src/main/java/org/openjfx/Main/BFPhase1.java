@@ -338,7 +338,7 @@ public class BFPhase1 {
      */
     private static void drawing(GraphicsContext gc){
         brickDraw(gc);
-        boss.drawH(gc);
+        //boss.drawH(gc);
         boss.drawHealthBar(gc);
         boss.draw(gc);
         /*if(boss.isInvincible()){

@@ -1,6 +1,7 @@
 package org.openjfx.Phase2;
 
 import org.openjfx.Sprites.Boss;
+import org.openjfx.Sprites.Hitbox;
 
 public class Boss2 extends Boss{
     
@@ -14,8 +15,8 @@ public class Boss2 extends Boss{
         this.setPosY(posY);
         this.setWidth(bossWidth);
         this.setHeight(bossHeight);
-
-        this.hpMax = 10000;
+        this.hitbox = new Hitbox(posX, posY, bossWidth, bossHeight);
+        this.hpMax = (100/20)*60*3; //20 = intervalle de tir
         this.setHp(hpMax);
     }
     public static int getbossWidth() {

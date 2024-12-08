@@ -120,6 +120,13 @@ public class Projectile extends Sprite {
         allProjectile.remove(this);
     }
     /**
+     * Méthode qui supprime le sprite de l'arrayList de Projectile passé en paramètre
+     * @list un arrayList de Projectile
+     */
+    public void kill(ArrayList<Projectile> list){
+        list.remove(this);
+    }
+    /**
      * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
      * @param nb le nombre de projectile à créer
      */
