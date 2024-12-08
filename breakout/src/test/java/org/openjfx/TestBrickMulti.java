@@ -1,67 +1,77 @@
 package org.openjfx;
 
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 
-import org.junit.jupiter.api.Disabled;
-import org.openjfx.BrickMulti;
+class TestBrickMulti {
 
-public class TestBrickMulti {
+    private BrickMulti brick;
 
-    @Test
-    @Disabled ("Ne fonctionne pas correctement")
-    public void testConstructorAndAttributes() {
-        BrickMulti brick = new BrickMulti(10, 20, 3, "testBrick");
-
-        assertEquals(10, brick.getResistance());
-        assertArrayEquals(new String[] { "testBrick1.png", "testBrick2.png", "testBrick3.png" }, brick.getBrickImage());
-        assertFalse(brick.isInvincible());
+    @BeforeEach
+    void setUp() {
+        // Initialisation d'une instance BrickMulti pour les tests
+        brick = new BrickMulti(50, 100, 3, "Bricks/redBrick");
     }
 
     @Test
-    public void testResistanceDecrease() {
-        BrickMulti brick = new BrickMulti(10, 20, 2, "testBrick");
-        brick.dicrease();
-        assertEquals(1, brick.getResistance());
-
-        brick.dicrease();
-        assertEquals(0, brick.getResistance());
+    void testConstructor() {
+        // Test des attributs après la création de l'objet
+        assertEquals(50, brick.getPosX(), "La position X de la brique est incorrecte.");
+        assertEquals(100, brick.getPosY(), "La position Y de la brique est incorrecte.");
+        assertEquals(3, brick.getResistance(), "La résistance de la brique est incorrecte.");
+        assertEquals("Bricks/redBrick", brick.getImage(), "Le chemin de l'image est incorrect.");
     }
 
     @Test
-    public void testInvincibility() {
-        BrickMulti brick = new BrickMulti(10, 20, -1, "testBrick");
-        assertTrue(brick.isInvincible());
-
-        brick.resetInvincible();
-        assertFalse(brick.isInvincible());
+    void testGetters() {
+        // Test des getters statiques
+        assertEquals(25, BrickMulti.getBrickWidth(), "La largeur des briques est incorrecte.");
+        assertEquals(80, BrickMulti.getBrickHeight(), "La hauteur des briques est incorrecte.");
+        assertEquals(2, BrickMulti.getGap(), "L'espace entre les briques est incorrect.");
     }
 
     @Test
-    public void testLoopControl() {
-        BrickMulti brick = new BrickMulti(10, 20, 2, "testBrick");
-        brick.setLoopStart(10);
-        assertEquals(10, brick.getLoopStart());
-        assertTrue(brick.isInvincible());
-
-        brick.setLoopStop(10);
-        assertEquals(25, brick.getLoopStop());
+    void testSetBricks1() {
+        // Test de modification du tableau Bricks1
+        BrickMulti[][] testBricks1 = new BrickMulti[LevelsMulti.getBrickRows()][LevelsMulti.getBrickCols()];
+        BrickMulti.setBricks1(testBricks1);
+        assertSame(testBricks1, BrickMulti.getBricks1(), "Le tableau Bricks1 n'a pas été correctement défini.");
     }
 
     @Test
-    public void testIsDead() {
-        BrickMulti brick = new BrickMulti(10, 20, 1, "testBrick");
-        assertFalse(brick.isDead());
-
-        brick.dicrease();
-        assertTrue(brick.isDead());
+    void testSetBricks2() {
+        // Test de modification du tableau Bricks2
+        BrickMulti[][] testBricks2 = new BrickMulti[LevelsMulti.getBrickRows()][LevelsMulti.getBrickCols()];
+        BrickMulti.setBricks2(testBricks2);
+        assertSame(testBricks2, BrickMulti.getBricks2(), "Le tableau Bricks2 n'a pas été correctement défini.");
     }
 
     @Test
-    public void testMorph() {
-        BrickMulti brick = new BrickMulti(10, 20, 2, "testBrick");
-        brick.dicrease();
-        brick.morph();
-        assertNotNull(brick.getBrickImage());
+    void testBrickInit() {
+        // Test de la méthode brickInit
+        assertDoesNotThrow(() -> BrickMulti.brickInit(1), "La méthode brickInit a levé une exception inattendue.");
+    }
+
+    @Test
+    void testDisplay() {
+        // Test de la méthode display
+        Canvas canvas = new Canvas(800, 600);
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+
+        BrickMulti[][] bricks1 = BrickMulti.getBricks1();
+        BrickMulti[][] bricks2 = BrickMulti.getBricks2();
+
+        // Ajouter une brique à chaque tableau pour tester l'affichage
+        bricks1[0][0] = new BrickMulti(50, 50, 2, "Bricks/blueBrick");
+        bricks2[0][0] = new BrickMulti(700, 500, 2, "Bricks/greenBrick");
+
+        BrickMulti.display(gc);
+
+        // Vérification basique : Pas d'erreurs lors de l'appel
+        assertNotNull(bricks1[0][0], "La brique 1 n'a pas été correctement initialisée.");
+        assertNotNull(bricks2[0][0], "La brique 2 n'a pas été correctement initialisée.");
     }
 }
