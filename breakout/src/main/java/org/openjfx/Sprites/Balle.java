@@ -9,8 +9,6 @@ public class Balle extends AnimatedSprite {
     private int vy;
     private int vx;
     private int speed;
-    private int vmin;
-    private int vmax;
     private static boolean isStuck = true;
 
     /**
