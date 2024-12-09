@@ -30,6 +30,7 @@ public class Shooter {
     private static Projectile tracker = new Projectile(0, 0, (int) (projectileDimension*1.5), (int) (projectileDimension*1.5), projectileSpeed, 0, "projectile/orb3.png");
 
     private static int crossAngle = 0; //Angle des projectiles en croix de la première phase
+    private static int circleAngle = 0;
 
     public static Boss2 getBoss() {
         return boss;
@@ -43,6 +44,7 @@ public class Shooter {
     public static void reset(){
         currentTime = 0;
         crossAngle = 0;
+        circleAngle = 0;
         cross.setSpeed(projectileSpeed*4);
         Projectile.getAllProjectile().clear();
         playerProjectile.clear();
@@ -50,7 +52,7 @@ public class Shooter {
     }
     /**
      * Méthode qui fait tiré le joueur et gère ses tirs
-     * @param gc
+     * @param gc le GraphicsContext ou les projectiles seront affichés
      */
     private static void playerShoot(GraphicsContext gc){
         if(!BreakOut.getIsPaused()){
@@ -82,11 +84,13 @@ public class Shooter {
         }
         //Tirs en spirale
         if(currentTime % 20 == 0){
-            if(crossAngle >= 360){
-                crossAngle = 0;
-            }
+    
             cross.cross(bossCord[0], bossCord[1], crossAngle);
-        }crossAngle++;
+        }
+        crossAngle++;
+        if(crossAngle == 360){
+            crossAngle = 0;
+        }
         //Après 15 secondes ajouts de tracker pour pimenter la difficulté
         if(currentTime >= 1500){
             if(currentTime % 120 == 0){
@@ -102,7 +106,14 @@ public class Shooter {
      * Méthode qui fait tiré les projectiles de la phase 2
      */
     private static void phase2(){
-        
+        if(currentTime % 70 == 0){
+
+            circle.circle(40, bossCord[0], bossCord[1], circleAngle);
+        }
+        circleAngle++;
+        if(circleAngle == 360){
+            circleAngle = 0;
+        }
     }
     /**
      * Méthode qui fait tiré les projectiles de la phase 3
@@ -114,8 +125,14 @@ public class Shooter {
      * Méthode qui fait tirer le boss
      */
     private static void bossShoot(){
-        //Deuxième phase du combat de boss
         if(!BreakOut.getIsPaused()){
+            //Version prototype:
+            if(boss.getHp() <= boss.getHpMax()/2){
+                phase2();
+            }else{
+                phase1();
+            }
+            /*Version finale:
             if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
                 phase3();
             }
@@ -126,12 +143,12 @@ public class Shooter {
             //Première phase du combat de boss
             else{
                 phase1();
-            }
+            }*/
         }
     }
     /**
      * Méthode qui gère les tirs du boss
-     * @param gc
+     * @param gc le GraphicsContext ou les projectiles seront affichés
      */
     private static void handleBossShoot(GraphicsContext gc){
         bossShoot();
@@ -151,7 +168,7 @@ public class Shooter {
     }
     /**
      * Méthode qui gère toute la deuxième partie du combat de boss
-     * @param gc
+     * @param gc le GraphicsContext ou les projectiles seront affichés
      */
     public static void shooter(GraphicsContext gc){
         if(!BreakOut.getIsPaused()){
@@ -163,6 +180,10 @@ public class Shooter {
         draw(gc);
         
     }
+    /**
+     * Méthode qui fait affiché les éléments du combat ormis les projectile
+     * @param gc @param gc le GraphicsContext ou les sprites seront affichés
+     */
     public static void draw(GraphicsContext gc){
         //boss.drawHitbox(gc);
         boss.draw(gc);
