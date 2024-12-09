@@ -38,6 +38,30 @@ public class Shooter {
     public static int getPlayerShootInterval() {
         return playerShootInterval;
     }
+    public static void setCurrentTime(long currentTime) {
+        Shooter.currentTime = currentTime;
+    }
+    public static long getCurrentTime() {
+        return currentTime;
+    }
+    public static int getCircleAngle() {
+        return circleAngle;
+    }
+    public static int getCrossAngle() {
+        return crossAngle;
+    }
+    public static void setCircleAngle(int circleAngle) {
+        Shooter.circleAngle = circleAngle;
+    }
+    public static void setCrossAngle(int crossAngle) {
+        Shooter.crossAngle = crossAngle;
+    }
+    public static Projectile getCross() {
+        return cross;
+    }
+    public static int getProjectilespeed() {
+        return projectileSpeed;
+    }
     /**
      * Méthode qui rénitialise le combat de boss
      */
