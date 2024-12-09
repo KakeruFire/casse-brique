@@ -17,8 +17,8 @@ public class Enemy extends Sprite {
     private static ArrayList<Projectile> allEnemiesProjectiles = new ArrayList<Projectile>();
 
     // Constructeur
-    public Enemy(int x, int y, int width, int height, String image, int speed){
-        super(x, y, width, height, image);
+    public Enemy(int x, int y, int width, int height, String image, int speed, Hitbox hit){
+        super(x, y, width, height, image, hit);
         this.speed = speed;
     }
 
@@ -62,6 +62,7 @@ public class Enemy extends Sprite {
 
     public void stop(long currentTime){
         this.isStopped = true;
+        this.setPosY(getPosY());
         this.stopTime = currentTime;
     }
 
@@ -80,6 +81,15 @@ public class Enemy extends Sprite {
                 || this.posY > BreakOut.getScreenHeight();
     }
 
+    public void collisionEnemy(){
+        for (int i = 0; i < allEnemies.size(); i++) {
+            if (Projectile.isCollide()){
+                allEnemies.get(i).kill();
+                allEnemiesProjectiles.get(i).kill();
+            }
+        }
+    }
+
     // * Update
     public static void updateEnemies(GraphicsContext gc, long currentTime){ // currentTime = loop
         // Mettre à jour les ennemis
@@ -92,10 +102,12 @@ public class Enemy extends Sprite {
             }else{
                 enemy.moveDown(); // Déplacer les ennemis
             }
+            
+
             enemy.draw(gc);
             if(enemy.isOutOfScreen()){
                 enemy.kill();
             }
         }
     }
-}
+}*/

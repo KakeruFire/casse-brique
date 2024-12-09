@@ -52,7 +52,7 @@ public class BFPhase2 {
 
     public static void initializeEnemies() {
         // Ajoutez des ennemis avec différentes positions
-        enemies.add(new Enemy(100, 50, 50, 50, "enemy.png", 1));
+        enemies.add(new Enemy(100, 50, 50, 50, "enemy.png", 1, new Hitbox(, currentTime, playerDim, playerDim)));
         enemies.add(new Enemy(200, 50, 50, 50, "enemy.png", 1)); 
     }
 
@@ -67,6 +67,9 @@ public class BFPhase2 {
             if(s != null){
                 s.move();
                 s.drawHitbox(gc);
+                /*if(s.isCollide(enemies.)){
+
+                }*/
                 if(s.isOutOfScreen()){
                     s.kill();
                 }

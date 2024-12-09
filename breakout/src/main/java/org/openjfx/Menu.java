@@ -142,7 +142,6 @@ public class Menu {
             BreakOut.setInWhichMenu(BreakOut.getInWhichMenu()-2);
         }
         BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1); // Et avec ça on sera dans le bon menu
-        System.out.println(BreakOut.getInWhichMenu());
     }
 
     /**
