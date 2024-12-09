@@ -50,11 +50,10 @@ public class BFPhase2 {
         boss.drawHitbox(gc);
     }
 
-    // ? Est ce qu'on va garder les minions?
     public static void initializeEnemies() {
         // Ajoutez des ennemis avec différentes positions
-        enemies.add(new Enemy(100, 50, 50, 50, "enemy.png", 2));
-        enemies.add(new Enemy(200, 50, 50, 50, "enemy.png", 2)); 
+        enemies.add(new Enemy(100, 50, 50, 50, "enemy.png", 1));
+        enemies.add(new Enemy(200, 50, 50, 50, "enemy.png", 1)); 
     }
 
     public static void bossFight(GraphicsContext gc){
@@ -73,7 +72,7 @@ public class BFPhase2 {
                 }
             }
         }
-        if(currentTime % 150 == 0){
+        if(currentTime % 1000 == 0){
             initializeEnemies();
         }
         Enemy.updateEnemies(gc, currentTime);

@@ -10,7 +10,11 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class Enemy extends Sprite {
     private int speed;
+    private boolean isStopped = false;
+    private long stopTime = 0;
+
     private static ArrayList<Enemy> allEnemies = new ArrayList<Enemy>();
+    private static ArrayList<Projectile> allEnemiesProjectiles = new ArrayList<Projectile>();
 
     // Constructeur
     public Enemy(int x, int y, int width, int height, String image, int speed){
@@ -26,6 +30,22 @@ public class Enemy extends Sprite {
     public int getSpeed() {
         return speed;
     }
+    
+    public static ArrayList<Projectile> getAllEnemiesProjectiles() {
+        return allEnemiesProjectiles;
+    }
+
+    public boolean isStopped() {
+        return isStopped;
+    }
+
+    public void setStopped(boolean isStopped) {
+        this.isStopped = isStopped;
+    }
+
+    public long getStopTime() {
+        return stopTime;
+    }
 
     // * Méthodes de mouvements
     public void moveDown(){
@@ -33,36 +53,49 @@ public class Enemy extends Sprite {
     }
 
     public void moveRight(){
-        this.setPosX(getPosX() + speed);
+        this.setPosX(getPosX() + speed*50);
     }
 
     public void moveLeft(){
-        this.setPosX(getPosX() - speed);
+        this.setPosX(getPosX() - speed*50);
     }
 
-    // * 
+    public void stop(long currentTime){
+        this.isStopped = true;
+        this.stopTime = currentTime;
+    }
+
+    public void moveEnemiesOutOfScreen(GraphicsContext gc, long currentTime){
+        if(isStopped && currentTime % (stopTime + 300) == 0){
+            if (posX < BreakOut.getScreenWidth()/2 && posX > 0) {
+                this.moveLeft();
+            } else if (posX > BreakOut.getScreenWidth()/2 && posX < BreakOut.getScreenWidth()) {
+                this.moveRight();
+            }
+        }
+    }
+
     public boolean isOutOfScreen(){
         return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
                 || this.posY > BreakOut.getScreenHeight();
     }
 
-
+    // * Update
     public static void updateEnemies(GraphicsContext gc, long currentTime){ // currentTime = loop
         // Mettre à jour les ennemis
-        for (Enemy enemy : BFPhase2.getEnemies()) {
+        for (Enemy enemy : allEnemies) {
+            if(enemy.isStopped){
+                if((currentTime - enemy.stopTime) % 200 == 0){
+                    enemy.isStopped = false;
+                    enemy.moveEnemiesOutOfScreen(gc, currentTime);
+                }
+            }else{
+                enemy.moveDown(); // Déplacer les ennemis
+            }
             enemy.draw(gc);
-            enemy.moveDown(); // Déplacer les ennemis
             if(enemy.isOutOfScreen()){
                 enemy.kill();
             }
-        }
-    }
-
-    public void moveEnemiesOutOfScreen(GraphicsContext gc, long currentTime){
-        if (posX < BreakOut.getScreenWidth()/2 && posX > 0) {
-            this.moveLeft();
-        } else if (posX > BreakOut.getScreenWidth()/2 && posX < BreakOut.getScreenWidth()) {
-            this.moveRight();
         }
     }
 }
