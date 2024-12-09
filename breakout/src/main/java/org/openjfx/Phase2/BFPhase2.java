@@ -39,6 +39,15 @@ public class BFPhase2 {
     public static ArrayList<Enemy> getEnemies() {
         return enemies;
     }
+    /**
+     * Méthode qui rénitialise la phase2
+     */
+    public static void reset(){
+        currentTime = 0;
+        enemies.clear();
+        //TODO le faire pour le reste
+        Shooter.reset();
+    }
 
     public static void draw(GraphicsContext gc){
         //origin.drawHitbox(gc);

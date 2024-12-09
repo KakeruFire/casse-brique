@@ -38,85 +38,114 @@ public class Shooter {
         return playerShootInterval;
     }
     /**
+     * Méthode qui rénitialise le combat de boss
+     */
+    public static void reset(){
+        currentTime = 0;
+        crossAngle = 0;
+        cross.setSpeed(projectileSpeed*4);
+        Projectile.getAllProjectile().clear();
+        playerProjectile.clear();
+        boss.reset();
+    }
+    /**
      * Méthode qui fait tiré le joueur et gère ses tirs
      * @param gc
      */
     private static void playerShoot(GraphicsContext gc){
-        
-        if(currentTime % playerShootInterval == 0){
-            projectPlayer.shoot(player.getPosX() + player.getWidth()/2, player.getPosY(), playerProjectile);
+        if(!BreakOut.getIsPaused()){
+            if(currentTime % playerShootInterval == 0){
+                projectPlayer.shoot(player.getPosX() + player.getWidth()/2, player.getPosY(), playerProjectile);
+            }
         }
         for (int i = 0; i < playerProjectile.size(); i++) {
             Projectile project = playerProjectile.get(i);
-            project.move();
-            project.drawHitbox(gc, "#19B000");
+            if(!BreakOut.getIsPaused()){
+                project.move();
 
-            //Collision avec le boss
-            if(project.isCollide(boss)){
-                System.out.println(boss.getHp());
-                playerProjectile.remove(project);
-                boss.setHp(boss.getHp() - 1);
+                //Collision avec le boss
+                if(project.isCollide(boss)){
+                    System.out.println(boss.getHp());
+                    playerProjectile.remove(project);
+                    boss.setHp(boss.getHp() - 1);
+                }
             }
+            project.drawHitbox(gc, "#19B000");
         }
     }
+    /**
+     * Méthode qui fait tiré les projectiles de la phase 1
+     */
     private static void phase1(){
-
+        if(currentTime == 1000){
+            cross.setSpeed(projectileSpeed + 20);
+        }
+        //Tirs en spirale
+        if(currentTime % 20 == 0){
+            if(crossAngle >= 360){
+                crossAngle = 0;
+            }
+            cross.cross(bossCord[0], bossCord[1], crossAngle);
+        }crossAngle++;
+        //Après 15 secondes ajouts de tracker pour pimenter la difficulté
+        if(currentTime >= 1500){
+            if(currentTime % 120 == 0){
+                tracker.track(0.1, 2*BreakOut.getScreenHeight()/3, player.getHitbox());
+                tracker.shoot(0.1, 2*BreakOut.getScreenHeight()/3);
+                tracker.track(BreakOut.getScreenWidth() - 0.1, 2*BreakOut.getScreenHeight()/3, player.getHitbox());
+                tracker.shoot(BreakOut.getScreenWidth() - 0.1, 2*BreakOut.getScreenHeight()/3);
+            }
+            
+        }
     }
+    /**
+     * Méthode qui fait tiré les projectiles de la phase 2
+     */
     private static void phase2(){
         
     }
+    /**
+     * Méthode qui fait tiré les projectiles de la phase 3
+     */
     private static void phase3(){
         
     }
     /**
      * Méthode qui fait tirer le boss
-     * @param gc
      */
     private static void bossShoot(){
         //Deuxième phase du combat de boss
-        if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
-            
-        }
-        //Troisième phase du combat de boss
-        else if(boss.getHp() <= boss.getHpMax()/3){
-
-        }
-        //Première phase du combat de boss
-        else{
-            if(currentTime == 1000){
-                cross.setSpeed(projectileSpeed + 20);
+        if(!BreakOut.getIsPaused()){
+            if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
+                phase3();
             }
-            //Tirs en spirale
-            if(currentTime % 20 == 0){
-                if(crossAngle >= 360){
-                    crossAngle = 0;
-                }
-                cross.cross(bossCord[0], bossCord[1], crossAngle);
-            }crossAngle++;
-            //Après 15 secondes ajouts de tracker pour pimenter la difficulté
-            if(currentTime >= 1500){
-                if(currentTime % 120 == 0){
-                    tracker.track(0.1, 2*BreakOut.getScreenHeight()/3, player.getHitbox());
-                    tracker.shoot(0.1, 2*BreakOut.getScreenHeight()/3);
-                    tracker.track(BreakOut.getScreenWidth() - 0.1, 2*BreakOut.getScreenHeight()/3, player.getHitbox());
-                    tracker.shoot(BreakOut.getScreenWidth() - 0.1, 2*BreakOut.getScreenHeight()/3);
-                }
-                
+            //Troisième phase du combat de boss
+            else if(boss.getHp() <= boss.getHpMax()/3){
+                phase2();
+            }
+            //Première phase du combat de boss
+            else{
+                phase1();
             }
         }
     }
+    /**
+     * Méthode qui gère les tirs du boss
+     * @param gc
+     */
     private static void handleBossShoot(GraphicsContext gc){
         bossShoot();
         //Boucle des tirs
         for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
             Projectile project = Projectile.getAllProjectile().get(i);
             project.draw(gc);
-
-            project.move();
-            //Collision avec le  joueur
-            if(project.isCollide(player)){
-                project.kill();
-                //TODO diminution de la vie
+            if(!BreakOut.getIsPaused()){
+                project.move();
+                //Collision avec le  joueur
+                if(project.isCollide(player)){
+                    project.kill();
+                    BreakOut.getInstance().perteDeVies();
+                }
             }
         }
     }
@@ -125,7 +154,9 @@ public class Shooter {
      * @param gc
      */
     public static void shooter(GraphicsContext gc){
-        currentTime++;
+        if(!BreakOut.getIsPaused()){
+            currentTime++;
+        }
         playerShoot(gc);
         handleBossShoot(gc);
 
@@ -133,7 +164,7 @@ public class Shooter {
         
     }
     public static void draw(GraphicsContext gc){
-        boss.drawHitbox(gc);
+        //boss.drawHitbox(gc);
         boss.draw(gc);
     }
 }
