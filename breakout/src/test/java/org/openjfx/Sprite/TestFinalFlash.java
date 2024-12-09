@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.Sprite;
 
 
 import org.junit.Test;
@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;

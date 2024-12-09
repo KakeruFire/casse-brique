@@ -5,7 +5,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openjfx.BreakOut;
+import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
@@ -28,7 +28,7 @@ public class TestBalle {
     }
 
     @Test
-    @Disabled ("Ne fonctionne pas correctement")
+    @Disabled("Ne fonctionne pas correctement")
     public void testInitialisationBalle() {
         assertEquals(speed, balle.getVx(), "La vitesse horizontale initiale est incorrecte.");
         assertEquals(speed, balle.getVy(), "La vitesse verticale initiale est incorrecte.");
@@ -53,7 +53,7 @@ public class TestBalle {
     }
 
     @Test
-    @Disabled ("Ne fonctionne pas correctement")
+    @Disabled("Ne fonctionne pas correctement")
     public void testChangerTrajectoireSurCollision() {
         var brique = new Brick(100, 100, 50, "20");
         balle.setVy(5);
@@ -110,7 +110,7 @@ public class TestBalle {
     }
 
     @Test
-    @Disabled ("Ne fonctionne pas correctement")
+    @Disabled("Ne fonctionne pas correctement")
     public void testMiseAJourPosition() {
         Plateforme raquette = new Plateforme(200, 500, 100, 20, "");
         balle.setVx(3);
@@ -123,7 +123,7 @@ public class TestBalle {
     }
 
     @Test
-    @Disabled ("Ne fonctionne pas correctement")
+    @Disabled("Ne fonctionne pas correctement")
     public void testReinitialisationPosition() {
         Plateforme raquette = new Plateforme(200, 500, 100, 20, "");
         balle.setPosX(100);

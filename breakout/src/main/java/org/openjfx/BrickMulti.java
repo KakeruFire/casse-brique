@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import org.openjfx.Sprites.Brick;
+import org.openjfx.Sprites.Hitbox;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -92,7 +93,8 @@ public class BrickMulti extends Brick {
         this.resistance = resistance;
         this.width = brickWidth;
         this.height = brickHeight;
-        System.out.println(imageName);
+        this.hitbox = new Hitbox(posX, posY, brickWidth, brickHeight);
+        this.initHitboxes();
     }
 
     /**
@@ -177,11 +179,11 @@ public class BrickMulti extends Brick {
             for (int j = 0; j < LevelsMulti.getBrickCols(); j++) {
                 if (Bricks1[i][j] != null && !Bricks1[i][j].isDead()) {
                     Bricks1[i][j].draw(gc);
-                    Bricks1[i][j].drawHitbox(gc);
+                    Bricks1[i][j].drawH(gc);
                 }
                 if (Bricks2[i][j] != null && !Bricks2[i][j].isDead()) {
                     Bricks2[i][j].draw(gc);
-                    Bricks2[i][j].drawHitbox(gc);
+                    Bricks2[i][j].drawH(gc);
                 }
             }
         }

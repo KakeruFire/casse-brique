@@ -1,5 +1,7 @@
-package org.openjfx;
+package org.openjfx.Main;
 
+import org.openjfx.Score;
+import org.openjfx.Sound;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
@@ -25,6 +27,7 @@ public class GameManager {
                 Balle.setIsStuck(true);
                 StartWithBalle.setIsMoving(false);
                 balle.replaceBall();
+                plateforme.reset();
             }
         }
     }
@@ -32,6 +35,12 @@ public class GameManager {
     public static void chargerNiveau() {
         // Charger le niveau actuel
         resumeGame();
+        if(BreakOut.isBossFight()){
+            //Initialisation de la phase1 du bossFight
+            BFPhase1.reset();
+        }else{
+            //TODO
+        }
         int indexLvl = BreakOut.getCurrentLvl();
         BreakOut.resetNbDeVies();
         Sound.playMusicLvl(indexLvl);
@@ -49,6 +58,8 @@ public class GameManager {
         Balle.setIsStuck(true);
         StartWithBalle.setIsMoving(false);
         balle.replaceBall();
+        plateforme.reset();
+        BreakOut.setLoop(0);
 
     }
 

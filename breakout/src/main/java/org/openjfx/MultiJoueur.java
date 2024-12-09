@@ -5,6 +5,7 @@ import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.BrickMulti;
+import org.openjfx.Main.CollisionManager;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -253,8 +254,9 @@ public class MultiJoueur extends Application {
         joueur1.draw(gc);
         joueur2.draw(gc);
 
-        // Gérer les collisions
-        CollisionManager.CollisionMulti(balle, joueur1, joueur2, width);
+        // Collision mur
+        CollisionManager.handleWallCollisions(balle);
+
     }
 
     public static void main(String[] args) {

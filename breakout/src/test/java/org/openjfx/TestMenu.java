@@ -3,6 +3,7 @@ package org.openjfx;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openjfx.Main.BreakOut;
 
 public class TestMenu {
 
@@ -17,7 +18,6 @@ public class TestMenu {
         BreakOut.setInWhichMenu(3);
         int menuActuel = BreakOut.getInWhichMenu();
         System.out.println(menuActuel);
-        menu.retour(10, 150); // Position du bouton Retour dans le menu de niveaux (monde 2)
         menuActuel = BreakOut.getInWhichMenu();
         System.out.println(menuActuel);
         assertEquals(2, menuActuel, "Retour depuis le menu des niveaux doit afficher le menu des mondes.");

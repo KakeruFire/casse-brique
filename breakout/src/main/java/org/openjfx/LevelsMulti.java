@@ -2,6 +2,8 @@ package org.openjfx;
 
 import java.util.Random;
 import javax.xml.validation.Validator;
+
+import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Brick;
 
 /**

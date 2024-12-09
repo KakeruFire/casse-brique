@@ -5,7 +5,8 @@ import javafx.scene.input.KeyEvent;
 
 /**
  * La classe Controller gère les entrées clavier pour déplacer une plateforme
- * (ou contrôleur) sur l'écran. Elle permet de déplacer la plateforme vers le haut
+ * (ou contrôleur) sur l'écran. Elle permet de déplacer la plateforme vers le
+ * haut
  * ou le bas en fonction des touches pressées.
  * 
  * Cette classe étend la classe Plateforme, qui représente une plateforme dans
@@ -18,10 +19,11 @@ public class Controller extends Plateforme {
     private boolean down;
 
     /**
-     * Constructeur pour initialiser un contrôleur avec ses coordonnées et dimensions.
+     * Constructeur pour initialiser un contrôleur avec ses coordonnées et
+     * dimensions.
      * 
-     * @param up    boolean qui représente si le controller va en haut
-     * @param down  boolean qui représente si le controller va en bas
+     * @param up   boolean qui représente si le controller va en haut
+     * @param down boolean qui représente si le controller va en bas
      * 
      * @author Ibrir Mohamed
      */
@@ -35,8 +37,9 @@ public class Controller extends Plateforme {
      * Gère l'événement lorsqu'une touche est pressée. Cette méthode met à jour
      * les indicateurs de mouvement en fonction de la touche pressée.
      * 
-     * @param e L'événement de la touche pressée.
-     * @param isPlayer1 Vrai si c'est le contrôleur du joueur 1, sinon c'est le joueur 2.
+     * @param e         L'événement de la touche pressée.
+     * @param isPlayer1 Vrai si c'est le contrôleur du joueur 1, sinon c'est le
+     *                  joueur 2.
      */
     public void handleKeyPress(KeyEvent e, boolean isPlayer1) {
         if (isPlayer1) {
@@ -68,8 +71,9 @@ public class Controller extends Plateforme {
      * Gère l'événement lorsqu'une touche est relâchée. Cette méthode met à jour
      * les indicateurs de mouvement pour indiquer que la touche n'est plus pressée.
      * 
-     * @param e L'événement de la touche relâchée.
-     * @param isPlayer1 Vrai si c'est le contrôleur du joueur 1, sinon c'est le joueur 2.
+     * @param e         L'événement de la touche relâchée.
+     * @param isPlayer1 Vrai si c'est le contrôleur du joueur 1, sinon c'est le
+     *                  joueur 2.
      */
     public void handleKeyRelease(KeyEvent e, boolean isPlayer1) {
         if (isPlayer1) {
@@ -104,10 +108,10 @@ public class Controller extends Plateforme {
      * Cette méthode assure que la plateforme ne dépasse pas les bords de l'écran.
      */
     public void updatePosController() {
-        if (this.up && this.getPosY() + height/4 > 0) {
+        if (this.up && this.getPosY() + height / 4 > 0) {
             this.setPosY(this.getPosY() - 2);
         }
-        if (this.down && this.getPosY() + 3*height/4 < MultiJoueur.getScreenHeight()) {
+        if (this.down && this.getPosY() + 3 * height / 4 < MultiJoueur.getScreenHeight()) {
             this.setPosY(this.getPosY() + 2);
         }
     }
@@ -117,7 +121,7 @@ public class Controller extends Plateforme {
      * 
      * @return Vrai si la touche "haut" est pressée, sinon faux.
      */
-    public boolean getUp(){
+    public boolean getup() {
         return this.up;
     }
 
@@ -126,7 +130,7 @@ public class Controller extends Plateforme {
      * 
      * @return Vrai si la touche "bas" est pressée, sinon faux.
      */
-    public boolean getDown(){
+    public boolean getdown() {
         return this.down;
     }
 
