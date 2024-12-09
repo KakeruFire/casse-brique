@@ -179,11 +179,9 @@ public class BrickMulti extends Brick {
             for (int j = 0; j < LevelsMulti.getBrickCols(); j++) {
                 if (Bricks1[i][j] != null && !Bricks1[i][j].isDead()) {
                     Bricks1[i][j].draw(gc);
-                    Bricks1[i][j].drawH(gc);
                 }
                 if (Bricks2[i][j] != null && !Bricks2[i][j].isDead()) {
                     Bricks2[i][j].draw(gc);
-                    Bricks2[i][j].drawH(gc);
                 }
             }
         }

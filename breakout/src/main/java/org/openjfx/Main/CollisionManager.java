@@ -2,6 +2,8 @@ package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Levels;
+import org.openjfx.LevelsMulti;
+import org.openjfx.MultiJoueur;
 import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Sprites.Balle;

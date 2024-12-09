@@ -60,7 +60,10 @@ public class Balle extends AnimatedSprite {
         return this.width;
     }
 
-    private void reverseVx() {
+    /*
+     * Méthode qui inverse la vitesse horizontale de la balle
+     */
+    public void reverseVx() {
         if (vx > 0) {
             this.vx = -Math.abs(this.speed);
         } else {
@@ -68,8 +71,11 @@ public class Balle extends AnimatedSprite {
         }
     }
 
-    private void reverseVy() {
-        if (vy > 0) {
+    /*
+     * Méthode qui inverse la vitesse verticale de la balle
+     */
+    public void reverseVy() {
+        if (this.vy > 0) {
             this.vy = -Math.abs(this.speed);
         } else {
             this.vy = Math.abs(this.speed);

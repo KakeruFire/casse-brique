@@ -252,13 +252,15 @@ public class MultiJoueur extends Application {
 
         balle.drawAnimation(gc, loop);
         balle.draw(gc);
+        joueur1.draw(gc);
+        joueur2.draw(gc);
         joueur1.drawH(gc);
         joueur2.drawH(gc);
 
         // Collision mur
 
-        if (balle.getVy() >= BreakOut.getScreenHeight()) {
-            balle.setVy(-2 * balle.getVy());
+        if (balle.getPosY() + 25 >= BreakOut.getScreenHeight()) {
+            balle.setVy(-balle.getVy());
         }
         CollisionManager.handleWallCollisions(balle);
         joueur1.collision(balle, true);
