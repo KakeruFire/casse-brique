@@ -165,7 +165,26 @@ public class Menu {
      */
     public void handleRetourClick(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+            if(BreakOut.getInWhichMenu() == 1){
+                System.out.println("a");
+                BreakOut.setInWhichMenu(0);
+                return;
+            }
+            switch (inWichWorld) {
+                case 1:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+                    break;
+                case 2:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
+                    break;
+                case 3:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 3);
+                    break;
+                default:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+                    break;
+            }
+            
         }
     }
 
