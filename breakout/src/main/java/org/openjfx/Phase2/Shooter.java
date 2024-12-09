@@ -49,6 +49,7 @@ public class Shooter {
         Projectile.getAllProjectile().clear();
         playerProjectile.clear();
         boss.reset();
+        BreakOut.resetNbDeVies();
     }
     /**
      * Méthode qui fait tiré le joueur et gère ses tirs

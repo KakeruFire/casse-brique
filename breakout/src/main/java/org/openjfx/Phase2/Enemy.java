@@ -1,9 +1,8 @@
-package org.openjfx.Sprites;
+package org.openjfx.Phase2;
 
 import java.util.ArrayList;
 
 import org.openjfx.Main.BreakOut;
-import org.openjfx.Phase2.BFPhase2;
 import org.openjfx.Sprites.Sprite;
 
 import javafx.scene.canvas.GraphicsContext;

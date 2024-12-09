@@ -5,7 +5,6 @@ import java.util.List;
 
 import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Boss;
-import org.openjfx.Sprites.Enemy;
 import org.openjfx.Sprites.Hitbox;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.Sprites.Sprite;
