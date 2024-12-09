@@ -5,6 +5,7 @@ import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.BrickMulti;
+import org.openjfx.Main.BreakOut;
 import org.openjfx.Main.CollisionManager;
 
 import javafx.animation.KeyFrame;
@@ -41,8 +42,8 @@ public class MultiJoueur extends Application {
     // * INITIALISATION DE TOUTES LES VARIABLES
 
     // Initialisation de l'écran
-    private static final int width = 1024;
-    private static final int height = 768;
+    private static final int width = BreakOut.getScreenWidth();
+    private static final int height = BreakOut.getScreenHeight();
 
     // Initialisation de la plateforme
     private Controller joueur1;
@@ -187,8 +188,8 @@ public class MultiJoueur extends Application {
         tl.setCycleCount(Timeline.INDEFINITE);
 
         // * Initialisation des plateformes et de la balle
-        joueur1 = new Controller(200, height / 2, 10, 100, "newplat.png");
-        joueur2 = new Controller(width - 200, height / 2, 10, 100, "newplat.png");
+        joueur1 = new Controller(200, height / 2, 15, 100, "newplat.png");
+        joueur2 = new Controller(width - 200, height / 2, 15, 100, "newplat.png");
 
         balle = new Balle(speedBall);
         balle.setVx(-speedBall);
@@ -251,12 +252,17 @@ public class MultiJoueur extends Application {
 
         balle.drawAnimation(gc, loop);
         balle.draw(gc);
-        joueur1.draw(gc);
-        joueur2.draw(gc);
+        joueur1.drawH(gc);
+        joueur2.drawH(gc);
 
         // Collision mur
-        CollisionManager.handleWallCollisions(balle);
 
+        if (balle.getVy() >= BreakOut.getScreenHeight()) {
+            balle.setVy(-2 * balle.getVy());
+        }
+        CollisionManager.handleWallCollisions(balle);
+        joueur1.collision(balle, true);
+        joueur2.collision(balle, false);
     }
 
     public static void main(String[] args) {

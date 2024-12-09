@@ -1,5 +1,6 @@
 package org.openjfx;
 
+import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 import javafx.scene.input.KeyEvent;
 
@@ -15,8 +16,8 @@ import javafx.scene.input.KeyEvent;
 public class Controller extends Plateforme {
 
     // Indicateurs pour savoir si les touches de mouvement sont pressées
-    private boolean up;
-    private boolean down;
+    private boolean keyUp;
+    private boolean keyDown;
 
     /**
      * Constructeur pour initialiser un contrôleur avec ses coordonnées et
@@ -29,8 +30,8 @@ public class Controller extends Plateforme {
      */
     public Controller(int PosX, int PosY, int width, int Height, String name) {
         super(PosX, PosY, width, Height, name);
-        this.up = false;
-        this.down = false;
+        this.keyUp = false;
+        this.keyDown = false;
     }
 
     /**
@@ -45,10 +46,10 @@ public class Controller extends Plateforme {
         if (isPlayer1) {
             switch (e.getCode()) {
                 case Z:
-                    this.up = true;
+                    this.keyUp = true;
                     break;
                 case S:
-                    this.down = true;
+                    this.keyDown = true;
                     break;
                 default:
                     break;
@@ -56,10 +57,10 @@ public class Controller extends Plateforme {
         } else {
             switch (e.getCode()) {
                 case UP:
-                    this.up = true;
+                    this.keyUp = true;
                     break;
                 case DOWN:
-                    this.down = true;
+                    this.keyDown = true;
                     break;
                 default:
                     break;
@@ -79,10 +80,10 @@ public class Controller extends Plateforme {
         if (isPlayer1) {
             switch (e.getCode()) {
                 case Z:
-                    this.up = false;
+                    this.keyUp = false;
                     break;
                 case S:
-                    this.down = false;
+                    this.keyDown = false;
                     break;
                 default:
                     break;
@@ -90,10 +91,10 @@ public class Controller extends Plateforme {
         } else {
             switch (e.getCode()) {
                 case UP:
-                    this.up = false;
+                    this.keyUp = false;
                     break;
                 case DOWN:
-                    this.down = false;
+                    this.keyDown = false;
                     break;
                 default:
                     break;
@@ -108,11 +109,11 @@ public class Controller extends Plateforme {
      * Cette méthode assure que la plateforme ne dépasse pas les bords de l'écran.
      */
     public void updatePosController() {
-        if (this.up && this.getPosY() + height / 4 > 0) {
-            this.setPosY(this.getPosY() - 2);
+        if (this.keyUp && this.getPosY() + height / 4 > 0) {
+            this.setPosY(this.getPosY() - Plateforme.speed);
         }
-        if (this.down && this.getPosY() + 3 * height / 4 < MultiJoueur.getScreenHeight()) {
-            this.setPosY(this.getPosY() + 2);
+        if (this.keyDown && this.getPosY() + 3 * height / 4 < MultiJoueur.getScreenHeight()) {
+            this.setPosY(this.getPosY() + Plateforme.speed);
         }
     }
 
@@ -122,7 +123,7 @@ public class Controller extends Plateforme {
      * @return Vrai si la touche "haut" est pressée, sinon faux.
      */
     public boolean getup() {
-        return this.up;
+        return this.keyUp;
     }
 
     /**
@@ -131,7 +132,71 @@ public class Controller extends Plateforme {
      * @return Vrai si la touche "bas" est pressée, sinon faux.
      */
     public boolean getdown() {
-        return this.down;
+        return this.keyDown;
+    }
+
+    /**
+     * Gère la collision entre la balle et la plateforme
+     * 
+     * @param balle La balle à vérifier.
+     */
+    public void collision(Balle balle, boolean isPlayer1) {
+        System.out.println("RAAAAAAAAAAAAAAAAAAH");
+        int b = balle.getPosY();
+
+        int upperPart = this.posY;
+        int middle = this.posY + this.height / 3;
+        int lowerPart = this.posY + (2 * this.height) / 3;
+
+        boolean corner;
+        boolean corner2;
+
+        if (isPlayer1) {
+            corner = balle.isCollide(this.c1);
+            corner2 = balle.isCollide(this.c3);
+            // TODO partie droite
+            if (balle.isCollide(this.right) || balle.isCollide(this.c2) || balle.isCollide(this.c4)) {
+                if (b >= upperPart && b <= middle) {
+                    balle.setVy(-balle.getSpeed());
+                } else if (b >= upperPart && b < lowerPart) {
+                    balle.setVy(balle.getSpeed());
+                } else if (b >= middle && b <= lowerPart) {
+                    balle.setVy(0);
+                    balle.setVx(balle.getSpeed());
+                }
+            }
+
+        } else {
+            corner = balle.isCollide(this.c2);
+            corner2 = balle.isCollide(this.c4);
+
+            if (b >= upperPart && b <= middle) {
+                balle.setVy(-balle.getSpeed());
+            } else if (b >= upperPart && b < lowerPart) {
+                balle.setVy(balle.getSpeed());
+            } else if (b >= middle && b <= lowerPart) {
+                balle.setVy(0);
+                balle.setVx(balle.getSpeed());
+            }
+
+        }
+        if (balle.isCollide(this.up) || corner) {
+
+            if (this.keyUp) {
+                balle.setVy(-speed);
+            } else {
+                balle.setVy(-speed / 2);
+            }
+            return;
+        }
+        if (balle.isCollide(this.down) || corner2) {
+
+            if (this.keyDown) {
+                balle.setVy(speed);
+            } else {
+                balle.setVy(-speed / 2);
+            }
+        }
     }
 
 }

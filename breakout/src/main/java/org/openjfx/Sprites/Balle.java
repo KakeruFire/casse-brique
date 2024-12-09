@@ -38,6 +38,10 @@ public class Balle extends AnimatedSprite {
         return this.vy;
     }
 
+    public int getSpeed() {
+        return speed;
+    }
+
     public int getVx() {
         return this.vx;
     }
