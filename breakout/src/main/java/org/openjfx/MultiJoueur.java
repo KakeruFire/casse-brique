@@ -186,8 +186,8 @@ public class MultiJoueur extends Application {
         tl.setCycleCount(Timeline.INDEFINITE);
 
         // * Initialisation des plateformes et de la balle
-        joueur1 = new Controller(200, height / 2, 10, 100, "newplat.png");
-        joueur2 = new Controller(width - 200, height / 2, 10, 100, "newplat.png");
+        joueur1 = new Controller(width/2, 200, 100, 10, "newplat.png");
+        joueur2 = new Controller(width/2, height-200, 100, 10, "newplat.png");
 
         balle = new Balle(speedBall);
         balle.setVx(-speedBall);
@@ -237,7 +237,7 @@ public class MultiJoueur extends Application {
         gc.fillRect(0, 0, width, height);
 
         loop++;
-        BrickMulti.display(gc);
+        //BrickMulti.display(gc);
         // Gérer les mouvements des plateformes
         joueur1.updatePosController();
         joueur2.updatePosController();

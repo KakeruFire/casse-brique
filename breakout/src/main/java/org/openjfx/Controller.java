@@ -14,8 +14,8 @@ import javafx.scene.input.KeyEvent;
 public class Controller extends Plateforme {
 
     // Indicateurs pour savoir si les touches de mouvement sont pressées
-    private boolean up;
-    private boolean down;
+    private boolean left;
+    private boolean right;
 
     /**
      * Constructeur pour initialiser un contrôleur avec ses coordonnées et dimensions.
@@ -27,8 +27,8 @@ public class Controller extends Plateforme {
      */
     public Controller(int PosX, int PosY, int width, int Height, String name) {
         super(PosX, PosY, width, Height, name);
-        this.up = false;
-        this.down = false;
+        this.right = false;
+        this.left = false;
     }
 
     /**
@@ -41,22 +41,22 @@ public class Controller extends Plateforme {
     public void handleKeyPress(KeyEvent e, boolean isPlayer1) {
         if (isPlayer1) {
             switch (e.getCode()) {
-                case Z:
-                    this.up = true;
+                case Q:
+                    this.left = true;
                     break;
-                case S:
-                    this.down = true;
+                case D:
+                    this.right = true;
                     break;
                 default:
                     break;
             }
         } else {
             switch (e.getCode()) {
-                case UP:
-                    this.up = true;
+                case LEFT:
+                    this.left = true;
                     break;
-                case DOWN:
-                    this.down = true;
+                case RIGHT:
+                    this.right = true;
                     break;
                 default:
                     break;
@@ -74,22 +74,22 @@ public class Controller extends Plateforme {
     public void handleKeyRelease(KeyEvent e, boolean isPlayer1) {
         if (isPlayer1) {
             switch (e.getCode()) {
-                case Z:
-                    this.up = false;
+                case Q:
+                    this.left = false;
                     break;
-                case S:
-                    this.down = false;
+                case D:
+                    this.right = false;
                     break;
                 default:
                     break;
             }
         } else {
             switch (e.getCode()) {
-                case UP:
-                    this.up = false;
+                case LEFT:
+                    this.left = false;
                     break;
-                case DOWN:
-                    this.down = false;
+                case RIGHT:
+                    this.right = false;
                     break;
                 default:
                     break;
@@ -104,30 +104,30 @@ public class Controller extends Plateforme {
      * Cette méthode assure que la plateforme ne dépasse pas les bords de l'écran.
      */
     public void updatePosController() {
-        if (this.up && this.getPosY() + height/4 > 0) {
-            this.setPosY(this.getPosY() - 2);
+        if (this.left && this.getPosX() + width/4 > 0) {
+            this.setPosX(this.getPosX() - 2);
         }
-        if (this.down && this.getPosY() + 3*height/4 < MultiJoueur.getScreenHeight()) {
-            this.setPosY(this.getPosY() + 2);
+        if (this.right && this.getPosX() + 3*width/4 < MultiJoueur.getScreenWidth()) {
+            this.setPosX(this.getPosX() + 2);
         }
     }
 
     /**
-     * Retourne l'état de la touche "haut" (si elle est pressée ou non).
+     * Retourne l'état de la touche "gauche" (si elle est pressée ou non).
      * 
-     * @return Vrai si la touche "haut" est pressée, sinon faux.
+     * @return Vrai si la touche "gauche" est pressée, sinon faux.
      */
-    public boolean getUp(){
-        return this.up;
+    public boolean getLeft(){
+        return this.left;
     }
 
     /**
-     * Retourne l'état de la touche "bas" (si elle est pressée ou non).
+     * Retourne l'état de la touche "droite" (si elle est pressée ou non).
      * 
-     * @return Vrai si la touche "bas" est pressée, sinon faux.
+     * @return Vrai si la touche "droite" est pressée, sinon faux.
      */
-    public boolean getDown(){
-        return this.down;
+    public boolean getRight(){
+        return this.right;
     }
 
 }
