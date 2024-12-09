@@ -86,9 +86,8 @@ public abstract class Menu {
      * @param btnRetour Le bouton de retour.
      * @param mouseX    La position X du clic de la souris.
      * @param mouseY    La position Y du clic de la souris.
-     * @param menuIndex L'indice du menu actuel pour revenir en arrière.
      */
-    public static void handleRetourClick(Button btnRetour, double mouseX, double mouseY, int menuIndex) {
+    public static void handleRetourClick(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
             retour(mouseX, mouseY);
         }

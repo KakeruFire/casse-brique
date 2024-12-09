@@ -6,8 +6,7 @@ import org.openjfx.Sprites.Button;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-public class MenuMonde extends Menu{
-
+public class MenuMonde extends Menu {
 
     private static int inWichWorld; // Informe dans quel monde on est
 
@@ -43,7 +42,7 @@ public class MenuMonde extends Menu{
                 inWichWorld = i + 1;
             }
         }
-        Menu.handleRetourClick(btnRetour, mouseX, mouseY, 1);
+        Menu.handleRetourClick(mouseX, mouseY);
     }
 
     /**

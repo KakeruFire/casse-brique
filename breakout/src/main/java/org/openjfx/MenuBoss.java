@@ -15,5 +15,6 @@ public class MenuBoss extends Menu {
             BreakOut.setGameStarted(true);
             GameManager.chargerNiveau();
         }
+        Menu.handleRetourClick(mouseX, mouseY);
     }
 }

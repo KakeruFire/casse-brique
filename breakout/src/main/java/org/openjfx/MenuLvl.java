@@ -51,7 +51,7 @@ public class MenuLvl {
                 return;
             }
         }
-        Menu.handleRetourClick(btnRetour, mouseX, mouseY, BreakOut.getInWhichMenu());
+        Menu.handleRetourClick(mouseX, mouseY);
     }
 
     /**
