@@ -11,7 +11,7 @@ public class GameManager {
 
     public static void resetGame(Score score, boolean won) {
         score.onGameOver(); // Met à jour le score final
-        BreakOut.getInstance().setLoop(0); // Remet le compteur de boucle à zéro
+        BreakOut.setLoop(0); // Remet le compteur de boucle à zéro
         BreakOut.setInMenu(true); // Retourne dans le menu
         BreakOut.setInWhichMenu(5); // Passe au menu Game Over
         BreakOut.setIsGameOver(!won); // Met à jour l'état de victoire/défaite

@@ -1,6 +1,5 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.IA.IAPlateforme;
 import org.openjfx.Main.BreakOut;
 
 public class Balle extends AnimatedSprite {
