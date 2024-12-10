@@ -1,5 +1,9 @@
 package org.openjfx.Sprites;
 
+import org.openjfx.Main.BreakOut;
+
+import javafx.scene.input.KeyEvent;
+
 /**
  * La classe Plateforme représente une plateforme dans le jeu
  * <p>
@@ -18,21 +22,22 @@ package org.openjfx.Sprites;
  * <li><strong>getPWidth()</strong> : retourne la largeur de la plateforme.</li>
  * <li><strong>getPHeight()</strong> : retourne la hauteur de la
  * plateforme.</li>
- * <li><strong>Endgame(Balle balle)</strong> : vérifie si la balle est tombée
- * en dessous de la plateforme, ce qui indique la fin du jeu.</li>
- * <li><strong>checkCollision(Balle balle)</strong> : vérifie si la balle entre
- * en collision avec la plateforme.</li>
- * <li><strong>checkCollisionHeight(Balle balle)</strong> : vérifie si la
- * balle est en dehors des limites horizontales de la plateforme.</li>
+ * <li><strong>handleKeyPressed(KeyEvent event)</strong> : Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite</li>
+ * <li><strong>handleKeyRelease(KeyEvent event)</strong> : Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite</li>
+ * <li><strong>reset()</strong> : Méthode permettant de remettre les attributs keyLeft et keyRight à false</li>
+ * <li><strong>collision(Balle balle)</strong> : Gère la collision entre la balle et la plateforme</li>
  * </ul>
  * 
  * @author Marc Younan
- * @version 2.0
+ * @version 3.3
  */
-public class Plateforme extends Sprite {
+public class Plateforme extends BallCollider {
 
     private static final int Pwidth = 100;
-    private static final int Pheight = 10;
+    private static final int Pheight = 15;
+    private static int speed = BreakOut.getSpeedBall()*2;
+    private boolean keyLeft = false;
+    private boolean keyRight = false;
 
     public Plateforme(int posX, int posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
@@ -55,66 +60,164 @@ public class Plateforme extends Sprite {
     public static int getPHeight() {
         return Pheight;
     }
-
     /**
-     * Vérifie si le jeu est terminé en fonction de la position de la balle.
-     * 
-     * @param balle La balle à vérifier.
-     * @return true si la balle est en dessous de la plateforme, false sinon.
+     * Méthode qui renvoie l'argument speed qui est la vitesse de la plateforme
+     * @return un entier qui est la valeur de l'argument speed
      */
-    // Vérifie si la balle est sortie du jeu (descend sous la raquette)
-    public boolean endgame(Balle balle) {
-        return balle.getPosY() + balle.getRad() >= posY + height / 2;
+    public static int getSpeed() {
+        return speed;
+    }
+    /**
+     * Méthode qui permet de modifié l'argument speed qui est la vitesse de la plateforme
+     * @param speed un entier qui est le nouveau speed
+     */
+    public static void setSpeed(int speed) {
+        Plateforme.speed = speed;
+    }
+    /**
+     * Méthode qui renvoie l'argument keyLeft qui informe si la touche gauche a été préssé
+     * @return un booléen qui est un entier qui est la valeur de l'argument keyLeft
+     */
+    public boolean isKeyLeft() {
+        return keyLeft;
+    }
+    /**
+     * Méthode qui renvoie l'argument keyRight qui informe si la touche droite a été préssé
+     * @return un booléen qui est un entier qui est la valeur de l'argument keyRight
+     */
+    public boolean isKeyRight() {
+        return keyRight;
+    }
+    /**
+     * Méthode qui permet de modifié l'argument keyLeft qui informe si la touche gauche a été préssé
+     * @param keyLeft un booléen qui est le nouveau keyLeft
+     */
+    public void setKeyLeft(boolean keyLeft) {
+        this.keyLeft = keyLeft;
+    }
+    /**
+     * Méthode qui permet de modifié l'argument keyRight qui informe si la touche droite a été préssé
+     * @param keyLeft un booléen qui est le nouveau keyRight
+     */
+    public void setKeyRight(boolean keyRight) {
+        this.keyRight = keyRight;
+    }
+    
+    /**
+     * Méthode permettant de déplacer la plateforme à gauche
+     * @param speed un entier qui est la vitesse du déplacement
+     */
+    private void moveLeft(){
+        if(this.posX >= 0){
+            this.setPosX(this.posX - speed);
+        }
+    }
+    /**
+     * Méthode permettant de déplacer la plateforme à droite
+     * @param speed un entier qui est la vitesse du déplacement
+     */
+    private void moveRight(){
+        if(this.posX + this.width <= BreakOut.getScreenWidth()){
+            this.setPosX(this.posX + speed);
+        }
+    }
+    /**
+     * Méthode permettant de faire bouger la plateforme selon la touche qui a été préssé
+     */
+    public void move(){
+        if(this.keyLeft){
+            this.moveLeft();
+        }if(this.keyRight){
+            this.moveRight();
+        }
+        
+    }
+    /**
+     * Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite
+     * @param event de type KeyEvent qui est l'évènement clavier à gérer
+     */
+    public void handleKeyPressed(KeyEvent event){
+        if(event != null){
+            switch (event.getCode()) {
+                case LEFT:
+                    this.keyLeft = true;
+                    break;
+                case RIGHT:
+                    this.keyRight = true;
+                    break;
+                default:
+                    break;
+            }
+        }
+
+    }
+    /**
+     * Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite
+     * @param event de type KeyEvent qui est l'évènement clavier à gérer
+     */
+    public void handleKeyRelease(KeyEvent event){
+        if(event != null){
+            switch (event.getCode()) {
+                case LEFT:
+                    this.keyLeft = false;
+                    break;
+                case RIGHT:
+                    this.keyRight = false;
+                    break;
+                default:
+                    break;
+            }
+        }
+
+    }
+    /**
+     * Méthode permettant de remettre les attributs keyLeft et keyRight à false
+     */
+    public void reset(){
+        this.keyLeft = false;
+        this.keyRight = false;
     }
 
     /**
-     * Vérifie si la balle entre en collision avec la plateforme.
+     * Gère la collision entre la balle et la plateforme
      * 
      * @param balle La balle à vérifier.
-     * @return true si la balle entre en collision, false sinon.
      */
-    // Gère la collision avec la plateforme
-    public boolean checkCollision(Balle balle) {
-        int balleGauche = balle.getPosX() - balle.getRad();
-        int balleDroite = balle.getPosX() + balle.getRad();
-        int balleHaut = balle.getPosY() - balle.getRad();
-        int balleBas = balle.getPosY() + balle.getRad();
-
+    public void collision(Balle balle) {
         int b = balle.getPosX();
 
         int partieGauche = this.posX;
         int milieu = this.posX + this.width / 3;
         int partieDroite = this.posX + (2 * this.width) / 3;
-        // Vérifie si la balle touche la plateforme
-        boolean collisionHorizontale = balleDroite >= posX && balleGauche <= posX + width;
-        boolean collisionVerticale = balleBas >= posY && balleHaut <= posY + height;
 
-        if (collisionHorizontale && collisionVerticale) {
-            // Si la balle touche les côtés de la plateforme, on inverse la vitesse
-            // horizontale
-            if (b > partieGauche && b < milieu) {
+        if((balle.isCollide(this.right) || balle.isCollide(this.c4) || balle.isCollide(this.down)) && !balle.isCollide(this.c2)){
+            if(keyRight){
+                balle.setVx(speed);
+            }else{
+                if(balle.getVx() != 0){
+                    balle.setVx(-speed/2);
+                }else{
+                    balle.reboundHorizontalGauche();
+                }
+            }
+            
+            return;
+        }else if((balle.isCollide(this.left) || balle.isCollide(this.c3) || balle.isCollide(this.down)) && !balle.isCollide(this.c1)){
+            if(keyLeft){
+                balle.setVx(-Math.abs(speed));
+            }else{
+                balle.setVx(-speed/2);
+            }
+            return;
+        }
+        if (balle.isCollide(this.up) || balle.isCollide(this.c1) || balle.isCollide(this.c2)) {
+            if (b >= partieGauche && b <= milieu) {
                 balle.reboundHorizontalGauche();
-            } else if (b > partieGauche && b > partieDroite) {
+            } else if (b >= partieGauche && b > partieDroite) {
                 balle.reboundHorizontalDroite();
-            } else if (b > milieu && b < partieDroite) {
+            } else if (b >= milieu && b <= partieDroite) {
                 balle.reboundMilieu();
             }
-            return true;
         }
-
-        return false;
     }
-
-    /**
-     * Vérifie si la balle se trouve en dehors de la plateforme horizontalement.
-     * 
-     * @param balle La balle à vérifier.
-     * @return true si la balle est en dehors de la plateforme horizontalement,
-     *         false sinon.
-     */
-    public boolean checkCollisionHeight(Balle balle) {
-        return balle.getPosX() + balle.getRad() - balle.getVx() <= this.posX
-                || balle.getPosX() - balle.getVx() >= this.posX + this.width;
-    }
-
 }

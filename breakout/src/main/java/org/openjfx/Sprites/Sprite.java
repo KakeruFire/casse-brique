@@ -17,11 +17,12 @@ import java.util.ArrayList;
      * <li><strong>drawHitbox(GraphicsContext gc)</strong> :  Méthode qui affiche la hitbox du sprite selon ses attributs</li>
      * <li><strong>add()</strong> :  Méthode qui ajoute le sprite dans group</li>
      * <li><strong>kill()</strong> :  Méthode qui supprime le sprite de group</li>
-     * <li><strong>isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
+     * <li><strong>boolean isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
+     * <li><strong>boolean isCollide(Hitbox hitbox)</strong> :  Méthode qui test la collision entre this et une Hitbox</li>
      * </ul>
      * 
      * @author Elias Dai
-     * @version 2.3
+     * @version 2.4
 */
 
 public class Sprite extends Hitbox{
@@ -29,6 +30,7 @@ public class Sprite extends Hitbox{
     protected Hitbox hitbox; //Sa hitbox
 
     private static ArrayList<Sprite> group = new ArrayList<Sprite>(); //Le groupe de Sprite. Pour en gérer plusieurs
+
 
     /**
      * Constructeur de la classe Sprite.
@@ -175,5 +177,14 @@ public class Sprite extends Hitbox{
      */
     public boolean isCollide(Sprite sprite){
         return this.hitbox.isCollide(sprite.hitbox);
+    }
+    /**
+     * Méthode qui test la collision entre this et une Hitbox
+     * @param hitbox de type Hitbox qui est la hitbox qui va rentrer en collision avec this
+     * @return true si la collision a lieu, false sinon
+     */
+    @Override
+    public boolean isCollide(Hitbox hitbox){
+        return this.hitbox.isCollide(hitbox);
     }
 }

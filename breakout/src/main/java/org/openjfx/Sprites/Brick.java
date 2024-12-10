@@ -5,7 +5,7 @@ import org.openjfx.Levels;
 import javafx.scene.canvas.GraphicsContext;
 
  /**
-     * La classe Brick est hérité de sprite et représente les briques ou une brique.
+     * La classe Brick est hérité de BallCollider et représente les briques ou une brique.
      * 
      * Les différents types de briques:
      * <ul>
@@ -32,7 +32,7 @@ import javafx.scene.canvas.GraphicsContext;
      * @version 2.5
 */
 
-public class Brick extends Sprite {
+public class Brick extends BallCollider{
 
     // Constante
     private static final int brickWidth = 80;//Longueur d'une brique. 80 de base
@@ -49,17 +49,6 @@ public class Brick extends Sprite {
     private boolean invincible;//Si la brique est invincible ou non
     private long loopStart = -1; //tour de boucle quand la balle est devenu invincible
     private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
-
-    //Hitboxs de la Brique
-    //réglages des dimensions
-    private int lRWidth = this.width/8;
-    private int lRHeight = this.height/6;
-
-    private Hitbox up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
-    private Hitbox down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
-
-    private Hitbox left = new Hitbox(this.posX, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
-    private Hitbox right = new Hitbox(this.posX + 7*this.lRWidth, this.posY + this.lRHeight, this.lRWidth, this.height - 2*this.lRHeight);
 
     /**
      * Constructeur de la classe Brick.
@@ -96,6 +85,21 @@ public class Brick extends Sprite {
     public String[] getBrickImage() {
         return brickImage;
     }
+    /**
+     *  Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible
+     * @param loop un entier étant le tour de boucle actuel
+     */
+    public void setLoopStop(long loop){
+        this.loopStop = loop + 15;
+    }
+    /**
+     * Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible
+     * @param loop un entier étant le tour de boucle actuel
+     */
+    public void setLoopStart(long loop){
+        this.loopStart = loop;
+        this.setInvincible(true);
+    }
 
     //Invincibilité
     /**
@@ -125,21 +129,6 @@ public class Brick extends Sprite {
      */
     public void setInvincible(boolean b){
         this.invincible = b;
-    }
-    /**
-     *  Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible
-     * @param loop un entier étant le tour de boucle actuel
-     */
-    public void setLoopStop(long loop){
-        this.loopStop = loop + 15;
-    }
-    /**
-     * Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible
-     * @param loop un entier étant le tour de boucle actuel
-     */
-    public void setLoopStart(long loop){
-        this.loopStart = loop;
-        this.setInvincible(true);
     }
     /**
      * Méthode qui permet d'obtenir le champ allBrick
@@ -183,34 +172,6 @@ public class Brick extends Sprite {
     public static void setAllBrick(Brick[][] allBrick) {
         Brick.allBrick = allBrick;
     }
-    /**
-     * Méthode permettant d'obtenir le champ up
-     * @return up de type Hitbox qui est la hitbox de la partie supérieure de la brique
-     */
-    public Hitbox getUp(){
-        return this.up;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ down
-     * @return down de type Hitbox qui est la hitbox de la partie inférieure de la brique
-     */
-    public Hitbox getDown(){
-        return this.down;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ left
-     * @return left de type Hitbox qui est la hitbox de la partie gauche de la brique
-     */
-    public Hitbox getLeft(){
-        return this.left;
-    }
-    /**
-     * Méthode permettant d'obtenir le champ right
-     * @return right de type Hitbox qui est la hitbox de la partie droite de la brique
-     */
-    public Hitbox getRight(){
-        return this.right;
-    }
 
     /**
      * Fonction qui rempli le tableau de briques allBrick selon l'index du niveau souhaité
@@ -230,6 +191,7 @@ public class Brick extends Sprite {
                 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
                     gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY , brickWidth, brickHeight); //Affichage de l'image de la brique
+                    //allBrick[i][j].drawH(gc);
                 }
             }
         }
@@ -281,5 +243,4 @@ public class Brick extends Sprite {
             this.resetInvincible();
         }
     }
-
 }
