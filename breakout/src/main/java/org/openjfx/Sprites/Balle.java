@@ -21,8 +21,9 @@ public class Balle extends AnimatedSprite {
         this.vy = -Math.abs(speed);
         this.speed = speed;
     }
-    //Méthodes d'accès pour avoir la valeur de isStuck
-    public static boolean isStuck(){
+
+    // Méthodes d'accès pour avoir la valeur de isStuck
+    public static boolean isStuck() {
         return isStuck;
     }
 

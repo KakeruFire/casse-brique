@@ -62,33 +62,30 @@ public abstract class Menu {
     protected static int gapY = 15; // Espace entre les lignes
 
     /**
-     * Vérifie si le bouton "Retour" a été cliqué en fonction des coordonnées de la
-     * souris
-     * et renvoie une valeur pour ajuster le menu en conséquence.
-     * 
-     * @param mouseX      La position X de la souris lors du clic.
-     * @param mouseY      La position Y de la souris lors du clic.
-     * @param inWhichMenu Le menu actif au moment de l'appel de la méthode.
-     */
-    public static void retour(double mouseX, double mouseY) {
-        if (BreakOut.getInWhichMenu() == 3) { // On est dans Menu Monde 2 (niveaux)
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1); // Après cette ligne, on est techniquement dans le
-                                                                    // Menu Monde 1 (niveaux)
-        } else if (BreakOut.getInWhichMenu() == 4) {
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
-        }
-        BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1); // Et avec ça on sera dans le bon menu
-    }
-
-    /**
      * Gère le clic sur le bouton de retour pour naviguer dans les menus.
      * 
      * @param mouseX    La position X du clic de la souris.
      * @param mouseY    La position Y du clic de la souris.
      */
     public static void handleRetourClick(double mouseX, double mouseY) {
-        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+        if(btnRetour.isButtonClicked(mouseX, mouseY)){
+            if(BreakOut.getInWhichMenu() == 1){
+                BreakOut.setInWhichMenu(0);
+                return;
+            }
+            switch (MenuMonde.getInWichWorld()) {
+                case 1:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+                    break;
+                case 2:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
+                    break;
+                case 3:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 3);
+                default:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+                    break;
+            }
         }
     }
 

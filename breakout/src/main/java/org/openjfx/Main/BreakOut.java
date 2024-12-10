@@ -12,6 +12,13 @@ import org.openjfx.Sound;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.PowerUp;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Iterator;
+
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
 import javafx.scene.input.MouseEvent;
@@ -21,6 +28,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -100,6 +108,8 @@ public class BreakOut extends Application {
     // Initialisation du score
     private static Score sc = new Score();
 
+    private List<PowerUp> activePowerUps = new ArrayList<>();
+
     public static Score getScore() {
         return sc;
     }
@@ -115,6 +125,7 @@ public class BreakOut extends Application {
     public static boolean isBossFight() {
         return bossFight;
     }
+    
 
     // Initialisation du son
     private static Sound ost = new Sound();
@@ -126,6 +137,9 @@ public class BreakOut extends Application {
 
     public static int getScreenHeight() {
         return height;
+    }
+    public List<PowerUp> getActivePowerUps() {
+        return activePowerUps;
     }
 
     // * Getter et Setter des variables utilisées dans Menu.java
@@ -197,7 +211,6 @@ public class BreakOut extends Application {
     public static void setBossFight(boolean bossFight) {
         BreakOut.bossFight = bossFight;
     }
-
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
@@ -216,7 +229,7 @@ public class BreakOut extends Application {
         System.out.println("Meilleur score chargé: " + sc.loadScore());
 
         // * Création de la plateforme contrôlée par le joueur
-        plateforme = new Plateforme((width / 2), (height - 70), "newplat.png");
+        plateforme = new Plateforme((width / 2), (height - 70), "plateform.png");
 
         // * Initialisation de la balle
         balle = new Balle(speedBall);
@@ -244,6 +257,14 @@ public class BreakOut extends Application {
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Cooking Brick");
+        try {
+            Image icon =new Image(Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/CookingBrickLogo.png")));
+            stage.getIcons().add(icon);
+        } catch (Exception e) {
+            System.out.println("Erreur lors du chargement de l'icône : " + e.getMessage());
+            e.printStackTrace();
+        }
+        
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.setResizable(false);
 
@@ -312,6 +333,7 @@ public class BreakOut extends Application {
                 }
             } else {
                 Brick.display(gc);
+                PowerUp.updatePowerUps(gc);
             }
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
@@ -407,6 +429,10 @@ public class BreakOut extends Application {
             inMenu = false;
         }
     }
+    public void spawnPowerUp(PowerUp powerup) {
+        activePowerUps.add(powerup);
+    }
+
 
     public static void main(String[] args) {
         launch(args);
