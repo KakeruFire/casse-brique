@@ -131,7 +131,7 @@ public class Shooter {
      * Méthode qui fait tiré les projectiles de la phase 2
      */
     private static void phase2(){
-        if(currentTime % 70 == 0){
+        if(currentTime % 75 == 0){
 
             circle.circle(40, bossCord[0], bossCord[1], circleAngle);
         }
@@ -151,12 +151,13 @@ public class Shooter {
      */
     private static void bossShoot(){
         if(!BreakOut.getIsPaused()){
-            //Version prototype:
+            phase2();
+            /*//Version prototype:
             if(boss.getHp() <= boss.getHpMax()/2){
                 phase2();
             }else{
                 phase1();
-            }
+            }*/
             /*Version finale:
             if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
                 phase3();
