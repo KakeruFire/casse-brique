@@ -91,13 +91,16 @@ public class MenuLvl {
         btnRetour.draw(gc, "Retour", "#402E2E");
         if (inWhichMenu == 4) { // Si on est dans le menu des niveaux du monde 3
             MenuBoss.btnBoss.setDisable(false);
-            MenuBoss.btnBoss.draw(gc, "BOSS", "#402EAA");
+            MenuBoss.btnBoss2.setDisable(false);
+            MenuBoss.btnBoss.draw(gc, "Phase 1", "#402EAA");
+            MenuBoss.btnBoss2.draw(gc, "Phase 2", "#402EAA");
             setDisableLvlBtns(true);
         } else {
             displayLvlBtns(gc);
             setDisableLvlBtns(false);
             MenuBoss.btnBoss.setDisable(true);
         }
+
     }
 
 }
