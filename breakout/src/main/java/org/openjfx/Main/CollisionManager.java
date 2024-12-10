@@ -4,7 +4,6 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Levels;
 import org.openjfx.Score;
 import org.openjfx.Sound;
-import org.openjfx.IA.IAPlateforme;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.FinalFlash;
@@ -41,7 +40,7 @@ public class CollisionManager {
                     if (!brick.isInvincible() && finalFlash.isCollide(brick)) {
                         ff = true;
                     }
-                    if (balle.isCollideWithSprite(brick) || ff) {
+                    if (balle.isCollide(brick) || ff) {
 
                         balle.changeTrajectory(brick);
                         if (!brick.isInvincible()) {
@@ -87,17 +86,7 @@ public class CollisionManager {
     }
 
     public static void handlePlatformCollision(Balle balle, Plateforme plateforme) {
-        if (plateforme.checkCollision(balle, false)) { // gère le rebond de la balle au moment du
-            // contact avec la plateforme
-            balle.reboundVertical();
-        }
-    }
-
-    public static void handlePlatformCollisionWithIA(Balle balle, IAPlateforme ia) {
-        if (ia.checkCollision(balle, true)) { // gère le rebond de la balle au moment du
-            // contact avec la plateforme
-            balle.reboundVertical();
-        }
+        plateforme.collision(balle);
     }
 
     public static void handleWallCollisions(Balle balle, int width) {
@@ -111,7 +100,7 @@ public class CollisionManager {
     }
 
     public static void handleGroundCollision(Balle balle, Plateforme plateforme) {
-        if (balle.checkCollisionWithGround(plateforme)) {
+        if (balle.checkCollisionWithGround()) {
             BreakOut.getInstance().reloadLevel(balle, plateforme, true);
         }
     }

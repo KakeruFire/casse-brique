@@ -38,12 +38,12 @@ public class BreakOut extends Application {
         return instance;
     }
 
-    public long getLoop() {
+    public static long getLoop() {
         return loop;
     }
 
-    public void setLoop(long loop) {
-        this.loop = loop;
+    public static void setLoop(long nloop) {
+        loop = nloop;
     }
     // * INITIALISATION DE TOUTES LES VARIABLES
 
@@ -87,13 +87,13 @@ public class BreakOut extends Application {
     // Initialisation de la balle
     private Balle balle;
     private StartWithBalle startballe;
-    private int speedBall = 3;
+    private static int speedBall = 2;
 
     // Initialisation des briques
 
     private Brick[][] allBrick = Brick.getAllBrick();
 
-    long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
+    private static long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
@@ -102,6 +102,10 @@ public class BreakOut extends Application {
 
     public static Score getScore() {
         return sc;
+    }
+
+    public static int getSpeedBall() {
+        return speedBall;
     }
 
     public FinalFlash getFinalFlash() {
@@ -225,15 +229,16 @@ public class BreakOut extends Application {
         if (inMenu) {
             canvas.setOnMouseClicked(this::handleMouseClick);
         }
-
-        // * Déplacement de la plateforme en fonction de la position de la souris
-
-        canvas.setOnMouseMoved(e -> {
-            if (!isPaused && e.getX() - plateforme.getWidth() / 4 + 10 > 0
-                    && e.getX() + plateforme.getWidth() / 4 - 5 < width) {
-                plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
-            }
-        });
+        /*
+         * // * Déplacement de la plateforme en fonction de la position de la souris
+         * 
+         * canvas.setOnMouseMoved(e -> {
+         * if (!isPaused && e.getX() - plateforme.getWidth() / 4 + 10 > 0
+         * && e.getX() + plateforme.getWidth() / 4 - 5 < width) {
+         * plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
+         * }
+         * });
+         */
 
         // * Configuration de la fenêtre de jeu
         stage.setWidth(width);
@@ -246,10 +251,16 @@ public class BreakOut extends Application {
         // l'attaque spéciale
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
+                plateforme.handleKeyPressed(e);
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
                 if (!Balle.isStuck() && (MenuMonde.getInWichWorld() == 2 || MenuMonde.getInWichWorld() == 3)) {
                     finalFlash.cPressed(e, plateforme);
                 }
+            }
+        });
+        canvas.setOnKeyReleased(e -> {
+            if (!inMenu) {
+                plateforme.handleKeyRelease(e);
             }
         });
 
@@ -296,13 +307,12 @@ public class BreakOut extends Application {
 
             }
             if (bossFight) {
-                if (BFPhase1.bossFight(gc, loop)) {
+                if (BFPhase1.bossFight(gc, loop, balle, isPaused)) {
                     resetGame(true);
                 }
             } else {
                 Brick.display(gc);
             }
-
             // Dessiner de la balle, des briques et de la plateforme
             if (!Balle.isStuck() && !isPaused) {
                 balle.drawAnimation(gc, loop);
@@ -310,6 +320,7 @@ public class BreakOut extends Application {
                 balle.draw(gc);
             }
             plateforme.draw(gc);
+
             if (finalFlash.isStart()) {
                 if (!isPaused) {
                     finalFlash.drawAnimation(gc, loop);
@@ -321,17 +332,35 @@ public class BreakOut extends Application {
             MenuPause.drawPauseButton(gc, width - 30, 10);
             if (isPaused) {
                 MenuPause.drawPauseMenu(gc);
-            }
-            if (inMenu && inWhichMenu == 5) {
-                GameManager.pauseGame();
-                MenuGameOver.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
-            }
-            // Gérer les collisions
-            if (!isPaused) {
+
+                // ! AU CAS OU A LA PLACE DU CODE DU BAS
+                // MenuPause.drawPauseMenu(gc);
+                // }
+                // if (inMenu && inWhichMenu == 5) {
+                // GameManager.pauseGame();
+                // MenuGameOver.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
+                // }
+                // // Gérer les collisions
+                // if (!isPaused) {
+                // CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc,
+                // effect);
+                // CollisionManager.handlePlatformCollision(balle, plateforme);
+                // CollisionManager.handleWallCollisions(balle, width);
+                // CollisionManager.handleGroundCollision(balle, plateforme);
+                // }
+
+                // !
+            } else {
+                plateforme.move(); // déplacement de la plateforme
+                // Gérer les collisions
                 CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
                 CollisionManager.handlePlatformCollision(balle, plateforme);
                 CollisionManager.handleWallCollisions(balle, width);
                 CollisionManager.handleGroundCollision(balle, plateforme);
+            }
+            if (inMenu && inWhichMenu == 5) {
+                GameManager.pauseGame();
+                MenuGameOver.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
             }
 
         } else {

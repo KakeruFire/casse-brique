@@ -28,6 +28,7 @@ public class GameManager {
                 Balle.setIsStuck(true);
                 StartWithBalle.setIsMoving(false);
                 balle.replaceBall();
+                plateforme.reset();
             }
         }
     }
@@ -59,6 +60,8 @@ public class GameManager {
         Balle.setIsStuck(true);
         StartWithBalle.setIsMoving(false);
         balle.replaceBall();
+        plateforme.reset();
+        BreakOut.setLoop(0);
 
     }
 

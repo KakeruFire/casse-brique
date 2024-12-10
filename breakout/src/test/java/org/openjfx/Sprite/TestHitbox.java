@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.Sprite;
 
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;

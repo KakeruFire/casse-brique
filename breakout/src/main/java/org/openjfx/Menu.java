@@ -83,13 +83,12 @@ public abstract class Menu {
     /**
      * Gère le clic sur le bouton de retour pour naviguer dans les menus.
      * 
-     * @param btnRetour Le bouton de retour.
      * @param mouseX    La position X du clic de la souris.
      * @param mouseY    La position Y du clic de la souris.
      */
     public static void handleRetourClick(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            retour(mouseX, mouseY);
+            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
         }
     }
 
