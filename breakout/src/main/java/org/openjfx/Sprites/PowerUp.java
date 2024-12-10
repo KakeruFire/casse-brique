@@ -253,7 +253,6 @@ public class PowerUp extends Sprite {
             return false;
         } else {
             loopStart++;
-            System.out.println(loopStart);
             if (this.loopStart == (this.loopStop + duration)) {
                 this.deactivate();
                 BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
