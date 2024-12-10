@@ -403,7 +403,7 @@ public class Menu {
      * 
      * @param gc Contexte graphique où le bouton sera dessiné.
      */
-    public void drawPauseButton(GraphicsContext gc) {
+    public void drawPauseButton(GraphicsContext gc, int x, int y) {
         // Affichage de "Pause" à droite
         btnPause.draw(gc, "Pause", "#808080");
     }
