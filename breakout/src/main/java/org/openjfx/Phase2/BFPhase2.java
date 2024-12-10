@@ -52,8 +52,8 @@ public class BFPhase2 {
 
     public static void initializeEnemies() {
         // Ajoutez des ennemis avec différentes positions
-        enemies.add(new Enemy(100, 50, 50, 50, "enemy.png", 1, new Hitbox(, currentTime, playerDim, playerDim)));
-        enemies.add(new Enemy(200, 50, 50, 50, "enemy.png", 1)); 
+        enemies.add(new Enemy(100, 50, 50, 50, "enemy.png", 1, new Hitbox(100, 50, 50, 50)));
+        enemies.add(new Enemy(200, 50, 50, 50, "enemy.png", 1, new Hitbox(100, 50, 50, 50))); 
     }
 
     public static void bossFight(GraphicsContext gc){
@@ -67,15 +67,15 @@ public class BFPhase2 {
             if(s != null){
                 s.move();
                 s.drawHitbox(gc);
-                /*if(s.isCollide(enemies.)){
+                //if(s.isCollide()){
 
-                }*/
+                //}
                 if(s.isOutOfScreen()){
                     s.kill();
                 }
             }
         }
-        if(currentTime % 1000 == 0){
+        if(currentTime % 800 == 0){
             initializeEnemies();
         }
         Enemy.updateEnemies(gc, currentTime);

@@ -17,8 +17,8 @@ public class Enemy extends Sprite {
     private static ArrayList<Projectile> allEnemiesProjectiles = new ArrayList<Projectile>();
 
     // Constructeur
-    public Enemy(int x, int y, int width, int height, String image, int speed, Hitbox hit){
-        super(x, y, width, height, image, hit);
+    public Enemy(int x, int y, int width, int height, String image, int speed){
+        super(x, y, width, height, image);
         this.speed = speed;
     }
 
@@ -76,16 +76,22 @@ public class Enemy extends Sprite {
         }
     }
 
+    /**
+     * Méthode qui supprime le sprite de allProjectile
+     */
+    /*public void kill(){
+        .remove(this);
+    }*/
+
     public boolean isOutOfScreen(){
         return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
                 || this.posY > BreakOut.getScreenHeight();
     }
 
     public void collisionEnemy(){
-        for (int i = 0; i < allEnemies.size(); i++) {
-            if (Projectile.isCollide()){
-                allEnemies.get(i).kill();
-                allEnemiesProjectiles.get(i).kill();
+        for (Enemy enemy : allEnemies) {
+            if (this.hitbox.isCollide(enemy)){
+                enemy.kill();
             }
         }
     }
@@ -102,7 +108,9 @@ public class Enemy extends Sprite {
             }else{
                 enemy.moveDown(); // Déplacer les ennemis
             }
-            
+            if(enemy.collided){
+                
+            }
 
             enemy.draw(gc);
             if(enemy.isOutOfScreen()){

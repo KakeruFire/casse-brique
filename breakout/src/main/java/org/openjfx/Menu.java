@@ -11,7 +11,7 @@ import org.openjfx.Sprites.Button;
 /**
  * La classe Menu gère les différents menus d'une application JavaFX, notamment
  * :
- * le menu principal, le menu des mondes, le menu de sélection des niveaux et le
+ * le menu principal, le menu des mondes, le menu de sélection des niveaux, le menu de pause et le
  * menu de fin de partie.
  *
  * <p>
@@ -21,25 +21,6 @@ import org.openjfx.Sprites.Button;
  * </p>
  *
  * <p>
- * Les principales fonctionnalités de cette classe incluent :
- * </p>
- * <ul>
- * <li><strong>drawMenuPrinc(GraphicsContext gc)</strong> : Affiche le menu
- * principal avec les boutons "Jouer" et "Quitter".</li>
- * <li><strong>drawWorldMenu(GraphicsContext gc)</strong> : Affiche le menu de
- * sélection des mondes avec les boutons pour chaque monde et un bouton de
- * retour.</li>
- * <li><strong>drawLvlMenu(GraphicsContext gc)</strong> : Affiche le menu de
- * sélection des niveaux avec les boutons pour chaque niveau et un bouton de
- * retour.</li>
- * <li><strong>drawGameOverMenu(GraphicsContext gc, boolean isGameOver)</strong>
- * : Affiche le menu de fin de jeu selon l'état du jeu (victoire ou
- * défaite).</li>
- * <li><strong>handleClick(double mouseX, double mouseY)</strong> : Gère les
- * clics de la souris en fonction du menu actuellement affiché.</li>
- * </ul>
- *
- * <p>
  * Les boutons sont centrés dans l'interface et peuvent être ajustés en
  * modifiant
  * les dimensions prédéfinies dans la classe, comme la largeur et la hauteur des
@@ -47,7 +28,7 @@ import org.openjfx.Sprites.Button;
  * </p>
  * 
  * @author Catherine Lin
- * @version 3.1
+ * @version 4.0
  */
 public class Menu {
 
@@ -70,6 +51,12 @@ public class Menu {
     public int getInWichWorld() {
         return inWichWorld;
     }
+
+    /**
+     * Méthode qui permet d'obtenir le bouton Pause incrusté dans la scoreBar
+     * 
+     * @return le bouton Pause
+     */
     public Button getBtnPause() {
         return btnPause;
     }
@@ -133,7 +120,6 @@ public class Menu {
      * 
      * @param mouseX      La position X de la souris lors du clic.
      * @param mouseY      La position Y de la souris lors du clic.
-     * @param inWhichMenu Le menu actif au moment de l'appel de la méthode.
      */
     public void retour(double mouseX, double mouseY) {
         if (BreakOut.getInWhichMenu() == 3) { // On est dans Menu Monde 2 (niveaux)
@@ -416,10 +402,8 @@ public class Menu {
      * pour indiquer l'état du jeu (en pause).
      * 
      * @param gc Contexte graphique où le bouton sera dessiné.
-     * @param x  Coordonnée X où le bouton de pause sera affiché.
-     * @param y  Coordonnée Y où le bouton de pause sera affiché.
      */
-    public void drawPauseButton(GraphicsContext gc, double x, double y) {
+    public void drawPauseButton(GraphicsContext gc) {
         // Affichage de "Pause" à droite
         btnPause.draw(gc, "Pause", "#808080");
     }
