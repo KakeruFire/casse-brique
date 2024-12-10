@@ -4,13 +4,12 @@ import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Button;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
 
 public class MenuPrincipale extends Menu {
 
     // Création des boutons du menu principal
-    static Button btnPlay = new Button((width - btnWidth) / 2, 300, btnWidth, btnHeight);
-    static Button btnQuit = new Button((width - btnWidth) / 2, 400, btnWidth, btnHeight);
+    static Button btnPlay = new Button((width - (2 * btnWidth + 30)) / 2, 450, btnWidth, btnHeight);
+    static Button btnQuit = new Button((width - (2 * btnWidth + 30)) / 2 + btnWidth + 30, 450, btnWidth, btnHeight);
 
     /**
      * Gère les clics dans le menu principal pour démarrer le jeu ou quitter le jeu.
@@ -33,11 +32,10 @@ public class MenuPrincipale extends Menu {
      *
      * @param gc Le contexte graphique utilisé pour dessiner le menu (principal).
      */
-    public static void drawMenuPrinc(GraphicsContext gc) {
-        gc.setFill(Color.web("#F3B391"));
-        gc.fillRect(0, 0, width, height);
-        btnPlay.draw(gc, "Jouer", "#402E2A");
-        btnQuit.draw(gc, "Quitter", "#402E2A");
+    static public void drawMenuPrinc(GraphicsContext gc) {
+        btnPlay.draw(gc, "Jouer", "#FFFFFF");
+        btnQuit.draw(gc, "Quitter", "#FFFFFF");
     }
+
 
 }

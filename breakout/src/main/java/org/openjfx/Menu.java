@@ -54,8 +54,25 @@ public abstract class Menu {
     public final static int btnWidth = width / 5;
     public final static int btnHeight = height / 10;
 
+    protected static double menuWidth = width / 3.0; // Largeur du menu
+    protected static double menuHeight = height / 2.0; // Hauteur du menu
+    protected static double arcSize = 30; // Taille des coins arrondis
+
+    // Dimension de la boîte centrale
+    protected static double boxWidth = width * 0.6;
+    protected static double boxHeight = height * 0.5;
+    protected static double boxX = (width - boxWidth) / 2;
+    protected static double boxY = (height - boxHeight) / 2;
+
+    // Dimension de certains boutons
+    protected static double btnSpacing = boxHeight * 0.1;
+    protected static double btnMenuHeight = boxHeight * 0.15 - 5;
+    protected static double btnMenuWidth = boxWidth * 0.6;
+    protected static double btnX = (width - btnWidth) / 2 - 75;
+    protected static double btnYStart = boxY + boxHeight * 0.4;
+
     // Création du bonton Retour utilisé dans plusieurs menus
-    protected static Button btnRetour = new Button(10, 150, btnWidth - 50, btnHeight - 20);
+    static Button btnRetour = new Button((width - btnWidth) / 2 - 50, 210, btnWidth - 177, btnHeight - 53, "back.png");
 
     // Espaces entre colonnes et lignes pour les boutons des niveaux
     protected static int gapX = 20; // Espace entre les colonnes
@@ -64,12 +81,12 @@ public abstract class Menu {
     /**
      * Gère le clic sur le bouton de retour pour naviguer dans les menus.
      * 
-     * @param mouseX    La position X du clic de la souris.
-     * @param mouseY    La position Y du clic de la souris.
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
      */
     public static void handleRetourClick(double mouseX, double mouseY) {
-        if(btnRetour.isButtonClicked(mouseX, mouseY)){
-            if(BreakOut.getInWhichMenu() == 1){
+        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
+            if (BreakOut.getInWhichMenu() == 1) {
                 BreakOut.setInWhichMenu(0);
                 return;
             }

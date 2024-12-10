@@ -4,14 +4,10 @@ import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Button;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
 
 public class MenuMonde extends Menu {
 
     private static int inWichWorld; // Informe dans quel monde on est
-
-    // Création du bonton Retour utilisé dans plusieurs menus
-    static Button btnRetour = new Button(10, 150, btnWidth - 50, btnHeight - 20);
     // Création des boutons du menu des mondes
     static Button btnMUn = new Button((width - btnWidth) / 2, 250, btnWidth, btnHeight);
     static Button btnMDeux = new Button((width - btnWidth) / 2, 350, btnWidth, btnHeight);
@@ -52,12 +48,12 @@ public class MenuMonde extends Menu {
      * @param gc Le contexte graphique utilisé pour dessiner le menu (des mondes).
      */
     public static void drawWorldMenu(GraphicsContext gc) {
-        gc.setFill(Color.web("#F3B391"));
-        gc.fillRect(0, 0, width, height);
-        btnMUn.draw(gc, "Monde 1", "#402E2A");
-        btnMDeux.draw(gc, "Monde 2", "#402E2A");
-        btnMTrois.draw(gc, "Monde 3", "#402E2A");
-        btnRetour.draw(gc, "Retour", "#402E2E");
+        btnMUn.draw(gc, "Monde 1", "#FFFFFF");
+        btnMDeux.draw(gc, "Monde 2", "#FFFFFF");
+        btnMTrois.draw(gc, "HARDCORE", "#FFFFFF"); 
+        btnRetour.setPosX((width-btnWidth)/2 - 50);
+        btnRetour.draw(gc, "","#402E2E");
     }
+
 
 }

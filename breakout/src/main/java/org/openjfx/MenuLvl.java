@@ -5,7 +5,6 @@ import org.openjfx.Main.GameManager;
 import org.openjfx.Sprites.Button;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
 
 public class MenuLvl {
     // Largeur et Hauteur de l'écran de jeu
@@ -62,7 +61,7 @@ public class MenuLvl {
     public static void displayLvlBtns(GraphicsContext gc) {
         for (int i = 0; i < lvlBtns.length; i++) {
             Button lvlBtn = lvlBtns[i];
-            lvlBtn.draw(gc, String.valueOf(i + 1), "#402E2A");
+            lvlBtn.draw(gc, String.valueOf(i + 1), "#FFFFFF");
         }
     }
 
@@ -86,9 +85,10 @@ public class MenuLvl {
      * @param gc Le contexte graphique utilisé pour dessiner le menu (des niveaux).
      */
     public static void drawLvlMenu(GraphicsContext gc, int inWhichMenu) {
-        gc.setFill(Color.web("#F3B391"));
-        gc.fillRect(0, 0, width, height);
-        btnRetour.draw(gc, "Retour", "#402E2E");
+        displayLvlBtns(gc); // Les boutons des niveaux seront débloqués ou pas au fur et à mesure
+        btnRetour.setPosX((width - btnWidth) / 2 - 150);
+        btnRetour.draw(gc, "", "#402E2E");
+
         if (inWhichMenu == 4) { // Si on est dans le menu des niveaux du monde 3
             MenuBoss.btnBoss.setDisable(false);
             MenuBoss.btnBoss2.setDisable(false);
