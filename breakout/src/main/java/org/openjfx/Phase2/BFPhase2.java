@@ -16,15 +16,14 @@ public class BFPhase2 {
     private static Boss boss = new Boss();
     private static ArrayList<Enemy> enemies = Enemy.getAllEnemies();
     private static long currentTime = 0;
-    private static final int playerDim = 50; //Dimension du joueur
-    private static Sprite player = new Sprite(0, 0, playerDim, playerDim, "cake.png", new Hitbox(playerDim/2, playerDim/2, playerDim/4, playerDim/4));
+    private static Player player = new Player();
 
     // ! GETTER
 
     public static Boss getBoss() {
         return boss;
     }
-    public static Sprite getPlayer() {
+    public static Player getPlayer() {
         return player;
     }
     public static void setCurrentTime(long currentTime) {
@@ -43,6 +42,7 @@ public class BFPhase2 {
      */
     public static void reset(){
         currentTime = 0;
+        player.reset();
         enemies.clear();
         //TODO le faire pour le reste
         Shooter.reset();
@@ -50,8 +50,7 @@ public class BFPhase2 {
 
     public static void draw(GraphicsContext gc){
         //origin.drawHitbox(gc);
-        player.draw(gc);
-        player.drawHitbox(gc);
+        player.draw(gc, currentTime);
     }
 
     public static void drawBoss(GraphicsContext gc){

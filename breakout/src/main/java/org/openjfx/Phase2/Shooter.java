@@ -2,7 +2,9 @@ package org.openjfx.Phase2;
 
 import java.util.ArrayList;
 
+import org.openjfx.Score;
 import org.openjfx.Main.BreakOut;
+import org.openjfx.Main.GameManager;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.Sprites.Sprite;
 
@@ -10,7 +12,7 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class Shooter {
 
-    private static Sprite player = BFPhase2.getPlayer();
+    private static Player player = BFPhase2.getPlayer();
     private static Boss2 boss = new Boss2(BreakOut.getScreenWidth()/2 - Boss2.getbossWidth()/2, 50);//Le boss
     private static long currentTime = 0;//Le nombre de tour de bouble interne
     private static ArrayList<Projectile> playerProjectile = new ArrayList<>();
@@ -28,9 +30,10 @@ public class Shooter {
     private static Projectile cross = new Projectile(0, 0, projectileDimension, projectileDimension, projectileSpeed*4, 0, "projectile/orb.png");
     private static Projectile circle = new Projectile(0, 0, projectileDimension, projectileDimension, projectileSpeed, 0, "projectile/orb2.png");
     private static Projectile tracker = new Projectile(0, 0, (int) (projectileDimension*1.5), (int) (projectileDimension*1.5), projectileSpeed, 0, "projectile/orb3.png");
-
+    private static Projectile tracker2 = new Projectile(0, 0, (int) (projectileDimension*1.5), (int) (projectileDimension*1.5), projectileSpeed*2, 0, "projectile/orb.png");
+    
     private static int crossAngle = 0; //Angle des projectiles en croix de la première phase
-    private static int circleAngle = 0;
+    private static int circleAngle = 360; //Angle des projectiles circulaires de la deuxième phase
 
     public static Boss2 getBoss() {
         return boss;
@@ -68,7 +71,7 @@ public class Shooter {
     public static void reset(){
         currentTime = 0;
         crossAngle = 0;
-        circleAngle = 0;
+        circleAngle = 360;
         cross.setSpeed(projectileSpeed*4);
         Projectile.getAllProjectile().clear();
         playerProjectile.clear();
@@ -131,13 +134,27 @@ public class Shooter {
      * Méthode qui fait tiré les projectiles de la phase 2
      */
     private static void phase2(){
+
+        //Tir circulaire en spirale
         if(currentTime % 75 == 0){
 
             circle.circle(40, bossCord[0], bossCord[1], circleAngle);
         }
-        circleAngle++;
-        if(circleAngle == 360){
-            circleAngle = 0;
+        circleAngle--;
+        if(circleAngle == 0){
+            circleAngle = 360;
+        }
+        //Tir verticaux ciblé
+        if(currentTime % 200 == 0){
+            //tracker du milieu
+            tracker2.track(bossCord[0], 0.1, player.getHitbox());
+            tracker2.shoot(bossCord[0], 0.1);
+            //tracker du côté droit
+            tracker2.track(3*BreakOut.getScreenWidth()/4, 0.1, player.getHitbox());
+            tracker2.shoot(3*BreakOut.getScreenWidth()/4, 0.1);
+            //tracker du côté gauche
+            tracker2.track(BreakOut.getScreenWidth()/4, 0.1, player.getHitbox());
+            tracker2.shoot(BreakOut.getScreenWidth()/4, 0.1);
         }
     }
     /**
@@ -186,8 +203,12 @@ public class Shooter {
                 project.move();
                 //Collision avec le  joueur
                 if(project.isCollide(player)){
-                    project.kill();
-                    BreakOut.getInstance().perteDeVies();
+                    
+                    if(!player.isInvincible()){
+                        player.getShooted(currentTime);
+                        project.kill();
+                        BreakOut.getInstance().perteDeVies();
+                    }
                 }
             }
         }
@@ -197,13 +218,20 @@ public class Shooter {
      * @param gc le GraphicsContext ou les projectiles seront affichés
      */
     public static void shooter(GraphicsContext gc){
+        
         if(!BreakOut.getIsPaused()){
             currentTime++;
         }
+        player.resetInvincibility(currentTime);
         playerShoot(gc);
         handleBossShoot(gc);
 
         draw(gc);
+        //Si le boss meurs on gagne
+        if(boss.getHp() == 0){
+            GameManager.resetGame(new Score(), true);
+            return;
+        }
         
     }
     /**
@@ -213,5 +241,6 @@ public class Shooter {
     public static void draw(GraphicsContext gc){
         //boss.drawHitbox(gc);
         boss.draw(gc);
+        player.draw(gc, currentTime);
     }
 }

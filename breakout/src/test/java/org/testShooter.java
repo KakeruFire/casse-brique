@@ -22,7 +22,7 @@ public class testShooter {
         Shooter.reset();
         assertTrue(Shooter.getCurrentTime() == 0);
         assertTrue(Shooter.getCrossAngle() == 0);
-        assertTrue(Shooter.getCircleAngle() == 0);
+        assertTrue(Shooter.getCircleAngle() == 360);
         assertTrue(Shooter.getCross().getSpeed() == Shooter.getProjectilespeed()*4);
         //TODO les clear
     }
