@@ -15,9 +15,6 @@ public class MenuLvl {
     public final static int btnWidth = width / 5;
     public final static int btnHeight = height / 10;
 
-    // Création du bonton Retour utilisé dans plusieurs menus
-    static Button btnRetour = new Button(10, 150, btnWidth - 50, btnHeight - 20);
-
     // Espaces entre colonnes et lignes pour les boutons des niveaux
     int gapX = 20; // Espace entre les colonnes
     int gapY = 15; // Espace entre les lignes
@@ -85,9 +82,9 @@ public class MenuLvl {
      * @param gc Le contexte graphique utilisé pour dessiner le menu (des niveaux).
      */
     public static void drawLvlMenu(GraphicsContext gc, int inWhichMenu) {
-        displayLvlBtns(gc); // Les boutons des niveaux seront débloqués ou pas au fur et à mesure
-        btnRetour.setPosX((width - btnWidth) / 2 - 150);
-        btnRetour.draw(gc, "", "#402E2E");
+        
+        Menu.btnRetour.setPosX((width - btnWidth) / 2 - 150);
+        Menu.btnRetour.draw(gc, "", "#402E2E");
 
         if (inWhichMenu == 4) { // Si on est dans le menu des niveaux du monde 3
             MenuBoss.btnBoss.setDisable(false);
