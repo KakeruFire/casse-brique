@@ -9,8 +9,16 @@ import org.openjfx.Sprites.StartWithBalle;
 
 public class GameManager {
 
-    public static void resetGame(Score score, boolean won) {
-        score.onGameOver(); // Met à jour le score final
+    /**
+     * Réinitialise le jeu, met à jour le score et passe au menu de fin.
+     * 
+     * @param score L'objet Score à mettre à jour.
+     * @param won Indique si le joueur a gagné ou perdu.
+     * @param monde Le nom du monde actuel.
+     * @param niveau Le nom du niveau actuel.
+     */
+    public static void resetGame(Score score, boolean won, String monde, String niveau) {
+        score.onGameOver(monde, niveau); // Met à jour le score final pour le monde et niveau spécifiques
         BreakOut.getInstance().setLoop(0); // Remet le compteur de boucle à zéro
         BreakOut.setInMenu(true); // Retourne dans le menu
         BreakOut.setInWhichMenu(5); // Passe au menu Game Over
@@ -35,11 +43,11 @@ public class GameManager {
     public static void chargerNiveau() {
         // Charger le niveau actuel
         resumeGame();
-        if(BreakOut.isBossFight()){
-            //Initialisation de la phase1 du bossFight
+        if (BreakOut.isBossFight()) {
+            // Initialisation de la phase 1 du bossFight
             BFPhase1.reset();
-        }else{
-            //TODO
+        } else {
+            // TODO
         }
         int indexLvl = BreakOut.getCurrentLvl();
         BreakOut.resetNbDeVies();
@@ -59,14 +67,13 @@ public class GameManager {
         Balle.setIsStuck(true);
         StartWithBalle.setIsMoving(false);
         balle.replaceBall();
-
     }
 
     public static void pauseGame() {
         BreakOut.setIsPaused(true);
     }
-    public static void resumeGame(){
+
+    public static void resumeGame() {
         BreakOut.setIsPaused(false);
     }
-
 }

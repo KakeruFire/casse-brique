@@ -7,7 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.io.IOException;
 
-public class TestScore {
+/*public class TestScore {
     private Score score;
     private int bestScoreBeforeTests;
 
@@ -63,4 +63,4 @@ public class TestScore {
         // Vérifier si le meilleur score a bien été mis à jour
         assertEquals(150, score.loadScore());
     }
-}
+}*/

@@ -3,6 +3,7 @@ package org.openjfx.Main;
 import org.openjfx.Levels;
 import org.openjfx.Menu;
 import org.openjfx.Score;
+import org.openjfx.ScoreManager;
 import org.openjfx.Sound;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
@@ -56,6 +57,8 @@ public class BreakOut extends Application {
     // Initialisation du NbDeVies
     private static int NbDeVies = 3;
 
+    // Gère les meilleurs scores
+    private static ScoreManager scoreManager; 
 
     private Canvas canvas;
     public static int getNbDeVies() {
@@ -192,6 +195,10 @@ public class BreakOut extends Application {
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
+
+        scoreManager = new ScoreManager();
+        scoreManager.loadScores(); // Charger les meilleurs scores
+
         // * Chargement et lecture de la musique d'ouverture
         ost.loopMusic(0); // Joue la musique d'intro ou du menu principal
 
@@ -202,9 +209,6 @@ public class BreakOut extends Application {
         // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
-
-        // * Chargement du meilleur score à partir d'un fichier ou d'une base de données
-        System.out.println("Meilleur score chargé: " + sc.loadScore());
 
         // * Initialisation du menu principal
         menu = new Menu();
@@ -346,7 +350,12 @@ public class BreakOut extends Application {
     }
 
     public void resetGame(boolean won) {
-        GameManager.resetGame(sc, won);
+        if (won) {
+            scoreManager.updateHighScore("Monde"+Integer.toString(inWhichMenu), "Niveau"+Integer.toString(getCurrentLvl()),sc.getScore());
+        }
+        GameManager.resetGame(sc, won,"Monde"+Integer.toString(inWhichMenu),"Niveau"+Integer.toString(getCurrentLvl()));
+        NbDeVies = 3; // Réinitialiser les vies
+        sc.resetScore(); // Réinitialiser le score
     }
 
     public void reloadLevel(Balle balle, Plateforme plat, boolean lose) {

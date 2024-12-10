@@ -60,6 +60,7 @@ public class Menu {
     public final int btnHeight = height / 10;
 
     private int inWichWorld; // Informe dans quel monde on est
+    private int inWichLevel; // Informe dans quel monde on est
 
     /**
      * Méthode qui permet d'obtenir la valeur de inWichWorld qui informe dans quel
@@ -70,6 +71,11 @@ public class Menu {
     public int getInWichWorld() {
         return inWichWorld;
     }
+
+    public int getInWichLevel() {
+        return inWichLevel;
+    }
+
     public Button getBtnPause() {
         return btnPause;
     }

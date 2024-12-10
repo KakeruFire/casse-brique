@@ -1,6 +1,8 @@
 package org.openjfx;
 import java.io.FileReader;
 import java.io.IOException;
+
+import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Brick;
 
 import java.util.Random;
@@ -201,4 +203,5 @@ public class Levels {
             }
         }
     }
+
 }
