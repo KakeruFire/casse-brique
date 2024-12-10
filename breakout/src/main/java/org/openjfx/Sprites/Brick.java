@@ -50,6 +50,8 @@ public class Brick extends BallCollider{
     private long loopStart = -1; //tour de boucle quand la balle est devenu invincible
     private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
 
+    private PowerUp powerup;
+
     /**
      * Constructeur de la classe Brick.
      * Initialise tous les attributs d'instance de Brick et de Sprite.
@@ -143,6 +145,7 @@ public class Brick extends BallCollider{
     public void setInvincible(boolean b) {
         this.invincible = b;
     }
+
     /**
      * Méthode qui permet d'obtenir le champ allBrick
      * 
@@ -220,8 +223,17 @@ public class Brick extends BallCollider{
             for (int j = 0; j < Levels.getBrickCols(); j++) {
 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY , brickWidth, brickHeight); //Affichage de l'image de la brique
-                    //allBrick[i][j].drawH(gc);
+                    // Affichage de l'image de la brique
+                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth,
+                            brickHeight);
+
+                    // Vérifier si la brique a un PowerUp
+                    if (allBrick[i][j].hasPowerUp()) {
+                        PowerUp powerUp = allBrick[i][j].getPowerUp();
+                        if (powerUp != null) {
+                            gc.drawImage(powerUp.getImage(), allBrick[i][j].posX + 30, allBrick[i][j].posY, 20, 20);
+                        }
+                    }
                 }
             }
         }
@@ -281,4 +293,24 @@ public class Brick extends BallCollider{
             this.resetInvincible();
         }
     }
+
+    public PowerUp releasePowerUp() {
+        PowerUp temp = powerup;
+        powerup = null; // Le power-up est libéré
+
+        return temp;
+    }
+
+    public boolean hasPowerUp() {
+        return powerup != null;
+    }
+
+    public void setPowerUp(PowerUp powerUp) {
+        this.powerup = powerUp;
+    }
+
+    public PowerUp getPowerUp() {
+        return powerup;
+    }
+
 }

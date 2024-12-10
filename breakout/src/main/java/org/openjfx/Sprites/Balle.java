@@ -1,6 +1,5 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.IA.IAPlateforme;
 import org.openjfx.Main.BreakOut;
 
 public class Balle extends AnimatedSprite {
@@ -9,8 +8,6 @@ public class Balle extends AnimatedSprite {
     private int vy;
     private int vx;
     private int speed;
-    //private int vmin;
-    //private int vmax;
     private static boolean isStuck = true;
 
     /**

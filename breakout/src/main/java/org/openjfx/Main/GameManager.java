@@ -42,7 +42,7 @@ public class GameManager {
      */
     public static void resetGame(Score score, boolean won) {
         score.onGameOver(); // Met à jour le score final
-        BreakOut.getInstance().setLoop(0); // Remet le compteur de boucle à zéro
+        BreakOut.setLoop(0); // Remet le compteur de boucle à zéro
         BreakOut.setInMenu(true); // Retourne dans le menu
         BreakOut.setInWhichMenu(5); // Passe au menu Game Over
         BreakOut.setIsGameOver(!won); // Met à jour l'état de victoire/défaite
@@ -99,13 +99,15 @@ public class GameManager {
             BreakOut.setGameStarted(true); // Marque le jeu comme démarré
             BreakOut.setInMenu(false); // Sort du menu
         }
-        Balle balle = BreakOut.getInstance().getBalle(); // Obtient la balle du jeu
-        Plateforme plateforme = BreakOut.getInstance().getPlat(); // Obtient la plateforme du jeu
-        balle.resetPosition(plateforme); // Replace la balle à la position initiale
-        balle.updatePosition(plateforme); // Synchronise la position de la balle avec la plateforme
-        Balle.setIsStuck(true); // La balle reste collée à la plateforme
-        StartWithBalle.setIsMoving(false); // La balle n'est pas en mouvement
-        balle.replaceBall(); // Réinitialise la position de la balle 
+        Balle balle = BreakOut.getInstance().getBalle();
+        Plateforme plateforme = BreakOut.getInstance().getPlat();
+        plateforme.setWidth(Plateforme.getPWidth());
+        BreakOut.getInstance().getActivePowerUps().clear();
+        balle.resetPosition(plateforme);
+        balle.updatePosition(plateforme);
+        Balle.setIsStuck(true);
+        StartWithBalle.setIsMoving(false);
+        balle.replaceBall();
         plateforme.reset();
         BreakOut.setLoop(0);
 

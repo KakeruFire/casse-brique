@@ -2,8 +2,6 @@ package org.openjfx.IA;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openjfx.IA.ReseauNeuronal;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 
