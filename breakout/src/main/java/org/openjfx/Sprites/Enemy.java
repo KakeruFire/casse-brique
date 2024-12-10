@@ -26,7 +26,7 @@ public class Enemy extends Sprite {
     /**
      * Méthode qui renvoie la liste des ennemis.
      * 
-     * @return la liste des ennemis
+     * @return la liste des ennemis.
      */
     public static ArrayList<Enemy> getAllEnemies() {
         return allEnemies;
@@ -35,7 +35,7 @@ public class Enemy extends Sprite {
     /**
      * Méthode qui renvoie la vitesse.
      * 
-     * @return l'entier qui représente la vitesse
+     * @return l'entier qui représente la vitesse.
      */
     public int getSpeed() {
         return speed;
@@ -44,7 +44,7 @@ public class Enemy extends Sprite {
     /**
      * Méthode qui renvoie la liste des projectiles des ennemis.
      * 
-     * @return la liste des projectiles des ennemis
+     * @return la liste des projectiles des ennemis.
      */
     public static ArrayList<Projectile> getAllEnemiesProjectiles() {
         return allEnemiesProjectiles;
@@ -53,7 +53,7 @@ public class Enemy extends Sprite {
     /**
      * Méthode qui renvoie le booléen isStopped.
      * 
-     * @return le booléen qui dit si les ennemis sont stoppés
+     * @return le booléen qui dit si les ennemis sont stoppés.
      */
     public boolean isStopped() {
         return isStopped;
@@ -62,7 +62,7 @@ public class Enemy extends Sprite {
     /**
      * Méthode qui change la valeur de isStopped.
      * 
-     * @param isStopped nouvelle valeur de isStopped
+     * @param isStopped nouvelle valeur de isStopped.
      */
     public void setStopped(boolean isStopped) {
         this.isStopped = isStopped;
@@ -71,7 +71,7 @@ public class Enemy extends Sprite {
     /**
      * Méthode qui renvoie stopTime.
      * 
-     * @return le numéro de loop dans lequel l'ennemi est arrêté
+     * @return le numéro de loop dans lequel l'ennemi est arrêté.
      */
     public long getStopTime() {
         return stopTime;
@@ -102,7 +102,7 @@ public class Enemy extends Sprite {
     /**
      * Stoppe l'ennemi.
      * 
-     * @param currentTime le loop dans lequel on stoppe l'ennemi
+     * @param currentTime le loop dans lequel on stoppe l'ennemi.
      */
     public void stop(long currentTime){
         this.isStopped = true;
@@ -112,10 +112,10 @@ public class Enemy extends Sprite {
 
     /**
      * Méthode de déplacement qui après que l'ennemi est stoppé, on le déplace 
-     * vers la gauche ou vers la droite en fonction de sa position dans le jeu
+     * vers la gauche ou vers la droite en fonction de sa position dans le jeu.
      * 
      * @param gc Le contexte graphique utilisé pour dessiner.
-     * @param currentTime le numéro de loop
+     * @param currentTime le numéro de loop dans lequel on déplace les ennemies hors de l'écran.
      */
     public void moveEnemiesOutOfScreen(GraphicsContext gc, long currentTime){
         if(isStopped && currentTime % (stopTime + 300) == 0){
@@ -143,7 +143,7 @@ public class Enemy extends Sprite {
     }
 
     /**
-     * Méthode de collision du projectile avec l'ennemi
+     * Méthode de collision du projectile avec l'ennemi.
      */
     public void collisionEnemy(){
         for (Enemy enemy : allEnemies) {
@@ -170,9 +170,6 @@ public class Enemy extends Sprite {
                 }
             }else{
                 enemy.moveDown(); // Déplacer les ennemis
-            }
-            if(enemy.collided){
-                
             }
 
             enemy.draw(gc);
