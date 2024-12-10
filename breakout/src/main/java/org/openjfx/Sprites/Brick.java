@@ -76,31 +76,6 @@ public class Brick extends BallCollider{
     }
 
     /**
-     * Constructeur de la classe Brick avec Powerup.
-     * Initialise tous les attributs d'instance de Brick et de Sprite.
-     * 
-     * @param posX       un entier qui est la position en x de la brique
-     * @param posY       un entier qui est la position en x de la brique
-     * @param resistance un entier qui est la resistance de la brique
-     * @param imageName  un String qui est le nom de l'image de la brique
-     * @param powerup    un Powerup attitre a la brique
-     */
-    public Brick(int posX, int posY, int resistance, String imageName, PowerUp powerup) {
-        super(posX, posY, brickWidth, brickHeight,
-                (imageName.equals("Bricks/unbreakableBrick.png") ? imageName : imageName + resistance + ".png"));
-        if (resistance < -1) {
-            resistance = -1;
-        }
-        this.resistance = resistance;
-        if (resistance == -1) {
-            this.invincible = true;
-        } else {
-            brickImage = new String[] { imageName + 1 + ".png", imageName + 2 + ".png", imageName + 3 + ".png" };
-        }
-        this.powerup = powerup;
-    }
-
-    /**
      * Méthode qui permet d'obtenir gap qui est l'espace entre les briques
      * 
      * @return gap un entier
@@ -264,6 +239,7 @@ public class Brick extends BallCollider{
         }
 
     }
+
     /**
      * informe si la brique est 'morte' (détruite -> résistance à 0)
      * 

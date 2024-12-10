@@ -52,8 +52,8 @@ public abstract class BallCollider extends Sprite{
         int w = Math.max(lRWidth, this.width/4);
         
         int cWidth = w/2;
-        int c = (this.posX + this.width) - cWidth;
-        int d = (this.posY + this.height) - lRHeight;
+        double c = (this.posX + this.width) - cWidth;
+        double d = (this.posY + this.height) - lRHeight;
 
         up = new Hitbox(this.posX, this.posY, this.width, this.height/2);
         down = new Hitbox(this.posX, this.posY + this.height/2, this.width, this.height/2);
@@ -127,7 +127,7 @@ public abstract class BallCollider extends Sprite{
      * @param posX un entier qui est la nouvelle position en x
      */
     @Override
-    public void setPosX(int posX){
+    public void setPosX(double posX){
         super.setPosX(posX);
         this.initHitboxes();
     }
@@ -136,7 +136,7 @@ public abstract class BallCollider extends Sprite{
      * @param posY un entier qui est la nouvelle position en y
      */
     @Override
-    public void setPosY(int posY){
+    public void setPosY(double posY){
         super.setPosY(posY);
         this.initHitboxes();
     }

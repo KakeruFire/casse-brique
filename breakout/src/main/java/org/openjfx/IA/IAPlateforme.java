@@ -115,8 +115,8 @@ public class IAPlateforme extends BallCollider{
 
         reseau.ajusterPoids(reward);
 
-        int distance = Math.abs(balle.getPosX() - this.posX);
-        int vitesse = Math.min(3, distance / 20); // Ajustement de la vitesse
+        int distance = (int) Math.abs(balle.getPosX() - this.posX);
+        int vitesse = (int) Math.min(2, distance / 20); // Ajustement de la vitesse
 
         if (decision > 0) {
             this.moveLeft(vitesse); // Se déplace à gauche
@@ -152,9 +152,9 @@ public class IAPlateforme extends BallCollider{
         } else {
             // Recentrer la plateforme si la balle n'est pas une menace immédiate
             if (this.posX < positionCentrale) {
-                this.moveRight(Math.min(vitesseMax, positionCentrale - this.posX));
+                this.moveRight((int) Math.min(vitesseMax, positionCentrale - this.posX));
             } else if (this.posX >= positionCentrale) {
-                this.moveLeft(Math.min(vitesseMax, this.posX - positionCentrale));
+                this.moveLeft( (int) Math.min(vitesseMax, this.posX - positionCentrale));
             }
         }
         outOfBound();
@@ -187,8 +187,8 @@ public class IAPlateforme extends BallCollider{
         aiDelayCounter = aiDelay;
 
         // Calcul de balle.posX en fonction de l'IA
-        int cibleX = balle.getPosX() - this.width / 2;
-        int cibleY = balle.getPosY() - this.width / 2;
+        int cibleX = (int) balle.getPosX() - this.width / 2;
+        int cibleY = (int) balle.getPosY() - this.width / 2;
 
         // La plateforme se rapproche de la balle si elle est dessus
         if (cibleX < this.posX && cibleY > this.posY) {

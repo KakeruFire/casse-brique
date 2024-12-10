@@ -1,0 +1,216 @@
+package org.openjfx.Phase2;
+
+import java.util.ArrayList;
+
+import org.openjfx.Main.BreakOut;
+import org.openjfx.Sprites.Projectile;
+import org.openjfx.Sprites.Sprite;
+
+import javafx.scene.canvas.GraphicsContext;
+
+public class Shooter {
+
+    private static Sprite player = BFPhase2.getPlayer();
+    private static Boss2 boss = new Boss2(BreakOut.getScreenWidth()/2 - Boss2.getbossWidth()/2, 50);//Le boss
+    private static long currentTime = 0;//Le nombre de tour de bouble interne
+    private static ArrayList<Projectile> playerProjectile = new ArrayList<>();
+
+    private static final int playerShootInterval = 30; //Interval de tir du joueur
+
+    //Les informations des projectiles
+    private static final int projectileDimension = 15; //Taille des projectiles
+    private static final int projectileSpeed = 40; //Vitesse des projectiles
+    private static final double[] bossCord ={boss.getPosX() + boss.getWidth()/2, boss.getPosY() + boss.getHeight()/2};//L'endroit ou commencer les tirs du boss
+
+    //Les différents types de projectile
+    private static Projectile projectPlayer = new Projectile(0, 0, projectileDimension/2, projectileDimension, projectileSpeed*4, 270, "null");
+
+    private static Projectile cross = new Projectile(0, 0, projectileDimension, projectileDimension, projectileSpeed*4, 0, "projectile/orb.png");
+    private static Projectile circle = new Projectile(0, 0, projectileDimension, projectileDimension, projectileSpeed, 0, "projectile/orb2.png");
+    private static Projectile tracker = new Projectile(0, 0, (int) (projectileDimension*1.5), (int) (projectileDimension*1.5), projectileSpeed, 0, "projectile/orb3.png");
+
+    private static int crossAngle = 0; //Angle des projectiles en croix de la première phase
+    private static int circleAngle = 0;
+
+    public static Boss2 getBoss() {
+        return boss;
+    }
+    public static int getPlayerShootInterval() {
+        return playerShootInterval;
+    }
+    public static void setCurrentTime(long currentTime) {
+        Shooter.currentTime = currentTime;
+    }
+    public static long getCurrentTime() {
+        return currentTime;
+    }
+    public static int getCircleAngle() {
+        return circleAngle;
+    }
+    public static int getCrossAngle() {
+        return crossAngle;
+    }
+    public static void setCircleAngle(int circleAngle) {
+        Shooter.circleAngle = circleAngle;
+    }
+    public static void setCrossAngle(int crossAngle) {
+        Shooter.crossAngle = crossAngle;
+    }
+    public static Projectile getCross() {
+        return cross;
+    }
+    public static int getProjectilespeed() {
+        return projectileSpeed;
+    }
+    /**
+     * Méthode qui rénitialise le combat de boss
+     */
+    public static void reset(){
+        currentTime = 0;
+        crossAngle = 0;
+        circleAngle = 0;
+        cross.setSpeed(projectileSpeed*4);
+        Projectile.getAllProjectile().clear();
+        playerProjectile.clear();
+        boss.reset();
+        BreakOut.resetNbDeVies();
+    }
+    /**
+     * Méthode qui fait tiré le joueur et gère ses tirs
+     * @param gc le GraphicsContext ou les projectiles seront affichés
+     */
+    private static void playerShoot(GraphicsContext gc){
+        if(!BreakOut.getIsPaused()){
+            if(currentTime % playerShootInterval == 0){
+                projectPlayer.shoot(player.getPosX() + player.getWidth()/2, player.getPosY(), playerProjectile);
+            }
+        }
+        for (int i = 0; i < playerProjectile.size(); i++) {
+            Projectile project = playerProjectile.get(i);
+            if(!BreakOut.getIsPaused()){
+                project.move();
+
+                //Collision avec le boss
+                if(project.isCollide(boss)){
+                    System.out.println(boss.getHp());
+                    playerProjectile.remove(project);
+                    boss.setHp(boss.getHp() - 1);
+                }
+            }
+            project.drawHitbox(gc, "#19B000");
+        }
+    }
+    /**
+     * Méthode qui fait tiré les projectiles de la phase 1
+     */
+    private static void phase1(){
+        if(currentTime == 1000){
+            cross.setSpeed(projectileSpeed + 20);
+        }
+        //Tirs en spirale
+        if(currentTime % 20 == 0){
+    
+            cross.cross(bossCord[0], bossCord[1], crossAngle);
+        }
+        crossAngle++;
+        if(crossAngle == 360){
+            crossAngle = 0;
+        }
+        //Après 15 secondes ajouts de tracker pour pimenter la difficulté
+        if(currentTime >= 1500){
+            if(currentTime % 120 == 0){
+                tracker.track(0.1, 2*BreakOut.getScreenHeight()/3, player.getHitbox());
+                tracker.shoot(0.1, 2*BreakOut.getScreenHeight()/3);
+                tracker.track(BreakOut.getScreenWidth() - 0.1, 2*BreakOut.getScreenHeight()/3, player.getHitbox());
+                tracker.shoot(BreakOut.getScreenWidth() - 0.1, 2*BreakOut.getScreenHeight()/3);
+            }
+            
+        }
+    }
+    /**
+     * Méthode qui fait tiré les projectiles de la phase 2
+     */
+    private static void phase2(){
+        if(currentTime % 70 == 0){
+
+            circle.circle(40, bossCord[0], bossCord[1], circleAngle);
+        }
+        circleAngle++;
+        if(circleAngle == 360){
+            circleAngle = 0;
+        }
+    }
+    /**
+     * Méthode qui fait tiré les projectiles de la phase 3
+     */
+    private static void phase3(){
+        
+    }
+    /**
+     * Méthode qui fait tirer le boss
+     */
+    private static void bossShoot(){
+        if(!BreakOut.getIsPaused()){
+            //Version prototype:
+            if(boss.getHp() <= boss.getHpMax()/2){
+                phase2();
+            }else{
+                phase1();
+            }
+            /*Version finale:
+            if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
+                phase3();
+            }
+            //Troisième phase du combat de boss
+            else if(boss.getHp() <= boss.getHpMax()/3){
+                phase2();
+            }
+            //Première phase du combat de boss
+            else{
+                phase1();
+            }*/
+        }
+    }
+    /**
+     * Méthode qui gère les tirs du boss
+     * @param gc le GraphicsContext ou les projectiles seront affichés
+     */
+    private static void handleBossShoot(GraphicsContext gc){
+        bossShoot();
+        //Boucle des tirs
+        for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
+            Projectile project = Projectile.getAllProjectile().get(i);
+            project.draw(gc);
+            if(!BreakOut.getIsPaused()){
+                project.move();
+                //Collision avec le  joueur
+                if(project.isCollide(player)){
+                    project.kill();
+                    BreakOut.getInstance().perteDeVies();
+                }
+            }
+        }
+    }
+    /**
+     * Méthode qui gère toute la deuxième partie du combat de boss
+     * @param gc le GraphicsContext ou les projectiles seront affichés
+     */
+    public static void shooter(GraphicsContext gc){
+        if(!BreakOut.getIsPaused()){
+            currentTime++;
+        }
+        playerShoot(gc);
+        handleBossShoot(gc);
+
+        draw(gc);
+        
+    }
+    /**
+     * Méthode qui fait affiché les éléments du combat ormis les projectile
+     * @param gc @param gc le GraphicsContext ou les sprites seront affichés
+     */
+    public static void draw(GraphicsContext gc){
+        //boss.drawHitbox(gc);
+        boss.draw(gc);
+    }
+}

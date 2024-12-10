@@ -13,6 +13,7 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.PowerUp;
+import org.openjfx.Phase2.BFPhase2;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -53,6 +54,7 @@ public class BreakOut extends Application {
     public static void setLoop(long nloop) {
         loop = nloop;
     }
+
     // * INITIALISATION DE TOUTES LES VARIABLES
 
     // Initialisation de l'écran
@@ -91,6 +93,9 @@ public class BreakOut extends Application {
     private static int currentLvl = 0;
     private static boolean isPaused = false; // Variable qui permet de 'stopper' le jeu (niveau) actuellement joué
     private static boolean bossFight = false; // Si on est dans le combat de boss
+    private static boolean bossSpace = false; // Si on gagne le combat de boss, on passe au space shooter
+
+    private static ArrayList<PowerUp> activePowerUps = new ArrayList<>();
 
     // Initialisation de la balle
     private Balle balle;
@@ -108,8 +113,6 @@ public class BreakOut extends Application {
     // Initialisation du score
     private static Score sc = new Score();
 
-    private List<PowerUp> activePowerUps = new ArrayList<>();
-
     public static Score getScore() {
         return sc;
     }
@@ -121,12 +124,7 @@ public class BreakOut extends Application {
     public FinalFlash getFinalFlash() {
         return finalFlash;
     }
-
-    public static boolean isBossFight() {
-        return bossFight;
-    }
     
-
     // Initialisation du son
     private static Sound ost = new Sound();
     private static Sound effect = new Sound();
@@ -211,6 +209,19 @@ public class BreakOut extends Application {
     public static void setBossFight(boolean bossFight) {
         BreakOut.bossFight = bossFight;
     }
+
+    public static boolean isBossFight() {
+        return bossFight;
+    }
+
+    public static boolean isBossSpace() {
+        return bossSpace;
+    }
+
+    public static void setBossSpace(boolean bossSpace) {
+        BreakOut.bossSpace = bossSpace;
+    }
+
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
@@ -242,16 +253,13 @@ public class BreakOut extends Application {
         if (inMenu) {
             canvas.setOnMouseClicked(this::handleMouseClick);
         }
-        /*
-         * // * Déplacement de la plateforme en fonction de la position de la souris
-         * 
-         * canvas.setOnMouseMoved(e -> {
-         * if (!isPaused && e.getX() - plateforme.getWidth() / 4 + 10 > 0
-         * && e.getX() + plateforme.getWidth() / 4 - 5 < width) {
-         * plateforme.setPosX((int) e.getX() - plateforme.getWidth() / 2);
-         * }
-         * });
-         */
+        //Déplacement du joueur de la phase 2 du combat de boss selon le curseur de la souris
+        canvas.setOnMouseMoved(e -> {
+            if(!isPaused && bossSpace){
+                BFPhase2.getPlayer().setPosX((int) e.getX() - BFPhase2.getPlayer().getWidth()/2);
+                BFPhase2.getPlayer().setPosY((int) e.getY() - BFPhase2.getPlayer().getHeight()/2);
+            }
+        });
 
         // * Configuration de la fenêtre de jeu
         stage.setWidth(width);
@@ -274,7 +282,7 @@ public class BreakOut extends Application {
             if (!inMenu) {
                 plateforme.handleKeyPressed(e);
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                if (!Balle.isStuck() && (MenuMonde.getInWichWorld() == 2 || MenuMonde.getInWichWorld() == 3)) {
+                if (!Balle.isStuck() && (MenuMonde.getInWichWorld() == 2 || bossFight)) {
                     finalFlash.cPressed(e, plateforme);
                 }
             }
@@ -316,7 +324,8 @@ public class BreakOut extends Application {
         if (gameStarted) {
 
             loop++;
-            if ((MenuMonde.getInWichWorld() == 2 || MenuMonde.getInWichWorld() == 3) && !isPaused) {
+
+            if ((MenuMonde.getInWichWorld() == 2 || bossFight) && !isPaused) {
                 finalFlash.finalFlash();
                 if (finalFlash.isFinish()) {
                     balle.updatePosition(plateforme);
@@ -331,18 +340,24 @@ public class BreakOut extends Application {
                 if (BFPhase1.bossFight(gc, loop, balle, isPaused)) {
                     resetGame(true);
                 }
-            } else {
+            }else if(bossSpace){
+                BFPhase2.bossFight(gc);
+            }
+            else{
                 Brick.display(gc);
                 PowerUp.updatePowerUps(gc);
             }
-            // Dessiner de la balle, des briques et de la plateforme
-            if (!Balle.isStuck() && !isPaused) {
-                balle.drawAnimation(gc, loop);
-            } else {
-                balle.draw(gc);
-            }
-            plateforme.draw(gc);
 
+
+            // Dessiner de la balle, des briques et de la plateforme
+            if(!bossSpace){
+                if (!Balle.isStuck() && !isPaused) {
+                    balle.drawAnimation(gc, loop);
+                } else {
+                    balle.draw(gc);
+                }
+                plateforme.draw(gc);
+            }
             if (finalFlash.isStart()) {
                 if (!isPaused) {
                     finalFlash.drawAnimation(gc, loop);
@@ -375,10 +390,12 @@ public class BreakOut extends Application {
             } else {
                 plateforme.move(); // déplacement de la plateforme
                 // Gérer les collisions
-                CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
-                CollisionManager.handlePlatformCollision(balle, plateforme);
-                CollisionManager.handleWallCollisions(balle, width);
-                CollisionManager.handleGroundCollision(balle, plateforme);
+                if(!bossSpace){
+                    CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
+                    CollisionManager.handlePlatformCollision(balle, plateforme);
+                    CollisionManager.handleWallCollisions(balle, width);
+                    CollisionManager.handleGroundCollision(balle, plateforme);
+                }
             }
             if (inMenu && inWhichMenu == 5) {
                 GameManager.pauseGame();
@@ -437,5 +454,4 @@ public class BreakOut extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
 }

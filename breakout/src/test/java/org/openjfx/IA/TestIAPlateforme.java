@@ -75,7 +75,7 @@ public class TestIAPlateforme {
         balle.setPosX(300);
         balle.setPosY(400);
 
-        int initialPosX = iaPlateforme.getPosX();
+        double initialPosX = iaPlateforme.getPosX();
         iaPlateforme.moveCP(balle,2); // Déplacement avec délai actif
 
         assertEquals(initialPosX, iaPlateforme.getPosX(), 
