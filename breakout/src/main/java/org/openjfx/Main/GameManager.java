@@ -2,6 +2,7 @@ package org.openjfx.Main;
 
 import org.openjfx.Score;
 import org.openjfx.Sound;
+import org.openjfx.Phase2.BFPhase2;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
@@ -82,8 +83,10 @@ public class GameManager {
         if(BreakOut.isBossFight()){
             //Initialisation de la phase1 du bossFight
             BFPhase1.reset();
+        }else if(BreakOut.isBossSpace()){
+            BFPhase2.reset();
         }else{
-            //TODO
+            //TODO déplacer ce qu'il faut déplacer ici
         }
         int indexLvl = BreakOut.getCurrentLvl(); // Obtient l'indice du niveau actuel
         BreakOut.resetNbDeVies(); // Réinitialise le nombre de vies

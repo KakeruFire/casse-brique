@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import org.openjfx.Main.BreakOut;
 
+
 public class Projectile extends Sprite {
     private int vx = 0;
     private int vy = 0;
@@ -11,7 +12,16 @@ public class Projectile extends Sprite {
     private int angle = 0;
     private static ArrayList<Projectile> allProjectile = new ArrayList<Projectile>();
 
-    // Constructeur
+    /**
+     * Constructeur de la classe Projectile qui permet d'initialiser les attributs de la classe
+     * @param posX un double qui est la position en x du projectile
+     * @param posY un double qui est la position en y du projectile
+     * @param width un entier qui est la largeur du projectile
+     * @param height un entier qui est la hauteur du projectile
+     * @param speed un entier qui est la vitesse du projectile
+     * @param angle un entier qui est l'angle du projectile
+     * @param imageName le nom de l'image du projectile
+     */
     public Projectile(double posX, double posY, int width, int height, int speed, int angle, String imageName) {
         super(posX, posY, width, height, imageName);
         this.speed = speed;
@@ -19,6 +29,10 @@ public class Projectile extends Sprite {
         this.vy = speed;
         this.angle = angle;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ allProjectile qui est l'arrayList ou sont stockés les projectiles
+     * @return la valeur de allProjectile
+     */
     public static ArrayList<Projectile> getAllProjectile() {
         return allProjectile;
     }
@@ -137,14 +151,7 @@ public class Projectile extends Sprite {
      * @param nb le nombre de projectile à créer
      */
     public void circle(int nb){
-        if(nb != 0){
-            int agl = 360/nb; //L'angle
-            //Création de nb projectile
-            for (int i = 0; i < nb; i++) {
-                this.shoot();
-                allProjectile.get(allProjectile.size() - 1).setAngle(i*agl); //On change l'angle du dernier projectile qui a été créer
-            }
-        }
+        circle(nb, this.posX, this.posY);
     }
     /**
      * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
@@ -152,14 +159,7 @@ public class Projectile extends Sprite {
      * @param stAngle l'angle de départ
      */
     public void circle(int nb, int stAngle){
-        if(nb != 0){
-            int agl = 360/nb; //L'angle
-            //Création de nb projectile
-            for (int i = 0; i < nb; i++) {
-                this.shoot();
-                allProjectile.get(allProjectile.size() - 1).setAngle(stAngle + i*agl); //On change l'angle du dernier projectile qui a été créer
-            }
-        }
+        circle(nb, this.posX, this.posY, stAngle);
     }
     /**
     * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
@@ -168,14 +168,7 @@ public class Projectile extends Sprite {
     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
     */
     public void circle(int nb, double x, double y){
-        if(nb != 0){
-            int agl = 360/nb; //L'angle
-            //Création de nb projectile
-            for (int i = 0; i < nb; i++) {
-                this.shoot(x,y);
-                allProjectile.get(allProjectile.size() - 1).setAngle(i*agl); //On change l'angle du dernier projectile qui a été créer
-            }
-        }
+        circle(nb, x, y, 0, allProjectile);
     }
     /**
     * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
@@ -185,11 +178,22 @@ public class Projectile extends Sprite {
     * @param stAngle l'angle de départ
     */
     public void circle(int nb, double x, double y, int stAngle){
+        circle(nb, x, y, stAngle, allProjectile);
+    }
+    /**
+    * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
+    * @param nb le nombre de projectile à créer
+    * @param x un entier qui est la position en x ou sera les nouveaux projectiles
+    * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+    * @param stAngle l'angle de départ
+    * @param list de type ArrayList<Projectile> qui est l'arraylist de projectile ou sera ajouté le projectile clôné
+    */
+    public void circle(int nb, double x, double y, int stAngle, ArrayList<Projectile> list){
         if(nb != 0){
             int agl = 360/nb; //L'angle
             //Création de nb projectile
             for (int i = 0; i < nb; i++) {
-                this.shoot(x,y);
+                this.shoot(x,y, list);
                 allProjectile.get(allProjectile.size() - 1).setAngle(stAngle + i*agl); //On change l'angle du dernier projectile qui a été créer
             }
         }
@@ -223,6 +227,16 @@ public class Projectile extends Sprite {
      */
     public void cross(int stAngle){
         circle(4, stAngle);
+    }
+    /**
+     * Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode
+     * @param x un entier qui est la position en x ou sera les nouveaux projectiles
+     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+     * @param stAngle l'angle de départ
+     * @param list de type ArrayList<Projectile> qui est l'arraylist de projectile ou sera ajouté le projectile clôné
+     */
+    public void cross(double x, double y, int stAngle, ArrayList<Projectile> list){
+        circle(0, x, y, angle, list);
     }
     /**
      * Méthode pour changer l'angle du projectile actuel pour qu'il suive la direction d'une cible

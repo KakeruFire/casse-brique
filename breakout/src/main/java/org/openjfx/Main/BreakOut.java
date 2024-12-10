@@ -274,7 +274,7 @@ public class BreakOut extends Application {
             if (!inMenu) {
                 plateforme.handleKeyPressed(e);
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                if (!Balle.isStuck() && (menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3)) {
+                if (!Balle.isStuck() && (menu.getInWichWorld() == 2 || bossFight)) {
                     finalFlash.cPressed(e, plateforme);
                 }
             }
@@ -317,7 +317,7 @@ public class BreakOut extends Application {
 
             loop++;
 
-            if ((menu.getInWichWorld() == 2 || menu.getInWichWorld() == 3) && !isPaused) {
+            if ((menu.getInWichWorld() == 2 || bossFight) && !isPaused) {
                 finalFlash.finalFlash();
                 if (finalFlash.isFinish()) {
                     balle.updatePosition(plateforme);
