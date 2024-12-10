@@ -34,13 +34,17 @@ public class MenuGameOver extends Menu {
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
+            //Dans le cas ou on été dans les combats de boss:
+            if (BreakOut.isBossFight()) {
+                BreakOut.setBossFight(false);
+            }else if(BreakOut.isBossSpace()){
+                BreakOut.setBossSpace(false);
+            }
             GameManager.resumeGame();
             BreakOut.setGameStarted(false);
             BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
             BreakOut.setInMenu(true);
-            if (BreakOut.isBossFight()) {
-                BreakOut.setBossFight(false);
-            }
+
         } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)
                 && BreakOut.getCurrentLvl() != 9) {
             BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);

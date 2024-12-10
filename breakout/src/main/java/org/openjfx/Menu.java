@@ -86,6 +86,7 @@ public abstract class Menu {
      */
     public static void handleRetourClick(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
+            System.out.println(".");
             if (BreakOut.getInWhichMenu() == 1) {
                 BreakOut.setInWhichMenu(0);
                 return;
@@ -98,7 +99,7 @@ public abstract class Menu {
                     BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
                     break;
                 case 3:
-                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 3);
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
                 default:
                     BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
                     break;
@@ -123,6 +124,7 @@ public abstract class Menu {
                 break;
             case 4:
                 MenuBoss.handleBossButton(mouseX, mouseY);
+                break;
             case 5:
                 MenuGameOver.handleGameOverMenu(mouseX, mouseY);
                 break;
