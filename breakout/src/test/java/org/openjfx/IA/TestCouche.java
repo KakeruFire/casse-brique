@@ -1,9 +1,8 @@
-package org.openjfx;
+package org.openjfx.IA;
 
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openjfx.IA.Couche;
 
 import static org.junit.jupiter.api.Assertions.*;
 

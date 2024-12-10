@@ -1,8 +1,6 @@
-package org.openjfx;
+package org.openjfx.IA;
 
 import org.junit.jupiter.api.Test;
-import org.openjfx.IA.Neurone;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TestNeurone {
