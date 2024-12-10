@@ -88,6 +88,7 @@ public class MenuGameOver extends Menu {
             if (!isGameOver) {
                 btnLvlSuiv.setDisable(false); // Activer le bouton
                 btnLvlSuiv.draw(gc, "Next Level", "#FF9700"); // Orange
+                BreakOut.getOst().playMusic(8);
             } else {
                 btnLvlSuiv.setDisable(true); // Désactiver le bouton
                 btnLvlSuiv.draw(gc, "Next Level", "#999998"); // Gris
