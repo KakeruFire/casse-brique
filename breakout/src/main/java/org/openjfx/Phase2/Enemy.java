@@ -13,7 +13,6 @@ public class Enemy extends Sprite {
     private long stopTime = 0;
 
     private static ArrayList<Enemy> allEnemies = new ArrayList<Enemy>();
-    private static ArrayList<Projectile> allEnemiesProjectiles = new ArrayList<Projectile>();
 
     // Constructeur
     public Enemy(int x, int y, int width, int height, String image, int speed){
@@ -38,15 +37,6 @@ public class Enemy extends Sprite {
      */
     public int getSpeed() {
         return speed;
-    }
-    
-    /**
-     * Méthode qui renvoie la liste des projectiles des ennemis.
-     * 
-     * @return la liste des projectiles des ennemis.
-     */
-    public static ArrayList<Projectile> getAllEnemiesProjectiles() {
-        return allEnemiesProjectiles;
     }
 
     /**
@@ -137,7 +127,7 @@ public class Enemy extends Sprite {
      * Méthode qui sert à savoir si l'ennemi est sorti de l'écran.
      */
     public boolean isOutOfScreen(){
-        return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
+        return this.posX < 0 || this.posX > BreakOut.getScreenWidth()
                 || this.posY > BreakOut.getScreenHeight();
     }
 

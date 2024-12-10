@@ -12,9 +12,10 @@ import org.openjfx.Sprites.Sprite;
 import javafx.scene.canvas.GraphicsContext;
 
 public class BFPhase2 {
-    private static Projectile origin = new Projectile(-10, -68, 10, 10, 1, 90, "");
+    private static Projectile origin = new Projectile(-10, -68, 10, 10, 80, 270, "");
     private static Boss boss = new Boss();
     private static ArrayList<Enemy> enemies = Enemy.getAllEnemies();
+    private static Projectile originEnemy = new Projectile(0, 0, 20, 70, 70, 90, "");
     private static long currentTime = 0;
     private static final int playerDim = 50; //Dimension du joueur
     private static Sprite player = new Sprite(0, 0, playerDim, playerDim, "cake.png", new Hitbox(playerDim/2, playerDim/2, playerDim/4, playerDim/4));
@@ -60,30 +61,33 @@ public class BFPhase2 {
 
     public static void initializeEnemies() {
         // Ajoutez des ennemis avec différentes positions
-        enemies.add(new Enemy(100, 50, 50, 50, "enemy.png", 1));
-        enemies.add(new Enemy(200, 50, 50, 50, "enemy.png", 1)); 
+        for (int i = 1; i < 10; i++) {
+            enemies.add(new Enemy(100 * i, -50, 50, 50, "enemy.png", 1));
+        }
     }
 
     public static void bossFight(GraphicsContext gc){
         currentTime++;
         draw(gc);
-        if(currentTime % 20 == 0){
-            origin.shoot();
+        if(currentTime % 40 == 0){
+            origin.shoot(player.getPosX() + player.getWidth()/2, player.getPosY());
         }
         for(int i = 0; i < Projectile.getAllProjectile().size(); i++){
             Projectile s = Projectile.getAllProjectile().get(i);
             if(s != null){
                 s.move();
                 s.drawHitbox(gc);
-                //if(s.isCollide()){
-
-                //}
+                for (int j = 0; j < enemies.size(); j++) {
+                    if(s.isCollide(enemies.get(j))){
+                        enemies.remove(enemies.get(j));
+                    }
+                }
                 if(s.isOutOfScreen()){
                     s.kill();
                 }
             }
         }
-        if(currentTime % 800 == 0){
+        if(currentTime % 100 == 0){
             initializeEnemies();
         }
         Enemy.updateEnemies(gc, currentTime);
