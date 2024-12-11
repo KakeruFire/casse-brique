@@ -171,9 +171,7 @@ public class FinalFlash extends AnimatedSprite {
             this.reset();
         }
     }
-    /**
-     * Méthode qui rénitialise les attributs du finalFlash
-     */
+
     public void reset(){
         this.finish = true;
         this.kCPressed = false;
@@ -201,7 +199,7 @@ public class FinalFlash extends AnimatedSprite {
     }
 
     /**
-     * Méthode qui inform de si la touche C a été préssé.
+     * Méthode qui informe de si la touche C a été préssé.
      * 
      * @param event     de type KeyEvent la touche qui a été préssé.
      * @param plateform de type plateforme qui est la plateforme ou le Final Flash
@@ -216,12 +214,12 @@ public class FinalFlash extends AnimatedSprite {
                     this.resetHitboxPosition(plateforme);
                 }
                 this.kCPressed = true;
-                this.startPos = plateforme.getPosX();
+                this.startPos = (int) plateforme.getPosX();
                 this.resetCutInPos();
             }
         }
     }
-
+    
     /**
      * Méthode qui active le Final Flash
      */

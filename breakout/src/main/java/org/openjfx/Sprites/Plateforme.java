@@ -56,8 +56,8 @@ public class Plateforme extends BallCollider {
      * 
      * @return La largeur de la plateforme.
      */
-    public int getPWidth() {
-        return width;
+    public static int getPWidth() {
+        return Pwidth;
     }
 
     /**
@@ -65,8 +65,8 @@ public class Plateforme extends BallCollider {
      * 
      * @return La hauteur de la plateforme.
      */
-    public int getPHeight() {
-        return height;
+    public static int getPHeight() {
+        return Pheight;
     }
 
     /**
@@ -222,43 +222,41 @@ public class Plateforme extends BallCollider {
      * @param balle La balle à vérifier.
      */
     public void collision(Balle balle) {
-        if (balle.isCollide(this)) {
-            int b = balle.getPosX();
+        double b = balle.getPosX();
 
-            int partieGauche = this.posX;
-            int milieu = this.posX + this.width / 3;
-            int partieDroite = this.posX + (2 * this.width) / 3;
+        double partieGauche = this.posX;
+        double milieu = this.posX + this.width / 3;
+        double partieDroite = this.posX + (2 * this.width) / 3;
 
-            if ((balle.isCollide(this.right) || balle.isCollide(this.c4) || balle.isCollide(this.down))
-                    && !balle.isCollide(this.c2)) {
-                if (keyRight) {
-                    balle.setVx(speed);
-                } else {
-                    if (balle.getVx() != 0) {
-                        balle.setVx(-speed / 2);
-                    } else {
-                        balle.reboundHorizontalGauche();
-                    }
-                }
-
-                return;
-            } else if ((balle.isCollide(this.left) || balle.isCollide(this.c3) || balle.isCollide(this.down))
-                    && !balle.isCollide(this.c1)) {
-                if (keyLeft) {
-                    balle.setVx(-Math.abs(speed));
-                } else {
+        if ((balle.isCollide(this.right) || balle.isCollide(this.c4) || balle.isCollide(this.down))
+                && !balle.isCollide(this.c2)) {
+            if (keyRight) {
+                balle.setVx(speed);
+            } else {
+                if (balle.getVx() != 0) {
                     balle.setVx(-speed / 2);
-                }
-                return;
-            }
-            if (balle.isCollide(this.up) || balle.isCollide(this.c1) || balle.isCollide(this.c2)) {
-                if (b >= partieGauche && b <= milieu) {
+                } else {
                     balle.reboundHorizontalGauche();
-                } else if (b >= partieGauche && b > partieDroite) {
-                    balle.reboundHorizontalDroite();
-                } else if (b >= milieu && b <= partieDroite) {
-                    balle.reboundMilieu();
                 }
+            }
+
+            return;
+        } else if ((balle.isCollide(this.left) || balle.isCollide(this.c3) || balle.isCollide(this.down))
+                && !balle.isCollide(this.c1)) {
+            if (keyLeft) {
+                balle.setVx(-Math.abs(speed));
+            } else {
+                balle.setVx(-speed / 2);
+            }
+            return;
+        }
+        if (balle.isCollide(this.up) || balle.isCollide(this.c1) || balle.isCollide(this.c2)) {
+            if (b >= partieGauche && b <= milieu) {
+                balle.reboundHorizontalGauche();
+            } else if (b >= partieGauche && b > partieDroite) {
+                balle.reboundHorizontalDroite();
+            } else if (b >= milieu && b <= partieDroite) {
+                balle.reboundMilieu();
             }
         }
 

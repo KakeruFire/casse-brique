@@ -23,9 +23,10 @@ import javafx.scene.paint.Color;
 */
 public class Boss extends BallCollider{
     
-    private int hp  = 50; //Point de vie du boss
-    private int hpMax = 50; //Point de vie max du boss
+    protected int hp  = 50; //Point de vie du boss
+    protected int hpMax = 50; //Point de vie max du boss
     private boolean invincible;
+    private boolean dead = false; // si le boss a été tué
 
     //Coordonnées et dimension du boss
     private static final int posY = 50;
@@ -115,6 +116,22 @@ public class Boss extends BallCollider{
         resetHp();
         this.invincible = true;
     }
+
+    /**
+     * Méthode qui permet d'obtenir le champ dead, qui permet de savoir si le boss est mort.
+     */
+    public boolean isDead() {
+        return dead;
+    }
+
+    /**
+     * Méthode qui permet de modifier le champ dead qui permet de dire si le boss est mort. 
+     * @param dead un booléen qui est la nouvelle valeur de dead
+     */
+    public void setDead(boolean dead) {
+        this.dead = dead;
+    }
+
     //!---------------------------Méthode d'affichage-------------------------------------
     /**
      * Méthode qui permet d'afficher les hitbox du boss

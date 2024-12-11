@@ -1,8 +1,9 @@
-package org.openjfx;
+package org.openjfx.Multiplayer;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+import org.openjfx.Levels;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Hitbox;
 

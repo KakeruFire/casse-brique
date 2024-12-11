@@ -2,6 +2,8 @@ package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
+import org.openjfx.Sprites.Hitbox;
+import org.openjfx.Sprites.Projectile;
 import org.openjfx.Sprites.Sprite;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Boss;
@@ -168,6 +170,7 @@ public class BFPhase1 {
         if(true){
             //Affichage
             drawing(gc);
+
             if(!isPaused){
                 if(!BreakOut.getInstance().getFinalFlash().isStart()){
                     bomb(loop);
@@ -335,9 +338,9 @@ public class BFPhase1 {
      */
     private static void drawing(GraphicsContext gc){
         brickDraw(gc);
-        boss.drawH(gc);
+        //boss.drawH(gc);
         boss.drawHealthBar(gc);
-        //boss.draw(gc);
+        boss.draw(gc);
         /*if(boss.isInvincible()){
             ai.draw(gc);
             //ai.drawH(gc);

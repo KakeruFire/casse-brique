@@ -82,7 +82,7 @@ public class TestPlateforme {
     }
     @Test
     public void testMove(){
-        int pos = plat.getPosX();
+        double pos = plat.getPosX();
         //Ici on teste si la méthode move fait ce que l'on demande
         //Aucune des 2 touches est préssé:
         plat.setKeyLeft(false);

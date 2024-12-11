@@ -1,7 +1,7 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.BrickMulti;
 import org.openjfx.Levels;
+import org.openjfx.Multiplayer.BrickMulti;
 
 import javafx.scene.canvas.GraphicsContext;
 
@@ -66,6 +66,8 @@ public class Brick extends BallCollider {
     protected boolean invincible;// Si la brique est invincible ou non
     protected long loopStart = -1; // tour de boucle quand la balle est devenu invincible
     protected long loopStop = -2; // tour de boucle quand la balle doit redevenir vincible
+
+    private PowerUp powerup;
 
     /**
      * Constructeur de la classe Brick.
@@ -244,12 +246,20 @@ public class Brick extends BallCollider {
             for (int j = 0; j < Levels.getBrickCols(); j++) {
 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
-                    gc.drawImage(allBrick[i][j].image, allBrick[i][j].posX, allBrick[i][j].posY, brickWidth,
-                            brickHeight); // Affichage de l'image de la brique
-                    // allBrick[i][j].drawH(gc);
+                    // Affichage de l'image de la brique
+                    allBrick[i][j].draw(gc);
+
+                    // Vérifier si la brique a un PowerUp
+                    if (allBrick[i][j].hasPowerUp()) {
+                        PowerUp powerUp = allBrick[i][j].getPowerUp();
+                        if (powerUp != null) {
+                            gc.drawImage(powerUp.getImage(), allBrick[i][j].posX + 30, allBrick[i][j].posY, 20, 20);
+                        }
+                    }
                 }
             }
         }
+
     }
 
     /**
@@ -305,4 +315,24 @@ public class Brick extends BallCollider {
             this.resetInvincible();
         }
     }
+
+    public PowerUp releasePowerUp() {
+        PowerUp temp = powerup;
+        powerup = null; // Le power-up est libéré
+
+        return temp;
+    }
+
+    public boolean hasPowerUp() {
+        return powerup != null;
+    }
+
+    public void setPowerUp(PowerUp powerUp) {
+        this.powerup = powerUp;
+    }
+
+    public PowerUp getPowerUp() {
+        return powerup;
+    }
+
 }

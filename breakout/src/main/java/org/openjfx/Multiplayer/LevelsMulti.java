@@ -1,8 +1,9 @@
-package org.openjfx;
+package org.openjfx.Multiplayer;
 
 import java.util.Random;
 import javax.xml.validation.Validator;
 
+import org.openjfx.Levels;
 import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Brick;
 
@@ -178,7 +179,7 @@ public class LevelsMulti extends Levels {
      * @return Tableau 2D représentant les briques du joueur 1.
      */
     public static int[][] tableauInitMulti() {
-        return new int[][] { { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 },
-                { 1, 2, 3 } };
+        return new int[][] { { 3, 2, 1 }, { 3, 2, 1 }, { 3, 2, 1 }, { 3, 2, 1 }, { 3, 2, 1 }, { 3, 2, 1 }, { 3, 2, 1 },
+                { 3, 2, 1 } };
     }
 }

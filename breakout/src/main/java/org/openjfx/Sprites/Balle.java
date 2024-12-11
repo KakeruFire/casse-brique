@@ -1,6 +1,8 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.IA.IAPlateforme;
+import java.text.BreakIterator;
+import java.util.Random;
+
 import org.openjfx.Main.BreakOut;
 
 public class Balle extends AnimatedSprite {
@@ -9,8 +11,6 @@ public class Balle extends AnimatedSprite {
     private int vy;
     private int vx;
     private int speed;
-    // private int vmin;
-    // private int vmax;
     private static boolean isStuck = true;
 
     /**
@@ -341,6 +341,24 @@ public class Balle extends AnimatedSprite {
     public void replaceBall() {
         this.vy = -Math.abs(this.speed);
         this.vx = 0;
+    }
+
+    public void multiLaunch() {
+        this.setPosX(BreakOut.getScreenWidth() / 2);
+        this.setPosY(BreakOut.getScreenHeight() / 2);
+        Random rand = new Random();
+        int a = rand.nextInt(1);
+        int b = rand.nextInt(1);
+        if (a == 0) {
+            this.setVy(this.speed);
+        } else {
+            this.setVy(-this.speed);
+        }
+        if (b == 0) {
+            this.setVx(this.speed);
+        } else {
+            this.setVx(-this.speed);
+        }
     }
 
 }
