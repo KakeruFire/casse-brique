@@ -144,30 +144,34 @@ public class Controller extends Plateforme {
      * 
      * @param balle La balle à vérifier.
      */
-    public void collision(Balle balle, boolean isPlayer1) {
+    public void collision(Balle balle) {
         if (balle.getHitbox().isCollide(this.hitbox)) {
-            // System.out.println("jj");
-            if (balle.getVx() == 0) {
-                if (balle.isCollide(this.getUp())) {
-                    balle.setVy(-Math.abs(balle.getVy()));
-                } else if (this.isCollide(this.getDown())) {
-                    balle.setVy(Math.abs(balle.getVy()));
-                }
-                return;
-            }
             // Collision avec les côté
             if (balle.isCollide(this.getLeft()) || balle.isCollide(this.getRight())) {
                 balle.reverseVx();
             } else {
-                // Collision avec les coins
-                if (balle.isCollide(this.getC1()) || balle.isCollide(this.getC2())
-                        || balle.isCollide(this.getC3()) || balle.isCollide(this.getC4())) {
-                    balle.reverseVy();
-                    return;
-                }
                 // Collision avec le haut et le bas
-                if (balle.isCollide(this.getUp()) || balle.isCollide(this.getDown())) {
-                    balle.reverseVy();
+                if (balle.isCollide(this.getUp()) || balle.isCollide(this.getC1()) || balle.isCollide(this.getC2())) {
+                    if (this.keyUp) {
+                        balle.setVy(-speed);
+                    } else {
+                        balle.setVy(-balle.getVy());
+                    }
+                } else if (balle.isCollide(this.getDown()) || balle.isCollide(this.getC3())
+                        || balle.isCollide(this.getC4())) {
+                    if (this.keyDown) {
+                        balle.setVy(speed);
+                    } else {
+                        balle.setVy(-balle.getVy());
+                    }
+                }
+            }
+        } else {
+            if (Math.abs(balle.getVy()) == Math.abs(speed)) {
+                if (balle.getVy() < 0) {
+                    balle.setVy(balle.getSpeed());
+                } else {
+                    balle.setVy(-balle.getSpeed());
                 }
             }
         }

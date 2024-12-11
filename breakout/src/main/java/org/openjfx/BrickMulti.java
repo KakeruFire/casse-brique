@@ -64,7 +64,7 @@ public class BrickMulti extends Brick {
     /**
      * Tableau 2D contenant les briques du joueur 1.
      */
-    private static BrickMulti[][] Bricks = new BrickMulti[LevelsMulti.getBrickRows() * 2][LevelsMulti.getBrickCols()
+    private static BrickMulti[][] Bricks = new BrickMulti[LevelsMulti.getBrickRows()][LevelsMulti.getBrickCols()
             * 2];
 
     /**
@@ -150,7 +150,7 @@ public class BrickMulti extends Brick {
      */
     public static void display(GraphicsContext gc) {
         for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
-            for (int j = 0; j < LevelsMulti.getBrickCols(); j++) {
+            for (int j = 0; j < LevelsMulti.getBrickCols() * 2; j++) {
                 if (Bricks[i][j] != null && !Bricks[i][j].isDead()) {
                     Bricks[i][j].draw(gc);
                 }

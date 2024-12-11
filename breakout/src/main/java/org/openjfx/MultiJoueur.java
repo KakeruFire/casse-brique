@@ -187,8 +187,8 @@ public class MultiJoueur extends Application {
         tl.setCycleCount(Timeline.INDEFINITE);
 
         // * Initialisation des plateformes et de la balle
-        joueur1 = new Controller(200, height / 2, 15, 100, "newplat.png");
-        joueur2 = new Controller(width - 200, height / 2, 15, 100, "newplat.png");
+        joueur1 = new Controller(200, height / 2, 20, 100, "newplat.png");
+        joueur2 = new Controller(width - 200, height / 2, 20, 100, "newplat.png");
 
         balle = new Balle(speedBall);
         balle.setVx(-speedBall);
@@ -251,8 +251,8 @@ public class MultiJoueur extends Application {
 
         balle.drawAnimation(gc, loop);
         balle.draw(gc);
-        joueur1.draw(gc);
-        joueur2.draw(gc);
+        joueur1.drawH(gc);
+        joueur2.drawH(gc);
 
         // Collision mur
 
@@ -263,12 +263,8 @@ public class MultiJoueur extends Application {
         if (balle.isCollide(joueur1)) {
             // System.out.println("Test");
         }
-        joueur1.collision(balle, isPaused);
-        joueur2.collision(balle, isPaused);
-        /*
-         * joueur1.collision(balle, true);
-         * joueur2.collision(balle, false);
-         */
+        joueur1.collision(balle);
+        joueur2.collision(balle);
     }
 
     public static void main(String[] args) {
