@@ -58,8 +58,8 @@ public class MultiJoueur {
         balle.updatePosition(joueur2, true);
 
         // Dessiner les éléments
-        joueur1.drawH(gc);
-        joueur2.drawH(gc);
+        joueur1.draw(gc);
+        joueur2.draw(gc);
 
         // Collision avec la balle
         joueur1.collision(balle);
