@@ -44,7 +44,7 @@ public class BrickMulti extends Brick {
     /**
      * Identifiant unique de la brique.
      */
-    private int BrickId;
+    private boolean brickJ1;
 
     /**
      * Largeur standard d'une brique.
@@ -62,19 +62,10 @@ public class BrickMulti extends Brick {
     private static final int gap = 2;
 
     /**
-     * Tableau contenant les chemins des images des briques classiques.
-     */
-    private String[] brickImage = new String[3];
-
-    /**
      * Tableau 2D contenant les briques du joueur 1.
      */
-    private static BrickMulti[][] Bricks1 = new BrickMulti[LevelsMulti.getBrickRows()][LevelsMulti.getBrickCols()];
-
-    /**
-     * Tableau 2D contenant les briques du joueur 2.
-     */
-    private static BrickMulti[][] Bricks2 = new BrickMulti[LevelsMulti.getBrickRows()][LevelsMulti.getBrickCols()];
+    private static BrickMulti[][] Bricks = new BrickMulti[LevelsMulti.getBrickRows() * 2][LevelsMulti.getBrickCols()
+            * 2];
 
     /**
      * Constructeur de la classe {@code BrickMulti}.
@@ -88,12 +79,13 @@ public class BrickMulti extends Brick {
      * @param resistance résistance initiale de la brique.
      * @param imageName  chemin ou nom de l'image associée à la brique.
      */
-    public BrickMulti(int posX, int posY, int resistance, String imageName) {
+    public BrickMulti(int posX, int posY, int resistance, String imageName, boolean brickJ1) {
         super(posX, posY, resistance, imageName);
         this.resistance = resistance;
         this.width = brickWidth;
         this.height = brickHeight;
         this.hitbox = new Hitbox(posX, posY, brickWidth, brickHeight);
+        this.brickJ1 = brickJ1;
         this.initHitboxes();
     }
 
@@ -109,19 +101,10 @@ public class BrickMulti extends Brick {
     /**
      * Obtient le tableau de briques du joueur 1.
      * 
-     * @return le tableau 2D {@code Bricks1}.
+     * @return le tableau 2D {@code Bricks}.
      */
-    public static BrickMulti[][] getBricks1() {
-        return Bricks1;
-    }
-
-    /**
-     * Obtient le tableau de briques du joueur 2.
-     * 
-     * @return le tableau 2D {@code Bricks2}.
-     */
-    public static BrickMulti[][] getBricks2() {
-        return Bricks2;
+    public static BrickMulti[][] getBricks() {
+        return Bricks;
     }
 
     /**
@@ -145,19 +128,10 @@ public class BrickMulti extends Brick {
     /**
      * Modifie le tableau de briques du joueur 1.
      * 
-     * @param Bricks1 le nouveau tableau 2D de briques pour le joueur 1.
+     * @param Bricks le nouveau tableau 2D de briques pour le joueur 1.
      */
-    public static void setBricks1(BrickMulti[][] Bricks1) {
-        BrickMulti.Bricks1 = Bricks1;
-    }
-
-    /**
-     * Modifie le tableau de briques du joueur 2.
-     * 
-     * @param Bricks2 le nouveau tableau 2D de briques pour le joueur 2.
-     */
-    public static void setBricks2(BrickMulti[][] Bricks2) {
-        BrickMulti.Bricks2 = Bricks2;
+    public static void setBricks(BrickMulti[][] Bricks) {
+        BrickMulti.Bricks = Bricks;
     }
 
     /**
@@ -177,11 +151,8 @@ public class BrickMulti extends Brick {
     public static void display(GraphicsContext gc) {
         for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
             for (int j = 0; j < LevelsMulti.getBrickCols(); j++) {
-                if (Bricks1[i][j] != null && !Bricks1[i][j].isDead()) {
-                    Bricks1[i][j].draw(gc);
-                }
-                if (Bricks2[i][j] != null && !Bricks2[i][j].isDead()) {
-                    Bricks2[i][j].draw(gc);
+                if (Bricks[i][j] != null && !Bricks[i][j].isDead()) {
+                    Bricks[i][j].draw(gc);
                 }
             }
         }

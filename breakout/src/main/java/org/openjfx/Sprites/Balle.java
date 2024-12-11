@@ -246,14 +246,14 @@ public class Balle extends AnimatedSprite {
     public void updatePosition(Plateforme plateforme, boolean multijoueur) {
         if (!multijoueur) {
             if (!isStuck) {
-                this.posX += vx;
-                this.posY += vy;
+                this.setPosX(this.posX + this.vx);
+                this.setPosY(this.posY + this.vy);
             } else {
                 this.resetPosition(plateforme);
             }
         } else {
-            this.posX += vx;
-            this.posY += vy;
+            this.setPosX(this.posX + this.vx);
+            this.setPosY(this.posY + this.vy);
         }
     }
 

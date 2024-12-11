@@ -131,38 +131,39 @@ public class LevelsMulti extends Levels {
      * @throws IllegalStateException si le tableau de niveaux n'a pas été
      *                               initialisé.
      */
-    public static void levelInit(int[][] levelJ1, int[][] levelJ2) {
+    public static void levelInit(int[][] level) {
         if (level == null) {
             throw new IllegalStateException("Les niveaux n'ont pas été initialisés.");
         }
 
         // Initialisation des briques pour le joueur 1
-        for (int i = 0; i < levelJ1.length; i++) {
-            for (int j = 0; j < levelJ1[i].length; j++) {
+        for (int i = 0; i < level.length / 2; i++) {
+            for (int j = 0; j < level[i].length / 2; j++) {
                 int x = j * (BrickMulti.getBrickWidth() + BrickMulti.getGap() + 25) + 25;
                 int y = i * (BrickMulti.getBrickHeight() + BrickMulti.getGap()) + BrickMulti.getBrickHeight();
                 String brickImage1 = "Bricks/redBrick";
 
-                if (levelJ1[i][j] == 0) {
-                    BrickMulti.getBricks1()[i][j] = null;
+                if (level[i][j] == 0) {
+                    BrickMulti.getBricks()[i][j] = null;
                 } else {
-                    BrickMulti.getBricks1()[i][j] = new BrickMulti(x, y, levelJ1[i][j], brickImage1);
+                    BrickMulti.getBricks()[i][j] = new BrickMulti(x, y, level[i][j], brickImage1, true);
                 }
             }
         }
 
         // Initialisation des briques pour le joueur 2
-        for (int k = 0; k < levelJ2.length; k++) {
-            for (int l = 0; l < levelJ2[k].length; l++) {
+        for (int k = brickRows; k < level.length; k++) {
+            for (int l = brickCols; l < level[k].length; l++) {
+                System.out.println(k);
                 int z = BreakOut.getScreenWidth() - (l * (BrickMulti.getBrickWidth() + BrickMulti.getGap() + 25) + 50);
                 int t = BreakOut.getScreenHeight() - (k * (BrickMulti.getBrickHeight() + BrickMulti.getGap())
                         + BrickMulti.getBrickHeight() + 25);
                 String brickImage2 = "Bricks/blueBrick";
 
-                if (levelJ2[k][l] == 0) {
-                    BrickMulti.getBricks2()[k][l] = null;
+                if (level[k][l] == 0) {
+                    BrickMulti.getBricks()[k][l] = null;
                 } else {
-                    BrickMulti.getBricks2()[k][l] = new BrickMulti(z, t, levelJ2[k][l], brickImage2);
+                    BrickMulti.getBricks()[k][l] = new BrickMulti(z, t, level[k][l], brickImage2, false);
                 }
             }
         }
@@ -173,17 +174,7 @@ public class LevelsMulti extends Levels {
      * 
      * @return Tableau 2D représentant les briques du joueur 1.
      */
-    public static int[][] tableauInitMulti1() {
-        return new int[][] { { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 },
-                { 1, 2, 3 } };
-    }
-
-    /**
-     * Crée un tableau représentant les briques prédéfinies du joueur 2.
-     * 
-     * @return Tableau 2D représentant les briques du joueur 2.
-     */
-    public static int[][] tableauInitMulti2() {
+    public static int[][] tableauInitMulti() {
         return new int[][] { { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 }, { 1, 2, 3 },
                 { 1, 2, 3 } };
     }

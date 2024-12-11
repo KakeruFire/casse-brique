@@ -2,6 +2,7 @@ package org.openjfx;
 
 import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Balle;
+import org.openjfx.Sprites.Hitbox;
 import org.openjfx.Sprites.Plateforme;
 
 import javafx.scene.input.KeyEvent;
@@ -32,6 +33,7 @@ public class Controller extends Plateforme {
      */
     public Controller(int PosX, int PosY, int width, int Height, String name) {
         super(PosX, PosY, width, Height, name);
+        this.hitbox = new Hitbox(PosX, PosY, width, Height);
         this.keyUp = false;
         this.keyDown = false;
     }
@@ -143,64 +145,32 @@ public class Controller extends Plateforme {
      * @param balle La balle à vérifier.
      */
     public void collision(Balle balle, boolean isPlayer1) {
-        int ballePosY = balle.getPosY();
-        int ballePosX = balle.getPosX();
-
-        int upperPart = this.posY;
-        int middle = this.posY + this.height / 3;
-        int lowerPart = this.posY + (2 * this.height) / 3;
-
-        boolean corner;
-        boolean corner2;
-
-        if (isPlayer1) {
-            corner = balle.isCollide(this.c1);
-            corner2 = balle.isCollide(this.c3);
-
-            if (balle.isCollide(this.getRight()) || balle.isCollide(this.getLeft())) {
-                balle.setVy(-balle.getVy());
+        if (balle.getHitbox().isCollide(this.hitbox)) {
+            System.out.println("jj");
+            if (balle.getVx() == 0) {
+                if (balle.isCollide(this.getUp())) {
+                    balle.setVy(-Math.abs(balle.getVy()));
+                } else if (this.isCollide(this.getDown())) {
+                    balle.setVy(Math.abs(balle.getVy()));
+                }
+                return;
             }
-
-            if (Math.abs(ballePosX - this.getPosX()) <= balle.getRad()) {
-                if (ballePosY >= upperPart && ballePosY < middle) {
-                    balle.setVx(-balle.getSpeed()); // Haut
-                } else if (ballePosY >= middle && ballePosY < lowerPart) {
-                    // Milieu
-                    balle.setVx(-balle.getSpeed()); // Inverse la direction horizontale
-                } else if (ballePosY >= lowerPart && ballePosY <= this.posY + this.height) {
-                    balle.setVy(balle.getSpeed()); // Bas
+            // Collision avec les côté
+            if (balle.isCollide(this.getLeft()) || balle.isCollide(this.getRight())) {
+                balle.reverseVx();
+            } else {
+                // Collision avec les coins
+                if (balle.isCollide(this.getC1()) || balle.isCollide(this.getC2())
+                        || balle.isCollide(this.getC3()) || balle.isCollide(this.getC4())) {
+                    balle.reverseVy();
+                    return;
+                }
+                // Collision avec le haut et le bas
+                if (balle.isCollide(this.getUp()) || balle.isCollide(this.getDown())) {
+                    balle.reverseVy();
                 }
             }
-
-            if (corner || corner2) {
-                balle.reverseVy();
-            }
-
-        } else {
-            corner = balle.isCollide(this.c2);
-            corner2 = balle.isCollide(this.c4);
-
-            if (balle.isCollide(this.up) || balle.isCollide(this.down)) {
-                balle.setVy(-balle.getVy());
-            }
-
-            if (Math.abs(ballePosX - this.getPosX()) <= balle.getRad()) {
-                if (ballePosY >= upperPart && ballePosY < middle) {
-                    balle.setVy(-balle.getSpeed()); // Haut
-                } else if (ballePosY >= middle && ballePosY < lowerPart) {
-                    // Milieu
-                    balle.setVx(-balle.getSpeed()); // Inverse la direction horizontale
-                } else if (ballePosY >= lowerPart && ballePosY <= this.posY + this.height) {
-                    balle.setVy(balle.getSpeed()); // Bas
-                }
-            }
-
-            if (corner || corner2) {
-                balle.reverseVy();
-            }
-
         }
-
     }
 
 }

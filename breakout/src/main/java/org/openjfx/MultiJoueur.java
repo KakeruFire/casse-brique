@@ -70,8 +70,7 @@ public class MultiJoueur extends Application {
 
     private int brickRows = LevelsMulti.getBrickRows();
     private int brickCols = LevelsMulti.getBrickCols();
-    private BrickMulti[][] Bricks1 = BrickMulti.getBricks1();
-    private BrickMulti[][] Bricks2 = BrickMulti.getBricks2();
+    private BrickMulti[][] Bricks = BrickMulti.getBricks();
     private int gap = BrickMulti.getGap();
 
     long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
@@ -223,7 +222,7 @@ public class MultiJoueur extends Application {
         // Initialisation des niveaux
         LevelsMulti.initLevels(totalLevels);
 
-        LevelsMulti.levelInit(LevelsMulti.tableauInitMulti1(), LevelsMulti.tableauInitMulti2());
+        LevelsMulti.levelInit(LevelsMulti.tableauInitMulti());
 
         // * Affichage de la fenêtre de jeu
         stage.show();
@@ -254,17 +253,22 @@ public class MultiJoueur extends Application {
         balle.draw(gc);
         joueur1.draw(gc);
         joueur2.draw(gc);
-        joueur1.drawH(gc);
-        joueur2.drawH(gc);
 
         // Collision mur
 
-        if (balle.getPosY() + 25 >= BreakOut.getScreenHeight()) {
+        if (balle.getPosY() + balle.getHeight() >= BreakOut.getScreenHeight()) {
             balle.setVy(-balle.getVy());
         }
         CollisionManager.handleWallCollisions(balle);
-        joueur1.collision(balle, true);
-        joueur2.collision(balle, false);
+        if (balle.isCollide(joueur1)) {
+            System.out.println("Test");
+        }
+        joueur1.collision(balle, isPaused);
+        joueur2.collision(balle, isPaused);
+        /*
+         * joueur1.collision(balle, true);
+         * joueur2.collision(balle, false);
+         */
     }
 
     public static void main(String[] args) {
