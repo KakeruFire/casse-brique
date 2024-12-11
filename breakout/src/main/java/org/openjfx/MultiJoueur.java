@@ -261,7 +261,7 @@ public class MultiJoueur extends Application {
         }
         CollisionManager.handleWallCollisions(balle);
         if (balle.isCollide(joueur1)) {
-            System.out.println("Test");
+            // System.out.println("Test");
         }
         joueur1.collision(balle, isPaused);
         joueur2.collision(balle, isPaused);

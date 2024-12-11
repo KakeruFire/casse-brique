@@ -146,7 +146,7 @@ public class Controller extends Plateforme {
      */
     public void collision(Balle balle, boolean isPlayer1) {
         if (balle.getHitbox().isCollide(this.hitbox)) {
-            System.out.println("jj");
+            // System.out.println("jj");
             if (balle.getVx() == 0) {
                 if (balle.isCollide(this.getUp())) {
                     balle.setVy(-Math.abs(balle.getVy()));
