@@ -21,7 +21,7 @@ public class TestLevels {
     MenuMonde monde;
 
     @Test
-    public void testGenerate(){//On teste si tous les niveaux se génère correctement
+    public void testGenerate() throws java.lang.UnsatisfiedLinkError{//On teste si tous les niveaux se génère correctement
         monde.setInWichWorld(0);
         for(int n = 0; n < Levels.getLevel().length; n++){
             Levels.generate(n);
