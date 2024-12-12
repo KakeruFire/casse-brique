@@ -3,6 +3,7 @@ package org.openjfx;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockitoSession;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,13 +15,14 @@ public class TestLevels {
     @BeforeEach
     public void reset(){
         Levels.allLevelInit();
+        
     }
     @Mock
     MenuMonde monde;
 
     @Test
     public void testGenerate(){//On teste si tous les niveaux se génère correctement
-        //mock(monde);
+        monde.setInWichWorld(0);
         for(int n = 0; n < Levels.getLevel().length; n++){
             Levels.generate(n);
             for(int i = 0; i < Levels.getBrickRows(); i++){
