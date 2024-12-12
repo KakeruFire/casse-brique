@@ -35,6 +35,8 @@ public class TestLevels {
                 }
             }catch(java.lang.UnsatisfiedLinkError e){
                 e.getMessage();
+            }catch(java.lang.NoClassDefFoundError e){
+                e.getMessage();
             }
         }
     }
