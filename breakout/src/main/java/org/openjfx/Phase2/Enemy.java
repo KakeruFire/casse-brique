@@ -7,18 +7,40 @@ import org.openjfx.Sprites.Sprite;
 
 import javafx.scene.canvas.GraphicsContext;
 
+/**
+ * La classe Enemy représente les ennemis dans le jeu.
+ * Chaque ennemi est une entité graphique qui peut se déplacer et interagir
+ * avec d'autres éléments du jeu.
+ * 
+ * <p>
+ * Les ennemis peuvent être gérés en tant que groupe à l'aide de la liste statique allEnemies.
+ * </p>
+ * 
+ * @author Catherine Lin
+ * @version 1.0
+ */
 public class Enemy extends Sprite {
     private int speed;
 
     private static ArrayList<Enemy> allEnemies = new ArrayList<Enemy>();
 
-    // Constructeur
+    /**
+     * Constructeur de la classe Enemy.
+     * Initialise un ennemi avec des coordonnées, des dimensions, une image et une vitesse donnée.
+     * 
+     * @param x      La position initiale en X de l'ennemi.
+     * @param y      La position initiale en Y de l'ennemi.
+     * @param width  La largeur de l'ennemi.
+     * @param height La hauteur de l'ennemi.
+     * @param image  Le chemin de l'image de l'ennemi.
+     * @param speed  La vitesse de déplacement de l'ennemi.
+     */
     public Enemy(int x, int y, int width, int height, String image, int speed){
         super(x, y, width, height, image);
         this.speed = speed;
     }
 
-    // ! GETTER ET SETTER
+    // * GETTER ET SETTER
     /**
      * Méthode qui renvoie la liste des ennemis.
      * 
