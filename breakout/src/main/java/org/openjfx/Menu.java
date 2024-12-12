@@ -126,12 +126,9 @@ public abstract class Menu {
                 MenuBoss.handleBossButton(mouseX, mouseY);
                 break;
             case 5:
-
-                break;
-            case 6:
                 MenuGameOver.handleGameOverMenu(mouseX, mouseY);
                 break;
-            case 7:
+            case 6:
                 MenuPause.handlePauseMenu(mouseX, mouseY);
                 break;
             default:

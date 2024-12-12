@@ -431,7 +431,7 @@ public class BreakOut extends Application {
                     CollisionManager.handleWallCollisions(balle);
                 }
             }
-            if (inMenu && inWhichMenu == 6) {
+            if (inMenu && inWhichMenu == 5) {
                 GameManager.pauseGame();
                 MenuGameOver.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
             }

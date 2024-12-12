@@ -14,9 +14,9 @@ import org.openjfx.Multiplayer.LevelsMulti;
 public class MultiJoueur {
 
     // Initialisation de la plateforme
-    private static Controller joueur1 = new Controller(200, BreakOut.getScreenHeight() / 2, 20, 100, "newplat.png");
+    private static Controller joueur1 = new Controller(200, BreakOut.getScreenHeight() / 2, 20, 100, "plateform.png");
     private static Controller joueur2 = new Controller(BreakOut.getScreenWidth() - 200, BreakOut.getScreenHeight() / 2,
-            20, 100, "newplat.png");
+            20, 100, "plateform.png");
 
     private static Balle balle = BreakOut.getInstance().getBalle();
     // Initialisation des briques
@@ -36,11 +36,12 @@ public class MultiJoueur {
 
     private static int totalLevels = 1;
 
-    public static void initLevel() {
+    public static void reset() {
         // Initialisation des niveaux
         LevelsMulti.initLevels(totalLevels);
         balle.multiLaunch();
         LevelsMulti.levelInit(LevelsMulti.tableauInitMulti());
+        System.out.println(balle.getPosY());
     }
 
     public static void run(GraphicsContext gc) {
@@ -53,9 +54,6 @@ public class MultiJoueur {
         if (balle.getPosY() + balle.getHeight() >= BreakOut.getScreenHeight()) {
             balle.setVy(-balle.getVy());
         }
-        // Mettre à jour la position de la balle
-        balle.updatePosition(joueur1, true);
-        balle.updatePosition(joueur2, true);
 
         // Dessiner les éléments
         joueur1.draw(gc);

@@ -1,5 +1,8 @@
 package org.openjfx.Main;
 
+import org.openjfx.Multiplayer.BrickMulti;
+import org.openjfx.Multiplayer.LevelsMulti;
+import org.openjfx.Multiplayer.MultiJoueur;
 import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Phase2.BFPhase2;
@@ -85,6 +88,8 @@ public class GameManager {
             BFPhase1.reset();
         } else if (BreakOut.isBossSpace()) {
             BFPhase2.reset();
+        } else if (BreakOut.isMultiplayer()) {
+            MultiJoueur.reset();
         } else {
             // TODO déplacer ce qu'il faut déplacer ici
         }
@@ -103,12 +108,14 @@ public class GameManager {
         Plateforme plateforme = BreakOut.getInstance().getPlat();
         plateforme.setWidth(Plateforme.getPWidth());
         BreakOut.getInstance().getActivePowerUps().clear();
-        balle.resetPosition(plateforme);
-        balle.updatePosition(plateforme, BreakOut.isMultiplayer());
-        Balle.setIsStuck(true);
-        StartWithBalle.setIsMoving(false);
-        balle.replaceBall();
-        plateforme.reset();
+        if (!BreakOut.isMultiplayer()) {
+            Balle.setIsStuck(true);
+            StartWithBalle.setIsMoving(false);
+            balle.resetPosition(plateforme);
+            balle.updatePosition(plateforme, false);
+            balle.replaceBall();
+            plateforme.reset();
+        }
         BreakOut.setLoop(0);
 
     }

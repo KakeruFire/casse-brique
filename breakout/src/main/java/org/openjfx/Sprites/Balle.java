@@ -55,11 +55,6 @@ public class Balle extends AnimatedSprite {
         this.vx = vx;
     }
 
-    // Méthode pour récupérer le rayon de la balle
-    public int getRad() {
-        return this.width;
-    }
-
     /*
      * Méthode qui inverse la vitesse horizontale de la balle
      */
