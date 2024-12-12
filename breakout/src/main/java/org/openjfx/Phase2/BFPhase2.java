@@ -15,7 +15,7 @@ public class BFPhase2 {
     private static Projectile origin = new Projectile(-10, -68, 10, 10, 80, 270, "");
     private static Boss boss = new Boss();
     private static ArrayList<Enemy> enemies = Enemy.getAllEnemies();
-    private static Projectile originEnemy = new Projectile(0, 0, 20, 70, 70, 90, "");
+    private static Projectile originEnemy = new Projectile(0, 0, 10, 5, 100, 90, "");
     private static long currentTime = 0;
     private static final int playerDim = 50; //Dimension du joueur
     private static Sprite player = new Sprite(0, 0, playerDim, playerDim, "cake.png", new Hitbox(playerDim/2, playerDim/2, playerDim/4, playerDim/4));
@@ -66,6 +66,12 @@ public class BFPhase2 {
         }
     }
 
+    public static void enemiesShoot(){
+        for (int j = 0; j < enemies.size(); j++) {
+            originEnemy.shoot(enemies.get(j).getPosX() + enemies.get(j).getWidth()/2, enemies.get(j).getPosY()*2);
+        }
+    }
+
     public static void bossFight(GraphicsContext gc){
         currentTime++;
         draw(gc);
@@ -89,7 +95,18 @@ public class BFPhase2 {
         }
         if(currentTime % 100 == 0){
             initializeEnemies();
+            enemiesShoot();
         }
-        Enemy.updateEnemies(gc, currentTime);
+        for(int i = 0; i < Projectile.getAllProjectile().size(); i++){
+            Projectile s = Projectile.getAllProjectile().get(i);
+            if(s != null){
+                s.move();
+                s.drawHitbox(gc);
+                if(s.isOutOfScreen()){
+                    s.kill();
+                }
+            }
+        }
+        Enemy.updateEnemies(gc);
     }
 }

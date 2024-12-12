@@ -66,62 +66,13 @@ public class Enemy extends Sprite {
         return stopTime;
     }
 
-    // * Méthodes de mouvements
+    // * Méthode de mouvement
     /**
      * Déplace l'ennemi vers le bas en fonction de sa vitesse.
      */
     public void moveDown(){
         this.setPosY(getPosY() + speed);
     }
-
-    /**
-     * Déplace l'ennemi vers la droite en fonction de sa vitesse.
-     */
-    public void moveRight(){
-        this.setPosX(getPosX() + speed*50);
-    }
-
-    /**
-     * Déplace l'ennemi vers la gauche en fonction de sa vitesse.
-     */
-    public void moveLeft(){
-        this.setPosX(getPosX() - speed*50);
-    }
-
-    /**
-     * Stoppe l'ennemi.
-     * 
-     * @param currentTime le loop dans lequel on stoppe l'ennemi.
-     */
-    public void stop(long currentTime){
-        this.isStopped = true;
-        this.setPosY(getPosY());
-        this.stopTime = currentTime;
-    }
-
-    /**
-     * Méthode de déplacement qui après que l'ennemi est stoppé, on le déplace 
-     * vers la gauche ou vers la droite en fonction de sa position dans le jeu.
-     * 
-     * @param gc Le contexte graphique utilisé pour dessiner.
-     * @param currentTime le numéro de loop dans lequel on déplace les ennemies hors de l'écran.
-     */
-    public void moveEnemiesOutOfScreen(GraphicsContext gc, long currentTime){
-        if(isStopped && currentTime % (stopTime + 300) == 0){
-            if (posX < BreakOut.getScreenWidth()/2 && posX > 0) {
-                this.moveLeft();
-            } else if (posX > BreakOut.getScreenWidth()/2 && posX < BreakOut.getScreenWidth()) {
-                this.moveRight();
-            }
-        }
-    }
-
-    /**
-     * Méthode qui supprime le sprite de allProjectile.
-     */
-    /*public void kill(){
-        .remove(this);
-    }*/
 
     /**
      * Méthode qui sert à savoir si l'ennemi est sorti de l'écran.
@@ -131,36 +82,16 @@ public class Enemy extends Sprite {
                 || this.posY > BreakOut.getScreenHeight();
     }
 
-    /**
-     * Méthode de collision du projectile avec l'ennemi.
-     */
-    public void collisionEnemy(){
-        for (Enemy enemy : allEnemies) {
-            if (this.hitbox.isCollide(enemy)){
-                enemy.kill();
-            }
-        }
-    }
-
     // * Update
     /**
      * Méthode de mise à jour des ennemis.
      * 
      * @param gc Le contexte graphique utilisé pour dessiner.
-     * @param currentTime Le loop dans lequel on met à jour les ennemis.
      */
-    public static void updateEnemies(GraphicsContext gc, long currentTime){ // currentTime = loop
+    public static void updateEnemies(GraphicsContext gc){
         // Mettre à jour les ennemis
         for (Enemy enemy : allEnemies) {
-            if(enemy.isStopped){
-                if((currentTime - enemy.stopTime) % 200 == 0){
-                    enemy.isStopped = false;
-                    enemy.moveEnemiesOutOfScreen(gc, currentTime);
-                }
-            }else{
-                enemy.moveDown(); // Déplacer les ennemis
-            }
-
+            enemy.moveDown(); // Déplacer les ennemis
             enemy.draw(gc);
             if(enemy.isOutOfScreen()){
                 enemy.kill();
