@@ -9,8 +9,6 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class Enemy extends Sprite {
     private int speed;
-    private boolean isStopped = false;
-    private long stopTime = 0;
 
     private static ArrayList<Enemy> allEnemies = new ArrayList<Enemy>();
 
@@ -39,33 +37,6 @@ public class Enemy extends Sprite {
         return speed;
     }
 
-    /**
-     * Méthode qui renvoie le booléen isStopped.
-     * 
-     * @return le booléen qui dit si les ennemis sont stoppés.
-     */
-    public boolean isStopped() {
-        return isStopped;
-    }
-
-    /**
-     * Méthode qui change la valeur de isStopped.
-     * 
-     * @param isStopped nouvelle valeur de isStopped.
-     */
-    public void setStopped(boolean isStopped) {
-        this.isStopped = isStopped;
-    }
-
-    /**
-     * Méthode qui renvoie stopTime.
-     * 
-     * @return le numéro de loop dans lequel l'ennemi est arrêté.
-     */
-    public long getStopTime() {
-        return stopTime;
-    }
-
     // * Méthode de mouvement
     /**
      * Déplace l'ennemi vers le bas en fonction de sa vitesse.
@@ -91,10 +62,12 @@ public class Enemy extends Sprite {
     public static void updateEnemies(GraphicsContext gc){
         // Mettre à jour les ennemis
         for (Enemy enemy : allEnemies) {
-            enemy.moveDown(); // Déplacer les ennemis
             enemy.draw(gc);
-            if(enemy.isOutOfScreen()){
-                enemy.kill();
+            if(!BreakOut.getIsPaused()){
+                enemy.moveDown(); // Déplacer les ennemis
+                if(enemy.isOutOfScreen()){
+                    enemy.kill();
+                }
             }
         }
     }
