@@ -22,6 +22,15 @@ public class MenuMonde extends Menu {
     public static int getInWichWorld() {
         return inWichWorld;
     }
+    /**
+     * Méthode qui permet de modifier la valeur de inWichWorld qui informe dans quel
+     * monde on est
+     * 
+     * @param inWinchWorld de type entier qui est le nouveau inWichWorld
+     */
+    public static void setInWichWorld(int inWichWorld) {
+        MenuMonde.inWichWorld = inWichWorld;
+    }
 
     /**
      * Gère les clics dans le menu des mondes pour naviguer entre différents mondes

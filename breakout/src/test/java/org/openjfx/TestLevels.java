@@ -14,7 +14,7 @@ public class TestLevels {
     }
     @Test
     public void testGenerate(){//On teste si tous les niveaux se génère correctement
-
+        MenuMonde.setInWichWorld(0);
         for(int n = 0; n < Levels.getLevel().length; n++){
             Levels.generate(n);
             for(int i = 0; i < Levels.getBrickRows(); i++){
