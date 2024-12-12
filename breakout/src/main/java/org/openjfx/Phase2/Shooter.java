@@ -151,13 +151,13 @@ public class Shooter {
      */
     private static void bossShoot(){
         if(!BreakOut.getIsPaused()){
-            phase2();
-            /*//Version prototype:
+            //phase2();
+            //Version prototype:
             if(boss.getHp() <= boss.getHpMax()/2){
                 phase2();
             }else{
                 phase1();
-            }*/
+            }
             /*Version finale:
             if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
                 phase3();
@@ -182,6 +182,7 @@ public class Shooter {
         for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
             Projectile project = Projectile.getAllProjectile().get(i);
             project.draw(gc);
+
             if(!BreakOut.getIsPaused()){
                 project.move();
                 //Collision avec le  joueur
