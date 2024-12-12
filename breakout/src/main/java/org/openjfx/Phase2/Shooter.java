@@ -83,7 +83,7 @@ public class Shooter {
      * @param gc le GraphicsContext ou les projectiles seront affichés
      */
     private static void playerShoot(GraphicsContext gc){
-        if(!BreakOut.getIsPaused()){
+        if(!BreakOut.getIsPaused() && !player.isInvincible()){
             if(currentTime % playerShootInterval == 0){
                 projectPlayer.shoot(player.getPosX() + player.getWidth()/2, player.getPosY(), playerProjectile);
             }
@@ -138,14 +138,14 @@ public class Shooter {
         //Tir circulaire en spirale
         if(currentTime % 75 == 0){
 
-            circle.circle(40, bossCord[0], bossCord[1], circleAngle);
+            circle.circle(45, bossCord[0], bossCord[1], circleAngle);
         }
         circleAngle--;
         if(circleAngle == 0){
             circleAngle = 360;
         }
         //Tir verticaux ciblé
-        if(currentTime % 200 == 0){
+        if(currentTime % 180 == 0){
             //tracker du milieu
             tracker2.track(bossCord[0], 0.1, player.getHitbox());
             tracker2.shoot(bossCord[0], 0.1);
@@ -161,20 +161,21 @@ public class Shooter {
      * Méthode qui fait tiré les projectiles de la phase 3
      */
     private static void phase3(){
-        
+        if(currentTime % 80 == 0){
+            circle.circle(20 ,bossCord[0], bossCord[1], circleAngle);
+        }
+        circleAngle -= 4;
+        if(circleAngle == 0){
+            circleAngle = 360;
+        }
+
     }
     /**
      * Méthode qui fait tirer le boss
      */
     private static void bossShoot(){
         if(!BreakOut.getIsPaused()){
-            phase2();
-            /*//Version prototype:
-            if(boss.getHp() <= boss.getHpMax()/2){
-                phase2();
-            }else{
-                phase1();
-            }*/
+            phase3();
             /*Version finale:
             if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
                 phase3();

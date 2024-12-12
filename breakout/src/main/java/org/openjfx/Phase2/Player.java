@@ -63,7 +63,7 @@ public class Player extends Sprite{
      */
     public void draw(GraphicsContext gc, long loop){
         if(this.invincible){
-            if(loop % 4 != 0){
+            if(loop % 10 != 0){
                 super.draw(gc);
                 this.drawHitbox(gc);
             }
