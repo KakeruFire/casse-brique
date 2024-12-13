@@ -194,7 +194,7 @@ public class Projectile extends Sprite {
             //Création de nb projectile
             for (int i = 0; i < nb; i++) {
                 this.shoot(x,y, list);
-                allProjectile.get(allProjectile.size() - 1).setAngle(stAngle + i*agl); //On change l'angle du dernier projectile qui a été créer
+                list.get(list.size() - 1).setAngle(stAngle + i*agl); //On change l'angle du dernier projectile qui a été créer
             }
         }
     }

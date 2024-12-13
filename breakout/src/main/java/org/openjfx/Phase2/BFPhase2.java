@@ -56,6 +56,21 @@ public class BFPhase2 {
     public static void drawBoss(GraphicsContext gc){
         boss.drawHitbox(gc);
     }
+    /**
+     * Méthode qui gère la collision entre un projecile et le joueur
+     * @param project
+     * @param player
+     */
+    public static void playerCollision(Projectile project, Player player){
+        if(project.isCollide(player)){
+                    
+            if(!player.isInvincible()){
+                player.getShooted(currentTime);
+                project.kill();
+                BreakOut.getInstance().perteDeVies();
+            }
+        }
+    }
 
     // ? Est ce qu'on va garder les minions?
     public static void initializeEnemies() {
