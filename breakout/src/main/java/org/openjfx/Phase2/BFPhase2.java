@@ -121,7 +121,8 @@ public class BFPhase2 {
     }
 
     public static void bossFight(GraphicsContext gc){
-        if (countEnemy != 100){
+        countEnemy += 100;//! retirer ça
+        if (countEnemy <= 100){
             draw(gc);
             if(!BreakOut.getIsPaused()){
                 player.resetInvincibility(currentTime);

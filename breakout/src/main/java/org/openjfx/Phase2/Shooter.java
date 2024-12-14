@@ -17,8 +17,9 @@ public class Shooter {
     private static long currentTime = 0;//Le nombre de tour de bouble interne
     private static long phase3Time = 0;
 
-    private static ArrayList<Projectile> playerProjectile = new ArrayList<>();
+    private static ArrayList<Projectile> playerProjectile = new ArrayList<>(); //Liste des projectiles du joueur
     private static ArrayList<Projectile> trapProjectiles = new ArrayList<>(); //Liste des projectiles pièges
+    private static ArrayList<Projectile> trackProjectiles = new ArrayList<>(); //Liste des tracker spéciaux
 
     private static final int playerShootInterval = 30; //Interval de tir du joueur
 
@@ -36,10 +37,11 @@ public class Shooter {
 
     //Les trackers:
     private static Projectile tracker = new Projectile(0, 0, (int) (projectileDimension*1.5), (int) (projectileDimension*1.5), projectileSpeed, 0, "projectile/orb3.png");
-    private static Projectile tracker2 = new Projectile(0, 0, (int) (projectileDimension*1.5), (int) (projectileDimension*1.5), projectileSpeed*2, 0, "projectile/orb.png");
+    private static Projectile tracker2 = new Projectile(0, 0, (int) (projectileDimension*1.5), (int) (projectileDimension*1.5), projectileSpeed*2, 0, "projectile/orb4.png");
+    private static Projectile supraTracker = new Projectile(0, 0, projectileDimension, projectileDimension, projectileSpeed, 0, "projectile/orb5.png");
     
     //Les pièges:
-    private static Projectile trap = new Projectile(0, 0, projectileDimension, projectileDimension, projectileSpeed, 0, "projectile/orb.png");
+    private static Projectile trap = new Projectile(0, 0, projectileDimension, projectileDimension, projectileSpeed, 0, "projectile/orb6.png");
 
     //Les angles:
     private static int crossAngle = 0; //Angle des projectiles en croix de la première phase
@@ -87,6 +89,7 @@ public class Shooter {
         Projectile.getAllProjectile().clear();
         playerProjectile.clear();
         trapProjectiles.clear();
+        trackProjectiles.clear();
         boss.reset();
         BreakOut.resetNbDeVies();
     }
@@ -102,17 +105,20 @@ public class Shooter {
         }
         for (int i = 0; i < playerProjectile.size(); i++) {
             Projectile project = playerProjectile.get(i);
+            project.drawHitbox(gc, "#19B000");
+
             if(!BreakOut.getIsPaused()){
                 project.move();
 
                 //Collision avec le boss
                 if(project.isCollide(boss)){
-                    System.out.println(boss.getHp());
+                    //System.out.println(boss.getHp());
                     playerProjectile.remove(project);
                     boss.setHp(boss.getHp() - 1);
                 }
+            }if(project.isOutOfScreen()){
+                project.kill();
             }
-            project.drawHitbox(gc, "#19B000");
         }
     }
     /**
@@ -174,11 +180,37 @@ public class Shooter {
      */
     private static void phase3(GraphicsContext gc){
         phase3Time++;
-
+        System.out.println(phase3Time);
+        //Pour les traps projectile:
         if(phase3Time == 100 || phase3Time == 400 || phase3Time == 700){
-            circle.circle(20 ,bossCord[0], bossCord[1], 0, trapProjectiles);
+            trap.circle(20 ,bossCord[0], bossCord[1], 0, trapProjectiles);
         }
         handleTrapProjectile(gc);
+
+        if(phase3Time >= 1000 && phase3Time < 7000){
+            //shotgun tracker:
+            if(phase3Time % 250 == 0){
+                int angle = 60;
+                for (int i = 0; i < 5; i++) {
+                    supraTracker.shoot(bossCord[0], bossCord[1], trackProjectiles);
+                    trackProjectiles.get(trackProjectiles.size() - 1).setAngle(angle + i*15);
+                }
+            }handleTrackProjectile(gc);
+        }if(phase3Time > 7000){
+            //double tir en spirale
+            if(phase3Time % 60 == 0){
+                circle.circle(20, BreakOut.getScreenWidth()/4, 100, circleAngle);
+                circle.circle(20, 3*BreakOut.getScreenWidth()/4, 100, crossAngle);
+            }
+            circleAngle++;
+            crossAngle--;
+            
+            if(circleAngle == 360){
+                circleAngle = 0;
+            }if(crossAngle == 0){
+                crossAngle = 360;
+            }
+        }
     }
     /**
      * Méthode qui fait tirer le boss
@@ -214,6 +246,8 @@ public class Shooter {
                 project.move();
                 //Collision avec le  joueur
                 BFPhase2.playerCollision(project, player);
+            }if(project.isOutOfScreen()){
+                project.kill();
             }
         }
     }
@@ -228,6 +262,27 @@ public class Shooter {
                 }
                 //Collision avec le  joueur
                 BFPhase2.playerCollision(pro, player);
+            }if(pro.isOutOfScreen()){
+                pro.kill();
+            }
+        }
+    }
+    private static void handleTrackProjectile(GraphicsContext gc){
+        for (int i = 0; i < trackProjectiles.size(); i++) {
+            Projectile pro = trackProjectiles.get(i);
+            pro.draw(gc);
+
+            if(!BreakOut.getIsPaused()){
+
+                //Calcul de distance
+                double dst = Math.sqrt(Math.pow(pro.getPosX() - player.getPosX(),2) + Math.pow(pro.getPosY() - player.getPosY(), 2));
+                if( dst <= 200 && dst > 100){
+                    pro.track(player.getHitbox());
+                }pro.move();
+                //Collision avec le  joueur
+                BFPhase2.playerCollision(pro, player);
+            }if(pro.isOutOfScreen()){
+                pro.kill();
             }
         }
     }
