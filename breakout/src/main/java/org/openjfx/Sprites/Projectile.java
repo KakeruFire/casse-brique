@@ -267,6 +267,4 @@ public class Projectile extends Sprite {
            angleDeg += 360;
        }this.angle = angleDeg;
    }
-
-    
 }

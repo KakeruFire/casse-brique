@@ -239,8 +239,8 @@ public class Shooter {
         
         if(!BreakOut.getIsPaused()){
             currentTime++;
+            player.resetInvincibility(currentTime);
         }
-        player.resetInvincibility(currentTime);
         playerShoot(gc);
         handleBossShoot(gc);
 

@@ -97,7 +97,7 @@ public class Boss extends BallCollider{
         this.invincible = invincible;
     }
     /**
-     * Méthode permettant d'obtenir le champ right
+     * Méthode permettant d'obtenir le champ bottom
      * @return right de type Hitbox qui est la hitbox de la partie droite du boss
      */
     public Hitbox getBottom() {
