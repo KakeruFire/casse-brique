@@ -14,9 +14,10 @@ import org.openjfx.Multiplayer.LevelsMulti;
 public class MultiJoueur {
 
     // Initialisation de la plateforme
-    private static Controller joueur1 = new Controller(200, BreakOut.getScreenHeight() / 2, 20, 100, "plateform.png");
+    private static Controller joueur1 = new Controller(200, BreakOut.getScreenHeight() / 2, 20, 100,
+            "plateformMulti.png");
     private static Controller joueur2 = new Controller(BreakOut.getScreenWidth() - 200, BreakOut.getScreenHeight() / 2,
-            20, 100, "plateform.png");
+            20, 100, "plateformMulti.png");
 
     private static Balle balle = BreakOut.getInstance().getBalle();
     // Initialisation des briques
