@@ -8,6 +8,8 @@ import org.openjfx.Main.GameManager;
 import org.openjfx.Sprites.Projectile;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 
 public class Shooter {
 
@@ -47,6 +49,9 @@ public class Shooter {
     private static int crossAngle = 0; //Angle des projectiles en croix de la première phase
     private static int circleAngle = 360; //Angle des projectiles circulaires de la deuxième phase
 
+    private static int posY = 100; //Position en y des doubles spirales de la phase 3
+    private static int increment = 1; //Incrémentation de posY
+
     public static Boss2 getBoss() {
         return boss;
     }
@@ -81,11 +86,16 @@ public class Shooter {
      * Méthode qui rénitialise le combat de boss
      */
     public static void reset(){
+
+        //Rénitialisation des variables
         currentTime = 0;
         crossAngle = 0;
         circleAngle = 360;
         phase3Time = 0;
+        posY = 100;
         cross.setSpeed(projectileSpeed*4);
+
+        //Rénitialisation des array
         Projectile.getAllProjectile().clear();
         playerProjectile.clear();
         trapProjectiles.clear();
@@ -115,6 +125,7 @@ public class Shooter {
                     //System.out.println(boss.getHp());
                     playerProjectile.remove(project);
                     boss.setHp(boss.getHp() - 1);
+                    System.out.println(boss.getHp());
                 }
             }if(project.isOutOfScreen()){
                 project.kill();
@@ -179,36 +190,56 @@ public class Shooter {
      * Méthode qui fait tiré les projectiles de la phase 3
      */
     private static void phase3(GraphicsContext gc){
-        phase3Time++;
-        System.out.println(phase3Time);
-        //Pour les traps projectile:
-        if(phase3Time == 100 || phase3Time == 400 || phase3Time == 700){
-            trap.circle(20 ,bossCord[0], bossCord[1], 0, trapProjectiles);
+        
+        if(!BreakOut.getIsPaused()){
+            phase3Time++;
+
+            //Pour les traps projectile:
+            if(phase3Time == 100 || phase3Time == 250 || phase3Time == 500 || phase3Time == 750){
+                trap.circle(30 ,bossCord[0], bossCord[1], 0, trapProjectiles);
+            }
         }
         handleTrapProjectile(gc);
 
-        if(phase3Time >= 1000 && phase3Time < 7000){
+        if(phase3Time >= 1000 && phase3Time < 1000){ //7000
             //shotgun tracker:
-            if(phase3Time % 250 == 0){
+            if(phase3Time % 250 == 0 && !BreakOut.getIsPaused()){
                 int angle = 60;
                 for (int i = 0; i < 5; i++) {
                     supraTracker.shoot(bossCord[0], bossCord[1], trackProjectiles);
                     trackProjectiles.get(trackProjectiles.size() - 1).setAngle(angle + i*15);
                 }
             }handleTrackProjectile(gc);
-        }if(phase3Time > 7000){
-            //double tir en spirale
-            if(phase3Time % 60 == 0){
-                circle.circle(20, BreakOut.getScreenWidth()/4, 100, circleAngle);
-                circle.circle(20, 3*BreakOut.getScreenWidth()/4, 100, crossAngle);
-            }
-            circleAngle++;
-            crossAngle--;
-            
-            if(circleAngle == 360){
-                circleAngle = 0;
-            }if(crossAngle == 0){
-                crossAngle = 360;
+        }if(phase3Time > 1000){
+            gc.setFill(Color.web("#FB621C"));
+            gc.setFont(new Font("comic sans", 25));
+            gc.fillText("You're cook 💀🙏", BreakOut.getScreenWidth()/3 + 100, BreakOut.getScreenHeight()/2);
+            gc.setFill(Color.web("#59CB1C"));
+            gc.fillText("Blud really think is gonna make it 🤣🗿", BreakOut.getScreenWidth()/3 + 200, BreakOut.getScreenHeight()/2 + 200);
+
+            if(!BreakOut.getIsPaused()){
+                //double tir en spirale
+                if(phase3Time % 65 == 0){
+                    circle.circle(20, BreakOut.getScreenWidth()/4, posY, circleAngle);
+                    circle.circle(20, 3*BreakOut.getScreenWidth()/4, posY, crossAngle);
+                }
+                circleAngle++;
+                crossAngle--;
+
+                //Rénitialisation des angles
+                if(circleAngle == 360){
+                    circleAngle = 0;
+                }if(crossAngle == 0){
+                    crossAngle = 360;
+                }
+
+                if(phase3Time % 3 == 0){
+                    posY += increment;
+                }if(posY == 350){
+                    increment = -1;
+                }else if(posY == 100){
+                    increment = 1;
+                }
             }
         }
     }
@@ -216,21 +247,23 @@ public class Shooter {
      * Méthode qui fait tirer le boss
      */
     private static void bossShoot(GraphicsContext gc){
-        if(!BreakOut.getIsPaused()){
-            phase3(gc);
-            /*Version finale:
-            if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
-                phase3();
-            }
-            //Troisième phase du combat de boss
-            else if(boss.getHp() <= boss.getHpMax()/3){
+        phase3(gc);
+        /*
+        if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
+            if(!BreakOut.getIsPaused()){
                 phase2();
             }
-            //Première phase du combat de boss
-            else{
-                phase1();
-            }*/
         }
+        //Troisième phase du combat de boss
+        else if(boss.getHp() <= boss.getHpMax()/3){
+            phase3(gc);
+        }
+        //Première phase du combat de boss
+        else{
+            if(!BreakOut.getIsPaused()){
+                phase1();
+            }
+        }*/
     }
     /**
      * Méthode qui gère les tirs du boss
