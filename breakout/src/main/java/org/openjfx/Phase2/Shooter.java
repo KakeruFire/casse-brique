@@ -6,15 +6,25 @@ import org.openjfx.Score;
 import org.openjfx.Main.BreakOut;
 import org.openjfx.Main.GameManager;
 import org.openjfx.Sprites.Projectile;
+import org.openjfx.Sprites.Sprite;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
+/**
+ * Cette classe contient toutes les méthodes et champs pour la partie 2 de la phase 2 du combat de boss
+ * <h4>Voici les principales méthodes de la classe :</h4>
+ * <ul>
+ * <li><strong>reset()</strong> Méthode qui rénitialise le combat de boss</li>
+ * <li><strong>shooter(GraphicsContext gc)</strong> Méthode qui gère toute la deuxième partie du combat de boss</li>
+ * </ul>
+ */
 public class Shooter {
 
     private static Player player = BFPhase2.getPlayer();
     private static Boss2 boss = new Boss2(BreakOut.getScreenWidth()/2 - Boss2.getbossWidth()/2, 50);//Le boss
+    private static Sprite fond = new Sprite(0, 0,BreakOut.getScreenWidth(), BreakOut.getScreenHeight(), "images.jpg");
 
     private static long currentTime = 0;//Le nombre de tour de bouble interne
     private static long phase3Time = 0;
@@ -52,35 +62,96 @@ public class Shooter {
     private static int posY = 100; //Position en y des doubles spirales de la phase 3
     private static int increment = 1; //Incrémentation de posY
 
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ boss qui est le boss de la phase 2
+     * @return le boss de type Boss2
+     */
     public static Boss2 getBoss() {
         return boss;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ playerShootInterval qui est l'interval de tir du joueur
+     * @return un entier étant l'interval de tir du joueur
+     */
     public static int getPlayerShootInterval() {
         return playerShootInterval;
     }
+    /**
+     * Méthode permettant de modifier l'argument currentTime qui est le compteur de boucle de Shooter
+     * @param currentTime le nouveau currentTime
+     */
     public static void setCurrentTime(long currentTime) {
         Shooter.currentTime = currentTime;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ currentTime qui est le compteur de boucle de Shooter
+     * @return un entier étant la valeur du champ currentTime
+     */
     public static long getCurrentTime() {
         return currentTime;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ circleAngle qui est l'angle de départ des projectiles circulaires
+     * @return un entier étant la valeur du champ circleAngle
+     */
     public static int getCircleAngle() {
         return circleAngle;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ crossAngle qui est l'angle de départ des projectiles en croix
+     * @return un entier étant la valeur du champ crossAngle
+     */
     public static int getCrossAngle() {
         return crossAngle;
     }
+    /**
+     * Méthode permettant de modifier l'argument circleAngle qui est l'angle de départ des projectiles circulaires
+     * @param circleAngle le nouveau circleAngle
+     */
     public static void setCircleAngle(int circleAngle) {
         Shooter.circleAngle = circleAngle;
     }
+    /**
+     * Méthode permettant de modifier l'argument  crossAngle qui est l'angle de départ des projectiles en croix
+     * @param crossAngle le nouveau crossAngle
+     */
     public static void setCrossAngle(int crossAngle) {
         Shooter.crossAngle = crossAngle;
     }
+     /**
+     * Méthode qui permet d'obtenir la valeur du champ cross qui est le projectile originel des projectiles en croix de la phase 1 de la partie 2 de la phase 2 du combat de boss
+     * @return la valeur du champ cross qui est de type Projectile
+     */
     public static Projectile getCross() {
         return cross;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ projectileSpeed qui est la vitesse des projectiles
+     * @return un entier étant la valeur du champ projectileSpeed
+     */
     public static int getProjectilespeed() {
         return projectileSpeed;
+    }
+    public static long getPhase3Time() {
+        return phase3Time;
+    }
+    public static void setPhase3Time(long phase3Time) {
+        Shooter.phase3Time = phase3Time;
+    }
+    public static void setPosY(int posY) {
+        Shooter.posY = posY;
+    }
+    public static int getPosY() {
+        return posY;
+    }
+    public static ArrayList<Projectile> getPlayerProjectile() {
+        return playerProjectile;
+    }
+    public static ArrayList<Projectile> getTrackProjectiles() {
+        return trackProjectiles;
+    }
+    public static ArrayList<Projectile> getTrapProjectiles() {
+        return trapProjectiles;
     }
     /**
      * Méthode qui rénitialise le combat de boss
@@ -188,6 +259,7 @@ public class Shooter {
     }
     /**
      * Méthode qui fait tiré les projectiles de la phase 3
+     * @param gc le GraphicsContext ou les projectiles seront affichés
      */
     private static void phase3(GraphicsContext gc){
         
@@ -201,7 +273,7 @@ public class Shooter {
         }
         handleTrapProjectile(gc);
 
-        if(phase3Time >= 1000 && phase3Time < 1000){ //7000
+        if(phase3Time >= 1000 && phase3Time < 6000){ //6000
             //shotgun tracker:
             if(phase3Time % 250 == 0 && !BreakOut.getIsPaused()){
                 int angle = 60;
@@ -210,7 +282,9 @@ public class Shooter {
                     trackProjectiles.get(trackProjectiles.size() - 1).setAngle(angle + i*15);
                 }
             }handleTrackProjectile(gc);
-        }if(phase3Time > 1000){
+        }if(phase3Time > 6000){
+
+            //Affichage d'un texte humoristique pour dire au joueur qu'il est fini
             gc.setFill(Color.web("#FB621C"));
             gc.setFont(new Font("comic sans", 25));
             gc.fillText("You're cook 💀🙏", BreakOut.getScreenWidth()/3 + 100, BreakOut.getScreenHeight()/2);
@@ -218,7 +292,8 @@ public class Shooter {
             gc.fillText("Blud really think is gonna make it 🤣🗿", BreakOut.getScreenWidth()/3 + 200, BreakOut.getScreenHeight()/2 + 200);
 
             if(!BreakOut.getIsPaused()){
-                //double tir en spirale
+
+                //double tir en spirale mouvant
                 if(phase3Time % 65 == 0){
                     circle.circle(20, BreakOut.getScreenWidth()/4, posY, circleAngle);
                     circle.circle(20, 3*BreakOut.getScreenWidth()/4, posY, crossAngle);
@@ -247,8 +322,7 @@ public class Shooter {
      * Méthode qui fait tirer le boss
      */
     private static void bossShoot(GraphicsContext gc){
-        phase3(gc);
-        /*
+        //Deuxième phase du combat de boss
         if(boss.getHp() <= 2*boss.getHpMax()/3 && boss.getHp() >= boss.getHpMax()/3){
             if(!BreakOut.getIsPaused()){
                 phase2();
@@ -263,7 +337,7 @@ public class Shooter {
             if(!BreakOut.getIsPaused()){
                 phase1();
             }
-        }*/
+        }
     }
     /**
      * Méthode qui gère les tirs du boss
@@ -284,6 +358,10 @@ public class Shooter {
             }
         }
     }
+    /**
+     * Méthode qui gère les projectiles pièges de la phase 3
+     * @param gc le GraphicsContext ou les projectiles seront affichés
+     */
     private static void handleTrapProjectile(GraphicsContext gc){
         for (int i = 0; i < trapProjectiles.size(); i++) {
             Projectile pro = trapProjectiles.get(i);
@@ -300,6 +378,10 @@ public class Shooter {
             }
         }
     }
+    /**
+     * Méthode qui gère les projectiles à tête chercheuse de la phase 3
+     * @param gc le GraphicsContext ou les projectiles seront affichés
+     */
     private static void handleTrackProjectile(GraphicsContext gc){
         for (int i = 0; i < trackProjectiles.size(); i++) {
             Projectile pro = trackProjectiles.get(i);
@@ -324,7 +406,7 @@ public class Shooter {
      * @param gc le GraphicsContext ou les projectiles seront affichés
      */
     public static void shooter(GraphicsContext gc){
-        
+        fond.draw(gc);
         if(!BreakOut.getIsPaused()){
             currentTime++;
             player.resetInvincibility(currentTime);
@@ -342,9 +424,9 @@ public class Shooter {
     }
     /**
      * Méthode qui fait affiché les éléments du combat ormis les projectile
-     * @param gc @param gc le GraphicsContext ou les sprites seront affichés
+     * @param gc le GraphicsContext ou les sprites seront affichés
      */
-    public static void draw(GraphicsContext gc){
+    private static void draw(GraphicsContext gc){
         //boss.drawHitbox(gc);
         boss.draw(gc);
         player.draw(gc, currentTime);
