@@ -138,18 +138,38 @@ public class Shooter {
     public static void setPhase3Time(long phase3Time) {
         Shooter.phase3Time = phase3Time;
     }
+    /**
+     * Méthode permettant de modifier l'argument posY qui est la position en y des doubles spirales de la phase 3
+     * @param posY le nouveau posY
+     */
     public static void setPosY(int posY) {
         Shooter.posY = posY;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ posY qui est la position en y des doubles spirales de la phase 3
+     * @return un entier étant la valeur du champ posY
+     */
     public static int getPosY() {
         return posY;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ playerProjectile qui est l'ArrayList de Projectile du joueur
+     * @return un ArrayList de Projectile qui est l'ArrayList de Projectile du joueur
+     */
     public static ArrayList<Projectile> getPlayerProjectile() {
         return playerProjectile;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ trackProjctile qui est l'ArrayList de Projectile des projectiles à tête chercheuses de la phase 3
+     * @return un ArrayList de Projectile qui est l'ArrayList de Projectile des projectiles à tête chercheuses de la phase 3
+     */
     public static ArrayList<Projectile> getTrackProjectiles() {
         return trackProjectiles;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ trapProjectile qui est l'ArrayList de Projectile des projectiles pièges
+     * @return un ArrayList de Projectile qui est l'ArrayList de Projectile des projectiles pièges
+     */
     public static ArrayList<Projectile> getTrapProjectiles() {
         return trapProjectiles;
     }
