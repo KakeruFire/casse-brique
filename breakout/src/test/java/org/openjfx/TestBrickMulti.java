@@ -17,7 +17,8 @@ class TestBrickMulti {
     @BeforeEach
     void setUp() {
         // Initialisation d'une instance BrickMulti pour les tests
-        brick = new BrickMulti(50, 100, 3, "Bricks/redBrick");
+        BrickMulti brickJ1 = new BrickMulti(50, 100, 3, "Bricks/redBrick", true);
+        BrickMulti brickJ2 = new BrickMulti(50, 100, 3, "Bricks/redBrick", false);
     }
 
     @Disabled("Erreur mais je ne sais pas où")
@@ -39,19 +40,11 @@ class TestBrickMulti {
     }
 
     @Test
-    void testSetBricks1() {
+    void testSetBricks() {
         // Test de modification du tableau Bricks1
-        BrickMulti[][] testBricks1 = new BrickMulti[LevelsMulti.getBrickRows()][LevelsMulti.getBrickCols()];
-        BrickMulti.setBricks1(testBricks1);
-        assertSame(testBricks1, BrickMulti.getBricks1(), "Le tableau Bricks1 n'a pas été correctement défini.");
-    }
-
-    @Test
-    void testSetBricks2() {
-        // Test de modification du tableau Bricks2
-        BrickMulti[][] testBricks2 = new BrickMulti[LevelsMulti.getBrickRows()][LevelsMulti.getBrickCols()];
-        BrickMulti.setBricks2(testBricks2);
-        assertSame(testBricks2, BrickMulti.getBricks2(), "Le tableau Bricks2 n'a pas été correctement défini.");
+        BrickMulti[][] testBricks = new BrickMulti[LevelsMulti.getBrickRows()][LevelsMulti.getBrickCols()];
+        BrickMulti.setBricks(testBricks);
+        assertSame(testBricks, BrickMulti.getBricks(), "Le tableau Bricks n'a pas été correctement défini.");
     }
 
     @Test
@@ -60,12 +53,12 @@ class TestBrickMulti {
         Canvas canvas = new Canvas(800, 600);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        BrickMulti[][] bricks1 = BrickMulti.getBricks1();
-        BrickMulti[][] bricks2 = BrickMulti.getBricks2();
+        BrickMulti[][] bricks1 = BrickMulti.getBricks();
+        BrickMulti[][] bricks2 = BrickMulti.getBricks();
 
         // Ajouter une brique à chaque tableau pour tester l'affichage
-        bricks1[0][0] = new BrickMulti(50, 50, 2, "Bricks/blueBrick");
-        bricks2[0][0] = new BrickMulti(700, 500, 2, "Bricks/greenBrick");
+        bricks1[0][0] = new BrickMulti(50, 50, 2, "Bricks/blueBrick", true);
+        bricks2[0][0] = new BrickMulti(700, 500, 2, "Bricks/greenBrick", false);
 
         BrickMulti.display(gc);
 

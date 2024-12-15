@@ -46,12 +46,10 @@ public class TestLevelsMulti {
     void testLevelInit_validInput() {
         // Initialisation des niveaux pour deux joueurs
         LevelsMulti.initLevels(1); // Initialiser les niveaux
-        int[][] levelJ1 = LevelsMulti.tableauInitMulti1();
-        int[][] levelJ2 = LevelsMulti.tableauInitMulti2();
+        int[][] level = LevelsMulti.tableauInitMulti();
 
-        assertDoesNotThrow(() -> LevelsMulti.levelInit(levelJ1, levelJ2));
-        assertNotNull(BrickMulti.getBricks1());
-        assertNotNull(BrickMulti.getBricks2());
+        assertDoesNotThrow(() -> LevelsMulti.levelInit(level));
+        assertNotNull(BrickMulti.getBricks());
     }
 
     @Test
@@ -67,20 +65,12 @@ public class TestLevelsMulti {
     }
 
     @Test
-    void testTableauInitMulti1() {
+    void testTableauInitMulti() {
         // Vérifier le tableau initialisé pour le joueur 1
-        int[][] table = LevelsMulti.tableauInitMulti1();
+        int[][] table = LevelsMulti.tableauInitMulti();
         assertNotNull(table);
         assertEquals(8, table.length); // Vérifier le nombre de lignes
         assertEquals(3, table[0].length); // Vérifier le nombre de colonnes
     }
 
-    @Test
-    void testTableauInitMulti2() {
-        // Vérifier le tableau initialisé pour le joueur 2
-        int[][] table = LevelsMulti.tableauInitMulti2();
-        assertNotNull(table);
-        assertEquals(8, table.length); // Vérifier le nombre de lignes
-        assertEquals(3, table[0].length); // Vérifier le nombre de colonnes
-    }
 }
