@@ -2,6 +2,8 @@
 
 package org.openjfx;
 
+import org.openjfx.Main.BreakOut;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -104,7 +106,7 @@ import javafx.scene.text.TextAlignment;
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(20));
             gc.setTextAlign(TextAlignment.LEFT);
-            
+            gc.fillText("Best Score: " + scoreManager.getHighScore("Monde"+BreakOut.getInWhichMenu(), "Niveau"+BreakOut.getCurrentLvl()), 10, textY);
 
             // Calcul de la position de départ des balles après le texte "Best Score"
             //double textWidth = gc.getFont().getSize() * ("Best Score: "  + getBestScore() ).length() * 0.5;*/ // Approximation
@@ -134,7 +136,14 @@ import javafx.scene.text.TextAlignment;
          * @param niveau le niveau en cours de jeu.
          */
         public void onGameOver(String monde, String niveau) {
-            scoreManager.updateHighScore(monde, niveau, currentScore);
-        }
+            // Récupérer le meilleur score actuel
+            int meilleurScore = scoreManager.getHighScore(monde, niveau);
 
+            // Vérifier si le score actuel est plus élevé que le meilleur score
+            if (currentScore > meilleurScore) {
+                // Mettre à jour le meilleur score
+                scoreManager.updateHighScore(monde, niveau, currentScore);
+                System.out.println(scoreManager.getHighScore("Monde1", "Niveau1"));
+            }
+        }
 }

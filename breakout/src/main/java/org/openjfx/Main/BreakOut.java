@@ -195,9 +195,7 @@ public class BreakOut extends Application {
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
-
         scoreManager = new ScoreManager();
-        scoreManager.loadScores(); // Charger les meilleurs scores
 
         // * Chargement et lecture de la musique d'ouverture
         ost.loopMusic(0); // Joue la musique d'intro ou du menu principal

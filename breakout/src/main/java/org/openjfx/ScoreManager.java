@@ -1,9 +1,19 @@
 package org.openjfx;
 
-import java.io.*;
-import java.util.*;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.util.HashMap;
+import java.util.Map;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+import java.lang.reflect.Type;
 
 /**
  * <h1>ScoreManager</h1>
@@ -80,6 +90,7 @@ public class ScoreManager {
     public ScoreManager() {
         highScores = new HashMap<>();
         loadScores();
+        System.out.println("Scores actuels après chargement : " + highScores);
     }
 
     /**
@@ -116,32 +127,41 @@ public class ScoreManager {
      * Charge les scores depuis le fichier JSON.
      * Si le fichier est introuvable ou invalide, la carte des scores est initialisée vide.
      */
-    public void loadScores() {
-        try (Reader reader = new FileReader(SCORE_FILE)) {
-            Gson gson = new Gson();
-            highScores = gson.fromJson(reader, Map.class);
-            if (highScores == null) highScores = new HashMap<>();
-        } catch (FileNotFoundException e) {
-            highScores = new HashMap<>();
-            saveScores(); // Crée un fichier vide si nécessaire
-        } catch (IOException e) {
-            System.err.println("Erreur lors du chargement des scores.");
-        }
-    }
-
-    /**
-     * Sauvegarde les scores actuels dans le fichier JSON.
-     * En cas d'échec, un message d'erreur est affiché dans la console.
-     */
     private void saveScores() {
+        ensureDirectoryExists();
         try (Writer writer = new FileWriter(SCORE_FILE)) {
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
             gson.toJson(highScores, writer);
+            System.out.println("Scores "+ highScores+ "sauvegardés avec succès dans : " + SCORE_FILE);
         } catch (IOException e) {
-            System.err.println("Erreur lors de la sauvegarde des scores.");
+            System.err.println("Erreur lors de la sauvegarde des scores : " + e.getMessage());
+        }
+    }
+    
+    public void loadScores() {
+        try (Reader reader = new FileReader(SCORE_FILE)) {
+            Gson gson = new Gson();
+            Type type = new TypeToken<Map<String, Map<String, Integer>>>() {}.getType();
+            highScores = gson.fromJson(reader, type);
+            System.out.println("Données JSON chargées : " + highScores);
+            if (highScores == null) highScores = new HashMap<>();
+            System.out.println("Scores chargés depuis : " + SCORE_FILE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Fichier de scores introuvable, création d'un nouveau fichier.");
+            highScores = new HashMap<>();
+            saveScores();
+        } catch (IOException e) {
+            System.err.println("Erreur lors du chargement des scores : " + e.getMessage());
         }
     }
 
+    private void ensureDirectoryExists() {
+        File dir = new File(SCORE_FILE).getParentFile();
+        if (dir != null && !dir.exists()) {
+            dir.mkdirs();
+        }
+    }
+    
     /**
      * Réinitialise tous les scores en effaçant la carte des scores et en sauvegardant les modifications.
      */
@@ -149,4 +169,20 @@ public class ScoreManager {
         highScores.clear();
         saveScores();
     }
+
+    public static void main(String[] args) {
+        ScoreManager sm = new ScoreManager();
+        
+        // Vérifier les scores initialement chargés
+        System.out.println("Scores initiaux : " + sm.highScores);
+    
+        // Mettre à jour un score et vérifier
+        sm.updateHighScore("Monde1", "Niveau1", 500);
+        System.out.println("Scores après mise à jour : " + sm.highScores);
+    
+        // Charger à nouveau pour voir si la sauvegarde a fonctionné
+        sm.loadScores();
+        System.out.println("Scores après rechargement : " + sm.highScores);
+    }
+    
 }
