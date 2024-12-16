@@ -142,7 +142,7 @@ public class LevelsMulti extends Levels {
                 System.out.println(j);
                 int x = j * (BrickMulti.getBrickWidth() + BrickMulti.getGap() + 25) + 25;
                 int y = i * (BrickMulti.getBrickHeight() + BrickMulti.getGap()) + BrickMulti.getBrickHeight();
-                String brickImage1 = "Bricks/redBrick";
+                String brickImage1 = "Bricks/MultiredBrick";
 
                 if (level[i][j] == 0) {
                     BrickMulti.getBricks()[i][j] = null;
@@ -160,7 +160,7 @@ public class LevelsMulti extends Levels {
                 int z = BreakOut.getScreenWidth() - (l * (BrickMulti.getBrickWidth() + BrickMulti.getGap() + 25) + 50);
                 int t = BreakOut.getScreenHeight() - (k * (BrickMulti.getBrickHeight() + BrickMulti.getGap())
                         + BrickMulti.getBrickHeight() + 25);
-                String brickImage2 = "Bricks/blueBrick";
+                String brickImage2 = "Bricks/MultiblueBrick";
 
                 if (level[k][l] == 0) {
                     BrickMulti.getBricks()[k][j] = null;
