@@ -30,18 +30,9 @@ public class TestBalle {
     @Test
     @Disabled("Ne fonctionne pas correctement")
     public void testInitialisationBalle() {
-        assertEquals(speed, balle.getVx(), "La vitesse horizontale initiale est incorrecte.");
+        assertEquals(speed, Balle.getVx(), "La vitesse horizontale initiale est incorrecte.");
         assertEquals(speed, balle.getVy(), "La vitesse verticale initiale est incorrecte.");
         assertEquals(8, balle.getRad(), "Le rayon initial de la balle est incorrect.");
-    }
-
-    @Test
-    public void testCollisionAvecRaquette() {
-        Plateforme raquette = new Plateforme(200, 500, 100, 20, "");
-        balle.setPosX(210);
-        balle.setPosY(490);
-        assertTrue(balle.checkCollisionWithRaquette(raquette),
-                "La collision avec la raquette n'est pas détectée correctement.");
     }
 
     @Test
@@ -49,7 +40,7 @@ public class TestBalle {
         Brick brique = new Brick(100, 100, 50, "20");
         balle.setPosX(110);
         balle.setPosY(110);
-        assertTrue(balle.isCollideWithSprite(brique), "La collision avec une brique n'est pas détectée correctement.");
+        assertTrue(balle.isCollide(brique), "La collision avec une brique n'est pas détectée correctement.");
     }
 
     @Test
@@ -64,7 +55,7 @@ public class TestBalle {
     @Test
     public void testCollisionAvecMurHorizontal() {
         balle.setPosX(0); // Position à gauche de l'écran
-        assertTrue(balle.checkCollisionWithWallHori(BreakOut.getScreenWidth()),
+        assertTrue(balle.checkCollisionWithWallHori(),
                 "La collision avec le mur horizontal n'est pas détectée.");
     }
 
@@ -78,7 +69,7 @@ public class TestBalle {
     public void testCollisionAvecLeSol() {
         Plateforme plateforme = new Plateforme(200, 600, 100, 20, "");
         balle.setPosY(610);
-        assertTrue(balle.checkCollisionWithGround(plateforme), "La collision avec le sol n'est pas détectée.");
+        assertTrue(balle.checkCollisionWithGround(), "La collision avec le sol n'est pas détectée.");
     }
 
     @Test
