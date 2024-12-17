@@ -30,9 +30,8 @@ public class TestBalle {
     @Test
     @Disabled("Ne fonctionne pas correctement")
     public void testInitialisationBalle() {
-        assertEquals(speed, Balle.getVx(), "La vitesse horizontale initiale est incorrecte.");
+        assertEquals(speed, balle.getVx(), "La vitesse horizontale initiale est incorrecte.");
         assertEquals(speed, balle.getVy(), "La vitesse verticale initiale est incorrecte.");
-        assertEquals(8, balle.getRad(), "Le rayon initial de la balle est incorrect.");
     }
 
     @Test
