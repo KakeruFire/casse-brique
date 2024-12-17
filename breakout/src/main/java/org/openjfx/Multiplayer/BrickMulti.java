@@ -127,6 +127,15 @@ public class BrickMulti extends Brick {
     }
 
     /**
+     * Obtient la largeur des briques.
+     * 
+     * @return la valeur de {@code brickWidth}.
+     */
+    public boolean getBrickJ1() {
+        return brickJ1;
+    }
+
+    /**
      * Modifie le tableau de briques du joueur 1.
      * 
      * @param Bricks le nouveau tableau 2D de briques pour le joueur 1.

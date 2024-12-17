@@ -55,8 +55,7 @@ public class CollisionManager {
      * @param sc         Le score du joueur.
      * @param effect     Les effets sonores à jouer en cas de collision.
      */
-    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop,
-            Score sc, Sound effect) {
+    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop, Score sc, Sound effect) {
         int brickCols;
         int brickRows;
         if (!BreakOut.isBossFight()) {
@@ -93,26 +92,30 @@ public class CollisionManager {
                         ff = true;
                     }
                     if (balle.isCollide(brick) || ff) {
-
                         balle.changeTrajectory(brick);
                         if (!brick.isInvincible()) {
                             brick.dicrease();
-                            if (brick.getResistance() != 0) {
-                                effect.playSound(1); // Son pour une brique endommagée
-                                brick.morph(); // Transforme la brique si nécessaire
-                            } else {
-                                effect.playSound(2);
+                            if (brick.getResistance() == 0) { // La brique est cassée
+                                if (BreakOut.isMultiplayer()) {
+                                    if (j < LevelsMulti.getBrickCols()) { // Brique du joueur 1
+                                        BreakOut.getScoreMulti().incrementerScoreJoueur1(10);
+                                    } else { // Brique du joueur 2
+                                        BreakOut.getScoreMulti().incrementerScoreJoueur2(10);
+                                    }
+                                } else { // Mode solo
+                                    sc.setScore(sc.getScore() + 10);
+                                }
+                                effect.playSound(2); // Son pour une brique cassée
                                 if (brick.hasPowerUp()) {
                                     PowerUp powerup = brick.getPowerUp();
-                                    // Ajoute ce power-up à la liste active
-                                    BreakOut.getInstance().spawnPowerUp(powerup); // Ajoute le power-up à la liste
-                                                                                  // active
+                                    BreakOut.getInstance().spawnPowerUp(powerup);
                                 }
-
+                            } else { // Brique endommagée mais pas cassée
+                                effect.playSound(1);
+                                brick.morph();
                             }
                             brick.setLoopStart(loop);
                             brick.setLoopStop(loop);
-                            sc.setScore(sc.getScore() + 10); // Augmente le score
                         } else {
                             effect.playSound(5); // Son pour une collision avec une brique invincible
                         }

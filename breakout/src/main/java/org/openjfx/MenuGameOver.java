@@ -9,7 +9,15 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
-
+/**
+ * Classe MenuGameOver pour gérer le menu de fin de jeu (Game Over ou Victoire).
+ * Cette classe contient la logique pour l'interaction utilisateur avec le menu,
+ * ainsi que l'affichage des éléments graphiques pour différentes situations
+ * (défaite, victoire, multijoueur).
+ * 
+ * @author Marc Younan
+ * @version 1.0
+ */
 public class MenuGameOver extends Menu {
 
     // Création des boutons pour le menu GameOver
@@ -33,6 +41,8 @@ public class MenuGameOver extends Menu {
             GameManager.chargerNiveau();
             BreakOut.setInMenu(false);
             BreakOut.setGameStarted(true);
+            BreakOut.getScoreMulti().resetScores(); // Réinitialiser les scores
+            BreakOut.getScoreMulti().resetTimer(); // Réinitialiser le timer si nécessaire
         } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
             // Dans le cas ou on été dans les combats de boss:
             if (BreakOut.isBossFight()) {
@@ -67,7 +77,7 @@ public class MenuGameOver extends Menu {
      *                   perdu).
      */
     public static void drawGameOverMenu(GraphicsContext gc, boolean isGameOver) {
-
+        boolean isMultiplayer = BreakOut.isMultiplayer(); // Vérifier si le mode multijoueur est activé
         // Dessiner le fond
         gc.setFill(isGameOver ? Color.web("#951C01") : Color.web("#1C951C")); // Rouge pour Game Over, Vert pour
                                                                               // Victoire
@@ -84,7 +94,14 @@ public class MenuGameOver extends Menu {
         gc.setFill(Color.web("#ECEFF4")); // Couleur blanche
         gc.setFont(Font.font("Arial", FontWeight.BOLD, height * 0.1));
         gc.setTextAlign(TextAlignment.CENTER);
-        gc.fillText(isGameOver ? "Game Over" : "Victory!", width / 2, boxY + boxHeight * 0.2);
+
+        // Afficher "Game Over" ou "Victory!" avec le nom du gagnant en multijoueur
+        if (isMultiplayer) {
+            String winnerMessage = BreakOut.getScoreMulti().getScoreJoueur1() > BreakOut.getScoreMulti().getScoreJoueur2() ? "Joueur 1 gagne!" : "Joueur 2 gagne!";
+            gc.fillText(winnerMessage, width / 2, boxY + boxHeight * 0.2);
+        } else {
+            gc.fillText(isGameOver ? "Game Over" : "Victory!", width / 2, boxY + boxHeight * 0.2);
+        }
 
         btnRetry.draw(gc, "Retry", "#11D3BC"); // Cyan
         btnMenuPrinc.draw(gc, "Home", "#11D3BC"); // Cyan

@@ -11,6 +11,7 @@ import org.openjfx.MenuPrincipale;
 import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Multiplayer.MultiJoueur;
+import org.openjfx.Multiplayer.ScoreMulti;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
@@ -110,13 +111,21 @@ public class BreakOut extends Application {
 
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
+
     // Initialisation du score
     private static Score sc = new Score();
+
+    // Initialisation du score pour le multi
+    private static ScoreMulti scoreMulti = ScoreMulti.getInstance();
 
     private BackgroundManager backgroundManager;
 
     public static Score getScore() {
         return sc;
+    }
+
+    public static ScoreMulti getScoreMulti() {
+        return scoreMulti;
     }
 
     public static int getSpeedBall() {
@@ -177,15 +186,12 @@ public class BreakOut extends Application {
         switch (value) {
             case 0: // Menu principal
                 BreakOut.getInstance().backgroundManager.setBackground("backgrounds/Intro.png");
-
                 break;
             case 1: // Menu des mondes
                 BreakOut.getInstance().backgroundManager.setBackground("backgrounds/Menu.png");
-                System.out.println("MENUUU");
                 break;
             case 2: // Monde 1
                 BreakOut.getInstance().backgroundManager.setBackground("backgrounds/world1.png");
-                System.out.println("MONDE 1");
                 break;
             case 3: // Monde 2
                 BreakOut.getInstance().backgroundManager.setBackground("backgrounds/world2.png");
@@ -445,7 +451,10 @@ public class BreakOut extends Application {
     }
 
     private void drawScorebar(GraphicsContext gc) {
-        sc.drawScorebar(gc, width, NbDeVies);
+        if (!multiplayer){
+            sc.drawScorebar(gc, width, NbDeVies);
+        }
+        else scoreMulti.drawScores(gc, width);
     }
 
     public void resetGame(boolean won) {
@@ -487,5 +496,10 @@ public class BreakOut extends Application {
 
     public static void main(String[] args) {
         launch(args);
+    }
+
+    public static void setInstance(BreakOut mockBreakOut) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setInstance'");
     }
 }
