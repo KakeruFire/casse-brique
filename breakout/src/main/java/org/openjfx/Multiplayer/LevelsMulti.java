@@ -139,7 +139,6 @@ public class LevelsMulti extends Levels {
         // Initialisation des briques pour le joueur 1
         for (int i = 0; i < level.length; i++) {
             for (int j = 0; j < level[i].length; j++) {
-                System.out.println(j);
                 int x = j * (BrickMulti.getBrickWidth() + BrickMulti.getGap() + 25) + 25;
                 int y = i * (BrickMulti.getBrickHeight() + BrickMulti.getGap()) + BrickMulti.getBrickHeight();
                 String brickImage1 = "Bricks/MultiredBrick";
@@ -156,7 +155,6 @@ public class LevelsMulti extends Levels {
         int j = brickCols;
         for (int k = 0; k < level.length; k++) {
             for (int l = level[k].length - 1; l >= 0; l--) {
-                // System.out.println(j);
                 int z = BreakOut.getScreenWidth() - (l * (BrickMulti.getBrickWidth() + BrickMulti.getGap() + 25) + 50);
                 int t = BreakOut.getScreenHeight() - (k * (BrickMulti.getBrickHeight() + BrickMulti.getGap())
                         + BrickMulti.getBrickHeight() + 25);

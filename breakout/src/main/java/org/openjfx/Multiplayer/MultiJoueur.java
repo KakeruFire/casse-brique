@@ -8,7 +8,8 @@ import org.openjfx.Main.BreakOut;
 
 /**
  * Classe MultiJoueur pour gérer le mode multijoueur du jeu.
- * Cette classe s'occupe des interactions entre les joueurs, la balle, et les briques,
+ * Cette classe s'occupe des interactions entre les joueurs, la balle, et les
+ * briques,
  * ainsi que de la logique générale du mode multijoueur.
  * 
  * @author Marc Younan
@@ -64,7 +65,6 @@ public class MultiJoueur {
         LevelsMulti.levelInit(LevelsMulti.tableauInitMulti());
         ScoreMulti.getInstance().resetTimer();
 
-        System.out.println("Réinitialisation du mode multijoueur terminée.");
     }
 
     /**
@@ -103,7 +103,7 @@ public class MultiJoueur {
         joueur2.draw(gc);
 
         // Gère les collisions entre les plateformes et la balle
-        joueur1.collision(balle);
-        joueur2.collision(balle);
+        joueur1.collision(balle, true);
+        joueur2.collision(balle, false);
     }
 }

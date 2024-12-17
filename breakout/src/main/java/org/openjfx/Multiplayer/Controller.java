@@ -144,7 +144,7 @@ public class Controller extends Plateforme {
      * 
      * @param balle La balle à vérifier.
      */
-    public void collision(Balle balle) {
+    public void collision(Balle balle, boolean joueur1) {
         if (balle.getHitbox().isCollide(this.hitbox)) {
             // Collision avec les côté
             if (balle.isCollide(this.getLeft()) || balle.isCollide(this.getRight())) {
@@ -153,17 +153,32 @@ public class Controller extends Plateforme {
                 // Collision avec le haut et le bas
                 if (balle.isCollide(this.getUp()) || balle.isCollide(this.getC1()) || balle.isCollide(this.getC2())) {
                     if (this.keyUp) {
-                        balle.setVy(-speed);
+                        if (joueur1) {
+                            balle.setPosX(balle.getPosX() + this.width);
+                        } else {
+                            balle.setPosX(balle.getPosX() - this.width);
+                        }
+                        System.out.println("Test Haut");
                     } else {
                         balle.setVy(-balle.getVy());
                     }
                 } else if (balle.isCollide(this.getDown()) || balle.isCollide(this.getC3())
                         || balle.isCollide(this.getC4())) {
                     if (this.keyDown) {
-                        balle.setVy(speed);
+                        if (joueur1) {
+                            balle.setPosX(balle.getPosX() + this.width);
+                        } else {
+                            balle.setPosX(balle.getPosX() - this.width);
+                        }
+                        System.out.println("Test Bas");
                     } else {
                         balle.setVy(-balle.getVy());
                     }
+                } else if (balle.isCollide(this.getDown()) || balle.isCollide(this.getUp())) {
+                    if (this.keyUp || this.keyDown) {
+                        balle.reboundHorizontal();
+                    }
+                    balle.setVy(-balle.getVy());
                 }
             }
         } else {
