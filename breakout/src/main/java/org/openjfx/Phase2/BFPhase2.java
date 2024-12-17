@@ -121,7 +121,7 @@ public class BFPhase2 {
     }
 
     public static void bossFight(GraphicsContext gc){
-        countEnemy += 100;//! retirer ça
+        // countEnemy += 100;//! retirer ça
         if (countEnemy <= 100){
             draw(gc);
             if(!BreakOut.getIsPaused()){
