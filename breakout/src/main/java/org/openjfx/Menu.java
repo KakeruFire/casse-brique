@@ -6,7 +6,7 @@ import org.openjfx.Sprites.Button;
 /**
  * La classe Menu gère les différents menus d'une application JavaFX, notamment
  * :
- * le menu principal, le menu des mondes, le menu de sélection des niveaux et le
+ * le menu principal, le menu des mondes, le menu de sélection des niveaux, le menu de pause et le
  * menu de fin de partie.
  *
  * <p>
@@ -16,25 +16,6 @@ import org.openjfx.Sprites.Button;
  * </p>
  *
  * <p>
- * Les principales fonctionnalités de cette classe incluent :
- * </p>
- * <ul>
- * <li><strong>drawMenuPrinc(GraphicsContext gc)</strong> : Affiche le menu
- * principal avec les boutons "Jouer" et "Quitter".</li>
- * <li><strong>drawWorldMenu(GraphicsContext gc)</strong> : Affiche le menu de
- * sélection des mondes avec les boutons pour chaque monde et un bouton de
- * retour.</li>
- * <li><strong>drawLvlMenu(GraphicsContext gc)</strong> : Affiche le menu de
- * sélection des niveaux avec les boutons pour chaque niveau et un bouton de
- * retour.</li>
- * <li><strong>drawGameOverMenu(GraphicsContext gc, boolean isGameOver)</strong>
- * : Affiche le menu de fin de jeu selon l'état du jeu (victoire ou
- * défaite).</li>
- * <li><strong>handleClick(double mouseX, double mouseY)</strong> : Gère les
- * clics de la souris en fonction du menu actuellement affiché.</li>
- * </ul>
- *
- * <p>
  * Les boutons sont centrés dans l'interface et peuvent être ajustés en
  * modifiant
  * les dimensions prédéfinies dans la classe, comme la largeur et la hauteur des
@@ -42,6 +23,7 @@ import org.openjfx.Sprites.Button;
  * </p>
  * 
  * @author Catherine Lin
+ * @version 4.0
  * @version 4.0
  */
 public abstract class Menu {
