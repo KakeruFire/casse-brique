@@ -20,6 +20,8 @@ import javafx.scene.text.TextAlignment;
  */
 public class MenuGameOver extends Menu {
 
+    private static String winnerMessage = "";
+
     // Création des boutons pour le menu GameOver
     static Button btnRetry = new Button((int) btnX, (int) (btnYStart - btnSpacing), (int) btnMenuWidth,
             (int) btnMenuHeight);
@@ -97,8 +99,7 @@ public class MenuGameOver extends Menu {
 
         // Afficher "Game Over" ou "Victory!" avec le nom du gagnant en multijoueur
         if (isMultiplayer) {
-            String winnerMessage = BreakOut.getScoreMulti().getScoreJoueur1() > BreakOut.getScoreMulti().getScoreJoueur2() ? "Joueur 1 gagne!" : "Joueur 2 gagne!";
-            gc.fillText(winnerMessage, width / 2, boxY + boxHeight * 0.2);
+            gc.fillText(winnerMessage, width / 2, boxY + boxHeight * 0.3);
         } else {
             gc.fillText(isGameOver ? "Game Over" : "Victory!", width / 2, boxY + boxHeight * 0.2);
         }
@@ -118,6 +119,24 @@ public class MenuGameOver extends Menu {
                 BreakOut.getOst().playMusic(7);
             }
         }
+    }
+
+    /**
+     * Définit le message du gagnant.
+     * 
+     * @param message le message à afficher.
+     */
+    public static void setWinner(String message) {
+        winnerMessage = message;
+    }
+
+    /**
+     * Récupère le message du gagnant.
+     * 
+     * @return le message à afficher.
+     */
+    public static String getWinner() {
+        return winnerMessage;
     }
 
 }

@@ -33,7 +33,7 @@ public class ScoreMulti {
     private ScoreMulti() {
         this.scoreJoueur1 = 0;
         this.scoreJoueur2 = 0;
-        this.totalGameTimeMs = 1 * 60 * 1000; // Par défaut : 1 minute
+        this.totalGameTimeMs = 5 * 60 * 1000; // Par défaut : 1 minute
         this.startTimeMs = System.currentTimeMillis();
     }
 

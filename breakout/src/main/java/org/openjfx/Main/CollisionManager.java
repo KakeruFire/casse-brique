@@ -98,9 +98,9 @@ public class CollisionManager {
                             if (brick.getResistance() == 0) { // La brique est cassée
                                 if (BreakOut.isMultiplayer()) {
                                     if (j < LevelsMulti.getBrickCols()) { // Brique du joueur 1
-                                        BreakOut.getScoreMulti().incrementerScoreJoueur1(10);
-                                    } else { // Brique du joueur 2
                                         BreakOut.getScoreMulti().incrementerScoreJoueur2(10);
+                                    } else { // Brique du joueur 2
+                                        BreakOut.getScoreMulti().incrementerScoreJoueur1(10);
                                     }
                                 } else { // Mode solo
                                     sc.setScore(sc.getScore() + 10);

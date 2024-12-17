@@ -169,6 +169,41 @@ public class BrickMulti extends Brick {
     }
 
     /**
+ * Retourne le nombre de briques restantes pour le joueur 1.
+ * 
+ * @return le nombre de briques encore actives pour le joueur 1.
+ */
+public static int getRemainingBricksJ1() {
+    int count = 0;
+    for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
+        for (int j = 0; j < LevelsMulti.getBrickCols(); j++) { // Cols pour joueur 1
+            if (Bricks[i][j] != null && !Bricks[i][j].isDead() && Bricks[i][j].getBrickJ1()) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+/**
+ * Retourne le nombre de briques restantes pour le joueur 2.
+ * 
+ * @return le nombre de briques encore actives pour le joueur 2.
+ */
+public static int getRemainingBricksJ2() {
+    int count = 0;
+    for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
+        for (int j = LevelsMulti.getBrickCols(); j < LevelsMulti.getBrickCols() * 2; j++) { // Cols pour joueur 2
+            if (Bricks[i][j] != null && !Bricks[i][j].isDead() && !Bricks[i][j].getBrickJ1()) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+
+    /**
      * Incrémente le compteur de boucle {@code loopStart}.
      */
     private void STIncrement() {

@@ -87,11 +87,29 @@ public class MultiJoueur {
         }
 
         // Vérifie si le temps est écoulé
-        if (BreakOut.getScoreMulti().isTimeUp()) {
+        if (BreakOut.getScoreMulti().isTimeUp() || BrickMulti.getRemainingBricksJ1() == 0 || BrickMulti.getRemainingBricksJ2() == 0) {
             // Met à jour l'état du jeu pour signaler la fin de partie
             BreakOut.setInWhichMenu(5);
             BreakOut.setInMenu(true);
             BreakOut.setIsGameOver(true);
+
+            // Détermine le gagnant
+            if (BrickMulti.getRemainingBricksJ1() == 0) {
+                MenuGameOver.setWinner("Joueur 2 gagne !");
+            } else if (BrickMulti.getRemainingBricksJ2() == 0) {
+                MenuGameOver.setWinner("Joueur 1 gagne !");
+            } else if (BreakOut.getScoreMulti().isTimeUp()) {
+                // Si le temps est écoulé, compare les scores
+                int scoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1();
+                int scoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2();
+                if (scoreJ1 > scoreJ2) {
+                    MenuGameOver.setWinner("Joueur 1 gagne !");
+                } else if (scoreJ2 > scoreJ1) {
+                    MenuGameOver.setWinner("Joueur 2 gagne !");
+                } else {
+                    MenuGameOver.setWinner("Égalité !");
+                }
+            }
 
             // Affiche le menu Game Over
             MenuGameOver.drawGameOverMenu(gc, true);
