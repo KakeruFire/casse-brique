@@ -369,6 +369,7 @@ public class Shooter {
         for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
             Projectile project = Projectile.getAllProjectile().get(i);
             project.draw(gc);
+
             if(!BreakOut.getIsPaused()){
                 project.move();
                 //Collision avec le  joueur
