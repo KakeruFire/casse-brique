@@ -191,7 +191,16 @@ public class Controller extends Plateforme {
                     balle.setVy(-balle.getVy());
                 }
             }
-        } else if (balle.isCollide(this.getLeft()) && balle.isCollide(this.getRight())) {
+        } else if (balle.isCollide(this.getLeft()) && balle.isCollide(this.getRight())
+                || balle.isCollide(this.getUp()) && balle.isCollide(this.getDown())
+                || balle.isCollide(this.getUp()) && balle.isCollide(this.getLeft())
+                || balle.isCollide(this.getUp()) && balle.isCollide(this.getRight())
+                || balle.isCollide(this.getDown()) && balle.isCollide(this.getLeft())
+                || balle.isCollide(this.getDown()) && balle.isCollide(this.getRight())
+                || balle.isCollide(this.getLeft()) && balle.isCollide(this.getC2())
+                || balle.isCollide(this.getLeft()) && balle.isCollide(this.getC4())
+                || balle.isCollide(this.getRight()) && balle.isCollide(this.getC1())
+                || balle.isCollide(this.getRight()) && balle.isCollide(this.getC3())) {
             balle.setPosX(this.posX + 10);
             balle.setPosY(this.posY);
         } else {
