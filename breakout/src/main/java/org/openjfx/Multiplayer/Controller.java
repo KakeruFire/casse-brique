@@ -154,9 +154,13 @@ public class Controller extends Plateforme {
                 if (balle.isCollide(this.getUp()) || balle.isCollide(this.getC1()) || balle.isCollide(this.getC2())) {
                     if (this.keyUp) {
                         if (joueur1) {
-                            balle.setPosX(balle.getPosX() + this.width);
+                            balle.setPosX(balle.getPosX() + this.width + 1);
+                            balle.setPosY(balle.getPosY() + balle.getVy());
+                            // balle.setVy(balle.getVy());
                         } else {
-                            balle.setPosX(balle.getPosX() - this.width);
+                            balle.setPosX(balle.getPosX() - (this.width + 1));
+                            balle.setPosY(balle.getPosY() + balle.getVy());
+                            // balle.setVy(balle.getVy());
                         }
                         System.out.println("Test Haut");
                     } else {
@@ -166,9 +170,15 @@ public class Controller extends Plateforme {
                         || balle.isCollide(this.getC4())) {
                     if (this.keyDown) {
                         if (joueur1) {
-                            balle.setPosX(balle.getPosX() + this.width);
+                            balle.setPosX(balle.getPosX() - (this.width + 10));
+                            balle.setPosY(balle.getPosY() - balle.getVy());
+                            // balle.setVy(-balle.getVy());
+                            System.out.println("test joueur 1");
                         } else {
-                            balle.setPosX(balle.getPosX() - this.width);
+                            balle.setPosX(balle.getPosX() + (this.width + 1));
+                            balle.setPosY(balle.getPosY() - balle.getVy());
+                            // balle.setVy(-balle.getVy());
+                            System.out.println("test joueur 2");
                         }
                         System.out.println("Test Bas");
                     } else {
@@ -181,6 +191,9 @@ public class Controller extends Plateforme {
                     balle.setVy(-balle.getVy());
                 }
             }
+        } else if (balle.isCollide(this.getLeft()) && balle.isCollide(this.getRight())) {
+            balle.setPosX(this.posX + 10);
+            balle.setPosY(this.posY);
         } else {
             if (Math.abs(balle.getVy()) == Math.abs(speed)) {
                 if (balle.getVy() < 0) {
