@@ -102,9 +102,6 @@ public class MultiJoueur {
         joueur1.draw(gc);
         joueur2.draw(gc);
 
-        joueur1.drawH(gc);
-        joueur2.drawH(gc);
-
         // Gère les collisions entre les plateformes et la balle
         joueur1.collision(balle, true);
         joueur2.collision(balle, false);
