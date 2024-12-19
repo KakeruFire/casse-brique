@@ -55,7 +55,8 @@ public class CollisionManager {
      * @param sc         Le score du joueur.
      * @param effect     Les effets sonores à jouer en cas de collision.
      */
-    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop, Score sc, Sound effect) {
+    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop,
+            Score sc, Sound effect) {
         int brickCols;
         int brickRows;
         if (!BreakOut.isBossFight()) {
@@ -98,9 +99,9 @@ public class CollisionManager {
                             if (brick.getResistance() == 0) { // La brique est cassée
                                 if (BreakOut.isMultiplayer()) {
                                     if (j < LevelsMulti.getBrickCols()) { // Brique du joueur 1
-                                        BreakOut.getScoreMulti().incrementerScoreJoueur1(10);
-                                    } else { // Brique du joueur 2
                                         BreakOut.getScoreMulti().incrementerScoreJoueur2(10);
+                                    } else { // Brique du joueur 2
+                                        BreakOut.getScoreMulti().incrementerScoreJoueur1(10);
                                     }
                                 } else { // Mode solo
                                     sc.setScore(sc.getScore() + 10);

@@ -137,13 +137,13 @@ public class ScoreMulti {
         gc.setFont(Font.font(20));
         gc.setTextAlign(TextAlignment.LEFT);
 
-        gc.fillText("Joueur 1: " + scoreJoueur2, 100, textY);
+        gc.fillText("Joueur 1: " + scoreJoueur1, 100, textY);
 
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText("Temps restant: " + getRemainingTime(), width / 2, textY);
 
         gc.setTextAlign(TextAlignment.RIGHT);
-        gc.fillText("Joueur 2: " + scoreJoueur1, width - 100, textY);
+        gc.fillText("Joueur 2: " + scoreJoueur2, width - 100, textY);
     }
 
     /**
