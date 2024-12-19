@@ -87,7 +87,8 @@ public class MultiJoueur {
         }
 
         // Vérifie si le temps est écoulé
-        if (BreakOut.getScoreMulti().isTimeUp()) {
+        if (BreakOut.getScoreMulti().isTimeUp() || BreakOut.getScoreMulti().getScoreJoueur1() == 240
+                || BreakOut.getScoreMulti().getScoreJoueur2() == 240) {
             // Met à jour l'état du jeu pour signaler la fin de partie
             BreakOut.setInWhichMenu(5);
             BreakOut.setInMenu(true);
