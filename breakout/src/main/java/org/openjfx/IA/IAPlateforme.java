@@ -21,7 +21,7 @@ import org.openjfx.Sprites.Balle;
  * @author Ibrir Mohamed
  */
 
-public class IAPlateforme extends BallCollider{
+public class IAPlateforme extends BallCollider {
 
     private static final int screenWidth = BreakOut.getScreenWidth();
     private static final int screenHeight = BreakOut.getScreenHeight();
@@ -41,28 +41,33 @@ public class IAPlateforme extends BallCollider{
         reseau = new ReseauNeuronal(3); // Réseau avec 3 neurones
 
     }
+
     /**
      * Méthode permettant de déplacer la plateforme à gauche
+     * 
      * @param speed un entier qui est la vitesse du déplacement
      */
-    private void moveLeft(int speed){
+    private void moveLeft(int speed) {
         this.setPosX(this.posX - speed);
     }
+
     /**
      * Méthode permettant de déplacer la plateforme à droite
+     * 
      * @param speed un entier qui est la vitesse du déplacement
      */
-    private void moveRight(int speed){
+    private void moveRight(int speed) {
         this.setPosX(this.posX + speed);
     }
+
     /**
      * Méthode pour empêcher la plateforme de dépasser les côtés
      */
-    private void outOfBound(){
-        if (this.posX < 0){
+    private void outOfBound() {
+        if (this.posX < 0) {
             this.setPosX(0);
         }
-        if (this.posX + this.width > screenWidth){
+        if (this.posX + this.width > screenWidth) {
             this.setPosX(screenWidth - this.width);
         }
     }
@@ -74,7 +79,7 @@ public class IAPlateforme extends BallCollider{
      * @param balle la balle dont la position est utilisée pour guider la plateforme
      */
 
-    public void moveAI(Balle balle) {
+    public void moveIA(Balle balle) {
         // Appel des méthodes de mouvement
         if (this.posY < balle.getPosY()) {
             moveIAX(balle);
@@ -135,16 +140,17 @@ public class IAPlateforme extends BallCollider{
      * @param balle la balle dont la position est utilisée pour guider la plateforme
      */
 
-     private void moveIAY(Balle balle) {
+    private void moveIAY(Balle balle) {
         int positionCentrale = screenWidth / 2 - this.width / 2; // Centre de l'écran
         int vitesseMax = 3; // Vitesse maximale pour éviter
         double seuilProximiteX = 40; // Seuil de proximité pour éviter en X
         double seuilProximiteY = 150; // Limite de proximité verticale pour éviter en Y
-    
+
         // Si la balle est proche en X et au-dessus de la plateforme
-        if (Math.abs(balle.getPosX() - this.posX) < seuilProximiteX && balle.getPosY() < this.posY && balle.getPosY() > this.posY - seuilProximiteY) {
+        if (Math.abs(balle.getPosX() - this.posX) < seuilProximiteX && balle.getPosY() < this.posY
+                && balle.getPosY() > this.posY - seuilProximiteY) {
             // Se déplace pour éviter la balle
-            if (balle.getPosX() < this.posX ) {
+            if (balle.getPosX() < this.posX) {
                 this.moveRight(vitesseMax); // Balle à gauche, déplacer à droite
             } else {
                 this.moveLeft(vitesseMax); // Balle à droite, déplacer à gauche
@@ -159,7 +165,6 @@ public class IAPlateforme extends BallCollider{
         }
         outOfBound();
     }
-    
 
     private final int aiDelay = 1;
     private int aiDelayCounter = aiDelay;

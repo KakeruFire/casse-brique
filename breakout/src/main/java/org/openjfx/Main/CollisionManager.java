@@ -2,8 +2,11 @@ package org.openjfx.Main;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Levels;
+import org.openjfx.Multiplayer.BrickMulti;
 import org.openjfx.Score;
 import org.openjfx.Sound;
+import org.openjfx.Multiplayer.LevelsMulti;
+import org.openjfx.Multiplayer.MultiJoueur;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.PowerUp;
@@ -52,29 +55,37 @@ public class CollisionManager {
      * @param sc         Le score du joueur.
      * @param effect     Les effets sonores à jouer en cas de collision.
      */
-    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop, Score sc, Sound effect) {
+    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop,
+            Score sc, Sound effect) {
         int brickCols;
         int brickRows;
-        if(!BreakOut.isBossFight()){
-            brickRows = Levels.getBrickRows();
-            brickCols = Levels.getBrickCols();
-        }else{
+        if (!BreakOut.isBossFight()) {
+            if (BreakOut.isMultiplayer()) {
+                brickRows = LevelsMulti.getBrickRows();
+                brickCols = LevelsMulti.getBrickCols() * 2;
+            } else {
+                brickRows = Levels.getBrickRows();
+                brickCols = Levels.getBrickCols();
+            }
+        } else {
             brickRows = BFPhase1.getBricksrows();
             brickCols = BFPhase1.getBrickscols();
         }
         boolean ff = false; // Indique si une brique a été touchée par le Final Flash
         int checkNull = 0; // Compte le nombre de briques nulles ou détruites
-        //Collsion avec le boss:
-        if(BreakOut.isBossFight()){
+        // Collsion avec le boss:
+        if (BreakOut.isBossFight()) {
             BFPhase1.handleCollision(balle, finalFlash);
         }
-        //Collision avec les briques
+        // Collision avec les briques
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 Brick brick;
-                if(BreakOut.isBossFight()){
+                if (BreakOut.isBossFight()) {
                     brick = BFPhase1.getBricks()[i][j];
-                }else{
+                } else if (BreakOut.isMultiplayer()) {
+                    brick = BrickMulti.getBricks()[i][j];
+                } else {
                     brick = allBrick[i][j];
                 }
                 if (brick != null && !brick.isDead()) {
@@ -82,26 +93,30 @@ public class CollisionManager {
                         ff = true;
                     }
                     if (balle.isCollide(brick) || ff) {
-
                         balle.changeTrajectory(brick);
                         if (!brick.isInvincible()) {
                             brick.dicrease();
-                            if (brick.getResistance() != 0) {
-                                effect.playSound(1); // Son pour une brique endommagée
-                                brick.morph(); // Transforme la brique si nécessaire
-                            } else {
-                                effect.playSound(2);
+                            if (brick.getResistance() == 0) { // La brique est cassée
+                                if (BreakOut.isMultiplayer()) {
+                                    if (j < LevelsMulti.getBrickCols()) { // Brique du joueur 1
+                                        BreakOut.getScoreMulti().incrementerScoreJoueur2(10);
+                                    } else { // Brique du joueur 2
+                                        BreakOut.getScoreMulti().incrementerScoreJoueur1(10);
+                                    }
+                                } else { // Mode solo
+                                    sc.setScore(sc.getScore() + 10);
+                                }
+                                effect.playSound(2); // Son pour une brique cassée
                                 if (brick.hasPowerUp()) {
                                     PowerUp powerup = brick.getPowerUp();
-                                    // Ajoute ce power-up à la liste active
-                                    BreakOut.getInstance().spawnPowerUp(powerup); // Ajoute le power-up à la liste active
+                                    BreakOut.getInstance().spawnPowerUp(powerup);
                                 }
-
-
+                            } else { // Brique endommagée mais pas cassée
+                                effect.playSound(1);
+                                brick.morph();
                             }
                             brick.setLoopStart(loop);
                             brick.setLoopStop(loop);
-                            sc.setScore(sc.getScore() + 10); // Augmente le score
                         } else {
                             effect.playSound(5); // Son pour une collision avec une brique invincible
                         }
@@ -117,7 +132,7 @@ public class CollisionManager {
                 ff = false; // Réinitialise le flag du Final Flash
             }
         }
-        if(!BreakOut.isBossFight()){
+        if (!BreakOut.isBossFight()) {
             // Si toutes les briques sont détruites, termine le niveau
             if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
                 // les
@@ -140,9 +155,9 @@ public class CollisionManager {
         plateforme.collision(balle);
     }
 
-    public static void handleWallCollisions(Balle balle, int width) {
-        if (balle.checkCollisionWithWallHori(width)) {
-            balle.reboundHorizontal(); // Rebond horizontal
+    public static void handleWallCollisions(Balle balle) {
+        if (balle.checkCollisionWithWallHori()) {
+            balle.reboundHorizontal();
         }
         if (balle.checkCollisionWithWallVerti()) {
             balle.reboundVertical(); // Rebond vertical (haut de l'écran)
@@ -161,4 +176,5 @@ public class CollisionManager {
             BreakOut.getInstance().reloadLevel(balle, plateforme, true);
         }
     }
+
 }

@@ -39,10 +39,13 @@ public class MenuPause extends Menu {
             BreakOut.setInMenu(true);
             BreakOut.setGameStarted(false);
             BreakOut.setIsPaused(false); // Sort de la pause
+
             if (BreakOut.isBossFight()) {
                 BreakOut.setBossFight(false);
-            }else if(BreakOut.isBossSpace()){
+            } else if (BreakOut.isBossSpace()) {
                 BreakOut.setBossSpace(false);
+            } else if (BreakOut.isMultiplayer()) {
+                BreakOut.setMultiplayer(false);
             }
         } else if (MenuGameOver.btnRetry.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setIsPaused(false); // Reprendre la partie

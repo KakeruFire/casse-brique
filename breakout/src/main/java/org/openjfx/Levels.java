@@ -74,10 +74,10 @@ public class Levels {
      * 
      */
     public static void generate(int i) {
-        if (i < 0){
+        if (i < 0) {
             i = 0;
         }
-        if (i >= level.length){
+        if (i >= level.length) {
             i = level.length - 1;
         }
         if(MenuMonde.getInWichWorld() == 2){
@@ -91,13 +91,12 @@ public class Levels {
                                                                                                      // en compte la
                                                                                                      // scorebar
 
-                if(level[i][j][k] == 0){
+                if (level[i][j][k] == 0) {
                     Brick.getAllBrick()[j][k] = null;
-                }
-                else if(level[i][j][k] == -1){
+                } else if (level[i][j][k] == -1) {
                     Brick.getAllBrick()[j][k] = new Brick(x, y, -1, "Bricks/unbreakableBrick.png");
-                }else{
-                    //On choisi la couleur de la brique selon la ligne
+                } else {
+                    // On choisi la couleur de la brique selon la ligne
                     String brickImage = "Bricks/";
                     switch (j) {
                         case 0:
@@ -178,7 +177,7 @@ public class Levels {
      * @return un double tableau d'entiers représentant le niveau ainsi généré
      */
     public static int[][] aleaLevel(int difficulty) {
-        if (difficulty <= 0){
+        if (difficulty <= 0) {
             difficulty = 1;
         }
 
@@ -188,19 +187,19 @@ public class Levels {
         int b = 0;
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                for (int k = 0; k < (int) (difficulty*1.5); k++) {
-                    a = r.nextInt(((int) (difficulty/2) == 0)? 1 : (int) (difficulty/2));
+                for (int k = 0; k < (int) (difficulty * 1.5); k++) {
+                    a = r.nextInt(((int) (difficulty / 2) == 0) ? 1 : (int) (difficulty / 2));
                     if (a == 0) {
                         b++;
                     }
                 }
-                if (b >= 3){
-                    if(b >= 6){
+                if (b >= 3) {
+                    if (b >= 6) {
                         b = -1;
-                    }else{
+                    } else {
                         b = 3;
                     }
-                } 
+                }
                 lvl[i][j] = b;
                 b = 0;
             }
@@ -217,17 +216,22 @@ public class Levels {
         // Génération des niveaux aléatoires
         for (int i = 5; i < level.length; i++) {
             level[i] = aleaLevel(i);
-            /*for(int[] j : level[i]){
-                System.out.println(Arrays.toString(j));
-            }System.out.println();*/
+            /*
+             * for(int[] j : level[i]){
+             * System.out.println(Arrays.toString(j));
+             * }System.out.println();
+             */
         }
 
     }
 
     /**
-     * Méthode qui génère les niveaux préfait d'un monde se trouvant dans un fichier de niveau
+     * Méthode qui génère les niveaux préfait d'un monde se trouvant dans un fichier
+     * de niveau
+     * 
      * @param jsonFile un String qui est le nom du fichier où sont les niveaux
-     * @param world un entier entre 1 et 3 inclus qui est numéro du monde à charger
+     * @param world    un entier entre 1 et 3 inclus qui est numéro du monde à
+     *                 charger
      */
     private static void readLevel(String jsonFile, int world) {
         level = new int[10][brickRows][brickCols]; // Le chiffre dans le premier crochet est le nombre de niveaux;
@@ -257,11 +261,13 @@ public class Levels {
                         level[lvl - 1][i][j] = Integer.parseInt(line.get(j).toString());
                     }
                 }
-            }reader.close();
-            
+            }
+            reader.close();
+
         } catch (IOException | ParseException e) {
-	       System.out.println("Erreur: Le fichier levels.json a été déplacer ou supprimer, ou est invalide \n chargement de niveau aléatoire en remplacement");
-           for (int i = 0; i < 5; i++) {
+            System.out.println(
+                    "Erreur: Le fichier levels.json a été déplacer ou supprimer, ou est invalide \n chargement de niveau aléatoire en remplacement");
+            for (int i = 0; i < 5; i++) {
                 level[i] = aleaLevel(i);
             }
         }

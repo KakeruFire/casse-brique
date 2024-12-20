@@ -1,37 +1,53 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.Levels;
+import org.openjfx.Multiplayer.BrickMulti;
+
 import javafx.scene.canvas.GraphicsContext;
 
- /**
-     * La classe Brick est hérité de BallCollider et représente les briques ou une brique.
-     * 
-     * Les différents types de briques:
-     * <ul>
-     * <li><strong>Brique de n niveau de résistance</strong></li>
-     * <li><strong>Brique incassable</strong> ayant une résistance négative pour les dinstinguer des autres</li>
-     * </ul>
-     * <h4>Voici les principales méthodes de la classe: </h4>
-     * <ul>
-     * <li><strong>brickInit(int i)</strong> : rempli le tableau de brique allBrick selon l'index du niveau souhaité i</li>
-     * <li><strong>display(GraphicsContext gc)</strong> : affiche toutes les briques du tableau de brique allBrick</li>
-     * <li><strong>boolean isDead()</strong> : informe si  la brique est 'morte' (détruite -> résistance à 0)</li>
-     * <li><strong>dicrease()</strong> : diminue la résistance de la brique</li>
-     * <li><strong>morph()</strong> : change l'apparence de la brique selon son niveau de résistance</li>
-     * </ul>
-     * <h5>Méthode qui empêche une brique de se faire anhiler en un coup si c'est le cas</h5>
-     * <ul>
-     * <li><strong>setLoopStart(long loop)</strong> : Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible</li>
-     * <li><strong>setLoopStop(long loop)</strong> : Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible</li>
-     * <li><strong>resetInvincible()</strong> : Methode qui rend la brique vincible en renitialisant invincible, loopStart et loopStop par leur valeur par défaut</li>
-     * <li><strong>isMoment()</strong> : Methode qui calcul le moment ou la brique doit redevenir vincible. Et si ce moment est venu alors la brique redevenient vincible</li>
-     * </ul>
-     * 
-     * @author Elias Dai
-     * @version 2.5
-*/
+/**
+ * La classe Brick est hérité de BallCollider et représente les briques ou une
+ * brique.
+ * 
+ * Les différents types de briques:
+ * <ul>
+ * <li><strong>Brique de n niveau de résistance</strong></li>
+ * <li><strong>Brique incassable</strong> ayant une résistance négative pour les
+ * dinstinguer des autres</li>
+ * </ul>
+ * <h4>Voici les principales méthodes de la classe:</h4>
+ * <ul>
+ * <li><strong>brickInit(int i)</strong> : rempli le tableau de brique allBrick
+ * selon l'index du niveau souhaité i</li>
+ * <li><strong>display(GraphicsContext gc)</strong> : affiche toutes les briques
+ * du tableau de brique allBrick</li>
+ * <li><strong>boolean isDead()</strong> : informe si la brique est 'morte'
+ * (détruite -> résistance à 0)</li>
+ * <li><strong>dicrease()</strong> : diminue la résistance de la brique</li>
+ * <li><strong>morph()</strong> : change l'apparence de la brique selon son
+ * niveau de résistance</li>
+ * </ul>
+ * <h5>Méthode qui empêche une brique de se faire anhiler en un coup si c'est le
+ * cas</h5>
+ * <ul>
+ * <li><strong>setLoopStart(long loop)</strong> : Methode qui fait que loopStart
+ * a la valeur du tour de boucle actuel et fait en sorte aussi que la brique
+ * devient invincible</li>
+ * <li><strong>setLoopStop(long loop)</strong> : Methode qui fait que loopStop
+ * devient le tour de boucle ou la brique doit redevenir vincible</li>
+ * <li><strong>resetInvincible()</strong> : Methode qui rend la brique vincible
+ * en renitialisant invincible, loopStart et loopStop par leur valeur par
+ * défaut</li>
+ * <li><strong>isMoment()</strong> : Methode qui calcul le moment ou la brique
+ * doit redevenir vincible. Et si ce moment est venu alors la brique redevenient
+ * vincible</li>
+ * </ul>
+ * 
+ * @author Elias Dai
+ * @version 2.5
+ */
 
-public class Brick extends BallCollider{
+public class Brick extends BallCollider {
 
     // Constante
     private static final int brickWidth = 80;// Longueur d'une brique. 80 de base
@@ -44,11 +60,12 @@ public class Brick extends BallCollider{
                                                                                                  // briques
 
     // Attribut d'instance
-    private int resistance;
-    //Rendre la brique invicible pendant une fraction de seconde pour éviter un soucis de collision:
-    private boolean invincible;//Si la brique est invincible ou non
-    private long loopStart = -1; //tour de boucle quand la balle est devenu invincible
-    private long loopStop = -2; //tour de boucle quand la balle doit redevenir vincible
+    protected int resistance;
+    // Rendre la brique invicible pendant une fraction de seconde pour éviter un
+    // soucis de collision:
+    protected boolean invincible;// Si la brique est invincible ou non
+    protected long loopStart = -1; // tour de boucle quand la balle est devenu invincible
+    protected long loopStop = -2; // tour de boucle quand la balle doit redevenir vincible
 
     private PowerUp powerup;
 
@@ -93,23 +110,29 @@ public class Brick extends BallCollider{
     public String[] getBrickImage() {
         return brickImage;
     }
+
     /**
-     *  Methode qui fait que loopStop devient le tour de boucle ou la brique doit redevenir vincible
+     * Methode qui fait que loopStop devient le tour de boucle ou la brique doit
+     * redevenir vincible
+     * 
      * @param loop un entier étant le tour de boucle actuel
      */
-    public void setLoopStop(long loop){
+    public void setLoopStop(long loop) {
         this.loopStop = loop + 15;
     }
+
     /**
-     * Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait en sorte aussi que la brique devient invincible
+     * Methode qui fait que loopStart a la valeur du tour de boucle actuel et fait
+     * en sorte aussi que la brique devient invincible
+     * 
      * @param loop un entier étant le tour de boucle actuel
      */
-    public void setLoopStart(long loop){
+    public void setLoopStart(long loop) {
         this.loopStart = loop;
         this.setInvincible(true);
     }
 
-    //Invincibilité
+    // Invincibilité
     /**
      * Méthode qui permet d'obtenir le champ loopStart
      * 
@@ -212,11 +235,11 @@ public class Brick extends BallCollider{
         Levels.generate(i);
     }
 
-    /**
+    /*
      * affiche toutes les briques du tableau de brique allBrick
      * 
      * @param gc de type GraphicsContext qui permet de savoir sur quel
-     *           GraphicsContext affiché les briques
+     * GraphicsContext affiché les briques
      */
     public static void display(GraphicsContext gc) {
         for (int i = 0; i < Levels.getBrickRows(); i++) {

@@ -10,6 +10,8 @@ import org.openjfx.MenuPause;
 import org.openjfx.MenuPrincipale;
 import org.openjfx.Score;
 import org.openjfx.Sound;
+import org.openjfx.Multiplayer.MultiJoueur;
+import org.openjfx.Multiplayer.ScoreMulti;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
@@ -92,6 +94,7 @@ public class BreakOut extends Application {
     private static boolean isPaused = false; // Variable qui permet de 'stopper' le jeu (niveau) actuellement joué
     private static boolean bossFight = false; // Si on est dans le combat de boss
     private static boolean bossSpace = false; // Si on gagne le combat de boss, on passe au space shooter
+    private static boolean multiplayer = false;
 
     private static ArrayList<PowerUp> activePowerUps = new ArrayList<>();
 
@@ -108,13 +111,21 @@ public class BreakOut extends Application {
 
     // Initialisation des attaques spéciales
     private FinalFlash finalFlash;
+
     // Initialisation du score
     private static Score sc = new Score();
+
+    // Initialisation du score pour le multi
+    private static ScoreMulti scoreMulti = ScoreMulti.getInstance();
 
     private BackgroundManager backgroundManager;
 
     public static Score getScore() {
         return sc;
+    }
+
+    public static ScoreMulti getScoreMulti() {
+        return scoreMulti;
     }
 
     public static int getSpeedBall() {
@@ -162,20 +173,25 @@ public class BreakOut extends Application {
         return inWhichMenu;
     }
 
+    public static void setMultiplayer(boolean multiplayer) {
+        BreakOut.multiplayer = multiplayer;
+    }
+
+    public static boolean isMultiplayer() {
+        return multiplayer;
+    }
+
     public static void setInWhichMenu(int value) {
         inWhichMenu = value;
         switch (value) {
             case 0: // Menu principal
                 BreakOut.getInstance().backgroundManager.setBackground("backgrounds/Intro.png");
-
                 break;
             case 1: // Menu des mondes
                 BreakOut.getInstance().backgroundManager.setBackground("backgrounds/Menu.png");
-                System.out.println("MENUUU");
                 break;
             case 2: // Monde 1
                 BreakOut.getInstance().backgroundManager.setBackground("backgrounds/world1.png");
-                System.out.println("MONDE 1");
                 break;
             case 3: // Monde 2
                 BreakOut.getInstance().backgroundManager.setBackground("backgrounds/world2.png");
@@ -304,16 +320,26 @@ public class BreakOut extends Application {
         // l'attaque spéciale
         canvas.setOnKeyPressed(e -> {
             if (!inMenu) {
-                plateforme.handleKeyPressed(e);
-                startballe.startBall(e); // Lancement de la balle uniquement en jeu
-                if (!Balle.isStuck() && (MenuMonde.getInWichWorld() == 2 || bossFight)) {
-                    finalFlash.cPressed(e, plateforme);
+                if (multiplayer) {
+                    MultiJoueur.getPlayer1().handleKeyPress(e, true);
+                    MultiJoueur.getPlayer2().handleKeyPress(e, false);
+                } else {
+                    plateforme.handleKeyPressed(e);
+                    if (!Balle.isStuck() && (MenuMonde.getInWichWorld() == 2 || bossFight)) {
+                        finalFlash.cPressed(e, plateforme);
+                    }
                 }
+                startballe.startBall(e); // Lancement de la balle uniquement en jeu
             }
         });
         canvas.setOnKeyReleased(e -> {
             if (!inMenu) {
-                plateforme.handleKeyRelease(e);
+                if (multiplayer) {
+                    MultiJoueur.getPlayer1().handleKeyRelease(e, true);
+                    MultiJoueur.getPlayer2().handleKeyRelease(e, false);
+                } else {
+                    plateforme.handleKeyRelease(e);
+                }
             }
         });
 
@@ -354,11 +380,11 @@ public class BreakOut extends Application {
             if ((MenuMonde.getInWichWorld() == 2 || bossFight) && !isPaused) {
                 finalFlash.finalFlash();
                 if (finalFlash.isFinish()) {
-                    balle.updatePosition(plateforme);
+                    balle.updatePosition(plateforme, false);
                 }
             } else {
                 if (!isPaused) {
-                    balle.updatePosition(plateforme);
+                    balle.updatePosition(plateforme, multiplayer);
                 }
 
             }
@@ -368,6 +394,8 @@ public class BreakOut extends Application {
                 }
             } else if (bossSpace) {
                 BFPhase2.bossFight(gc);
+            } else if (multiplayer) {
+                MultiJoueur.run(gc);
             } else {
                 Brick.display(gc);
                 PowerUp.updatePowerUps(gc);
@@ -380,13 +408,17 @@ public class BreakOut extends Application {
                 } else {
                     balle.draw(gc);
                 }
-                plateforme.draw(gc);
+                if (!multiplayer) {
+                    plateforme.draw(gc);
+                }
             }
-            if (finalFlash.isStart()) {
-                if (!isPaused) {
-                    finalFlash.drawAnimation(gc, loop);
-                } else {
-                    finalFlash.draw(gc);
+            if (!bossSpace || !multiplayer) {
+                if (finalFlash.isStart()) {
+                    if (!isPaused) {
+                        finalFlash.drawAnimation(gc, loop);
+                    } else {
+                        finalFlash.draw(gc);
+                    }
                 }
             }
             drawScorebar(gc);
@@ -397,10 +429,12 @@ public class BreakOut extends Application {
                 plateforme.move(); // déplacement de la plateforme
                 // Gérer les collisions
                 if (!bossSpace) {
+                    if (!multiplayer) {
+                        CollisionManager.handlePlatformCollision(balle, plateforme);
+                        CollisionManager.handleGroundCollision(balle, plateforme);
+                    }
                     CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
-                    CollisionManager.handlePlatformCollision(balle, plateforme);
-                    CollisionManager.handleWallCollisions(balle, width);
-                    CollisionManager.handleGroundCollision(balle, plateforme);
+                    CollisionManager.handleWallCollisions(balle);
                 }
             }
             if (inMenu && inWhichMenu == 5) {
@@ -417,7 +451,10 @@ public class BreakOut extends Application {
     }
 
     private void drawScorebar(GraphicsContext gc) {
-        sc.drawScorebar(gc, width, NbDeVies);
+        if (!multiplayer){
+            sc.drawScorebar(gc, width, NbDeVies);
+        }
+        else scoreMulti.drawScores(gc, width);
     }
 
     public void resetGame(boolean won) {
@@ -459,5 +496,10 @@ public class BreakOut extends Application {
 
     public static void main(String[] args) {
         launch(args);
+    }
+
+    public static void setInstance(BreakOut mockBreakOut) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setInstance'");
     }
 }
