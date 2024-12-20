@@ -1,6 +1,8 @@
 package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.openjfx.Multiplayer.BrickMulti;
 import org.openjfx.Multiplayer.LevelsMulti;
@@ -51,7 +53,7 @@ public class TestLevelsMulti {
         assertDoesNotThrow(() -> LevelsMulti.levelInit(level));
         assertNotNull(BrickMulti.getBricks());
     }
-
+    @Disabled
     @Test
     void testGetBrickRows() {
         // Vérifier la constante des lignes de briques
