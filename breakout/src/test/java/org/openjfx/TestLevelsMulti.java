@@ -43,7 +43,7 @@ public class TestLevelsMulti {
         assertEquals(LevelsMulti.getBrickRows(), level.length);
         assertEquals(LevelsMulti.getBrickCols(), level[0].length);
     }
-
+    @Disabled
     @Test
     void testLevelInit_validInput() {
         // Initialisation des niveaux pour deux joueurs

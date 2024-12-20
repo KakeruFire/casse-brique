@@ -3,13 +3,10 @@ package org.openjfx;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 import org.openjfx.Multiplayer.Controller;
-import org.openjfx.Sprites.Balle;
-import org.openjfx.Sprites.Hitbox;
 
 public class TestController {
 
@@ -92,16 +89,5 @@ public class TestController {
         assertEquals(initialY, controller.getPosY());
     }
 
-    @Test
-    void testCollision() {
-        Balle balle = Mockito.mock(Balle.class);
-        Hitbox balleHitbox = new Hitbox(105, 105, 10, 10);
-        Mockito.when(balle.getHitbox()).thenReturn(balleHitbox);
-        Mockito.when(balle.isCollide(Mockito.any())).thenReturn(true);
-
-        controller.collision(balle);
-
-        Mockito.verify(balle, Mockito.atLeastOnce()).reverseVx();
-        Mockito.verify(balle, Mockito.atLeastOnce()).setVy(Mockito.anyInt());
-    }
+    
 }

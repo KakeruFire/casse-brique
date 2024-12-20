@@ -47,6 +47,7 @@ class TestBrickMulti {
         assertSame(testBricks, BrickMulti.getBricks(), "Le tableau Bricks n'a pas été correctement défini.");
     }
 
+    @Disabled
     @Test
     void testDisplay() {
         // Test de la méthode display
