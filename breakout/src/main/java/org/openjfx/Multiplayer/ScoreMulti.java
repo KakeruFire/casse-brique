@@ -8,9 +8,12 @@ import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 
 /**
- * Classe ScoreMulti pour gérer les scores et le chronomètre dans un mode multijoueur.
- * Cette classe utilise le modèle Singleton pour garantir qu'une seule instance existe.
- * Elle permet de suivre les scores de deux joueurs, de gérer un chronomètre et d'afficher les informations
+ * Classe ScoreMulti pour gérer les scores et le chronomètre dans un mode
+ * multijoueur.
+ * Cette classe utilise le modèle Singleton pour garantir qu'une seule instance
+ * existe.
+ * Elle permet de suivre les scores de deux joueurs, de gérer un chronomètre et
+ * d'afficher les informations
  * à l'écran via un contexte graphique.
  * 
  * @author Marc Younan
@@ -28,7 +31,8 @@ public class ScoreMulti {
 
     /**
      * Constructeur privé de la classe ScoreMulti.
-     * Initialise les scores des joueurs à zéro et le temps total à une minute par défaut.
+     * Initialise les scores des joueurs à zéro et le temps total à une minute par
+     * défaut.
      */
     private ScoreMulti() {
         this.scoreJoueur1 = 0;

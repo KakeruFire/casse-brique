@@ -55,7 +55,8 @@ public class CollisionManager {
      * @param sc         Le score du joueur.
      * @param effect     Les effets sonores à jouer en cas de collision.
      */
-    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop, Score sc, Sound effect) {
+    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop,
+            Score sc, Sound effect) {
         int brickCols;
         int brickRows;
         if (!BreakOut.isBossFight()) {

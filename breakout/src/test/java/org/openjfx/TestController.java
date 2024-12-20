@@ -1,4 +1,4 @@
-package org.openjfx.Multiplayer;
+package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,7 +11,7 @@ import org.openjfx.Multiplayer.Controller;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Hitbox;
 
-public class ControllerTest {
+public class TestController {
 
     private Controller controller;
 

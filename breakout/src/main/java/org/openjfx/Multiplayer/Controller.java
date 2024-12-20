@@ -144,7 +144,7 @@ public class Controller extends Plateforme {
      * 
      * @param balle La balle à vérifier.
      */
-    public void collision(Balle balle) {
+    public void collision(Balle balle, boolean joueur1) {
         if (balle.getHitbox().isCollide(this.hitbox)) {
             // Collision avec les côté
             if (balle.isCollide(this.getLeft()) || balle.isCollide(this.getRight())) {
@@ -153,19 +153,56 @@ public class Controller extends Plateforme {
                 // Collision avec le haut et le bas
                 if (balle.isCollide(this.getUp()) || balle.isCollide(this.getC1()) || balle.isCollide(this.getC2())) {
                     if (this.keyUp) {
-                        balle.setVy(-speed);
+                        if (joueur1) {
+                            balle.setPosX(balle.getPosX() + this.width + 1);
+                            balle.setPosY(balle.getPosY() + balle.getVy());
+                            // balle.setVy(balle.getVy());
+                        } else {
+                            balle.setPosX(balle.getPosX() - (this.width + 1));
+                            balle.setPosY(balle.getPosY() + balle.getVy());
+                            // balle.setVy(balle.getVy());
+                        }
+                        System.out.println("Test Haut");
                     } else {
                         balle.setVy(-balle.getVy());
                     }
                 } else if (balle.isCollide(this.getDown()) || balle.isCollide(this.getC3())
                         || balle.isCollide(this.getC4())) {
                     if (this.keyDown) {
-                        balle.setVy(speed);
+                        if (joueur1) {
+                            balle.setPosX(balle.getPosX() - (this.width + 10));
+                            balle.setPosY(balle.getPosY() - balle.getVy());
+                            // balle.setVy(-balle.getVy());
+                            System.out.println("test joueur 1");
+                        } else {
+                            balle.setPosX(balle.getPosX() + (this.width + 1));
+                            balle.setPosY(balle.getPosY() - balle.getVy());
+                            // balle.setVy(-balle.getVy());
+                            System.out.println("test joueur 2");
+                        }
+                        System.out.println("Test Bas");
                     } else {
                         balle.setVy(-balle.getVy());
                     }
+                } else if (balle.isCollide(this.getDown()) || balle.isCollide(this.getUp())) {
+                    if (this.keyUp || this.keyDown) {
+                        balle.reboundHorizontal();
+                    }
+                    balle.setVy(-balle.getVy());
                 }
             }
+        } else if (balle.isCollide(this.getLeft()) && balle.isCollide(this.getRight())
+                || balle.isCollide(this.getUp()) && balle.isCollide(this.getDown())
+                || balle.isCollide(this.getUp()) && balle.isCollide(this.getLeft())
+                || balle.isCollide(this.getUp()) && balle.isCollide(this.getRight())
+                || balle.isCollide(this.getDown()) && balle.isCollide(this.getLeft())
+                || balle.isCollide(this.getDown()) && balle.isCollide(this.getRight())
+                || balle.isCollide(this.getLeft()) && balle.isCollide(this.getC1())
+                || balle.isCollide(this.getLeft()) && balle.isCollide(this.getC3())
+                || balle.isCollide(this.getRight()) && balle.isCollide(this.getC2())
+                || balle.isCollide(this.getRight()) && balle.isCollide(this.getC4())) {
+            balle.setPosX(this.posX + 10);
+            balle.setPosY(this.posY);
         } else {
             if (Math.abs(balle.getVy()) == Math.abs(speed)) {
                 if (balle.getVy() < 0) {
