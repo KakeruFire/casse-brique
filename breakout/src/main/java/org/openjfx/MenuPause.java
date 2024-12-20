@@ -7,23 +7,21 @@ import org.openjfx.Sprites.Button;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 public class MenuPause extends Menu {
 
     // Création du bouton Pause dans la ScoreBar
-    static Button btnPause = new Button(width - btnWidth / 2, 20, btnWidth / 2, 30);
+    static Button btnPause = new Button(width - btnWidth / 2 + 40, 20, 30, 30, "pause.png");
+
+    // Création d'un bouton pour le menu Pause // * Attention est à la même place
+    // que le bouton next level du game over
+    static Button btnResume = new Button((int) btnX, (int) (btnYStart + 1.5 * (btnMenuHeight + btnSpacing)),
+            (int) btnMenuWidth, (int) btnMenuHeight);
 
     public static Button getBtnPause() {
         return btnPause;
     }
-
-    // Création du bonton Retour utilisé dans plusieurs menus
-    static Button btnRetour = new Button(10, 150, btnWidth - 50, btnHeight - 20);
-
-    // Création d'un bouton pour le menu Pause
-    // Attention est à la même place que le bouton next level du game over
-    static Button btnResume = new Button((width + btnWidth) / 6 + 2 * btnWidth, 500, btnWidth / 2,
-            btnHeight / 2);
 
     /**
      * Gère les actions des boutons dans le menu de pause en fonction de la position
@@ -41,14 +39,18 @@ public class MenuPause extends Menu {
             BreakOut.setInMenu(true);
             BreakOut.setGameStarted(false);
             BreakOut.setIsPaused(false); // Sort de la pause
+
             if (BreakOut.isBossFight()) {
                 BreakOut.setBossFight(false);
+            } else if (BreakOut.isBossSpace()) {
+                BreakOut.setBossSpace(false);
+            } else if (BreakOut.isMultiplayer()) {
+                BreakOut.setMultiplayer(false);
             }
         } else if (MenuGameOver.btnRetry.isButtonClicked(mouseX, mouseY)) {
             BreakOut.setIsPaused(false); // Reprendre la partie
             BreakOut.setInMenu(false);
             GameManager.chargerNiveau();
-            BreakOut.getOst().resetMusic();
         }
     }
 
@@ -64,7 +66,7 @@ public class MenuPause extends Menu {
      */
     public static void drawPauseButton(GraphicsContext gc, double x, double y) {
         // Affichage de "Pause" à droite
-        btnPause.draw(gc, "Pause", "#808080");
+        btnPause.draw(gc, "", "#808080");
     }
 
     /**
@@ -75,15 +77,34 @@ public class MenuPause extends Menu {
      * @param gc Le contexte graphique utilisé pour dessiner le menu (de Pause).
      */
     public static void drawPauseMenu(GraphicsContext gc) {
-        gc.setFill(Color.web("#FF52FF")); // J'ai mis au pif la couleur
-        gc.fillRect((width - width / 2) / 2, (height - (height / 2)) / 2, width / 2, height / 2);
-        gc.setFill(Color.web("#859314")); // Toujours au pif la couleur
-        gc.setFont(Font.font(btnHeight));
-        gc.fillText("Pause", width / 2, height / 3);
+        // Dessiner le fond semi-transparent
+        gc.setFill(Color.rgb(0, 0, 0, 0.7)); // Fond noir transparent
+        gc.fillRect(0, 0, width, height);
 
-        MenuGameOver.btnMenuPrinc.draw(gc, "Home", "#123456");
-        MenuGameOver.btnRetry.draw(gc, "Retry", "#123456");
-        btnResume.draw(gc, "Resume", "#654321");
+        // Dessiner la boîte centrale pour le menu de pause
+        gc.setFill(Color.web("#2E3440")); // Couleur de fond gris foncé
+        double boxWidth = width / 2;
+        double boxHeight = height / 2;
+        double boxX = (width - boxWidth) / 2;
+        double boxY = (height - boxHeight) / 2;
+        gc.fillRoundRect(boxX, boxY, boxWidth, boxHeight, 20, 20);
+
+        // Dessiner un contour pour la boîte
+        gc.setStroke(Color.web("#88C0D0")); // Couleur cyan pastel
+        gc.setLineWidth(4);
+        gc.strokeRoundRect(boxX, boxY, boxWidth, boxHeight, 20, 20);
+
+        // Texte "Pause"
+        gc.setFill(Color.web("#ECEFF4")); // Couleur blanche
+        gc.setFont(Font.font("Arial", FontWeight.BOLD, boxHeight / 10));
+        // gc.setTextAlign(TextAlignment.CENTER);
+        // gc.setTextBaseline(VPos.CENTER);
+        gc.fillText("Pause", width / 2, boxY + boxHeight / 5);
+
+        // Dessiner les boutons
+        MenuGameOver.btnMenuPrinc.draw(gc, "Home", "#BF616A");
+        MenuGameOver.btnRetry.draw(gc, "Retry", "#A3BE8C");
+        btnResume.draw(gc, "Resume", "#5E81AC");
     }
 
 }

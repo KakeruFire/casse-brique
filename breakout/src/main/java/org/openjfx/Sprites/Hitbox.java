@@ -16,7 +16,7 @@ import javafx.scene.paint.Color;
  * @version 2.3
  */
 public class Hitbox{
-    protected int posX, posY;//position en x et en y
+    protected double posX, posY;//position en x et en y
     protected int width, height;//largeur et hauteur du sprite
 
     /**
@@ -28,7 +28,7 @@ public class Hitbox{
      * @param width sa largeur
      * @param height sa hauteur
      */
-    public Hitbox(int posX, int posY, int width, int height){
+    public Hitbox(double posX, double posY, int width, int height){
         this.posX = posX;
         this.posY = posY;
         this.width = width;
@@ -38,14 +38,14 @@ public class Hitbox{
      * Méthode qui permet d'obtenir posX qui est la position en x
      * @return posX
      */
-    public int getPosX() {
+    public double getPosX() {
         return posX;
     }
     /**
      * Méthode qui permet d'obtenir posY qui est la position en y
      * @return posY
      */
-    public int getPosY() {
+    public double getPosY() {
         return posY;
     }
     /**
@@ -66,14 +66,14 @@ public class Hitbox{
      * Méthode qui permet de modifier posX
      * @param posX la nouvelle position en x
      */
-    public void setPosX(int posX) {
+    public void setPosX(double posX) {
         this.posX = posX;
     }
     /**
      * Méthode qui permet de modifier posY
      * @param posY la nouvelle position en y
      */
-    public void setPosY(int posY) {
+    public void setPosY(double posY) {
         this.posY = posY;
     }
     /**

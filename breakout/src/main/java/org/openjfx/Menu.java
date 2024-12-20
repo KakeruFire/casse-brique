@@ -6,7 +6,7 @@ import org.openjfx.Sprites.Button;
 /**
  * La classe Menu gère les différents menus d'une application JavaFX, notamment
  * :
- * le menu principal, le menu des mondes, le menu de sélection des niveaux et le
+ * le menu principal, le menu des mondes, le menu de sélection des niveaux, le menu de pause et le
  * menu de fin de partie.
  *
  * <p>
@@ -16,25 +16,6 @@ import org.openjfx.Sprites.Button;
  * </p>
  *
  * <p>
- * Les principales fonctionnalités de cette classe incluent :
- * </p>
- * <ul>
- * <li><strong>drawMenuPrinc(GraphicsContext gc)</strong> : Affiche le menu
- * principal avec les boutons "Jouer" et "Quitter".</li>
- * <li><strong>drawWorldMenu(GraphicsContext gc)</strong> : Affiche le menu de
- * sélection des mondes avec les boutons pour chaque monde et un bouton de
- * retour.</li>
- * <li><strong>drawLvlMenu(GraphicsContext gc)</strong> : Affiche le menu de
- * sélection des niveaux avec les boutons pour chaque niveau et un bouton de
- * retour.</li>
- * <li><strong>drawGameOverMenu(GraphicsContext gc, boolean isGameOver)</strong>
- * : Affiche le menu de fin de jeu selon l'état du jeu (victoire ou
- * défaite).</li>
- * <li><strong>handleClick(double mouseX, double mouseY)</strong> : Gère les
- * clics de la souris en fonction du menu actuellement affiché.</li>
- * </ul>
- *
- * <p>
  * Les boutons sont centrés dans l'interface et peuvent être ajustés en
  * modifiant
  * les dimensions prédéfinies dans la classe, comme la largeur et la hauteur des
@@ -42,7 +23,8 @@ import org.openjfx.Sprites.Button;
  * </p>
  * 
  * @author Catherine Lin
- * @version 3.1
+ * @version 4.0
+ * @version 4.0
  */
 public abstract class Menu {
 
@@ -54,41 +36,56 @@ public abstract class Menu {
     public final static int btnWidth = width / 5;
     public final static int btnHeight = height / 10;
 
+    protected static double menuWidth = width / 3.0; // Largeur du menu
+    protected static double menuHeight = height / 2.0; // Hauteur du menu
+    protected static double arcSize = 30; // Taille des coins arrondis
+
+    // Dimension de la boîte centrale
+    protected static double boxWidth = width * 0.6;
+    protected static double boxHeight = height * 0.5;
+    protected static double boxX = (width - boxWidth) / 2;
+    protected static double boxY = (height - boxHeight) / 2;
+
+    // Dimension de certains boutons
+    protected static double btnSpacing = boxHeight * 0.1;
+    protected static double btnMenuHeight = boxHeight * 0.15 - 5;
+    protected static double btnMenuWidth = boxWidth * 0.6;
+    protected static double btnX = (width - btnWidth) / 2 - 75;
+    protected static double btnYStart = boxY + boxHeight * 0.4;
+
     // Création du bonton Retour utilisé dans plusieurs menus
-    protected static Button btnRetour = new Button(10, 150, btnWidth - 50, btnHeight - 20);
+    static Button btnRetour = new Button((width - btnWidth) / 2 - 50, 210, btnWidth - 177, btnHeight - 53, "back.png");
 
     // Espaces entre colonnes et lignes pour les boutons des niveaux
     protected static int gapX = 20; // Espace entre les colonnes
     protected static int gapY = 15; // Espace entre les lignes
 
     /**
-     * Vérifie si le bouton "Retour" a été cliqué en fonction des coordonnées de la
-     * souris
-     * et renvoie une valeur pour ajuster le menu en conséquence.
-     * 
-     * @param mouseX      La position X de la souris lors du clic.
-     * @param mouseY      La position Y de la souris lors du clic.
-     * @param inWhichMenu Le menu actif au moment de l'appel de la méthode.
-     */
-    public static void retour(double mouseX, double mouseY) {
-        if (BreakOut.getInWhichMenu() == 3) { // On est dans Menu Monde 2 (niveaux)
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1); // Après cette ligne, on est techniquement dans le
-                                                                    // Menu Monde 1 (niveaux)
-        } else if (BreakOut.getInWhichMenu() == 4) {
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
-        }
-        BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1); // Et avec ça on sera dans le bon menu
-    }
-
-    /**
      * Gère le clic sur le bouton de retour pour naviguer dans les menus.
      * 
-     * @param mouseX    La position X du clic de la souris.
-     * @param mouseY    La position Y du clic de la souris.
+     * @param mouseX La position X du clic de la souris.
+     * @param mouseY La position Y du clic de la souris.
      */
     public static void handleRetourClick(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+            System.out.println(".");
+            if (BreakOut.getInWhichMenu() == 1) {
+                BreakOut.setInWhichMenu(0);
+                return;
+            }
+            switch (MenuMonde.getInWichWorld()) {
+                case 1:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+                    break;
+                case 2:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
+                    break;
+                case 3:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
+                default:
+                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+                    break;
+            }
         }
     }
 
@@ -109,6 +106,7 @@ public abstract class Menu {
                 break;
             case 4:
                 MenuBoss.handleBossButton(mouseX, mouseY);
+                break;
             case 5:
                 MenuGameOver.handleGameOverMenu(mouseX, mouseY);
                 break;
