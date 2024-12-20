@@ -3,7 +3,6 @@ package org.openjfx;
 import java.io.FileReader;
 import java.io.IOException;
 
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.PowerUp;
 
@@ -129,6 +128,7 @@ public class Levels {
                     // Création de la brique
                     Brick brick = new Brick(x, y, level[i][j][k], brickImage);
                     Brick.getAllBrick()[j][k] = brick;
+                    
                     if(MenuMonde.getInWichWorld() == 2){
                         Random random = new Random(); // Création d'un générateur de nombres aléatoires
                         if (random.nextInt(10) < 2) { // 20% de chance d'avoir un power-up

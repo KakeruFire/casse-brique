@@ -51,7 +51,6 @@ public class MenuPause extends Menu {
             BreakOut.setIsPaused(false); // Reprendre la partie
             BreakOut.setInMenu(false);
             GameManager.chargerNiveau();
-            BreakOut.getOst().resetMusic();
         }
     }
 

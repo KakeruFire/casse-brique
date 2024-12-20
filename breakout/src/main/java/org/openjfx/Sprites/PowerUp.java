@@ -8,7 +8,6 @@ import javafx.scene.canvas.GraphicsContext;
 import java.util.Iterator;
 
 import org.openjfx.Levels;
-import org.openjfx.Sound;
 
 /**
  * La classe <code>PowerUp</code> représente un power-up dans le jeu.
