@@ -16,6 +16,7 @@ public class BFPhase2 {
     private static long currentTime = 0;
     private static Player player = new Player();
     private static int countEnemy = 0;
+    private static boolean resetLife = false;
 
     // ! GETTER
     public static Player getPlayer() {
@@ -46,6 +47,8 @@ public class BFPhase2 {
         enemies.clear();
         enemyProjectile.clear();
         Shooter.reset();
+        countEnemy = 0;
+        resetLife = false;
     }
 
     public static void draw(GraphicsContext gc){
@@ -142,6 +145,10 @@ public class BFPhase2 {
             }Enemy.updateEnemies(gc);
             handleEnemiesProj(gc);
         } else {
+            if(!resetLife){
+                BreakOut.resetNbDeVies();
+                resetLife = true;
+            }
             Shooter.shooter(gc);
         }
     }
