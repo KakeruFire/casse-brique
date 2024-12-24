@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
+import org.openjfx.gamemanager.GameManager;
 import org.openjfx.menu.Menu;
 import org.openjfx.menu.MenuGameOver;
 import org.openjfx.menu.MenuLvl;

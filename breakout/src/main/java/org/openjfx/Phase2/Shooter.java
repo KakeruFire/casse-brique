@@ -6,7 +6,7 @@ import org.openjfx.Score;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.Sprites.Sprite;
 import org.openjfx.gameHandler.BreakOut;
-import org.openjfx.gameHandler.GameManager;
+import org.openjfx.gamemanager.GameManager;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
