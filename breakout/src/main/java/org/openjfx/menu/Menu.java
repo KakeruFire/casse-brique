@@ -6,7 +6,8 @@ import org.openjfx.Sprites.Button;
 /**
  * La classe Menu gère les différents menus d'une application JavaFX, notamment
  * :
- * le menu principal, le menu des mondes, le menu de sélection des niveaux, le menu de pause et le
+ * le menu principal, le menu des mondes, le menu de sélection des niveaux, le
+ * menu de pause et le
  * menu de fin de partie.
  *
  * <p>

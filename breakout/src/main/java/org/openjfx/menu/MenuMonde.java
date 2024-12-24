@@ -27,6 +27,7 @@ public class MenuMonde extends Menu {
     public static int getInWichWorld() {
         return inWichWorld;
     }
+
     /**
      * Méthode qui permet de modifier la valeur de inWichWorld qui informe dans quel
      * monde on est

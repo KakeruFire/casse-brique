@@ -6,7 +6,7 @@ import org.openjfx.Sprites.Button;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class MenuLvl {
+public class MenuLvl extends Menu {
     // Largeur et Hauteur de l'écran de jeu
     private static final int width = BreakOut.getScreenWidth();
     private static final int height = BreakOut.getScreenHeight();
@@ -82,7 +82,7 @@ public class MenuLvl {
      * @param gc Le contexte graphique utilisé pour dessiner le menu (des niveaux).
      */
     public static void drawLvlMenu(GraphicsContext gc, int inWhichMenu) {
-        
+
         Menu.btnRetour.setPosX((width - btnWidth) / 2 - 150);
         Menu.btnRetour.draw(gc, "", "#402E2E");
 

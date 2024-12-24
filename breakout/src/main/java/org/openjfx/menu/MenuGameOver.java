@@ -9,6 +9,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
+
 /**
  * Classe MenuGameOver pour gérer le menu de fin de jeu (Game Over ou Victoire).
  * Cette classe contient la logique pour l'interaction utilisateur avec le menu,
