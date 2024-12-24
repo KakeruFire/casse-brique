@@ -80,7 +80,7 @@ public class Levels {
         if (i >= level.length) {
             i = level.length - 1;
         }
-        if(MenuMonde.getInWichWorld() == 2){
+        if (MenuMonde.getInWichWorld() == 2) {
             PowerUp.resetPowerUpCount();
         }
         for (int j = 0; j < brickRows; j++) {
@@ -129,13 +129,13 @@ public class Levels {
                     // Création de la brique
                     Brick brick = new Brick(x, y, level[i][j][k], brickImage);
                     Brick.getAllBrick()[j][k] = brick;
-                    
-                    if(MenuMonde.getInWichWorld() == 2){
+
+                    if (MenuMonde.getInWichWorld() == 2) {
                         Random random = new Random(); // Création d'un générateur de nombres aléatoires
                         if (random.nextInt(10) < 2) { // 20% de chance d'avoir un power-up
                             PowerUp.PowerUpType powerUpType;
                             int chance = random.nextInt(100); // Générer une valeur entre 0 et 99 pour définir les
-                                                            // probabilités
+                                                              // probabilités
 
                             // Définir les probabilités pour chaque type de PowerUp
                             if (chance < 10) { // 10% de chance pour EXTRA_LIFE

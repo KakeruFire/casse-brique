@@ -22,6 +22,7 @@ public class BFPhase2 {
     public static Player getPlayer() {
         return player;
     }
+
     public static void setCurrentTime(long currentTime) {
         BFPhase2.currentTime = currentTime;
     }
@@ -41,7 +42,7 @@ public class BFPhase2 {
     /**
      * Méthode qui rénitialise la phase2
      */
-    public static void reset(){
+    public static void reset() {
         currentTime = 0;
         player.reset();
         enemies.clear();
@@ -51,19 +52,21 @@ public class BFPhase2 {
         resetLife = false;
     }
 
-    public static void draw(GraphicsContext gc){
-        //origin.drawHitbox(gc);
+    public static void draw(GraphicsContext gc) {
+        // origin.drawHitbox(gc);
         player.draw(gc, currentTime);
     }
+
     /**
      * Méthode qui gère la collision entre un projecile et le joueur
+     * 
      * @param project
      * @param player
      */
-    public static void playerCollision(Projectile project, Player player){
-        if(project.isCollide(player)){
-                    
-            if(!player.isInvincible()){
+    public static void playerCollision(Projectile project, Player player) {
+        if (project.isCollide(player)) {
+
+            if (!player.isInvincible()) {
                 player.getShooted(currentTime);
                 project.kill();
                 BreakOut.getInstance().perteDeVies();
@@ -79,43 +82,24 @@ public class BFPhase2 {
         }
     }
 
-    public static void enemiesShoot(){
+    public static void enemiesShoot() {
         Random r = new Random();
         for (int j = 0; j < enemies.size(); j++) {
-            originEnemy.shoot(enemies.get(j).getPosX() + enemies.get(j).getWidth()/2, enemies.get(j).getPosY(), enemyProjectile);
+            originEnemy.shoot(enemies.get(j).getPosX() + enemies.get(j).getWidth() / 2, enemies.get(j).getPosY(),
+                    enemyProjectile);
             originEnemy.setAngle(r.nextInt(180));
         }
     }
 
-    public static void handleEnemiesProj(GraphicsContext gc){
-        for(int i = 0; i < enemyProjectile.size(); i++){
+    public static void handleEnemiesProj(GraphicsContext gc) {
+        for (int i = 0; i < enemyProjectile.size(); i++) {
             Projectile s = enemyProjectile.get(i);
-            if(s != null){
+            if (s != null) {
                 s.drawHitbox(gc);
-                if(!BreakOut.getIsPaused()){
+                if (!BreakOut.getIsPaused()) {
                     s.move();
                     playerCollision(s, player);
-                    if(s.isOutOfScreen()){
-                        s.kill();
-                    }
-                }
-            }
-        }
-    }
-    public static void handlePlayerProjectile(GraphicsContext gc){
-        for(int i = 0; i < Projectile.getAllProjectile().size(); i++){
-            Projectile s = Projectile.getAllProjectile().get(i);
-            if(s != null){
-                s.drawHitbox(gc);
-                if(!BreakOut.getIsPaused()){
-                    s.move();
-                    for (int j = 0; j < enemies.size(); j++) {
-                        if(s.isCollide(enemies.get(j))){
-                            enemies.remove(enemies.get(j));
-                            countEnemy++;
-                        }
-                    }
-                    if(s.isOutOfScreen()){
+                    if (s.isOutOfScreen()) {
                         s.kill();
                     }
                 }
@@ -123,29 +107,51 @@ public class BFPhase2 {
         }
     }
 
-    public static void bossFight(GraphicsContext gc){
-        
-        if (countEnemy <= 100){
+    public static void handlePlayerProjectile(GraphicsContext gc) {
+        for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
+            Projectile s = Projectile.getAllProjectile().get(i);
+            if (s != null) {
+                s.drawHitbox(gc);
+                if (!BreakOut.getIsPaused()) {
+                    s.move();
+                    for (int j = 0; j < enemies.size(); j++) {
+                        if (s.isCollide(enemies.get(j))) {
+                            enemies.remove(enemies.get(j));
+                            countEnemy++;
+                        }
+                    }
+                    if (s.isOutOfScreen()) {
+                        s.kill();
+                    }
+                }
+            }
+        }
+    }
+
+    public static void bossFight(GraphicsContext gc) {
+
+        if (countEnemy <= 100) {
             draw(gc);
-            if(!BreakOut.getIsPaused()){
+            if (!BreakOut.getIsPaused()) {
                 player.resetInvincibility(currentTime);
                 currentTime++;
-                if(currentTime % 40 == 0){
-                    origin.shoot(player.getPosX() + player.getWidth()/2, player.getPosY());
+                if (currentTime % 40 == 0) {
+                    origin.shoot(player.getPosX() + player.getWidth() / 2, player.getPosY());
                 }
             }
             handlePlayerProjectile(gc);
-            if(!BreakOut.getIsPaused()){
-                if(currentTime % 300 == 0){
+            if (!BreakOut.getIsPaused()) {
+                if (currentTime % 300 == 0) {
                     initializeEnemies();
                 }
-                if(currentTime % 100 == 0){
+                if (currentTime % 100 == 0) {
                     enemiesShoot();
                 }
-            }Enemy.updateEnemies(gc);
+            }
+            Enemy.updateEnemies(gc);
             handleEnemiesProj(gc);
         } else {
-            if(!resetLife){
+            if (!resetLife) {
                 BreakOut.resetNbDeVies();
                 resetLife = true;
             }

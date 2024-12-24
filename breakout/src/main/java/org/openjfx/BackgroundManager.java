@@ -6,6 +6,7 @@ import javafx.scene.image.Image;
 import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.GraphicsContext;
+
 /**
  * Classe BackgroundManager pour gérer l'affichage des arrière-plans
  * dans le jeu BreakOut. Permet de définir et dessiner une image

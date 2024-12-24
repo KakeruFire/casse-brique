@@ -13,7 +13,8 @@ import javafx.scene.canvas.GraphicsContext;
  * avec d'autres éléments du jeu.
  * 
  * <p>
- * Les ennemis peuvent être gérés en tant que groupe à l'aide de la liste statique allEnemies.
+ * Les ennemis peuvent être gérés en tant que groupe à l'aide de la liste
+ * statique allEnemies.
  * </p>
  * 
  * @author Catherine Lin
@@ -26,7 +27,8 @@ public class Enemy extends Sprite {
 
     /**
      * Constructeur de la classe Enemy.
-     * Initialise un ennemi avec des coordonnées, des dimensions, une image et une vitesse donnée.
+     * Initialise un ennemi avec des coordonnées, des dimensions, une image et une
+     * vitesse donnée.
      * 
      * @param x      La position initiale en X de l'ennemi.
      * @param y      La position initiale en Y de l'ennemi.
@@ -35,7 +37,7 @@ public class Enemy extends Sprite {
      * @param image  Le chemin de l'image de l'ennemi.
      * @param speed  La vitesse de déplacement de l'ennemi.
      */
-    public Enemy(int x, int y, int width, int height, String image, int speed){
+    public Enemy(int x, int y, int width, int height, String image, int speed) {
         super(x, y, width, height, image);
         this.speed = speed;
     }
@@ -63,14 +65,14 @@ public class Enemy extends Sprite {
     /**
      * Déplace l'ennemi vers le bas en fonction de sa vitesse.
      */
-    public void moveDown(){
+    public void moveDown() {
         this.setPosY(getPosY() + speed);
     }
 
     /**
      * Méthode qui sert à savoir si l'ennemi est sorti de l'écran.
      */
-    public boolean isOutOfScreen(){
+    public boolean isOutOfScreen() {
         return this.posX < 0 || this.posX > BreakOut.getScreenWidth()
                 || this.posY > BreakOut.getScreenHeight();
     }
@@ -81,13 +83,13 @@ public class Enemy extends Sprite {
      * 
      * @param gc Le contexte graphique utilisé pour dessiner.
      */
-    public static void updateEnemies(GraphicsContext gc){
+    public static void updateEnemies(GraphicsContext gc) {
         // Mettre à jour les ennemis
         for (Enemy enemy : allEnemies) {
             enemy.draw(gc);
-            if(!BreakOut.getIsPaused()){
+            if (!BreakOut.getIsPaused()) {
                 enemy.moveDown(); // Déplacer les ennemis
-                if(enemy.isOutOfScreen()){
+                if (enemy.isOutOfScreen()) {
                     enemy.kill();
                 }
             }
