@@ -1,11 +1,8 @@
 package org.openjfx.Multiplayer;
 
 import java.util.Random;
-import javax.xml.validation.Validator;
-
 import org.openjfx.Levels;
 import org.openjfx.Main.BreakOut;
-import org.openjfx.Sprites.Brick;
 
 /**
  * La classe {@code LevelsMulti} gère la création et l'initialisation des

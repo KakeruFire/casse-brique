@@ -1,14 +1,10 @@
 package org.openjfx.Multiplayer;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
-
 import org.openjfx.Levels;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Hitbox;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 
 /**
  * La classe {@code BrickMulti} hérite de {@code Brick} et représente une brique
@@ -201,14 +197,6 @@ public static int getRemainingBricksJ2() {
     }
     return count;
 }
-
-
-    /**
-     * Incrémente le compteur de boucle {@code loopStart}.
-     */
-    private void STIncrement() {
-        this.loopStart++;
-    }
 
     @Override
     public void initHitboxes() {

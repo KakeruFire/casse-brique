@@ -274,7 +274,7 @@ public class BreakOut extends Application {
         backgroundManager.setBackground("backgrounds/Intro.png"); // Image par défaut
 
         // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), _ -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
         // * Création de la plateforme contrôlée par le joueur
@@ -498,8 +498,5 @@ public class BreakOut extends Application {
         launch(args);
     }
 
-    public static void setInstance(BreakOut mockBreakOut) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setInstance'");
-    }
+    
 }

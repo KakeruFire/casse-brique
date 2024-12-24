@@ -3,9 +3,7 @@ package org.openjfx;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Phase2.Shooter;
-import org.openjfx.Sprites.Projectile;
 
 public class testShooter {
 

@@ -1,7 +1,5 @@
 package org.openjfx.Main;
 
-import org.openjfx.Multiplayer.BrickMulti;
-import org.openjfx.Multiplayer.LevelsMulti;
 import org.openjfx.Multiplayer.MultiJoueur;
 import org.openjfx.Score;
 import org.openjfx.Sound;

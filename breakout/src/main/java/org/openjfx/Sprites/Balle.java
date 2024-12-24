@@ -1,6 +1,5 @@
 package org.openjfx.Sprites;
 
-import java.text.BreakIterator;
 import java.util.Random;
 
 import org.openjfx.Main.BreakOut;

@@ -6,7 +6,6 @@ import org.openjfx.Multiplayer.BrickMulti;
 import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Multiplayer.LevelsMulti;
-import org.openjfx.Multiplayer.MultiJoueur;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.PowerUp;

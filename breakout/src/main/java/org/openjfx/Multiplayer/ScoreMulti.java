@@ -1,7 +1,5 @@
 package org.openjfx.Multiplayer;
 
-import org.openjfx.Main.BreakOut;
-
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;

@@ -1,8 +1,6 @@
 package org.openjfx.Sprites;
 
 import org.openjfx.Levels;
-import org.openjfx.Multiplayer.BrickMulti;
-
 import javafx.scene.canvas.GraphicsContext;
 
 /**
