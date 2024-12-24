@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.menu;
 
 import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Button;

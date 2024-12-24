@@ -5,6 +5,7 @@ import java.io.IOException;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.PowerUp;
+import org.openjfx.menu.MenuMonde;
 
 import java.util.Random;
 

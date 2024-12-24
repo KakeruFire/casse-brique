@@ -3,7 +3,7 @@ package org.openjfx.Multiplayer;
 import javafx.scene.canvas.GraphicsContext;
 
 import org.openjfx.Sprites.Balle;
-import org.openjfx.MenuGameOver;
+import org.openjfx.menu.MenuGameOver;
 import org.openjfx.Main.BreakOut;
 
 /**

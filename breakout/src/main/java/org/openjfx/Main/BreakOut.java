@@ -2,12 +2,6 @@ package org.openjfx.Main;
 
 import org.openjfx.BackgroundManager;
 import org.openjfx.Levels;
-import org.openjfx.Menu;
-import org.openjfx.MenuGameOver;
-import org.openjfx.MenuLvl;
-import org.openjfx.MenuMonde;
-import org.openjfx.MenuPause;
-import org.openjfx.MenuPrincipale;
 import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Multiplayer.MultiJoueur;
@@ -23,6 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
+import org.openjfx.menu.Menu;
+import org.openjfx.menu.MenuGameOver;
+import org.openjfx.menu.MenuLvl;
+import org.openjfx.menu.MenuMonde;
+import org.openjfx.menu.MenuPause;
+import org.openjfx.menu.MenuPrincipale;
+
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -274,7 +275,7 @@ public class BreakOut extends Application {
         backgroundManager.setBackground("backgrounds/Intro.png"); // Image par défaut
 
         // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), _ -> run(gc)));
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
         // * Création de la plateforme contrôlée par le joueur
