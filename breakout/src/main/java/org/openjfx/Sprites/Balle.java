@@ -2,7 +2,7 @@ package org.openjfx.Sprites;
 
 import java.util.Random;
 
-import org.openjfx.Main.BreakOut;
+import org.openjfx.gameHandler.BreakOut;
 
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();

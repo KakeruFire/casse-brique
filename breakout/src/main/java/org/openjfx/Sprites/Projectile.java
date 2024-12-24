@@ -2,7 +2,7 @@ package org.openjfx.Sprites;
 
 import java.util.ArrayList;
 
-import org.openjfx.Main.BreakOut;
+import org.openjfx.gameHandler.BreakOut;
 
 
 public class Projectile extends Sprite {

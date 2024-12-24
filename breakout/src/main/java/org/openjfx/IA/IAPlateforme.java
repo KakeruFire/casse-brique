@@ -1,8 +1,8 @@
 package org.openjfx.IA;
 
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.BallCollider;
 import org.openjfx.Sprites.Balle;
+import org.openjfx.gameHandler.BreakOut;
 
 /**
  * La classe {@code IAPlateforme} représente une plateforme contrôlée par une

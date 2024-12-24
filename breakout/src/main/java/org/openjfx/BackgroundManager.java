@@ -2,7 +2,9 @@
 package org.openjfx;
 
 import javafx.scene.image.Image;
-import org.openjfx.Main.BreakOut;
+
+import org.openjfx.gameHandler.BreakOut;
+
 import javafx.scene.canvas.GraphicsContext;
 /**
  * Classe BackgroundManager pour gérer l'affichage des arrière-plans

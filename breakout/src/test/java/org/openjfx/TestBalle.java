@@ -5,10 +5,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;

@@ -3,8 +3,7 @@ package org.openjfx;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 
-
-import org.openjfx.Main.BreakOut;
+import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;

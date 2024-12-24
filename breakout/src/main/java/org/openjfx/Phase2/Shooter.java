@@ -3,10 +3,10 @@ package org.openjfx.Phase2;
 import java.util.ArrayList;
 
 import org.openjfx.Score;
-import org.openjfx.Main.BreakOut;
-import org.openjfx.Main.GameManager;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.Sprites.Sprite;
+import org.openjfx.gameHandler.BreakOut;
+import org.openjfx.gameHandler.GameManager;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;

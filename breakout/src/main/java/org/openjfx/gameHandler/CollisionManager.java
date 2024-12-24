@@ -1,4 +1,4 @@
-package org.openjfx.Main;
+package org.openjfx.gameHandler;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Levels;

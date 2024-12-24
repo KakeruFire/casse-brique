@@ -1,13 +1,12 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.Main.BreakOut;
-import org.openjfx.Main.GameManager;
-
 import javafx.scene.canvas.GraphicsContext;
 
 import java.util.Iterator;
 
 import org.openjfx.Levels;
+import org.openjfx.gameHandler.BreakOut;
+import org.openjfx.gameHandler.GameManager;
 
 /**
  * La classe <code>PowerUp</code> représente un power-up dans le jeu.

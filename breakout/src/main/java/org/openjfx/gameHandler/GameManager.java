@@ -1,4 +1,4 @@
-package org.openjfx.Main;
+package org.openjfx.gameHandler;
 
 import org.openjfx.Multiplayer.MultiJoueur;
 import org.openjfx.Score;

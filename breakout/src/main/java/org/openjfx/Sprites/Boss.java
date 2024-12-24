@@ -2,7 +2,7 @@ package org.openjfx.Sprites;
 
 import javafx.scene.text.Font;
 
-import org.openjfx.Main.BreakOut;
+import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;

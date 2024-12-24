@@ -3,8 +3,8 @@ package org.openjfx.Phase2;
 import java.util.ArrayList;
 import java.util.Random;
 
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Projectile;
+import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.GraphicsContext;
 

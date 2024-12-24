@@ -1,7 +1,7 @@
 package org.openjfx.menu;
 
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Button;
+import org.openjfx.gameHandler.BreakOut;
 
 /**
  * La classe Menu gère les différents menus d'une application JavaFX, notamment

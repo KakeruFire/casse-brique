@@ -34,5 +34,5 @@ javafx {
 }
 
 application {
-    mainClass = 'org.openjfx.Main.BreakOut'
+    mainClass = 'org.openjfx.gameHandler.BreakOut'
 }

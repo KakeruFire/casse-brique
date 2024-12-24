@@ -2,7 +2,7 @@ package org.openjfx.Multiplayer;
 
 import java.util.Random;
 import org.openjfx.Levels;
-import org.openjfx.Main.BreakOut;
+import org.openjfx.gameHandler.BreakOut;
 
 /**
  * La classe {@code LevelsMulti} gère la création et l'initialisation des

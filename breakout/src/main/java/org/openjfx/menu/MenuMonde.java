@@ -1,8 +1,8 @@
 package org.openjfx.menu;
 
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Multiplayer.MultiJoueur;
 import org.openjfx.Sprites.Button;
+import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.GraphicsContext;
 

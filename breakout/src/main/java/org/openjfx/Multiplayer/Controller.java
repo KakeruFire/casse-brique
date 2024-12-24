@@ -1,9 +1,9 @@
 package org.openjfx.Multiplayer;
 
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Hitbox;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.input.KeyEvent;
 
