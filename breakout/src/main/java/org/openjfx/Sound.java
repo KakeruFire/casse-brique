@@ -75,6 +75,9 @@ public class Sound {
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/CutIn.mp3");// 4
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/superNotReady.mp3");// 5
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/FinalFlash.mp3");// 6
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/bombExplodes.mp3"); //7
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/gunShot.mp3"); //8
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/bulletShot.mp3"); //9
     }
 
     public ArrayList<String> getTracks() {

@@ -8,6 +8,7 @@ import org.openjfx.Sprites.Boss;
 
 import java.util.Random;
 
+import org.openjfx.Sound;
 import org.openjfx.IA.IAPlateforme;
 
 import javafx.scene.canvas.GraphicsContext;
@@ -201,6 +202,7 @@ public class BFPhase1 {
         if(BreakOut.isBossFight()){
             //Si la bombe touche la plateforme
             if(BFPhase1.getBomb().isCollide(BreakOut.getInstance().getPlat()) && !finalFlash.isStart()){
+                BreakOut.getEffect().playSound(7);
                 BreakOut.getInstance().perteDeVies();
                 BFPhase1.setBombActive(false);
                 BFPhase1.getBomb().setPosY(-50);

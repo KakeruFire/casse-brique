@@ -12,7 +12,7 @@ import javafx.scene.canvas.GraphicsContext;
 public class BFPhase2 {
     private static Projectile origin = new Projectile(-10, -68, 10, 10, 80, 270, "");
     private static ArrayList<Enemy> enemies = Enemy.getAllEnemies();
-    private static Projectile originEnemy = new Projectile(0, 0, 10, 5, 100, 90, "");
+    private static Projectile originEnemy = new Projectile(0, 0, 10, 5, 100, 90, "projectile/orb.png");
     private static ArrayList<Projectile> enemyProjectile = new ArrayList<>();
     private static long currentTime = 0;
     private static Player player = new Player();
@@ -94,6 +94,7 @@ public class BFPhase2 {
     public static void enemiesShoot() {
         Random r = new Random();
         for (int j = 0; j < enemies.size(); j++) {
+            BreakOut.getEffect().playSound(9);
             originEnemy.shoot(enemies.get(j).getPosX() + enemies.get(j).getWidth() / 2, enemies.get(j).getPosY(),
                     enemyProjectile);
             originEnemy.setAngle(r.nextInt(180));
@@ -104,7 +105,7 @@ public class BFPhase2 {
         for (int i = 0; i < enemyProjectile.size(); i++) {
             Projectile s = enemyProjectile.get(i);
             if (s != null) {
-                s.drawHitbox(gc);
+                s.draw(gc);
                 if (!BreakOut.getIsPaused()) {
                     s.move();
                     playerCollision(s, player);
@@ -117,6 +118,11 @@ public class BFPhase2 {
     }
 
     public static void handlePlayerProjectile(GraphicsContext gc) {
+
+        if (currentTime % 40 == 0) {
+            BreakOut.getEffect().playSound(8);
+            origin.shoot(player.getPosX() + player.getWidth() / 2, player.getPosY());
+        }
         for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
             Projectile s = Projectile.getAllProjectile().get(i);
             if (s != null) {
@@ -144,9 +150,6 @@ public class BFPhase2 {
             if (!BreakOut.getIsPaused()) {
                 player.resetInvincibility(currentTime);
                 currentTime++;
-                if (currentTime % 40 == 0) {
-                    origin.shoot(player.getPosX() + player.getWidth() / 2, player.getPosY());
-                }
             }
             handlePlayerProjectile(gc);
             if (!BreakOut.getIsPaused()) {

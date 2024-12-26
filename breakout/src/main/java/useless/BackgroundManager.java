@@ -1,5 +1,5 @@
 
-package org.openjfx;
+package useless;
 
 import javafx.scene.image.Image;
 

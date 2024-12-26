@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 import org.openjfx.Score;
 import org.openjfx.Sprites.Projectile;
-import org.openjfx.Sprites.Sprite;
 import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.gamemanager.GameManager;
 
@@ -263,6 +262,7 @@ public class Shooter {
     private static void playerShoot(GraphicsContext gc) {
         if (!BreakOut.getIsPaused() && !player.isInvincible()) {
             if (currentTime % playerShootInterval == 0) {
+                BreakOut.getEffect().playSound(8);
                 projectPlayer.shoot(player.getPosX() + player.getWidth() / 2, player.getPosY(), playerProjectile);
             }
         }
