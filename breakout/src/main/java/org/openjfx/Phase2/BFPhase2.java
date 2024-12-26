@@ -144,6 +144,7 @@ public class BFPhase2 {
 
     public static void bossFight(GraphicsContext gc) {
         fond.draw(gc);
+        countEnemy = 200;
         if (countEnemy <= 100) {
             draw(gc);
             if (!BreakOut.getIsPaused()) {

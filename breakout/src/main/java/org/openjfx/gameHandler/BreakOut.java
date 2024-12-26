@@ -272,7 +272,7 @@ public class BreakOut extends Application {
         canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        backgroundManager = new Sprite(0, 0, width, height, "backgrounds/background3.png");
+        backgroundManager = new Sprite(0, 0, width, height, "backgrounds/background1.png");
 
         // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));

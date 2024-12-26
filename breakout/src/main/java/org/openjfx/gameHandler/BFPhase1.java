@@ -7,8 +7,6 @@ import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Boss;
 
 import java.util.Random;
-
-import org.openjfx.Sound;
 import org.openjfx.IA.IAPlateforme;
 
 import javafx.scene.canvas.GraphicsContext;
@@ -43,6 +41,7 @@ public class BFPhase1 {
     private static Boss boss = new Boss();//le boss
     private static IAPlateforme ai = new IAPlateforme(100, 33,"keyboard2.png");
     private static Sprite bomb = new Sprite(0, 0, 50, 50, "cake.png");
+    
 
     private static int subPhase = 1; //numéro de la sous-phase
     private static long loopStart; //le tour du boucle ou le boss est devenu vulnérable
@@ -174,10 +173,10 @@ public class BFPhase1 {
                 if(!BreakOut.getInstance().getFinalFlash().isStart()){
                     bomb(loop);
                 }
-                /*if(boss.isInvincible()){
-                    ai.moveAI(balle);
+                if(boss.isInvincible()){
+                    ai.moveIA(balle);
                     balle.changeTrajectory(ai);
-                }*/
+                }
                 if(boss.getHp() == 0){
                     return true;
                 }
@@ -338,13 +337,13 @@ public class BFPhase1 {
      */
     private static void drawing(GraphicsContext gc){
         brickDraw(gc);
-        //boss.drawH(gc);
+        boss.drawH(gc);
         boss.drawHealthBar(gc);
-        boss.draw(gc);
-        /*if(boss.isInvincible()){
+        //boss.draw(gc);
+        if(boss.isInvincible()){
             ai.draw(gc);
             //ai.drawH(gc);
-        }*/
+        }
         if(bombActive){
             bomb.draw(gc);
         }
