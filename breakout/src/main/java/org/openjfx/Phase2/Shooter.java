@@ -26,7 +26,6 @@ public class Shooter {
 
     private static Player player = BFPhase2.getPlayer();
     private static Boss2 boss = new Boss2(BreakOut.getScreenWidth() / 2 - Boss2.getbossWidth() / 2, 50);// Le boss
-    private static Sprite fond = new Sprite(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight(), "Background/background3.png");
 
     private static long currentTime = 0;// Le nombre de tour de bouble interne
     private static long phase3Time = 0;
@@ -514,7 +513,6 @@ public class Shooter {
      * @param gc le GraphicsContext ou les projectiles seront affichés
      */
     public static void shooter(GraphicsContext gc) {
-        fond.draw(gc);
         if (!BreakOut.getIsPaused()) {
             currentTime++;
             player.resetInvincibility(currentTime);

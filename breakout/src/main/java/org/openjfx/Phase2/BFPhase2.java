@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import org.openjfx.Sprites.Projectile;
+import org.openjfx.Sprites.Sprite;
 import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.GraphicsContext;
@@ -17,6 +18,7 @@ public class BFPhase2 {
     private static Player player = new Player();
     private static int countEnemy = 0;
     private static boolean resetLife = false;
+    private static Sprite fond = new Sprite(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight(), "Background/background2.png"); //Image de fond du niveau
 
     // ! GETTER
     public static Player getPlayer() {
@@ -79,6 +81,7 @@ public class BFPhase2 {
         for (int i = 1; i < 10; i++) {
             Random rand = new Random();
             String imageName = "";
+            //Image aléatoire
             if(rand.nextInt(2) == 0){
                 imageName = "eclair.png";
             }else{
@@ -135,7 +138,7 @@ public class BFPhase2 {
     }
 
     public static void bossFight(GraphicsContext gc) {
-
+        fond.draw(gc);
         if (countEnemy <= 100) {
             draw(gc);
             if (!BreakOut.getIsPaused()) {
@@ -160,6 +163,7 @@ public class BFPhase2 {
             if (!resetLife) {
                 BreakOut.resetNbDeVies();
                 resetLife = true;
+                fond.setImage("Background/background2.png");
             }
             Shooter.shooter(gc);
         }
