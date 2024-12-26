@@ -18,7 +18,7 @@ public class BFPhase2 {
     private static Player player = new Player();
     private static int countEnemy = 0;
     private static boolean resetLife = false;
-    private static Sprite fond = new Sprite(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight(), "Background/background2.png"); //Image de fond du niveau
+    private static Sprite fond = new Sprite(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight(), "backgrounds/background2.png"); //Image de fond du niveau
 
     // ! GETTER
     public static Player getPlayer() {
@@ -94,7 +94,6 @@ public class BFPhase2 {
     public static void enemiesShoot() {
         Random r = new Random();
         for (int j = 0; j < enemies.size(); j++) {
-            BreakOut.getEffect().playSound(9);
             originEnemy.shoot(enemies.get(j).getPosX() + enemies.get(j).getWidth() / 2, enemies.get(j).getPosY(),
                     enemyProjectile);
             originEnemy.setAngle(r.nextInt(180));
@@ -166,7 +165,7 @@ public class BFPhase2 {
             if (!resetLife) {
                 BreakOut.resetNbDeVies();
                 resetLife = true;
-                fond.setImage("Background/background2.png");
+                fond.setImage("backgrounds/oven.jpg");
             }
             Shooter.shooter(gc);
         }

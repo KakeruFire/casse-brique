@@ -72,7 +72,7 @@ public class MenuMonde extends Menu {
         worldBtns[1].draw(gc, "Monde 2", "#FFFFFF");
         worldBtns[2].draw(gc, "HARDCORE", "#FFFFFF");
         worldBtns[3].draw(gc, "CO-OP", "#FFFFFF");
-        btnRetour.setPosX((width - btnWidth) / 2 - 50);
+        btnRetour.setPosX((width - btnWidth) / 2 - 100);
         btnRetour.draw(gc, "", "#402E2E");
     }
 

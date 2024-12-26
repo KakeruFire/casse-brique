@@ -216,6 +216,7 @@ public class FinalFlash extends AnimatedSprite {
                 this.kCPressed = true;
                 this.startPos = (int) plateforme.getPosX();
                 this.resetCutInPos();
+                BreakOut.getEffect().playSound(4);
             }
         }
     }
@@ -264,6 +265,7 @@ public class FinalFlash extends AnimatedSprite {
      */
     private void cutIn() {
         if (this.isComplete() && !cutIn) {
+            BreakOut.getEffect().playSound(6);
             resetFF();
             this.cutIn = true;
         }
