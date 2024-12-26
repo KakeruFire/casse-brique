@@ -74,11 +74,17 @@ public class BFPhase2 {
         }
     }
 
-    // ? Est ce qu'on va garder les minions?
     public static void initializeEnemies() {
         // Ajoutez des ennemis avec différentes positions
         for (int i = 1; i < 10; i++) {
-            enemies.add(new Enemy(100 * i, -50, 50, 50, "enemy.png", 1));
+            Random rand = new Random();
+            String imageName = "";
+            if(rand.nextInt(2) == 0){
+                imageName = "eclair.png";
+            }else{
+                imageName = "tea.png";
+            }
+            enemies.add(new Enemy(100 * i, -50, 50, 50, imageName, 1));
         }
     }
 

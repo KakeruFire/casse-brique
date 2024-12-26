@@ -16,7 +16,7 @@ public class Boss2 extends Boss {
         this.setWidth(bossWidth);
         this.setHeight(bossHeight);
         this.hitbox = new Hitbox(posX, posY, bossWidth, bossHeight);
-        this.setImage("fond.jpg");
+        this.setImage("boss2.png");
         this.hpMax = (100 / Shooter.getPlayerShootInterval()) * 60 * 3; // 20 = intervalle de tir
         this.setHp(hpMax);
     }
