@@ -20,19 +20,16 @@ import org.openjfx.Sprites.FinalFlash;
  *
  * <h4>Voici les principales méthodes de la classe :</h4>
  * <ul>
- * <li><strong>handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash
- * finalFlash, long loop, Score sc, Sound effect)</strong> : Gère les collisions
+ * <li><strong>handleBrickCollisions()</strong> : Gère les collisions
  * entre la balle et les briques.</li>
- * <li><strong>handlePlatformCollision(Balle balle, Plateforme
- * plateforme)</strong> : Gère la collision entre la balle et la plateforme
+ * <li><strong>handlePlatformCollision()</strong> : Gère la collision entre la balle et la plateforme
  * contrôlée par le joueur.</li>
  * <li><strong>handlePlatformCollisionWithIA(Balle balle, IAPlateforme
  * ia)</strong> : Gère la collision entre la balle et une plateforme contrôlée
  * par une IA.</li>
- * <li><strong>handleWallCollisions(Balle balle, int width)</strong> : Gère les
+ * <li><strong>handleWallCollisions()</strong> : Gère les
  * collisions de la balle avec les murs.</li>
- * <li><strong>handleGroundCollision(Balle balle, Plateforme
- * plateforme)</strong> : Gère la collision de la balle avec le sol.</li>
+ * <li><strong>handleGroundCollision()</strong> : Gère la collision de la balle avec le sol.</li>
  * </ul>
  *
  * @author Ouahid Houat
