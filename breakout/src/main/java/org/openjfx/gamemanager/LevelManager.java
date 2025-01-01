@@ -13,7 +13,7 @@ import org.openjfx.gameHandler.BreakOut;
 public class LevelManager {
     public static void reloadLevel(Balle balle, Plateforme plateforme, boolean lose) {
         if (lose) {
-            BreakOut.getInstance().perteDeVies(); // Diminue le nombre de vies
+            BreakOut.perteDeVies(); // Diminue le nombre de vies
             if (BreakOut.getNbDeVies() > 0) {
                 SoundManager.playFailureSound(); // Joue un son d'échec
                 balle.resetPosition(plateforme); // Replace la balle à la position initiale
@@ -43,16 +43,16 @@ public class LevelManager {
         Sound.playMusicLvl(indexLvl); // Joue la musique du niveau
         BreakOut.getOst().resetMusic(); // Réinitialise la musique
         Brick.brickInit(indexLvl); // Initialise les briques du niveau
-        BreakOut.getInstance().getFinalFlash().reset(); // Réinitialise les effets visuels
+        BreakOut.getFinalFlash().reset(); // Réinitialise les effets visuels
         BreakOut.getScore().resetScore(); // Réinitialise le score
         if (!BreakOut.getGameStarted() && BreakOut.getInMenu()) {
             BreakOut.setGameStarted(true); // Marque le jeu comme démarré
             BreakOut.setInMenu(false); // Sort du menu
         }
-        Balle balle = BreakOut.getInstance().getBalle();
-        Plateforme plateforme = BreakOut.getInstance().getPlat();
+        Balle balle = BreakOut.getBall();
+        Plateforme plateforme = BreakOut.getPlat();
         plateforme.setWidth(Plateforme.getPWidth());
-        BreakOut.getInstance().getActivePowerUps().clear();
+        BreakOut.getActivePowerUps().clear();
         if (!BreakOut.isMultiplayer()) {
             Balle.setIsStuck(true);
             StartWithBalle.setIsMoving(false);
