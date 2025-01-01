@@ -457,11 +457,11 @@ public class BreakOut extends Application {
     }
 
     public static void resetGame(boolean won) {
-        GameManager.resetGame(sc, won);
+        GameManager.resetGame(won);
     }
 
-    public static void reloadLevel(Balle balle, Plateforme plat, boolean lose) {
-        GameManager.reloadLevel(balle, plat, lose);
+    public static void reloadLevel(boolean lose) {
+        GameManager.reloadLevel(lose);
     }
 
     public static void perteDeVies() {

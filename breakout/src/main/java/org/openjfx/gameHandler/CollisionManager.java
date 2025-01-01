@@ -95,7 +95,7 @@ public class CollisionManager {
                             if (brick.getResistance() == 0) { // La brique est cassée
 
                                 //Augmentation de la progressBar
-                                if(MenuMonde.getInWichWorld() == 2 || BreakOut.isBossFight() && !finalFlash.isStart()){
+                                if((MenuMonde.getInWichWorld() == 2 || BreakOut.isBossFight()) && !ff){
                                     progress.incrementBricksBroken();
                                 }
                                 if (BreakOut.isMultiplayer()) {
@@ -169,7 +169,7 @@ public class CollisionManager {
      */
     public static void handleGroundCollision() {
         if (BreakOut.getBall().checkCollisionWithGround()) {
-            BreakOut.reloadLevel(BreakOut.getBall(), BreakOut.getPlat(), true);
+            BreakOut.reloadLevel(true);
         }
     }
 

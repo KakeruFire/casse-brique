@@ -219,7 +219,7 @@ public class PowerUp extends Sprite {
                     // Si plus de vies, fin du jeu et retour au menu Game Over
                     BreakOut.setGameStarted(false);
                     BreakOut.setNbDeVies(3); // Réinitialise les vies pour la prochaine partie
-                    GameManager.resetGame(BreakOut.getScore(), false);
+                    GameManager.resetGame(false);
                 }
                 break;
             default:
