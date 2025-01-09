@@ -77,7 +77,8 @@ public class MultiJoueur {
         // Affiche les briques
         BrickMulti.display(gc);
 
-        private boolean ScoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1() == 240;
+        boolean ScoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1() == 240;
+        boolean ScoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2() == 240;
 
         // Met à jour la position des plateformes des joueurs
         joueur1.updatePosController();
@@ -89,8 +90,8 @@ public class MultiJoueur {
         }
 
         // Vérifie si le temps est écoulé
-        if (BreakOut.getScoreMulti().isTimeUp() || BreakOut.getScoreMulti().getScoreJoueur1() == 240
-                || BreakOut.getScoreMulti().getScoreJoueur2() == 240) {
+        if (BreakOut.getScoreMulti().isTimeUp() || ScoreJ1
+                || ScoreJ2) {
             // Met à jour l'état du jeu pour signaler la fin de partie
             BreakOut.setInWhichMenu(5);
             BreakOut.setInMenu(true);
