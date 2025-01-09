@@ -55,6 +55,7 @@ public class Balle extends AnimatedSprite {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <<<<<<<HEAD
 
@@ -66,6 +67,12 @@ public class Balle extends AnimatedSprite {
     private void reverseVx() {
 =======
 >>>>>>> 1d0a5d0 (.)
+=======
+    // // Méthode pour récupérer le rayon de la balle
+    // public int getRad() {
+    // return this.width;
+    // }
+>>>>>>> fd3a1db (Résolution de conflits de merge)
     /*
      * Méthode qui inverse la vitesse horizontale de la balle
      */
@@ -78,6 +85,7 @@ public class Balle extends AnimatedSprite {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <<<<<<<HEAD
 
@@ -85,11 +93,17 @@ public class Balle extends AnimatedSprite {
         if (vy > 0) {
 =======
 >>>>>>> 1d0a5d0 (.)
+=======
+>>>>>>> fd3a1db (Résolution de conflits de merge)
     /*
      * Méthode qui inverse la vitesse verticale de la balle
      */
     public void reverseVy() {
         if (this.vy > 0) {
+<<<<<<< HEAD
+=======
+
+>>>>>>> fd3a1db (Résolution de conflits de merge)
             this.vy = -Math.abs(this.speed);
         } else {
             this.vy = Math.abs(this.speed);
