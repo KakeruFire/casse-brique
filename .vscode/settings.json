@@ -1,7 +1,11 @@
 {
+<<<<<<< HEAD
     "gradle.nestedProjects": true,
     "java.debug.settings.exceptionBreakpoint.skipClasses": [       
     ],
     "java.configuration.updateBuildConfiguration": "disabled",
     "java.debug.settings.onBuildFailureProceed": true
+=======
+    "java.configuration.updateBuildConfiguration": "interactive"
+>>>>>>> 0600d2e (Modification du fichier settings.json)
 }
