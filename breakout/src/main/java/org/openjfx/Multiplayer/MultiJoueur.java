@@ -77,6 +77,8 @@ public class MultiJoueur {
         // Affiche les briques
         BrickMulti.display(gc);
 
+        private boolean ScoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1() == 240;
+
         // Met à jour la position des plateformes des joueurs
         joueur1.updatePosController();
         joueur2.updatePosController();
