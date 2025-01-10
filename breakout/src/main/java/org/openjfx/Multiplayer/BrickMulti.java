@@ -1,9 +1,13 @@
 package org.openjfx.Multiplayer;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import org.openjfx.Levels;
 =======
 >>>>>>> b564c08 (Optimisation de la classe BrickMulti.java en supprimant des méthodes inutiles.)
+=======
+import org.openjfx.Levels;
+>>>>>>> 7c54f8b (Optimisation de la classe BrickMulti.java en retirant cec qui semble inutile sans impacter le code général.)
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Hitbox;
 
@@ -144,6 +148,15 @@ public class BrickMulti extends Brick {
     }
 
     /**
+     * Initialise les grilles de briques pour un niveau donné.
+     * 
+     * @param i l'index du niveau à générer.
+     */
+    public static void brickInit(int i) {
+        Levels.generate(i);
+    }
+
+    /**
      * Affiche toutes les briques des deux joueurs sur une interface graphique.
      * 
      * @param gc le {@code GraphicsContext} utilisé pour dessiner les briques.
@@ -158,6 +171,7 @@ public class BrickMulti extends Brick {
         }
     }
 
+<<<<<<< HEAD
     /**
  * Retourne le nombre de briques restantes pour le joueur 1.
  * 
@@ -192,6 +206,8 @@ public static int getRemainingBricksJ2() {
     return count;
 }
 
+=======
+>>>>>>> 7c54f8b (Optimisation de la classe BrickMulti.java en retirant cec qui semble inutile sans impacter le code général.)
     @Override
     public void initHitboxes() {
         // réglages des dimensions
