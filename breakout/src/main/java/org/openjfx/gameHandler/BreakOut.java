@@ -385,7 +385,7 @@ public class BreakOut extends Application {
 
             }
             if (bossFight) {
-                if (BFPhase1.bossFight(gc, loop, balle, isPaused)) {
+                if (BFPhase1.bossFight(gc)) {
                     resetGame(true);
                 }
             } else if (bossSpace) {

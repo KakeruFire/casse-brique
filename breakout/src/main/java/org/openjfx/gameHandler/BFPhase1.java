@@ -164,25 +164,25 @@ public class BFPhase1 {
      * @param loop un entier qui est le nombre de tour de boucle actuel de la partie
      * @return true si le boss a été  battue
      */
-    public static boolean bossFight(GraphicsContext gc, long loop, Balle balle, boolean isPaused){
+    public static boolean bossFight(GraphicsContext gc){
         if(true){
             //Affichage
             drawing(gc);
 
-            if(!isPaused){
+            if(!BreakOut.getIsPaused()){
                 if(!BreakOut.getFinalFlash().isStart()){
-                    bomb(loop);
+                    bomb(BreakOut.getLoop());
                 }
                 if(boss.isInvincible()){
-                    ai.moveIA(balle);
-                    balle.changeTrajectory(ai);
+                    ai.moveIA(BreakOut.getBall());
+                    BreakOut.getBall().changeTrajectory(ai);
                 }
                 if(boss.getHp() == 0){
                     return true;
                 }
                 if(subPhase != 4){
                     if(boss.isInvincible() && subPhase != 4){
-                        changeSubPhase(loop);
+                        changeSubPhase(BreakOut.getLoop());
                     }else{
                         subPhaseStop();
                     }
@@ -196,22 +196,22 @@ public class BFPhase1 {
      * @param balle de type Balle qui est la balle du jeu
      * @param finalFlash de type FinalFlash qui est le final flash
      */
-    public static void handleCollision(Balle balle, FinalFlash finalFlash){
+    public static void handleCollision(){
         boolean ff = false;
         if(BreakOut.isBossFight()){
             //Si la bombe touche la plateforme
-            if(BFPhase1.getBomb().isCollide(BreakOut.getPlat()) && !finalFlash.isStart()){
+            if(BFPhase1.getBomb().isCollide(BreakOut.getPlat()) && !BreakOut.getFinalFlash().isStart()){
                 BreakOut.getEffect().playSound(7);
                 BreakOut.perteDeVies();
                 BFPhase1.setBombActive(false);
                 BFPhase1.getBomb().setPosY(-50);
             }
             //Collision avec le final flash
-            if(finalFlash.isCollide(boss.getBottom())){ //Collision qu'avec le bas du boss sinon le final flash peut le one shot
+            if(BreakOut.getFinalFlash().isCollide(boss.getBottom())){ //Collision qu'avec le bas du boss sinon le final flash peut le one shot
                 ff = true;
             }
             //Collision avec la balle
-            if(balle.changeTrajectory(boss) || ff){
+            if(BreakOut.getBall().changeTrajectory(boss) || ff){
                 //Diminution de la vie du boss
                 if(!boss.isInvincible()){
                     boss.decrementHp();

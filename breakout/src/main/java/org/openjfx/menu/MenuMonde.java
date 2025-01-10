@@ -52,12 +52,12 @@ public class MenuMonde extends Menu {
                 inWichWorld = i + 1;
             }
         }
-        if (worldBtns[3].isButtonClicked(mouseX, mouseY)) {
+        worldBtns[3].action(mouseX, mouseY, () -> {
             MultiJoueur.reset();
             BreakOut.setMultiplayer(true);
             BreakOut.setGameStarted(true);
             BreakOut.setInMenu(false);
-        }
+        });
         Menu.handleRetourClick(mouseX, mouseY);
     }
 

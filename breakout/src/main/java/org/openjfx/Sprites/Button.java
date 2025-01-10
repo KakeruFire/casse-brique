@@ -1,5 +1,7 @@
 package org.openjfx.Sprites;
 
+import org.Actionner;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -49,6 +51,7 @@ public class Button extends Sprite {
 
     private Font customFont = Font.loadFont(getClass().getResourceAsStream("/org/openjfx/Fonts/Cookies1.ttf"),
             this.height * 0.4);
+    private Actionner action;
 
     /**
      * Constructeur de la classe Button avec image.
@@ -61,6 +64,32 @@ public class Button extends Sprite {
      */
     public Button(int posX, int posY, int width, int height, String imgName) {
         super(posX, posY, width, height, imgName);
+    }
+
+    /**
+     * Constructeur de la classe Button sans image.
+     * 
+     * @param posX   La position en X du bouton.
+     * @param posY   La position en Y du bouton.
+     * @param width  La largeur du bouton.
+     * @param height La hauteur du bouton.
+     */
+    public Button(int posX, int posY, int width, int height, Actionner action) {
+        this(posX, posY, width, height, ""); // Pour les boutons
+        this.action = action;
+    }
+    /**
+     * Constructeur de la classe Button avec image.
+     * 
+     * @param posX    La position en X du bouton.
+     * @param posY    La position en Y du bouton.
+     * @param width   La largeur du bouton.
+     * @param height  La hauteur du bouton.
+     * @param imgName Le nom de l'image du bouton.
+     */
+    public Button(int posX, int posY, int width, int height, String imgName, Actionner action) {
+        super(posX, posY, width, height, imgName);
+        this.action = action;
     }
 
     /**
@@ -110,6 +139,12 @@ public class Button extends Sprite {
     public double getY() {
         return this.posY;
     }
+    public Actionner getAction() {
+        return action;
+    }
+    public void setAction(Actionner action) {
+        this.action = action;
+    }
 
     /**
      * Dessine le bouton avec le texte spécifié et la couleur de fond.
@@ -153,6 +188,20 @@ public class Button extends Sprite {
         }
         return mouseX >= this.posX && mouseX <= this.posX + this.width && mouseY >= this.posY
                 && mouseY <= this.posY + this.height;
+    }
+    public void action(double mouseX, double mouseY, Actionner action){
+        if(this.isButtonClicked(mouseX, mouseY)){
+            action.action();
+        }
+    }
+    public void action(double mouseX, double mouseY){
+        if(this.isButtonClicked(mouseX, mouseY)){
+            if(this.action != null){
+                this.action.action();
+            }else{
+                System.out.println("Le champ action est null");
+            }
+        }
     }
 
 }

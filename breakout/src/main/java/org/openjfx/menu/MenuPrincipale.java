@@ -18,13 +18,15 @@ public class MenuPrincipale extends Menu {
      * @param mouseY La position Y du clic de la souris.
      */
     public static void handleMenuPrinc(double mouseX, double mouseY) {
-        if (btnPlay.isButtonClicked(mouseX, mouseY)) {
+        btnPlay.action(mouseX, mouseY, () -> {
             BreakOut.setInWhichMenu(1);
             BreakOut.setGameStarted(false);
             BreakOut.setInMenu(true);
-        } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
+        });
+            
+        btnQuit.action(mouseX, mouseY, () -> {
             System.exit(0);
-        }
+        });
     }
 
     /**

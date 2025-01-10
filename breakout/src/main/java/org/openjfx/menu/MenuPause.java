@@ -2,7 +2,6 @@ package org.openjfx.menu;
 
 import org.openjfx.Sprites.Button;
 import org.openjfx.gameHandler.BreakOut;
-import org.openjfx.gamemanager.GameManager;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -31,27 +30,12 @@ public class MenuPause extends Menu {
      * @param mouseY Coordonnée Y de la souris.
      */
     public static void handlePauseMenu(double mouseX, double mouseY) {
-        if (btnResume.isButtonClicked(mouseX, mouseY)) {
+        btnResume.action(mouseX, mouseY, () -> {
             BreakOut.setIsPaused(false); // Reprendre la partie
             BreakOut.setInMenu(false);
-        } else if (MenuGameOver.btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(1); // Retour au menu principal
-            BreakOut.setInMenu(true);
-            BreakOut.setGameStarted(false);
-            BreakOut.setIsPaused(false); // Sort de la pause
-
-            if (BreakOut.isBossFight()) {
-                BreakOut.setBossFight(false);
-            } else if (BreakOut.isBossSpace()) {
-                BreakOut.setBossSpace(false);
-            } else if (BreakOut.isMultiplayer()) {
-                BreakOut.setMultiplayer(false);
-            }
-        } else if (MenuGameOver.btnRetry.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setIsPaused(false); // Reprendre la partie
-            BreakOut.setInMenu(false);
-            GameManager.chargerNiveau();
-        }
+        });
+        MenuGameOver.btnMenuPrinc.action(mouseX, mouseY);
+        MenuGameOver.btnRetry.action(mouseX, mouseY);
     }
 
     /**

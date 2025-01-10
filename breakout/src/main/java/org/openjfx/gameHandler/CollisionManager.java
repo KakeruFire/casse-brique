@@ -71,7 +71,7 @@ public class CollisionManager {
         int checkNull = 0; // Compte le nombre de briques nulles ou détruites
         // Collsion avec le boss:
         if (BreakOut.isBossFight()) {
-            BFPhase1.handleCollision(balle, finalFlash);
+            BFPhase1.handleCollision();
         }
         // Collision avec les briques
         for (int i = 0; i < brickRows; i++) {
