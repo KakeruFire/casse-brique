@@ -4,7 +4,6 @@
 **/Score/highscore.txt
 
 # Ignore VS Code settings
-.vscode/settings.json
 
 # Autres règles d'ignorance
 *.log
