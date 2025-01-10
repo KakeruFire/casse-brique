@@ -1,6 +1,9 @@
 package org.openjfx.Multiplayer;
 
+<<<<<<< HEAD
 import org.openjfx.Levels;
+=======
+>>>>>>> b564c08 (Optimisation de la classe BrickMulti.java en supprimant des méthodes inutiles.)
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Hitbox;
 
@@ -138,15 +141,6 @@ public class BrickMulti extends Brick {
      */
     public static void setBricks(BrickMulti[][] Bricks) {
         BrickMulti.Bricks = Bricks;
-    }
-
-    /**
-     * Initialise les grilles de briques pour un niveau donné.
-     * 
-     * @param i l'index du niveau à générer.
-     */
-    public static void brickInit(int i) {
-        Levels.generate(i);
     }
 
     /**
