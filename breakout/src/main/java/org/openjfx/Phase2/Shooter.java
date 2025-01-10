@@ -523,7 +523,7 @@ public class Shooter {
         draw(gc);
         // Si le boss meurs on gagne
         if (boss.getHp() == 0) {
-            GameManager.resetGame(new Score(), true);
+            GameManager.resetGame(true);
             return;
         }
 

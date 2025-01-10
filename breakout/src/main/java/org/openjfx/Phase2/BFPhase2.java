@@ -71,7 +71,7 @@ public class BFPhase2 {
             if (!player.isInvincible()) {
                 player.getShooted(currentTime);
                 project.kill();
-                BreakOut.getInstance().perteDeVies();
+                BreakOut.perteDeVies();
             }
         }
     }

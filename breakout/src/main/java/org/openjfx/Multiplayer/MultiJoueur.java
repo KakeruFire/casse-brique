@@ -24,7 +24,7 @@ public class MultiJoueur {
             20, 100, "plateformMulti.png");
 
     // Référence à la balle unique du jeu
-    private static Balle balle = BreakOut.getInstance().getBalle();
+    private static Balle balle = BreakOut.getBall();
 
     // Gestion des scores pour le mode multijoueur
     static ScoreMulti scoreMulti = BreakOut.getScoreMulti();

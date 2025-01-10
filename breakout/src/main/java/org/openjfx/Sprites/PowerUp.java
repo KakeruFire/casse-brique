@@ -219,7 +219,7 @@ public class PowerUp extends Sprite {
                     // Si plus de vies, fin du jeu et retour au menu Game Over
                     BreakOut.setGameStarted(false);
                     BreakOut.setNbDeVies(3); // Réinitialise les vies pour la prochaine partie
-                    GameManager.resetGame(BreakOut.getScore(), false);
+                    GameManager.resetGame(false);
                 }
                 break;
             default:
@@ -230,14 +230,14 @@ public class PowerUp extends Sprite {
 
     public boolean expanding(long loop) {
         if (!this.isActive) {
-            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
+            BreakOut.getPlat().setWidth(BreakOut.getPlat().getWidth() * 2);
             this.activate(loop);
             return false;
         } else {
             loopStart++;
             if (this.loopStart == (this.loopStop + duration)) {
                 this.deactivate();
-                BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
+                BreakOut.getPlat().setWidth(BreakOut.getPlat().getWidth() / 2);
                 return true;
             }
             return false;
@@ -246,14 +246,14 @@ public class PowerUp extends Sprite {
 
     public boolean reducing(long loop) {
         if (!this.isActive) {
-            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
+            BreakOut.getPlat().setWidth(BreakOut.getPlat().getWidth() / 2);
             this.activate(loop);
             return false;
         } else {
             loopStart++;
             if (this.loopStart == (this.loopStop + duration)) {
                 this.deactivate();
-                BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
+                BreakOut.getPlat().setWidth(BreakOut.getPlat().getWidth() * 2);
                 return true;
             }
             return false;
@@ -275,7 +275,7 @@ public class PowerUp extends Sprite {
     }
 
     public static void updatePowerUps(GraphicsContext gc) {
-        Iterator<PowerUp> iterator = BreakOut.getInstance().getActivePowerUps().iterator();
+        Iterator<PowerUp> iterator = BreakOut.getActivePowerUps().iterator();
         // System.out.println(activePowerUps.size());
 
         while (iterator.hasNext()) {
@@ -283,12 +283,12 @@ public class PowerUp extends Sprite {
             if (!powerup.isActive()) {
                 powerup.draw(gc); // Dessiner le power-up
             }
-            if (!BreakOut.getInstance().getFinalFlash().isStart() && !BreakOut.getIsPaused()) {
+            if (!BreakOut.getFinalFlash().isStart() && !BreakOut.getIsPaused()) {
                 if (!powerup.isActive()) {
                     powerup.updatePosition(); // Faire tomber le power-up
 
                     // Vérifie la collision avec la plateforme
-                    if (BreakOut.getInstance().getPlat().isCollide(powerup)) {
+                    if (BreakOut.getPlat().isCollide(powerup)) {
 
                         if (powerup.getType().toString().equals("Expand Platform")
                                 || powerup.getType().toString().equals("Reduce Platform")) {
