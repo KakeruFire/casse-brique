@@ -1,13 +1,6 @@
 package org.openjfx.Multiplayer;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 import org.openjfx.Levels;
-=======
->>>>>>> b564c08 (Optimisation de la classe BrickMulti.java en supprimant des méthodes inutiles.)
-=======
-import org.openjfx.Levels;
->>>>>>> 7c54f8b (Optimisation de la classe BrickMulti.java en retirant cec qui semble inutile sans impacter le code général.)
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Hitbox;
 
@@ -171,43 +164,40 @@ public class BrickMulti extends Brick {
         }
     }
 
-<<<<<<< HEAD
     /**
- * Retourne le nombre de briques restantes pour le joueur 1.
- * 
- * @return le nombre de briques encore actives pour le joueur 1.
- */
-public static int getRemainingBricksJ1() {
-    int count = 0;
-    for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
-        for (int j = 0; j < LevelsMulti.getBrickCols(); j++) { // Cols pour joueur 1
-            if (Bricks[i][j] != null && !Bricks[i][j].isDead() && Bricks[i][j].getBrickJ1()) {
-                count++;
+     * Retourne le nombre de briques restantes pour le joueur 1.
+     * 
+     * @return le nombre de briques encore actives pour le joueur 1.
+     */
+    public static int getRemainingBricksJ1() {
+        int count = 0;
+        for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
+            for (int j = 0; j < LevelsMulti.getBrickCols(); j++) { // Cols pour joueur 1
+                if (Bricks[i][j] != null && !Bricks[i][j].isDead() && Bricks[i][j].getBrickJ1()) {
+                    count++;
+                }
             }
         }
+        return count;
     }
-    return count;
-}
 
-/**
- * Retourne le nombre de briques restantes pour le joueur 2.
- * 
- * @return le nombre de briques encore actives pour le joueur 2.
- */
-public static int getRemainingBricksJ2() {
-    int count = 0;
-    for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
-        for (int j = LevelsMulti.getBrickCols(); j < LevelsMulti.getBrickCols() * 2; j++) { // Cols pour joueur 2
-            if (Bricks[i][j] != null && !Bricks[i][j].isDead() && !Bricks[i][j].getBrickJ1()) {
-                count++;
+    /**
+     * Retourne le nombre de briques restantes pour le joueur 2.
+     * 
+     * @return le nombre de briques encore actives pour le joueur 2.
+     */
+    public static int getRemainingBricksJ2() {
+        int count = 0;
+        for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
+            for (int j = LevelsMulti.getBrickCols(); j < LevelsMulti.getBrickCols() * 2; j++) { // Cols pour joueur 2
+                if (Bricks[i][j] != null && !Bricks[i][j].isDead() && !Bricks[i][j].getBrickJ1()) {
+                    count++;
+                }
             }
         }
+        return count;
     }
-    return count;
-}
 
-=======
->>>>>>> 7c54f8b (Optimisation de la classe BrickMulti.java en retirant cec qui semble inutile sans impacter le code général.)
     @Override
     public void initHitboxes() {
         // réglages des dimensions
