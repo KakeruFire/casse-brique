@@ -119,7 +119,6 @@ public class CollisionManager {
                                 brick.morph();
                             }
                             brick.setLoopStart(loop);
-                            brick.setLoopStop(loop);
                         }
                     } else {
                         brick.isMoment(); // Mise à jour des animations
@@ -136,10 +135,7 @@ public class CollisionManager {
         if (!BreakOut.isBossFight()) {
             // Si toutes les briques sont détruites, termine le niveau
             if (checkNull == Levels.getBrickRows() * Levels.getBrickCols()) { // Si toutes
-                // les
-                // briques
-                // ont été
-                // supprimées
+                // les briques ont été supprimées
                 BreakOut.resetGame(true);
             }
         }
