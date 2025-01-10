@@ -14,6 +14,7 @@ class TestBrickMulti {
 
     private BrickMulti brick;
 
+    @SuppressWarnings("unused")
     @BeforeEach
     void setUp() {
         // Initialisation d'une instance BrickMulti pour les tests

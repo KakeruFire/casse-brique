@@ -2,7 +2,6 @@ package org.openjfx.Phase2;
 
 import java.util.ArrayList;
 
-import org.openjfx.Score;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.gamemanager.GameManager;
