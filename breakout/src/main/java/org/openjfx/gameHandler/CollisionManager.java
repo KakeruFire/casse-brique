@@ -22,14 +22,16 @@ import org.openjfx.Sprites.FinalFlash;
  * <ul>
  * <li><strong>handleBrickCollisions()</strong> : Gère les collisions
  * entre la balle et les briques.</li>
- * <li><strong>handlePlatformCollision()</strong> : Gère la collision entre la balle et la plateforme
+ * <li><strong>handlePlatformCollision()</strong> : Gère la collision entre la
+ * balle et la plateforme
  * contrôlée par le joueur.</li>
  * <li><strong>handlePlatformCollisionWithIA(Balle balle, IAPlateforme
  * ia)</strong> : Gère la collision entre la balle et une plateforme contrôlée
  * par une IA.</li>
  * <li><strong>handleWallCollisions()</strong> : Gère les
  * collisions de la balle avec les murs.</li>
- * <li><strong>handleGroundCollision()</strong> : Gère la collision de la balle avec le sol.</li>
+ * <li><strong>handleGroundCollision()</strong> : Gère la collision de la balle
+ * avec le sol.</li>
  * </ul>
  *
  * @author Ouahid Houat
@@ -94,8 +96,8 @@ public class CollisionManager {
                             brick.dicrease();
                             if (brick.getResistance() == 0) { // La brique est cassée
 
-                                //Augmentation de la progressBar
-                                if((MenuMonde.getInWichWorld() == 2 || BreakOut.isBossFight()) && !ff){
+                                // Augmentation de la progressBar
+                                if ((MenuMonde.getInWichWorld() == 2 || BreakOut.isBossFight()) && !ff) {
                                     progress.incrementBricksBroken();
                                 }
                                 if (BreakOut.isMultiplayer()) {
@@ -118,8 +120,6 @@ public class CollisionManager {
                             }
                             brick.setLoopStart(loop);
                             brick.setLoopStop(loop);
-                        } else {
-                            effect.playSound(5); // Son pour une collision avec une brique invincible
                         }
                     } else {
                         brick.isMoment(); // Mise à jour des animations
