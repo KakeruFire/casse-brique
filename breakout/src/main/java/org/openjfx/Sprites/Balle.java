@@ -54,6 +54,18 @@ public class Balle extends AnimatedSprite {
         this.vx = vx;
     }
 
+<<<<<<< HEAD
+=======
+    <<<<<<<HEAD
+
+    // Méthode pour récupérer le rayon de la balle
+    public int getRad() {
+        return this.width;
+    }
+
+    private void reverseVx() {
+=======
+>>>>>>> 1d0a5d0 (.)
     /*
      * Méthode qui inverse la vitesse horizontale de la balle
      */
@@ -65,6 +77,14 @@ public class Balle extends AnimatedSprite {
         }
     }
 
+<<<<<<< HEAD
+=======
+    <<<<<<<HEAD
+
+    private void reverseVy() {
+        if (vy > 0) {
+=======
+>>>>>>> 1d0a5d0 (.)
     /*
      * Méthode qui inverse la vitesse verticale de la balle
      */
@@ -261,8 +281,6 @@ public class Balle extends AnimatedSprite {
 
     /**
      * Vérifie si la balle est actuellement bloquée sur la plateforme.
-     * 
-     * @return true si la balle est bloquée, false sinon.
      */
     public static boolean getisStuck() {
         return isStuck;
