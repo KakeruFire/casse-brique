@@ -117,11 +117,27 @@ public class MultiJoueur {
             return; // Termine la boucle de jeu
         }
 
-        // Dessine les plateformes des joueurs
+        joueurDraw(gc);
+
+        joueurCollision(gc);
+    }
+
+    /**
+     * Méthode qui dessine les plateformes des joueurs.
+     * 
+     * @param gc Le contexte graphique pour dessiner les éléments du jeu.
+     */
+    private static void joueurDraw(GraphicsContext gc){
         joueur1.draw(gc);
         joueur2.draw(gc);
+    }
 
-        // Gère les collisions entre les plateformes et la balle
+    /**
+     * Méthode qui gère les collisions entre les plateformes et la balle.
+     * 
+     * @param gc Le contexte graphique pour dessiner les éléments du jeu.
+     */
+    private static void joueurCollision(GraphicsContext gc){
         joueur1.collision(balle, true);
         joueur2.collision(balle, false);
     }
