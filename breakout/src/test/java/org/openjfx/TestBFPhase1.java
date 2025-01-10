@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
-import org.openjfx.Main.BFPhase1;
+import org.openjfx.gameHandler.BFPhase1;
 
 public class TestBFPhase1 {
     //On ne peut pas tester les méthodes bossFight et handleCollision car il faut jouer pour voir si ça marche

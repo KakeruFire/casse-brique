@@ -1,6 +1,6 @@
 package org.openjfx.Sprites;
 
-import org.openjfx.Main.BreakOut;
+import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.input.KeyEvent;
 
@@ -22,10 +22,14 @@ import javafx.scene.input.KeyEvent;
  * <li><strong>getPWidth()</strong> : retourne la largeur de la plateforme.</li>
  * <li><strong>getPHeight()</strong> : retourne la hauteur de la
  * plateforme.</li>
- * <li><strong>handleKeyPressed(KeyEvent event)</strong> : Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite</li>
- * <li><strong>handleKeyRelease(KeyEvent event)</strong> : Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite</li>
- * <li><strong>reset()</strong> : Méthode permettant de remettre les attributs keyLeft et keyRight à false</li>
- * <li><strong>collision(Balle balle)</strong> : Gère la collision entre la balle et la plateforme</li>
+ * <li><strong>handleKeyPressed(KeyEvent event)</strong> : Méthode permettant de
+ * gérer ce qu'il se passe quand on relâche les touches gauches et droite</li>
+ * <li><strong>handleKeyRelease(KeyEvent event)</strong> : Méthode permettant de
+ * gérer ce qu'il se passe quand on relâche les touches gauches et droite</li>
+ * <li><strong>reset()</strong> : Méthode permettant de remettre les attributs
+ * keyLeft et keyRight à false</li>
+ * <li><strong>collision(Balle balle)</strong> : Gère la collision entre la
+ * balle et la plateforme</li>
  * </ul>
  * 
  * @author Marc Younan
@@ -35,12 +39,16 @@ public class Plateforme extends BallCollider {
 
     private static final int Pwidth = 100;
     private static final int Pheight = 15;
-    private static int speed = BreakOut.getSpeedBall()*2;
+    protected static int speed = BreakOut.getSpeedBall() * 2;
     private boolean keyLeft = false;
     private boolean keyRight = false;
 
     public Plateforme(int posX, int posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
+    }
+
+    public Plateforme(int posX, int posY, int pwidth, int pheight, String imageName) {
+        super(posX, posY, pwidth, pheight, imageName);
     }
 
     /**
@@ -60,84 +68,110 @@ public class Plateforme extends BallCollider {
     public static int getPHeight() {
         return Pheight;
     }
+
     /**
      * Méthode qui renvoie l'argument speed qui est la vitesse de la plateforme
+     * 
      * @return un entier qui est la valeur de l'argument speed
      */
     public static int getSpeed() {
         return speed;
     }
+
     /**
-     * Méthode qui permet de modifié l'argument speed qui est la vitesse de la plateforme
+     * Méthode qui permet de modifié l'argument speed qui est la vitesse de la
+     * plateforme
+     * 
      * @param speed un entier qui est le nouveau speed
      */
     public static void setSpeed(int speed) {
         Plateforme.speed = speed;
     }
+
     /**
-     * Méthode qui renvoie l'argument keyLeft qui informe si la touche gauche a été préssé
+     * Méthode qui renvoie l'argument keyLeft qui informe si la touche gauche a été
+     * préssé
+     * 
      * @return un booléen qui est un entier qui est la valeur de l'argument keyLeft
      */
     public boolean isKeyLeft() {
         return keyLeft;
     }
+
     /**
-     * Méthode qui renvoie l'argument keyRight qui informe si la touche droite a été préssé
+     * Méthode qui renvoie l'argument keyRight qui informe si la touche droite a été
+     * préssé
+     * 
      * @return un booléen qui est un entier qui est la valeur de l'argument keyRight
      */
     public boolean isKeyRight() {
         return keyRight;
     }
+
     /**
-     * Méthode qui permet de modifié l'argument keyLeft qui informe si la touche gauche a été préssé
+     * Méthode qui permet de modifié l'argument keyLeft qui informe si la touche
+     * gauche a été préssé
+     * 
      * @param keyLeft un booléen qui est le nouveau keyLeft
      */
     public void setKeyLeft(boolean keyLeft) {
         this.keyLeft = keyLeft;
     }
+
     /**
-     * Méthode qui permet de modifié l'argument keyRight qui informe si la touche droite a été préssé
+     * Méthode qui permet de modifié l'argument keyRight qui informe si la touche
+     * droite a été préssé
+     * 
      * @param keyLeft un booléen qui est le nouveau keyRight
      */
     public void setKeyRight(boolean keyRight) {
         this.keyRight = keyRight;
     }
-    
+
     /**
      * Méthode permettant de déplacer la plateforme à gauche
+     * 
      * @param speed un entier qui est la vitesse du déplacement
      */
-    private void moveLeft(){
-        if(this.posX >= 0){
+    private void moveLeft() {
+        if (this.posX >= 0) {
             this.setPosX(this.posX - speed);
         }
     }
+
     /**
      * Méthode permettant de déplacer la plateforme à droite
+     * 
      * @param speed un entier qui est la vitesse du déplacement
      */
-    private void moveRight(){
-        if(this.posX + this.width <= BreakOut.getScreenWidth()){
+    private void moveRight() {
+        if (this.posX + this.width <= BreakOut.getScreenWidth()) {
             this.setPosX(this.posX + speed);
         }
     }
+
     /**
-     * Méthode permettant de faire bouger la plateforme selon la touche qui a été préssé
+     * Méthode permettant de faire bouger la plateforme selon la touche qui a été
+     * préssé
      */
-    public void move(){
-        if(this.keyLeft){
+    public void move() {
+        if (this.keyLeft) {
             this.moveLeft();
-        }if(this.keyRight){
+        }
+        if (this.keyRight) {
             this.moveRight();
         }
-        
+
     }
+
     /**
-     * Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite
+     * Méthode permettant de gérer ce qu'il se passe quand on relâche les touches
+     * gauches et droite
+     * 
      * @param event de type KeyEvent qui est l'évènement clavier à gérer
      */
-    public void handleKeyPressed(KeyEvent event){
-        if(event != null){
+    public void handleKeyPressed(KeyEvent event) {
+        if (event != null) {
             switch (event.getCode()) {
                 case LEFT:
                     this.keyLeft = true;
@@ -151,12 +185,15 @@ public class Plateforme extends BallCollider {
         }
 
     }
+
     /**
-     * Méthode permettant de gérer ce qu'il se passe quand on relâche les touches gauches et droite
+     * Méthode permettant de gérer ce qu'il se passe quand on relâche les touches
+     * gauches et droite
+     * 
      * @param event de type KeyEvent qui est l'évènement clavier à gérer
      */
-    public void handleKeyRelease(KeyEvent event){
-        if(event != null){
+    public void handleKeyRelease(KeyEvent event) {
+        if (event != null) {
             switch (event.getCode()) {
                 case LEFT:
                     this.keyLeft = false;
@@ -170,10 +207,11 @@ public class Plateforme extends BallCollider {
         }
 
     }
+
     /**
      * Méthode permettant de remettre les attributs keyLeft et keyRight à false
      */
-    public void reset(){
+    public void reset() {
         this.keyLeft = false;
         this.keyRight = false;
     }
@@ -184,29 +222,31 @@ public class Plateforme extends BallCollider {
      * @param balle La balle à vérifier.
      */
     public void collision(Balle balle) {
-        int b = balle.getPosX();
+        double b = balle.getPosX();
 
-        int partieGauche = this.posX;
-        int milieu = this.posX + this.width / 3;
-        int partieDroite = this.posX + (2 * this.width) / 3;
+        double partieGauche = this.posX;
+        double milieu = this.posX + this.width / 3;
+        double partieDroite = this.posX + (2 * this.width) / 3;
 
-        if((balle.isCollide(this.right) || balle.isCollide(this.c4) || balle.isCollide(this.down)) && !balle.isCollide(this.c2)){
-            if(keyRight){
+        if ((balle.isCollide(this.right) || balle.isCollide(this.c4) || balle.isCollide(this.down))
+                && !balle.isCollide(this.c2)) {
+            if (keyRight) {
                 balle.setVx(speed);
-            }else{
-                if(balle.getVx() != 0){
-                    balle.setVx(-speed/2);
-                }else{
+            } else {
+                if (balle.getVx() != 0) {
+                    balle.setVx(-speed / 2);
+                } else {
                     balle.reboundHorizontalGauche();
                 }
             }
-            
+
             return;
-        }else if((balle.isCollide(this.left) || balle.isCollide(this.c3) || balle.isCollide(this.down)) && !balle.isCollide(this.c1)){
-            if(keyLeft){
+        } else if ((balle.isCollide(this.left) || balle.isCollide(this.c3) || balle.isCollide(this.down))
+                && !balle.isCollide(this.c1)) {
+            if (keyLeft) {
                 balle.setVx(-Math.abs(speed));
-            }else{
-                balle.setVx(-speed/2);
+            } else {
+                balle.setVx(-speed / 2);
             }
             return;
         }
@@ -219,5 +259,6 @@ public class Plateforme extends BallCollider {
                 balle.reboundMilieu();
             }
         }
+
     }
 }

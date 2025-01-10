@@ -4,19 +4,25 @@ plugins {
 }
 
 dependencies {
-  	testImplementation(platform('org.junit:junit-bom:5.11.1'))
-	testImplementation('org.junit.jupiter:junit-jupiter')
-	testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+    // JUnit 5 pour les tests
+    testImplementation platform('org.junit:junit-bom:5.11.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Mockito pour les tests unitaires
+    testImplementation 'org.mockito:mockito-core:5.5.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.5.0'
+
+    // JSON Simple
     implementation group: 'com.googlecode.json-simple', name: 'json-simple', version: '1.1.1'
-   }
+}
 
 test {
     useJUnitPlatform()
     testLogging {
-		events "passed", "skipped", "failed"
-	}
+        events "passed", "skipped", "failed"
+    }
 }
-
 
 repositories {
     mavenCentral()
@@ -24,9 +30,9 @@ repositories {
 
 javafx {
     version = "21"
-    modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.media' ] // Ajout de javafx.media ici
+    modules = ['javafx.controls', 'javafx.fxml', 'javafx.media'] // Ajout de javafx.media ici
 }
 
 application {
-    mainClass = 'org.openjfx.Main.BreakOut'
+    mainClass = 'org.openjfx.gameHandler.BreakOut'
 }

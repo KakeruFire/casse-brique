@@ -6,22 +6,22 @@ import org.junit.jupiter.api.BeforeEach;
 import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.openjfx.Main.BreakOut;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
+import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.input.KeyEvent;
 
 public class TestFinalFlash {
-    private Plateforme plateform = new Plateforme(10, 700, "");
+    private Plateforme plateform = new Plateforme(10, 700,100, 10, "");
     private FinalFlash finalFlash = new FinalFlash(plateform);
     private Brick brick = new Brick(10, 80, 1, "");
 
 
     @BeforeEach
     public void reset(){
-        plateform = new Plateforme(10, 700, "");
+        plateform = new Plateforme(10, 700,100, 10, "");
         finalFlash = new FinalFlash(plateform);
         brick = new Brick(0, 80, 1, "");
     }
@@ -71,8 +71,8 @@ public class TestFinalFlash {
     public void TestsDuFinalFlash(){
 
         finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
-        int p = finalFlash.getHitbox().getPosY();
-        int p2 = finalFlash.getHitbox().getPosX();
+        double p = finalFlash.getHitbox().getPosY();
+        double p2 = finalFlash.getHitbox().getPosX();
         finalFlash.setCutIn(true);
         finalFlash.resetFF();
 

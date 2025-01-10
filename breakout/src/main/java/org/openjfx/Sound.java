@@ -3,7 +3,7 @@ package org.openjfx;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 
-import org.openjfx.Main.BreakOut;
+import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -75,6 +75,9 @@ public class Sound {
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/CutIn.mp3");// 4
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/superNotReady.mp3");// 5
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/FinalFlash.mp3");// 6
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/bombExplodes.mp3"); //7
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/gunShot.mp3"); //8
+        sounds.add("src/main/resources/org/openjfx/audio/soundEffect/bulletShot.mp3"); //9
     }
 
     public ArrayList<String> getTracks() {
@@ -121,7 +124,7 @@ public class Sound {
         // Comparer la musique en cours avec celle que l'on veut jouer
         if (mediaPlayer != null && isSameSong(mediaPlayer, trackPath)) {
             // La musique est déjà en cours de lecture, on ne fait rien
-            //System.out.println("La musique est déjà en cours.");
+            // System.out.println("La musique est déjà en cours.");
         } else {
             // La musique est différente, on l'arrête et on joue la nouvelle musique
             stopCurrentMusic();
@@ -148,13 +151,13 @@ public class Sound {
             playMedia(trackPath, true);
         }
     }
+
     public void resetMusic() {
         if (mediaPlayer != null) {
             mediaPlayer.seek(Duration.ZERO); // Remet la musique au début
             mediaPlayer.play(); // Relance la musique
         }
     }
-
 
     /**
      * Arrête la musique en cours de lecture.
@@ -245,5 +248,4 @@ public class Sound {
             BreakOut.getOst().loopMusic(6);
         }
     }
-
 }
