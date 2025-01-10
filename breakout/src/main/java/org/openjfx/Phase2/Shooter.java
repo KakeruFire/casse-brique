@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 import org.openjfx.Score;
 import org.openjfx.Sprites.Projectile;
-import org.openjfx.Sprites.Sprite;
 import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.gamemanager.GameManager;
 
@@ -26,7 +25,6 @@ public class Shooter {
 
     private static Player player = BFPhase2.getPlayer();
     private static Boss2 boss = new Boss2(BreakOut.getScreenWidth() / 2 - Boss2.getbossWidth() / 2, 50);// Le boss
-    private static Sprite fond = new Sprite(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight(), "images.jpg");
 
     private static long currentTime = 0;// Le nombre de tour de bouble interne
     private static long phase3Time = 0;
@@ -264,6 +262,7 @@ public class Shooter {
     private static void playerShoot(GraphicsContext gc) {
         if (!BreakOut.getIsPaused() && !player.isInvincible()) {
             if (currentTime % playerShootInterval == 0) {
+                BreakOut.getEffect().playSound(8);
                 projectPlayer.shoot(player.getPosX() + player.getWidth() / 2, player.getPosY(), playerProjectile);
             }
         }
@@ -379,7 +378,7 @@ public class Shooter {
             gc.setFont(new Font("comic sans", 25));
             gc.fillText("You're cook 💀🙏", BreakOut.getScreenWidth() / 3 + 100, BreakOut.getScreenHeight() / 2);
             gc.setFill(Color.web("#59CB1C"));
-            gc.fillText("Blud really think is gonna make it 🤣🗿", BreakOut.getScreenWidth() / 3 + 200,
+            gc.fillText("Blud really think is gonna make it 🤣🗿 \n thoses who know 💀", BreakOut.getScreenWidth() / 3 + 200,
                     BreakOut.getScreenHeight() / 2 + 200);
 
             if (!BreakOut.getIsPaused()) {
@@ -514,7 +513,6 @@ public class Shooter {
      * @param gc le GraphicsContext ou les projectiles seront affichés
      */
     public static void shooter(GraphicsContext gc) {
-        fond.draw(gc);
         if (!BreakOut.getIsPaused()) {
             currentTime++;
             player.resetInvincibility(currentTime);

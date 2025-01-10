@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import org.openjfx.Sprites.Projectile;
+import org.openjfx.Sprites.Sprite;
 import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.GraphicsContext;
@@ -11,12 +12,13 @@ import javafx.scene.canvas.GraphicsContext;
 public class BFPhase2 {
     private static Projectile origin = new Projectile(-10, -68, 10, 10, 80, 270, "");
     private static ArrayList<Enemy> enemies = Enemy.getAllEnemies();
-    private static Projectile originEnemy = new Projectile(0, 0, 10, 5, 100, 90, "");
+    private static Projectile originEnemy = new Projectile(0, 0, 10, 5, 100, 90, "projectile/orb.png");
     private static ArrayList<Projectile> enemyProjectile = new ArrayList<>();
     private static long currentTime = 0;
     private static Player player = new Player();
     private static int countEnemy = 0;
     private static boolean resetLife = false;
+    private static Sprite fond = new Sprite(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight(), "backgrounds/background2.png"); //Image de fond du niveau
 
     // ! GETTER
     public static Player getPlayer() {
@@ -74,11 +76,18 @@ public class BFPhase2 {
         }
     }
 
-    // ? Est ce qu'on va garder les minions?
     public static void initializeEnemies() {
         // Ajoutez des ennemis avec différentes positions
         for (int i = 1; i < 10; i++) {
-            enemies.add(new Enemy(100 * i, -50, 50, 50, "enemy.png", 1));
+            Random rand = new Random();
+            String imageName = "";
+            //Image aléatoire
+            if(rand.nextInt(2) == 0){
+                imageName = "eclair.png";
+            }else{
+                imageName = "tea.png";
+            }
+            enemies.add(new Enemy(100 * i, -50, 50, 50, imageName, 1));
         }
     }
 
@@ -95,7 +104,7 @@ public class BFPhase2 {
         for (int i = 0; i < enemyProjectile.size(); i++) {
             Projectile s = enemyProjectile.get(i);
             if (s != null) {
-                s.drawHitbox(gc);
+                s.draw(gc);
                 if (!BreakOut.getIsPaused()) {
                     s.move();
                     playerCollision(s, player);
@@ -108,6 +117,11 @@ public class BFPhase2 {
     }
 
     public static void handlePlayerProjectile(GraphicsContext gc) {
+
+        if (currentTime % 40 == 0) {
+            BreakOut.getEffect().playSound(8);
+            origin.shoot(player.getPosX() + player.getWidth() / 2, player.getPosY());
+        }
         for (int i = 0; i < Projectile.getAllProjectile().size(); i++) {
             Projectile s = Projectile.getAllProjectile().get(i);
             if (s != null) {
@@ -129,15 +143,12 @@ public class BFPhase2 {
     }
 
     public static void bossFight(GraphicsContext gc) {
-
+        fond.draw(gc);
         if (countEnemy <= 100) {
             draw(gc);
             if (!BreakOut.getIsPaused()) {
                 player.resetInvincibility(currentTime);
                 currentTime++;
-                if (currentTime % 40 == 0) {
-                    origin.shoot(player.getPosX() + player.getWidth() / 2, player.getPosY());
-                }
             }
             handlePlayerProjectile(gc);
             if (!BreakOut.getIsPaused()) {
@@ -154,6 +165,7 @@ public class BFPhase2 {
             if (!resetLife) {
                 BreakOut.resetNbDeVies();
                 resetLife = true;
+                fond.setImage("backgrounds/oven.jpg");
             }
             Shooter.shooter(gc);
         }

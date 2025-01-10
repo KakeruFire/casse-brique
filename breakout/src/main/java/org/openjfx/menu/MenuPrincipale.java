@@ -8,8 +8,8 @@ import javafx.scene.canvas.GraphicsContext;
 public class MenuPrincipale extends Menu {
 
     // Création des boutons du menu principal
-    static Button btnPlay = new Button((width - (2 * btnWidth + 30)) / 2, 450, btnWidth, btnHeight);
-    static Button btnQuit = new Button((width - (2 * btnWidth + 30)) / 2 + btnWidth + 30, 450, btnWidth, btnHeight);
+    static Button btnPlay = new Button(width/2 - btnWidth/2, 250, btnWidth, btnHeight);
+    static Button btnQuit = new Button(width/2 - btnWidth/2, 250 + btnHeight + 30, btnWidth, btnHeight);
 
     /**
      * Gère les clics dans le menu principal pour démarrer le jeu ou quitter le jeu.

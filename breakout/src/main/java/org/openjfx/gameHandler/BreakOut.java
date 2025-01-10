@@ -1,6 +1,5 @@
 package org.openjfx.gameHandler;
 
-import org.openjfx.BackgroundManager;
 import org.openjfx.Levels;
 import org.openjfx.Score;
 import org.openjfx.Sound;
@@ -10,6 +9,7 @@ import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.PowerUp;
+import org.openjfx.Sprites.Sprite;
 import org.openjfx.Phase2.BFPhase2;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -38,6 +38,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import useless.BackgroundManager;
 
 public class BreakOut extends Application {
     private static BreakOut instance; // Singleton pour accéder à l'instance
@@ -120,7 +121,7 @@ public class BreakOut extends Application {
     // Initialisation du score pour le multi
     private static ScoreMulti scoreMulti = ScoreMulti.getInstance();
 
-    private BackgroundManager backgroundManager;
+    private static Sprite backgroundManager;
 
     public static Score getScore() {
         return sc;
@@ -187,20 +188,19 @@ public class BreakOut extends Application {
         inWhichMenu = value;
         switch (value) {
             case 0: // Menu principal
-                BreakOut.getInstance().backgroundManager.setBackground("backgrounds/Intro.png");
+                backgroundManager.setImage("backgrounds/background1.png");
                 break;
             case 1: // Menu des mondes
-                BreakOut.getInstance().backgroundManager.setBackground("backgrounds/Menu.png");
+                backgroundManager.setImage("backgrounds/Menu.png");
                 break;
             case 2: // Monde 1
-                BreakOut.getInstance().backgroundManager.setBackground("backgrounds/world1.png");
+                backgroundManager.setImage("backgrounds/world1.png");
                 break;
             case 3: // Monde 2
-                BreakOut.getInstance().backgroundManager.setBackground("backgrounds/world2.png");
+                backgroundManager.setImage("backgrounds/world2.png");
                 break;
             case 4: // Monde 3
-                BreakOut.getInstance().backgroundManager.setBackground("backgrounds/world3.png");
-
+                backgroundManager.setImage("backgrounds/world3.png");
                 break;
         }
         Sound.playRightMusic(ost, effect);
@@ -272,8 +272,7 @@ public class BreakOut extends Application {
         canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        backgroundManager = new BackgroundManager();
-        backgroundManager.setBackground("backgrounds/Intro.png"); // Image par défaut
+        backgroundManager = new Sprite(0, 0, width, height, "backgrounds/background1.png");
 
         // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
@@ -360,7 +359,7 @@ public class BreakOut extends Application {
 
     private void run(GraphicsContext gc) {
 
-        backgroundManager.drawBackground(gc);
+        backgroundManager.draw(gc);
         if (inMenu && inWhichMenu == 0) {
             MenuPrincipale.drawMenuPrinc(gc); // affiche le menu au début
         } else if (inMenu && inWhichMenu == 1) {

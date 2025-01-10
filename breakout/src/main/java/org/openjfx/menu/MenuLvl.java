@@ -83,7 +83,7 @@ public class MenuLvl extends Menu {
      */
     public static void drawLvlMenu(GraphicsContext gc, int inWhichMenu) {
 
-        Menu.btnRetour.setPosX((width - btnWidth) / 2 - 150);
+        Menu.btnRetour.setPosX((width - btnWidth) / 2 - 200);
         Menu.btnRetour.draw(gc, "", "#402E2E");
 
         if (inWhichMenu == 4) { // Si on est dans le menu des niveaux du monde 3
