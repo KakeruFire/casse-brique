@@ -228,8 +228,7 @@ public class Plateforme extends BallCollider {
         double milieu = this.posX + this.width / 3;
         double partieDroite = this.posX + (2 * this.width) / 3;
 
-        if ((balle.isCollide(this.right) || balle.isCollide(this.c4) || balle.isCollide(this.down))
-                && !balle.isCollide(this.c2)) {
+        if ((balle.isCollide(this.right) || balle.isCollide(this.down))) {
             if (keyRight) {
                 balle.setVx(speed);
             } else {
@@ -241,8 +240,7 @@ public class Plateforme extends BallCollider {
             }
 
             return;
-        } else if ((balle.isCollide(this.left) || balle.isCollide(this.c3) || balle.isCollide(this.down))
-                && !balle.isCollide(this.c1)) {
+        } else if ((balle.isCollide(this.left) || balle.isCollide(this.down))) {
             if (keyLeft) {
                 balle.setVx(-Math.abs(speed));
             } else {
@@ -250,7 +248,7 @@ public class Plateforme extends BallCollider {
             }
             return;
         }
-        if (balle.isCollide(this.up) || balle.isCollide(this.c1) || balle.isCollide(this.c2)) {
+        if (balle.isCollide(this.up)) {
             if (b >= partieGauche && b <= milieu) {
                 balle.reboundHorizontalGauche();
             } else if (b >= partieGauche && b > partieDroite) {

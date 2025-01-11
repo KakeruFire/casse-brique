@@ -96,17 +96,11 @@ public class Balle extends AnimatedSprite {
             if (this.isCollide(collider.getLeft()) || this.isCollide(collider.getRight())) {
                 this.reverseVx();
             } else {
-                // Collision avec les coins
-                if (this.isCollide(collider.getC1()) || this.isCollide(collider.getC2())
-                        || this.isCollide(collider.getC3()) || this.isCollide(collider.getC4())) {
-                    this.reverseVy();
-                    return true;
-                }
                 // Collision avec le haut et le bas
                 if (this.isCollide(collider.getUp()) || this.isCollide(collider.getDown())) {
                     this.reverseVy();
+                    return true;
                 }
-                return true;
             }
         }
         return false;
