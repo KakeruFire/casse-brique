@@ -83,27 +83,35 @@ public class Balle extends AnimatedSprite {
      *                 la balle
      */
     public boolean changeTrajectory(BallCollider collider) {
+        boolean collisionDroite = this.isCollide(collider.getRight());
+        boolean collisionGauche = this.isCollide(collider.getLeft());
+        boolean collisionHaut = this.isCollide(collider.getUp());
+        boolean collisionBas = this.isCollide(collider.getDown());
+        boolean collisionC1 = this.isCollide(collider.getC1());
+        boolean collisionC2 = this.isCollide(collider.getC2());
+        boolean collisionC3 = this.isCollide(collider.getC3());
+        boolean collisionC4 = this.isCollide(collider.getC4());
+
         if (this.isCollide(collider)) {
             if (this.vx == 0) {
-                if (this.isCollide(collider.getUp())) {
+                if (collisionHaut) {
                     this.vy = -Math.abs(this.vy);
-                } else if (this.isCollide(collider.getDown())) {
+                } else if (collisionBas) {
                     this.vy = Math.abs(this.vy);
                 }
                 return true;
             }
             // Collision avec les côté
-            if (this.isCollide(collider.getLeft()) || this.isCollide(collider.getRight())) {
+            if (collisionGauche || collisionDroite) {
                 this.reverseVx();
             } else {
                 // Collision avec les coins
-                if (this.isCollide(collider.getC1()) || this.isCollide(collider.getC2())
-                        || this.isCollide(collider.getC3()) || this.isCollide(collider.getC4())) {
+                if (collisionC1 || collisionC2 || collisionC3 || collisionC4) {
                     this.reverseVy();
                     return true;
                 }
                 // Collision avec le haut et le bas
-                if (this.isCollide(collider.getUp()) || this.isCollide(collider.getDown())) {
+                if (collisionHaut || collisionBas) {
                     this.reverseVy();
                 }
                 return true;
