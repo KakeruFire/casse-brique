@@ -245,7 +245,7 @@ public class Brick extends BallCollider {
 
                 if (allBrick[i][j] != null && !allBrick[i][j].isDead()) {
                     // Affichage de l'image de la brique
-                    allBrick[i][j].draw(gc);
+                    allBrick[i][j].drawH(gc);
 
                     // Vérifier si la brique a un PowerUp
                     if (allBrick[i][j].hasPowerUp()) {

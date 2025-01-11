@@ -158,64 +158,43 @@ public class BrickMulti extends Brick {
         for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
             for (int j = 0; j < LevelsMulti.getBrickCols() * 2; j++) {
                 if (Bricks[i][j] != null && !Bricks[i][j].isDead()) {
-                    Bricks[i][j].draw(gc);
+                    Bricks[i][j].drawH(gc);
                 }
             }
         }
     }
 
     /**
- * Retourne le nombre de briques restantes pour le joueur 1.
- * 
- * @return le nombre de briques encore actives pour le joueur 1.
- */
-public static int getRemainingBricksJ1() {
-    int count = 0;
-    for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
-        for (int j = 0; j < LevelsMulti.getBrickCols(); j++) { // Cols pour joueur 1
-            if (Bricks[i][j] != null && !Bricks[i][j].isDead() && Bricks[i][j].getBrickJ1()) {
-                count++;
+     * Retourne le nombre de briques restantes pour le joueur 1.
+     * 
+     * @return le nombre de briques encore actives pour le joueur 1.
+     */
+    public static int getRemainingBricksJ1() {
+        int count = 0;
+        for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
+            for (int j = 0; j < LevelsMulti.getBrickCols(); j++) { // Cols pour joueur 1
+                if (Bricks[i][j] != null && !Bricks[i][j].isDead() && Bricks[i][j].getBrickJ1()) {
+                    count++;
+                }
             }
         }
+        return count;
     }
-    return count;
-}
 
-/**
- * Retourne le nombre de briques restantes pour le joueur 2.
- * 
- * @return le nombre de briques encore actives pour le joueur 2.
- */
-public static int getRemainingBricksJ2() {
-    int count = 0;
-    for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
-        for (int j = LevelsMulti.getBrickCols(); j < LevelsMulti.getBrickCols() * 2; j++) { // Cols pour joueur 2
-            if (Bricks[i][j] != null && !Bricks[i][j].isDead() && !Bricks[i][j].getBrickJ1()) {
-                count++;
+    /**
+     * Retourne le nombre de briques restantes pour le joueur 2.
+     * 
+     * @return le nombre de briques encore actives pour le joueur 2.
+     */
+    public static int getRemainingBricksJ2() {
+        int count = 0;
+        for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
+            for (int j = LevelsMulti.getBrickCols(); j < LevelsMulti.getBrickCols() * 2; j++) { // Cols pour joueur 2
+                if (Bricks[i][j] != null && !Bricks[i][j].isDead() && !Bricks[i][j].getBrickJ1()) {
+                    count++;
+                }
             }
         }
-    }
-    return count;
-}
-
-    @Override
-    public void initHitboxes() {
-        // réglages des dimensions
-        int w = Math.max(lRWidth, this.width / 4);
-
-        int cWidth = w / 2;
-        double c = (this.posX + this.width) - cWidth;
-        double d = (this.posY + this.height) - lRHeight;
-
-        up = new Hitbox(this.posX, this.posY + this.height / 10, this.width, this.height / 2);
-        down = new Hitbox(this.posX, this.posY + this.height / 2, this.width, (this.height / 2) - 5);
-
-        left = new Hitbox(this.posX, this.posY + lRHeight, w, this.height - 2 * lRHeight);
-        right = new Hitbox(this.posX + (this.width - w), this.posY + lRHeight, w, this.height - 2 * lRHeight);
-
-        c1 = new Hitbox(this.posX, this.posY, cWidth, lRHeight);
-        c2 = new Hitbox(c, this.posY, cWidth, lRHeight);
-        c3 = new Hitbox(this.posX, d, cWidth, lRHeight);
-        c4 = new Hitbox(c, d, cWidth, lRHeight);
+        return count;
     }
 }
