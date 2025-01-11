@@ -127,12 +127,7 @@ public class Balle extends AnimatedSprite {
      */
     public boolean checkCollisionWithWallHori() {
         // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        if (this.posX - this.width <= 0 || this.posX >= BreakOut.getScreenWidth() - this.width * 2) { // Si la balle est
-                                                                                                      // à gauche ou à
-            // droite de l'écran
-            return true; // Retourne vrai si collision
-        }
-        return false; // Retourne faux si aucune collision n'est détectée
+        return this.posX - this.width <= 0 || this.posX >= BreakOut.getScreenWidth() - this.width * 2;
     }
 
     /**
@@ -142,10 +137,7 @@ public class Balle extends AnimatedSprite {
      */
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY <= 50) // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
-                             // dans la scorebar)
-            return true; // Retourne vrai si collision
-        return false; // Retourne faux si aucune collision n'est détectée
+        return this.posY <= 50;
     }
 
     /**
@@ -155,10 +147,7 @@ public class Balle extends AnimatedSprite {
      */
     public boolean checkCollisionWithGround() {
         // Vérifie si la balle touche le sol
-        if (this.posY > BreakOut.getScreenHeight()) {
-            return true;
-        } // Retourne vrai si collision
-        return false; // Retourne faux si aucune collision n'est détectée
+        return this.posY > BreakOut.getScreenHeight();
     }
 
     /**
