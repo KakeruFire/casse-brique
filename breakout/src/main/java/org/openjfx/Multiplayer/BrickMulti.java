@@ -157,11 +157,15 @@ public class BrickMulti extends Brick {
     public static void display(GraphicsContext gc) {
         for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
             for (int j = 0; j < LevelsMulti.getBrickCols() * 2; j++) {
-                if (Bricks[i][j] != null && !Bricks[i][j].isDead()) {
+                if (BrickMulti.isAlive(i, j)) {
                     Bricks[i][j].draw(gc);
                 }
             }
         }
+    }
+
+    private static boolean isAlive(int i, int j) {
+        return Bricks[i][j] != null && !Bricks[i][j].isDead();
     }
 
     /**
@@ -173,7 +177,7 @@ public class BrickMulti extends Brick {
         int count = 0;
         for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
             for (int j = 0; j < LevelsMulti.getBrickCols(); j++) { // Cols pour joueur 1
-                if (Bricks[i][j] != null && !Bricks[i][j].isDead() && Bricks[i][j].getBrickJ1()) {
+                if (BrickMulti.isAlive(i, j) && Bricks[i][j].getBrickJ1()) {
                     count++;
                 }
             }
@@ -190,7 +194,7 @@ public class BrickMulti extends Brick {
         int count = 0;
         for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
             for (int j = LevelsMulti.getBrickCols(); j < LevelsMulti.getBrickCols() * 2; j++) { // Cols pour joueur 2
-                if (Bricks[i][j] != null && !Bricks[i][j].isDead() && !Bricks[i][j].getBrickJ1()) {
+                if (BrickMulti.isAlive(i, j) && !Bricks[i][j].getBrickJ1()) {
                     count++;
                 }
             }
