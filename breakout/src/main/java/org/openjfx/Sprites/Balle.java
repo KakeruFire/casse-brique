@@ -84,6 +84,7 @@ public class Balle extends AnimatedSprite {
      */
     public boolean changeTrajectory(BallCollider collider) {
         if (this.isCollide(collider)) {
+            //Si la balle arrive à la verticale
             if (this.vx == 0) {
                 if (this.isCollide(collider.getUp())) {
                     this.vy = -Math.abs(this.vy);
@@ -92,13 +93,29 @@ public class Balle extends AnimatedSprite {
                 }
                 return true;
             }
+            //Si la balle arrive à l'horizontal:
+            if(this.vy == 0){
+                if (this.isCollide(collider.getLeft())) {
+                    this.vx = -Math.abs(this.vx);
+                } else if (this.isCollide(collider.getRight())) {
+                    this.vx = Math.abs(this.vx);
+                }
+                return true;
+            }
             // Collision avec les côté
-            if (this.isCollide(collider.getLeft()) || this.isCollide(collider.getRight())) {
-                this.reverseVx();
+            if (this.isCollide(collider.getLeft())) {
+                this.vx = -Math.abs(this.vx);
+                return true;
+            } else if (this.isCollide(collider.getRight())) {
+                this.vx = Math.abs(this.vx);
+                return true;
             } else {
                 // Collision avec le haut et le bas
-                if (this.isCollide(collider.getUp()) || this.isCollide(collider.getDown())) {
-                    this.reverseVy();
+                if (this.isCollide(collider.getUp())) {
+                    this.vy = -Math.abs(this.vy);
+                    return true;
+                } else if (this.isCollide(collider.getDown())) {
+                    this.vy = Math.abs(this.vy);
                     return true;
                 }
             }
