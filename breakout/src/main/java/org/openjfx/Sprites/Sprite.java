@@ -88,10 +88,10 @@ public class Sprite extends Hitbox{
         this(posX, posY, width, height, "", hitbox);
     }
 
-    //On override les accesseus disponible dans Hibox pour que la position de la Hitbox soit modifier par rapport à celle du Sprite
+    //On override les accesseurs disponibles dans Hibox pour que la position de la Hitbox soit modifier par rapport à celle du Sprite
     /**
      * Méthode qui modifie la position en x du Sprite. Elle conserve l'écart en x entre le Sprite et sa Hitbox
-     * @param posX un entier qui est la nouvelle position en x
+     * @param posX un double qui est la nouvelle position en x
      */
     @Override
     public void setPosX(double posX) {
@@ -101,7 +101,7 @@ public class Sprite extends Hitbox{
     }
     /**
      * Méthode qui modifie la position en y du Sprite. Elle conserve l'écart en y entre le Sprite et sa Hitbox
-     * @param posY un entier qui est la nouvelle position en y
+     * @param posY un double qui est la nouvelle position en y
      */
     @Override
     public void setPosY(double posY) {

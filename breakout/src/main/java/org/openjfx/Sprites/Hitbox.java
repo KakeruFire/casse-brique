@@ -17,11 +17,11 @@ import javafx.scene.paint.Color;
  */
 public class Hitbox{
     protected double posX, posY;//position en x et en y
-    protected int width, height;//largeur et hauteur du sprite
+    protected int width, height;//largeur et hauteur de la hitbox
 
     /**
      * Constructeur de la classe Hitbox. 
-     * Initialise tous les attributs d'instance de Sprite
+     * Initialise tous les attributs d'instance de Hitbox
      * 
      * @param posX sa position en x
      * @param posY sa position en y
@@ -35,56 +35,56 @@ public class Hitbox{
         this.height = height;
     }
     /**
-     * Méthode qui permet d'obtenir posX qui est la position en x
+     * Méthode qui permet d'obtenir posX qui est la position en x de la hitbox
      * @return posX
      */
     public double getPosX() {
         return posX;
     }
     /**
-     * Méthode qui permet d'obtenir posY qui est la position en y
+     * Méthode qui permet d'obtenir posY qui est la position en y de la hitbox
      * @return posY
      */
     public double getPosY() {
         return posY;
     }
     /**
-     * Méthode qui permet d'obtenir width qui est la largeur
+     * Méthode qui permet d'obtenir width qui est la largeur de la hitbox
      * @return width
      */
     public int getWidth() {
         return width;
     }
     /**
-     * Méthode qui permet d'obtenir height qui est la longueur
+     * Méthode qui permet d'obtenir height qui est la longueur de la hitbox
      * @return height
      */
     public int getHeight() {
         return height;
     }
     /**
-     * Méthode qui permet de modifier posX
+     * Méthode qui permet de modifier le champ posX
      * @param posX la nouvelle position en x
      */
     public void setPosX(double posX) {
         this.posX = posX;
     }
     /**
-     * Méthode qui permet de modifier posY
+     * Méthode qui permet de modifier le champ posY
      * @param posY la nouvelle position en y
      */
     public void setPosY(double posY) {
         this.posY = posY;
     }
     /**
-     * Méthode qui permet de modifier width
+     * Méthode qui permet de modifier le champ width
      * @param width la nouvelle largeur
      */
     public void setWidth(int width) {
         this.width = width;
     }
     /**
-     * Méthode qui permet de modifier height
+     * Méthode qui permet de modifier le champ height
      * @param height la nouvelle hauteur
      */
     public void setHeight(int height) {
@@ -93,7 +93,7 @@ public class Hitbox{
 
     /**
     * Méthode qui affiche la Hitbox selon ses attributs
-    * @param gc le GraphicsContext ou la hitbox sera affiché
+    * @param gc le GraphicsContext où la hitbox sera affiché
     * @param hexa un String qui est le code hexadécimal de la couleur de la Hitbox
     */
     public void drawHitbox(GraphicsContext gc, String hexa){
@@ -103,7 +103,7 @@ public class Hitbox{
     }
     /**
     * Méthode qui affiche la Hitbox selon ses attributs
-    * @param gc le GraphicsContext ou la hitbox sera affiché
+    * @param gc le GraphicsContext où la hitbox sera affiché
     */
     public void drawHitbox(GraphicsContext gc){
         gc.setFill(Color.RED);
@@ -111,7 +111,7 @@ public class Hitbox{
 
     }
     /**
-     * Méthode qui informe si this touche une autre hitbox.
+     * Méthode qui informe si this est en collision avec une autre hitbox.
      * @param hitbox la hitbox dont on veut savoir si elle est en contact avec this.
      * @return true si on la touche et false sinon.
      */
