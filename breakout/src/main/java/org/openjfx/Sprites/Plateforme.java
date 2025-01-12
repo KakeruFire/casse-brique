@@ -32,7 +32,7 @@ import javafx.scene.input.KeyEvent;
  * balle et la plateforme</li>
  * </ul>
  * 
- * @author Marc Younan
+ * @author Marc Younan et Elias Dai
  * @version 3.3
  */
 public class Plateforme extends BallCollider {

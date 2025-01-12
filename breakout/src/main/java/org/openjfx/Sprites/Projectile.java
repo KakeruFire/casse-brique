@@ -4,7 +4,22 @@ import java.util.ArrayList;
 
 import org.openjfx.gameHandler.BreakOut;
 
-
+/**
+ * La classe Projectile hérite de Sprite et permet de créer des projectiles
+ * 
+ * <h4>Voici les principales méthodes de la classe: </h4>
+ * <ul>
+ * <li><strong>draw(GraphicsContext gc)</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
+ * <li><strong>drawHitbox(GraphicsContext gc)</strong> :  Méthode qui affiche la hitbox du sprite selon ses attributs</li>
+ * <li><strong>add()</strong> :  Méthode qui ajoute le sprite dans group</li>
+ * <li><strong>kill()</strong> :  Méthode qui supprime le sprite de group</li>
+ * <li><strong>boolean isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
+ * <li><strong>boolean isCollide(Hitbox hitbox)</strong> :  Méthode qui test la collision entre this et une Hitbox</li>
+ * </ul>
+ * 
+ * @author Elias Dai
+ * @version 2.4
+ */
 public class Projectile extends Sprite {
     private int vx = 0;
     private int vy = 0;
@@ -36,9 +51,18 @@ public class Projectile extends Sprite {
     public static ArrayList<Projectile> getAllProjectile() {
         return allProjectile;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ speed qui est la vitesse du projectile
+     * @return la valeur de speed
+     */
     public int getSpeed() {
         return speed;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ angle qui est l'angle du projectile
+     * Cet angle est dans le sens horaire, 0 veut dire que le projectile se dirige à droite à l'horizontal
+     * @return la valeur de speed
+     */
     public int getAngle() {
         return angle;
     }
@@ -49,14 +73,19 @@ public class Projectile extends Sprite {
         this.angle = angle;
     }
 
-    // Méthode pour cloner le projectile
+    /**
+     * Méthode permettant de clôner le projectile
+     * @return le clône du projectile ayant appelé cette méthode qui est de type Projectile
+     */
     public Projectile cloneProjectile() {
         Projectile ret = new Projectile(this.posX, this.posY, this.width, this.height, this.speed, this.angle, "");
         ret.setImage(this.image);
         return ret;
     }
 
-    // Méthode de déplacement
+    /**
+     * Méthode permettant de faire bouger le projectile selon son angle
+     */
     public void move() {
         this.move(this.angle);
     }
@@ -84,7 +113,10 @@ public class Projectile extends Sprite {
         vy = (int) Math.round(vitesse * dy);
     }
 
-    // Détection si hors de l'écran
+    /**
+     * Méthode informant si le projectile est hors de l'écran
+     * @return true si c'est le cas, false sinon
+     */
     public boolean isOutOfScreen() {
         return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
                 || this.posY > BreakOut.getScreenHeight();
