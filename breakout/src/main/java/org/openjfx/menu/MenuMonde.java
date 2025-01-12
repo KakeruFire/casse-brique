@@ -53,6 +53,7 @@ public class MenuMonde extends Menu {
             }
         }
         if (worldBtns[3].isButtonClicked(mouseX, mouseY)) {
+            
             MultiJoueur.reset();
             BreakOut.setMultiplayer(true);
             BreakOut.setGameStarted(true);

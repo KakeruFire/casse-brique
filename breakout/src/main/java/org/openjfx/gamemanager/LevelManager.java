@@ -32,6 +32,8 @@ public class LevelManager {
         PauseManager.resumeGame(); // Reprend le jeu si une pause est en cours
         if(!BreakOut.isBossSpace()){
             int indexLvl = BreakOut.getCurrentLvl(); // Obtient l'indice du niveau actuel
+            
+            
             Sound.playMusicLvl(indexLvl); // Joue la musique du niveau
             BreakOut.getOst().resetMusic(); // Réinitialise la musique
 
