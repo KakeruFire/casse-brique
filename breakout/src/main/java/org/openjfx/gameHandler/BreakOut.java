@@ -39,7 +39,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import useless.BackgroundManager;
 
 public class BreakOut extends Application {
 
@@ -77,10 +76,6 @@ public class BreakOut extends Application {
     private static Balle balle;
     private static StartWithBalle startballe;
     private static int speedBall = 2;
-
-    // Initialisation des briques
-
-    private Brick[][] allBrick = Brick.getAllBrick();
 
     private static long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
