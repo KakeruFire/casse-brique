@@ -94,7 +94,7 @@ public class CollisionManager {
                             brick.dicrease();
 
                             //Augmentation de la progressBar
-                            if((MenuMonde.getInWichWorld() == 2 || BreakOut.isBossFight()) && !ff){
+                            if((MenuMonde.getInWichWorld() == 2 || BreakOut.isBossFight()) && !ff && !brick.isInvincible()){
                                 progress.incrementBricksBroken();
                             }
                             if (brick.getResistance() == 0) { // La brique est cassée
