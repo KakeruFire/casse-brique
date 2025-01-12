@@ -313,7 +313,9 @@ public class BreakOut extends Application {
                 if (multiplayer) {
                     MultiJoueur.getPlayer1().handleKeyPress(e, true);
                     MultiJoueur.getPlayer2().handleKeyPress(e, false);
-                } else {
+                } else if(isBossSpace()){
+                    BFPhase2.handlePause(e);
+                }else {
                     plateforme.handleKeyPressed(e);
                     if (!Balle.isStuck() && progress.isFull() && (MenuMonde.getInWichWorld() == 2 || bossFight)) {
                         finalFlash.cPressed(e, plateforme);

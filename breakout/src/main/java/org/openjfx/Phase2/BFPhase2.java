@@ -6,8 +6,10 @@ import java.util.Random;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.Sprites.Sprite;
 import org.openjfx.gameHandler.BreakOut;
+import org.openjfx.gamemanager.GameManager;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.KeyEvent;
 
 public class BFPhase2 {
     private static Projectile origin = new Projectile(-10, -68, 10, 10, 80, 270, "");
@@ -168,6 +170,16 @@ public class BFPhase2 {
                 fond.setImage("backgrounds/oven.jpg");
             }
             Shooter.shooter(gc);
+        }
+    }
+    /**
+     * Méthode permettant de déclencher la pause lors de la phase 2 quand on
+     * appuie sur la touche echap
+     * @param e de type KeyEvent la touche qui a été préssé.
+     */
+    public static void handlePause(KeyEvent e){
+        if(e != null && e.getCode() == javafx.scene.input.KeyCode.ESCAPE){
+            GameManager.pauseGame();
         }
     }
 }
