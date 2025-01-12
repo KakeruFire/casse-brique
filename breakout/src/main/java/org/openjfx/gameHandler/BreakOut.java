@@ -445,7 +445,7 @@ public class BreakOut extends Application {
 
     private static void drawScorebar(GraphicsContext gc) {
         if (!multiplayer){
-            sc.drawScorebar(gc, width, NbDeVies);
+            sc.drawScorebar(gc, width, NbDeVies, MenuMonde.getInWichWorld() != 3);
         }
         else scoreMulti.drawScores(gc, width);
     }
