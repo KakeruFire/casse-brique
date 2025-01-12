@@ -9,6 +9,7 @@ import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.StartWithBalle;
 import org.openjfx.gameHandler.BFPhase1;
 import org.openjfx.gameHandler.BreakOut;
+import org.openjfx.menu.MenuMonde;
 
 public class LevelManager {
     public static void reloadLevel(boolean lose) {
@@ -53,6 +54,9 @@ public class LevelManager {
                 balle.updatePosition(plateforme, false);
                 balle.replaceBall();
                 plateforme.reset();
+            }
+            if(MenuMonde.getInWichWorld() == 2){
+                BreakOut.getProgress().reset();
             }
         }else{
             BFPhase2.reset();
