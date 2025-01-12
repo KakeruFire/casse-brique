@@ -109,6 +109,26 @@ public class Sprite extends Hitbox{
         super.setPosY(posY);
         hitbox.posY = diff + posY;
     }
+    /**
+     * Méthode qui modifie la largeur du Sprite. Elle conserve l'écart en x entre le Sprite et sa Hitbox
+     * @param width un entier qui est la nouvelle largeur
+     */
+    @Override
+    public void setWidth(int width) {
+        super.setWidth(width);
+        int diff = width - this.hitbox.width;
+        this.hitbox.width += diff;
+    }
+    /**
+     * Méthode qui modifie la hauteur du Sprite. Elle conserve l'écart en y entre le Sprite et sa Hitbox
+     * @param height un entier qui est la nouvelle hauteur
+     */
+    @Override
+    public void setHeight(int height) {
+        super.setHeight(height);
+        int diff = width - this.hitbox.width;
+        this.hitbox.width += diff;
+    }
     
     /**
      * Méthode qui permet d'obtenir l'arrayList group de Sprite

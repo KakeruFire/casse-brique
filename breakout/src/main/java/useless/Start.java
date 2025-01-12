@@ -1,4 +1,4 @@
-package org.openjfx.Sprites;
+package useless;
 
 import javafx.scene.input.KeyEvent;
 

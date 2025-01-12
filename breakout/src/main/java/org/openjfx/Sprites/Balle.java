@@ -83,33 +83,54 @@ public class Balle extends AnimatedSprite {
      *                 la balle
      */
     public boolean changeTrajectory(BallCollider collider) {
+
         if (this.isCollide(collider)) {
+            //Si la balle arrive à la verticale
             if (this.vx == 0) {
-                if (this.isCollide(collider.getUp())) {
-                    this.vy = -Math.abs(this.vy);
-                } else if (this.isCollide(collider.getDown())) {
-                    this.vy = Math.abs(this.vy);
-                }
-                return true;
+                return colliderWithUpDown(collider);
+            }
+            //Si la balle arrive à l'horizontal:
+            if(this.vy == 0){
+                return collideWithSide(collider);
             }
             // Collision avec les côté
-            if (this.isCollide(collider.getLeft()) || this.isCollide(collider.getRight())) {
-                this.reverseVx();
-            } else {
-                // Collision avec les coins
-                if (this.isCollide(collider.getC1()) || this.isCollide(collider.getC2())
-                        || this.isCollide(collider.getC3()) || this.isCollide(collider.getC4())) {
-                    this.reverseVy();
-                    return true;
-                }
-                // Collision avec le haut et le bas
-                if (this.isCollide(collider.getUp()) || this.isCollide(collider.getDown())) {
-                    this.reverseVy();
-                }
+            if(!collideWithSide(collider)){
+                return colliderWithUpDown(collider);
+            }else {
                 return true;
             }
         }
         return false;
+    }
+    /**
+     * Méthode qui gère la collision avec les côté gauche et droit d'un ballCollider
+     * @param collider le ballCollider avec qui la balle rentre en collision
+     * @return true si la collision a lieu, false sinon
+     */
+    private boolean collideWithSide(BallCollider collider){
+        if (this.isCollide(collider.getLeft())) {
+            this.vx = -Math.abs(this.vx);
+            return true;
+        } else if (this.isCollide(collider.getRight())) {
+            this.vx = Math.abs(this.vx);
+            return true;
+        }
+        return false;
+    }
+    /**
+     * Méthode qui gère la collision avec les côté haut et bas d'un ballCollider
+     * @param collider le ballCollider avec qui la balle rentre en collision
+     * @return true si la collision a lieu, false sinon
+     */
+    private boolean colliderWithUpDown(BallCollider collider){
+        // Collision avec le haut et le bas
+        if (this.isCollide(collider.getUp())) {
+            this.vy = -Math.abs(this.vy);
+            return true;
+        } else if (this.isCollide(collider.getDown())) {
+            this.vy = Math.abs(this.vy);
+            return true;
+        }return false;
     }
 
     /**

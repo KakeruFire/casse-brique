@@ -77,10 +77,6 @@ public class BreakOut extends Application {
     private static StartWithBalle startballe;
     private static int speedBall = 2;
 
-    // Initialisation des briques
-
-    private Brick[][] allBrick = Brick.getAllBrick();
-
     private static long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
     // Initialisation des attaques spéciales
