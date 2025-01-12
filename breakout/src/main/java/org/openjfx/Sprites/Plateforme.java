@@ -39,14 +39,27 @@ public class Plateforme extends BallCollider {
 
     private static final int Pwidth = 100;
     private static final int Pheight = 15;
-    protected static int speed = BreakOut.getSpeedBall() * 2;
-    private boolean keyLeft = false;
-    private boolean keyRight = false;
+    protected static int speed = BreakOut.getSpeedBall() * 2; //La vitesse de la plateforme
+    private boolean keyLeft = false; //Si la touche droite a été préssé
+    private boolean keyRight = false; //Si la touche gauche a été préssé
 
+    /**
+     * Constructeur de la classe Plateforme qui permet d'initialiser les principaux attributs de la classe
+     * @param posX la position en x de la plateforme
+     * @param posY la position en y de la plateforme
+     * @param imageName le chemin vers l'image de la plateforme
+     */
     public Plateforme(int posX, int posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
     }
-
+    /**
+     * Constructeur de la classe Plateforme qui permet d'initialiser les principaux attributs de la classe
+     * @param posX la position en x de la plateforme
+     * @param posY la position en y de la plateforme
+     * @param pwidht la largeur de la plateforme
+     * @param pheight la hauteur de la plateforme
+     * @param imageName le chemin vers l'image de la plateforme
+     */
     public Plateforme(int posX, int posY, int pwidth, int pheight, String imageName) {
         super(posX, posY, pwidth, pheight, imageName);
     }
@@ -217,7 +230,7 @@ public class Plateforme extends BallCollider {
     }
 
     /**
-     * Gère la collision entre la balle et la plateforme
+     * Méthode qui gère la collision entre la balle et la plateforme
      * 
      * @param balle La balle à vérifier.
      */
@@ -225,9 +238,10 @@ public class Plateforme extends BallCollider {
         double b = balle.getPosX();
 
         double partieGauche = this.posX;
-        double milieu = this.posX + this.width / 3;
-        double partieDroite = this.posX + (2 * this.width) / 3;
+        double milieu = this.posX + this.width / 3 + this.width/10;
+        double partieDroite = this.posX + (2 * this.width) / 3 - this.width/10;
 
+        //Quand la balle touche la droite ou le bas de la plateforme
         if ((balle.isCollide(this.right) || balle.isCollide(this.down))) {
             if (keyRight) {
                 balle.setVx(speed);
@@ -240,7 +254,8 @@ public class Plateforme extends BallCollider {
             }
 
             return;
-        } else if ((balle.isCollide(this.left) || balle.isCollide(this.down))) {
+        } //Quand la balle touche la droite ou le bas de la plateforme
+        else if ((balle.isCollide(this.left) || balle.isCollide(this.down))) {
             if (keyLeft) {
                 balle.setVx(-Math.abs(speed));
             } else {
@@ -248,10 +263,11 @@ public class Plateforme extends BallCollider {
             }
             return;
         }
+        //Quand la balle touche le haut de la plateforme
         if (balle.isCollide(this.up)) {
             if (b >= partieGauche && b <= milieu) {
                 balle.reboundHorizontalGauche();
-            } else if (b >= partieGauche && b > partieDroite) {
+            } else if (b > partieDroite) {
                 balle.reboundHorizontalDroite();
             } else if (b >= milieu && b <= partieDroite) {
                 balle.reboundMilieu();
