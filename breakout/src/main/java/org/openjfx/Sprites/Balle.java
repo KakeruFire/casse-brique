@@ -83,6 +83,7 @@ public class Balle extends AnimatedSprite {
      *                 la balle
      */
     public boolean changeTrajectory(BallCollider collider) {
+        //TODO améliorer la collision avec les coins
         if (this.isCollide(collider)) {
             //Si la balle arrive à la verticale
             if (this.vx == 0) {
