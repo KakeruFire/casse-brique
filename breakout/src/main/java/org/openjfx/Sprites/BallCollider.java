@@ -19,7 +19,7 @@ import javafx.scene.canvas.GraphicsContext;
  */
 public abstract class BallCollider extends Sprite {
 
-    protected static final int lRWidth = 10;
+    protected static final int lRWidth = 3;
     protected static final int lRHeight = 3;
 
     // Hitboxs du ballCollider
@@ -53,26 +53,22 @@ public abstract class BallCollider extends Sprite {
      * Méthode qui permet d'initialiser les hitboxs du ballcollider
      */
     public void initHitboxes() {
-        
-        // réglages des dimensions:
-        int w = Math.max(lRWidth, this.width / 4);
-        int h = Math.max(lRHeight, this.height / 4);
 
-        int cWidth = w / 2;
+        int cWidth = lRWidth / 2;
         double c = (this.posX + this.width) - cWidth;
-        double d = (this.posY + this.height) - h;
+        double d = (this.posY + this.height) - lRHeight;
 
         // Hitboxs du ballCollider:
-        up = new Hitbox(this.posX, this.posY, this.width, h);
-        down = new Hitbox(this.posX, this.posY + this.height - h, this.width,h);
+        up = new Hitbox(this.posX, this.posY, this.width, lRHeight);
+        down = new Hitbox(this.posX, this.posY + this.height - lRHeight, this.width,lRHeight);
 
-        left = new Hitbox(this.posX, this.posY + h, w, this.height - 2 * h);
-        right = new Hitbox(this.posX + (this.width - w), this.posY + h, w, this.height - 2 * h);
+        left = new Hitbox(this.posX, this.posY + lRHeight, lRWidth, this.height - 2 * lRHeight);
+        right = new Hitbox(this.posX + (this.width - lRWidth), this.posY + lRHeight, lRWidth, this.height - 2 * lRHeight);
 
-        c1 = new Hitbox(this.posX, this.posY, cWidth, h);
-        c2 = new Hitbox(c, this.posY, cWidth, h);
-        c3 = new Hitbox(this.posX, d, cWidth, h);
-        c4 = new Hitbox(c, d, cWidth, h);
+        c1 = new Hitbox(this.posX, this.posY, cWidth, lRHeight);
+        c2 = new Hitbox(c, this.posY, cWidth, lRHeight);
+        c3 = new Hitbox(this.posX, d, cWidth, lRHeight);
+        c4 = new Hitbox(c, d, cWidth, lRHeight);
     }
 
     /**
