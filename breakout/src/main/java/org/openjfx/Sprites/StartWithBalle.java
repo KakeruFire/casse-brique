@@ -16,7 +16,7 @@ import javafx.scene.input.KeyEvent;
  * </p>
  * @author Ibrir Mohamed
  */
-public class StartWithBalle extends Start {
+public class StartWithBalle{
     static Sound effect = new Sound();
     /**
      * Indicateur statique pour suivre l'état de mouvement de la balle.
@@ -30,7 +30,6 @@ public class StartWithBalle extends Start {
      * @param event l'événement de la touche appuyée
      * @return {@code true} si la barre d'espace a été pressée, {@code false} sinon
      */
-    @Override
     public boolean isKeyPressed(KeyEvent event) {
         return event != null && event.getCode() == javafx.scene.input.KeyCode.SPACE;
     }
@@ -40,7 +39,6 @@ public class StartWithBalle extends Start {
      *
      * @param event l'événement de la touche appuyée
      */
-    @Override
     public void startBall(KeyEvent event) {
         if (isKeyPressed(event) && !isMoving) {
             effect.playSound(0);
