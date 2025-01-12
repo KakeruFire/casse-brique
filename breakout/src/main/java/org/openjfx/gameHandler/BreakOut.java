@@ -321,7 +321,6 @@ public class BreakOut extends Application {
                     plateforme.handleKeyPressed(e);
                     if (!Balle.isStuck() && progress.isFull() && (MenuMonde.getInWichWorld() == 2 || bossFight)) {
                         finalFlash.cPressed(e, plateforme);
-                        progress.reset();
                     }
                 }
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu

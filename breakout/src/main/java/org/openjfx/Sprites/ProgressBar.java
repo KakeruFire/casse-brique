@@ -13,7 +13,7 @@ import javafx.scene.paint.Color;
 public class ProgressBar {
     
     private int bricksBroken;    // Compte des briques cassées
-    private final int REQUIERED_BRICKS = 2;  // Nombre de briques nécessaires pour remplir la jauge
+    private final int REQUIERED_BRICKS = 20;  // Nombre de briques nécessaires pour remplir la jauge
     private boolean isFull;      // Indique si la jauge est pleine
 
     /**

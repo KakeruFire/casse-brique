@@ -217,6 +217,7 @@ public class FinalFlash extends AnimatedSprite {
                 this.startPos = (int) plateforme.getPosX();
                 this.resetCutInPos();
                 BreakOut.getEffect().playSound(4);
+                BreakOut.getProgress().reset();
             }
         }
     }
