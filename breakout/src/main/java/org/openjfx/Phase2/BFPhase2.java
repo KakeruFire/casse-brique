@@ -9,6 +9,7 @@ import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.gamemanager.GameManager;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Menu;
 import javafx.scene.input.KeyEvent;
 
 public class BFPhase2 {
@@ -180,6 +181,8 @@ public class BFPhase2 {
     public static void handlePause(KeyEvent e){
         if(e != null && e.getCode() == javafx.scene.input.KeyCode.ESCAPE){
             GameManager.pauseGame();
+            BreakOut.setInWhichMenu(6);
+            BreakOut.setInMenu(true);
         }
     }
 }
