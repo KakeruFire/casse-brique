@@ -401,7 +401,6 @@ public class BreakOut extends Application {
                 }
                 if (!multiplayer) {
                     plateforme.draw(gc);
-                    plateforme.drawH(gc);
                 }
             }
             if (!bossSpace || !multiplayer) {
