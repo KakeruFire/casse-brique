@@ -320,7 +320,7 @@ public class BreakOut extends Application {
                     MultiJoueur.getPlayer2().handleKeyPress(e, false);
                 } else {
                     plateforme.handleKeyPressed(e);
-                    if (!Balle.isStuck() && progress.isFull() && (MenuMonde.getInWichWorld() == 2 || bossFight)) {
+                    if (!Balle.isStuck() && progress.isFull() && (MenuMonde.getInWhichWorld() == 2 || bossFight)) {
                         finalFlash.cPressed(e, plateforme);
                         progress.reset();
                     }
@@ -373,7 +373,7 @@ public class BreakOut extends Application {
 
             loop++;
 
-            if ((MenuMonde.getInWichWorld() == 2 || bossFight) && !isPaused) {
+            if ((MenuMonde.getInWhichWorld() == 2 || bossFight) && !isPaused) {
                 finalFlash.finalFlash();
                 if (finalFlash.isFinish()) {
                     balle.updatePosition(plateforme, false);
@@ -419,7 +419,7 @@ public class BreakOut extends Application {
             }
             drawScorebar(gc);
             MenuPause.drawPauseButton(gc, width - 30, 10);
-            if(MenuMonde.getInWichWorld() == 2 || bossFight){
+            if(MenuMonde.getInWhichWorld() == 2 || bossFight){
                 progress.draw(gc);
             }
             if (isPaused) {

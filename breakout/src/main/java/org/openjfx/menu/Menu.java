@@ -61,6 +61,35 @@ public abstract class Menu {
     protected static int gapX = 20; // Espace entre les colonnes
     protected static int gapY = 15; // Espace entre les lignes
 
+    public enum MenuType{
+        MAIN_MENU(0),
+        WORLD_MENU(1),
+        //LVL_WORLD1_MENU(2),
+        //LVL_WORLD2_MENU(3),
+        BOSSFIGHT_MENU(4),
+        GAMEOVER_MENU(5),
+        PAUSE_MENU(6);
+
+        private final int indexMenu;
+
+        MenuType(int index){
+            this.indexMenu = index;
+        }
+
+        public int getIndex(){
+            return indexMenu;
+        }
+
+        public static MenuType fromIndex(int indexMenu) {
+            for (MenuType type : values()) {
+                if (type.getIndex() == indexMenu) {
+                    return type;
+                }
+            }
+            throw new IllegalArgumentException("Index de menu invalide : " + indexMenu);
+        }
+    }
+
     /**
      * Gère le clic sur le bouton de retour pour naviguer dans les menus.
      * 
@@ -69,22 +98,13 @@ public abstract class Menu {
      */
     public static void handleRetourClick(double mouseX, double mouseY) {
         if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            System.out.println(".");
-            if (BreakOut.getInWhichMenu() == 1) {
-                BreakOut.setInWhichMenu(0);
-                return;
-            }
-            switch (MenuMonde.getInWichWorld()) {
-                case 1:
-                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+            MenuType currentMenu = MenuType.fromIndex(BreakOut.getInWhichMenu());
+            switch (currentMenu) {
+                case WORLD_MENU:
+                    BreakOut.setInWhichMenu(MenuType.MAIN_MENU.getIndex());
                     break;
-                case 2:
-                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
-                    break;
-                case 3:
-                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 2);
                 default:
-                    BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
+                    BreakOut.setInWhichMenu(MenuType.WORLD_MENU.getIndex());
                     break;
             }
         }

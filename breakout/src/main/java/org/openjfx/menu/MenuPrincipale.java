@@ -19,7 +19,7 @@ public class MenuPrincipale extends Menu {
      */
     public static void handleMenuPrinc(double mouseX, double mouseY) {
         if (btnPlay.isButtonClicked(mouseX, mouseY)) {
-            BreakOut.setInWhichMenu(1);
+            BreakOut.setInWhichMenu(Menu.MenuType.WORLD_MENU.getIndex());
             BreakOut.setGameStarted(false);
             BreakOut.setInMenu(true);
         } else if (btnQuit.isButtonClicked(mouseX, mouseY)) {
