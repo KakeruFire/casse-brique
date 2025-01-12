@@ -377,7 +377,8 @@ public class Shooter {
             gc.setFont(new Font("comic sans", 25));
             gc.fillText("You're cook 💀🙏", BreakOut.getScreenWidth() / 3 + 100, BreakOut.getScreenHeight() / 2);
             gc.setFill(Color.web("#59CB1C"));
-            gc.fillText("Blud really think is gonna make it 🤣🗿 \n thoses who know 💀", BreakOut.getScreenWidth() / 3 + 200,
+            gc.fillText("Blud really think is gonna make it 🤣🗿 \n thoses who know 💀",
+                    BreakOut.getScreenWidth() / 3 + 200,
                     BreakOut.getScreenHeight() / 2 + 200);
 
             if (!BreakOut.getIsPaused()) {
