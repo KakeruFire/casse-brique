@@ -358,8 +358,7 @@ public class BFPhase1 {
                 
                 if (bricks[i][j] != null && !bricks[i][j].isDead()) {
                     // Affichage de l'image de la brique
-                    gc.drawImage(bricks[i][j].getImage(), bricks[i][j].getPosX(), bricks[i][j].getPosY(), Brick.getBrickWidth(), Brick.getBrickHeight());
-                    //bricks[i][j].drawH(gc);
+                    bricks[i][j].draw(gc);
                 }
             }
         }
