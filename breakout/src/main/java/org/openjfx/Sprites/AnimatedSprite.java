@@ -6,8 +6,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
 /**
- * Classe qui hérite de Sprite et qui permet de créer des sprites animé.
- * Cette classe hérite de Sprite.
+ * La classe AnimatedSprite hérite de Sprite et permet de créer des sprites animé.
  * 
  * <h4>Voici les principales méthodes de la classe:</h4>
  * 
@@ -23,14 +22,14 @@ import javafx.scene.image.Image;
  * 
  */
 public class AnimatedSprite extends Sprite{
-    private Image[] frames;
-    private int fps;
-    private int currentFrame = 0;
+    private Image[] frames; //Les images qui composent l'animation
+    private int fps; //Le nombre de fps de l'animation
+    private int currentFrame = 0; //la frame courante
 
     /**
      * Constructeur de la classe AnimatedSprite
-     * Il initialise tous les attributs de Sprite et de la classe
-     * @param posX
+     * Il initialise tous les attributs de la classe
+     * 
      * @param posX La position en X du Sprite
      * @param posY La position en Y du Sprite
      * @param width La longueur du Sprite
@@ -41,7 +40,7 @@ public class AnimatedSprite extends Sprite{
      * @param nbImages le nombre d'images que va contenir l'animation
      * @param hitbox la hitbox du Sprite
      */
-    public AnimatedSprite(int posX, int posY, int width, int height, String imagesPath, String extension, int fps, int nbImages, Hitbox hitbox){
+    public AnimatedSprite(double posX, double posY, int width, int height, String imagesPath, String extension, int fps, int nbImages, Hitbox hitbox){
         super(posX, posY, width, height, hitbox);
         this.fps = fps;
         setFrames(imagesPath, extension, nbImages);
@@ -60,7 +59,7 @@ public class AnimatedSprite extends Sprite{
      * @param fps le nombre de fps de l'animation
      * @param nbImages le nombre d'images que va contenir l'animation
      */
-    public AnimatedSprite(int posX, int posY, int width, int height, String imagesPath, String extension, int fps, int nbImages){
+    public AnimatedSprite(double posX, double posY, int width, int height, String imagesPath, String extension, int fps, int nbImages){
         this(posX, posY, width, height, imagesPath, extension, fps, nbImages, null);
     } 
     /**
@@ -129,11 +128,11 @@ public class AnimatedSprite extends Sprite{
             this.currentFrame = 0;
         }
     }
-    @Override
     /**
      * Méthode qui déssine l'image de la frame courante si elle existe
      * @param gc le GraphicsContext ou sera déssiné le sprite
      */
+    @Override
     public void draw(GraphicsContext gc){
         super.draw(gc);
     }
