@@ -45,14 +45,14 @@ Voici les fonctionnalités principales du jeu :
         - Une fois passer à la dernière étape, le joueur a pour objectif de détruire un gâteau démoniaque qui envoie des tirs de laser et des projectiles sur lui, il doit pouvoir le viser pour l'affaiblir jusqu'à ce que le gâteau n'ait plus de vie.
 
 #### Mode Multi-Joueur :
-      - Le mode de jeu multi-Joueur permet à 2 joueurs de s'affronter l'un contre l'autre tandis qu'un chronomètre de 5 minutes est déclenché.
+        - Le mode de jeu multi-Joueur permet à 2 joueurs de s'affronter l'un contre l'autre tandis qu'un chronomètre de 5 minutes est déclenché.
 
-      - Le joueur 1 qui déplace sa plateforme a l'aide des touches haut et bas du clavier, a pour but de détruire les briques bleues de son adversaire tandis que le joueur 2 qui bouge sa plateforme vers le haut avec la touche S et vers le bas avec la touche Z doit détruire les briques rouges.
+        - Le joueur 1 qui déplace sa plateforme a l'aide des touches haut et bas du clavier, a pour but de détruire les briques bleues de son adversaire tandis que le joueur 2 qui bouge sa plateforme vers le haut avec la touche S et vers le bas avec la touche Z doit détruire les briques rouges.
 
-      - Deux cas de figure mettent fin à la partie :
+        - Deux cas de figure mettent fin à la partie :
 
-        1. Un des 2 joueurs a cassé toutes les briques du deuxième joueur avant la fin du chrono, il gagne la partie et le menu de victoire est affiché.
-        2. Le temps du chrono s'est écoulé, le joueur ayant cassé le plus de brique remporte la partie, dans le cas d'une égalité aucun des deux joueurs n'a gagne un rematch est proposer dans le menu.
+          1. Un des 2 joueurs a cassé toutes les briques du deuxième joueur avant la fin du chrono, il gagne la partie et le menu de victoire est affiché.
+          2. Le temps du chrono s'est écoulé, le joueur ayant cassé le plus de brique remporte la partie, dans le cas d'une égalité aucun des deux joueurs n'a gagne un rematch est proposer dans le menu.
 
 ### Fonctionnalités implémentées pour une expérience de jeu inoubliable :
   1. Musique immersive : Des musiques personnalisées sont intégrées, adaptées aux différents niveaux de jeu et aux menus.
