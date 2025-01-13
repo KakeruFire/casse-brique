@@ -243,8 +243,8 @@ public class Plateforme extends BallCollider {
         double b = balle.getPosX();
 
         double partieGauche = this.posX;
-        double milieu = this.posX + this.width / 3 + this.width/10;
-        double partieDroite = this.posX + (2 * this.width) / 3 - this.width/10;
+        double milieu = this.posX + this.width / 3 + this.width / 10;
+        double partieDroite = this.posX + (2 * this.width) / 3 - this.width / 10;
 
         boolean collisionDroite = balle.isCollide(this.right);
         boolean collisionGauche = balle.isCollide(this.left);
@@ -265,21 +265,22 @@ public class Plateforme extends BallCollider {
             return;
         } else if (collisionGauche || collisionBas) {
 
-        } //Quand la balle touche la droite ou le bas de la plateforme
+        } // Quand la balle touche la droite ou le bas de la plateforme
         else if ((balle.isCollide(this.left) || balle.isCollide(this.down))) {
             if (keyLeft) {
-            return;
-        }
-
-        if (collisionHaut) {
-            if (b >= partieGauche && b <= milieu) {
-                balle.reboundHorizontalGauche();
-            } else if (b > partieDroite) {
-                balle.reboundHorizontalDroite();
-            } else if (b >= milieu && b <= partieDroite) {
-                balle.reboundMilieu();
+                return;
             }
-        }
 
+            if (collisionHaut) {
+                if (b >= partieGauche && b <= milieu) {
+                    balle.reboundHorizontalGauche();
+                } else if (b > partieDroite) {
+                    balle.reboundHorizontalDroite();
+                } else if (b >= milieu && b <= partieDroite) {
+                    balle.reboundMilieu();
+                }
+            }
+
+        }
     }
 }

@@ -123,6 +123,7 @@ public class Boss extends BallCollider {
      * NB: impossible de mettre ses points de vie à une valeur négative
      */
     public void decrementHp(){
+    }
 
     public void reset() {
         this.invincible = true;
