@@ -5,6 +5,24 @@ import org.openjfx.Sprites.Sprite;
 
 import javafx.scene.canvas.GraphicsContext;
 
+/**
+* La classe Joueur représente le joueur de la phase 2 du combat de boss
+* 
+* <h4>Voici les principales méthodes de la classe: </h4>
+* <ul>
+* <li><strong>getShooted(long loop)</strong> : Méthode a utiliser si le joueur s'est fait toucher
+* Elle permet de le rendre invincible temporairement</li>
+* <li><strong>reset()</strong> : Méthode qui permet de rénitialiser les attributs de player à leur état
+* initiaux</li>
+* <li><strong>resetInvincibility(long loop)</strong> : Méthode qui si le joueur est invincible, de le rendre vincible après le délai
+* d'invincibilité</li>
+* <li><strong>draw(GraphicsContext gc, long loop)</strong> : Méthode permettant d'afficher le joueur, si il est invincible, il va
+* clignoter</li>
+* </ul>
+* 
+* @author Elias Dai
+* @version 1.1
+*/
 public class Player extends Sprite {
 
     private static final int playerDim = 50; // Dimension du joueur
@@ -21,23 +39,37 @@ public class Player extends Sprite {
         super(0, 0, playerDim, playerDim, "cake.png",
                 new Hitbox(playerDim / 2, playerDim / 2, playerDim / 4, playerDim / 4));
     }
-
+     /**
+     * Méthode pour obtenir le champ invincible qui informe de 
+     * si le joueur est invincible ou non
+     * 
+     * @return un booléen qui est la valeur de invincible
+     */
     public boolean isInvincible() {
         return invincible;
     }
-
+    /**
+     * Méthode qui permet de modifier le champ invincible
+     * @param invincible un booléen qui sera le nouveau invincible
+     */
     public void setInvincible(boolean invincible) {
         this.invincible = invincible;
     }
-
+    /**
+     * Méthode pour obtenir le champ playerDim qui est la dimension
+     * du joueur
+     * 
+     * @return un entier qui est la valeur de playerDim
+     */
     public static int getPlayerdim() {
         return playerDim;
     }
 
     /**
      * Méthode a utiliser si le joueur s'est fait toucher
+     * Elle permet de le rendre invincible temporairement
      * 
-     * @param loop
+     * @param loop le tour de boucle actuel
      */
     public void getShooted(long loop) {
         this.loopStop = loop + invincibilityDuration;
@@ -53,14 +85,13 @@ public class Player extends Sprite {
         this.loopStart = 0;
         this.loopStop = 0;
         this.invincible = false;
-
     }
 
     /**
      * Méthode qui si le joueur est invincible, de le rendre vincible après le délai
      * d'invincibilité
      * 
-     * @param loop
+     * @param loop le tour de boucle actuel
      */
     public void resetInvincibility(long loop) {
         if (this.invincible) {
@@ -75,8 +106,8 @@ public class Player extends Sprite {
      * Méthode permettant d'afficher le joueur, si il est invincible, il va
      * clignoter
      * 
-     * @param gc
-     * @param loop
+     * @param gc le GraphicsContext ou le joueur sera affiché
+     * @param loop le tour de boucle actuel
      */
     public void draw(GraphicsContext gc, long loop) {
         if (this.invincible) {

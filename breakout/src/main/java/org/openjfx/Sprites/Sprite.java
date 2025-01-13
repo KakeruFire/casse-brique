@@ -8,21 +8,21 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 
 /**
-     * La classe Sprite représente un Sprite du jeu et elle hérite de hitbox car un Sprite est une 'boîte'.
-     * Ne pas confondre Sprite et Hitbox bien que ces classes aient les même attribus
-     * 
-     * <h4>Voici les principales méthodes de la classe: </h4>
-     * <ul>
-     * <li><strong>draw(GraphicsContext gc)</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
-     * <li><strong>drawHitbox(GraphicsContext gc)</strong> :  Méthode qui affiche la hitbox du sprite selon ses attributs</li>
-     * <li><strong>add()</strong> :  Méthode qui ajoute le sprite dans group</li>
-     * <li><strong>kill()</strong> :  Méthode qui supprime le sprite de group</li>
-     * <li><strong>boolean isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
-     * <li><strong>boolean isCollide(Hitbox hitbox)</strong> :  Méthode qui test la collision entre this et une Hitbox</li>
-     * </ul>
-     * 
-     * @author Elias Dai
-     * @version 2.4
+* La classe Sprite représente un Sprite du jeu et elle hérite de hitbox car un Sprite est une 'boîte'.
+* Ne pas confondre Sprite et Hitbox bien que ces classes aient les même attribus
+* 
+* <h4>Voici les principales méthodes de la classe: </h4>
+* <ul>
+* <li><strong>draw(GraphicsContext gc)</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
+* <li><strong>drawHitbox(GraphicsContext gc)</strong> :  Méthode qui affiche la hitbox du sprite selon ses attributs</li>
+* <li><strong>add()</strong> :  Méthode qui ajoute le sprite dans group</li>
+* <li><strong>kill()</strong> :  Méthode qui supprime le sprite de group</li>
+* <li><strong>boolean isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
+* <li><strong>boolean isCollide(Hitbox hitbox)</strong> :  Méthode qui test la collision entre this et une Hitbox</li>
+* </ul>
+* 
+* @author Elias Dai
+* @version 2.4
 */
 
 public class Sprite extends Hitbox{

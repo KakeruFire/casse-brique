@@ -15,7 +15,7 @@ import javafx.scene.canvas.GraphicsContext;
  * </ul>
  * 
  * @author Elias Dai
- * @version 1.5
+ * @version 1.6
  */
 public abstract class BallCollider extends Sprite {
 
