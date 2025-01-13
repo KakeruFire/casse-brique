@@ -68,8 +68,7 @@ public abstract class Menu {
      * @param mouseY La position Y du clic de la souris.
      */
     public static void handleRetourClick(double mouseX, double mouseY) {
-        if (btnRetour.isButtonClicked(mouseX, mouseY)) {
-            System.out.println(".");
+        btnRetour.action(mouseX, mouseY, () -> {
             if (BreakOut.getInWhichMenu() == 1) {
                 BreakOut.setInWhichMenu(0);
                 return;
@@ -87,7 +86,7 @@ public abstract class Menu {
                     BreakOut.setInWhichMenu(BreakOut.getInWhichMenu() - 1);
                     break;
             }
-        }
+        });
     }
 
     /**

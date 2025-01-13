@@ -66,6 +66,8 @@ public class Sound {
         tracks.add("src/main/resources/org/openjfx/audio/ost/08 - Separation.mp3");// 7
         tracks.add("src/main/resources/org/openjfx/audio/ost/09 - Period ('P4D'ver.).mp3");// 8
         tracks.add("src/main/resources/org/openjfx/audio/ost/10 - Colorful World.mp3");// 9
+        tracks.add("src/main/resources/org/openjfx/audio/ost/11 - Trial.mp3");// 10
+        tracks.add("src/main/resources/org/openjfx/audio/ost/12 - Torna.mp3");// 11
 
         // Ajouter des bruitages si nécessaire
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.mp3");// 0

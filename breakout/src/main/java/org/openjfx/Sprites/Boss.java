@@ -23,26 +23,30 @@ import javafx.scene.paint.Color;
  * </ul>
  * 
  * @author Elias Dai
- * @version 1.2
+ * @version 1.4
  */
 public class Boss extends BallCollider {
 
     protected int hp = 50; // Point de vie du boss
     protected int hpMax = 50; // Point de vie max du boss
-    private boolean invincible;
+    private boolean invincible; // Indique si le boss est invincible ou non
     private boolean dead = false; // si le boss a été tué
 
     // Coordonnées et dimension du boss
-    private static final int posY = 50;
-    private static final int width = 379 / 2;
-    private static final int posX = BreakOut.getScreenWidth() / 2 - width / 2;
-    private static final int height = 489 / 2;
+    private static final int POSY = 50;
+    private static final int WIDTH = 379 / 2;
+    private static final int POSX = BreakOut.getScreenWidth() / 2 - WIDTH / 2;
+    private static final int HEIGHT = 489 / 2;
 
-    private static final int bh = 10; // hauteur de bottom, si on l'augmente le final flash met plus de dégât au boss
-    private Hitbox bottom = new Hitbox(posX, posY + height - bh, width, bh);// Hitbox pour le final flash
+    private static final int BH = 10; // hauteur de bottom, si on l'augmente le final flash met plus de dégât au boss
+    private Hitbox bottom = new Hitbox(POSX, POSY + HEIGHT - BH, WIDTH, BH);// Hitbox pour le final flash
 
+    /**
+     * Constructeur de la classe Boss qui permet d'initialiser
+     * les principaux attributs de la classe
+     */
     public Boss() {
-        super(posX, posY, width, height, "boss.png");
+        super(POSX, POSY, WIDTH, HEIGHT, "boss.png");
         this.invincible = true;
     }
 
@@ -96,17 +100,6 @@ public class Boss extends BallCollider {
     }
 
     /**
-     * Méthode qui permet de diminuer les points de vie de 1 point
-     * NB: impossible de mettre ses points de vie à une valeur négative
-     */
-    public void decrementHp() {
-        this.hp--;
-        if (this.hp <= 0) {
-            this.hp = 0;
-        }
-    }
-
-    /**
      * Méthode qui permet de modifier le champ invincible qui permet de rendre le
      * boss invincible
      * 
@@ -126,18 +119,12 @@ public class Boss extends BallCollider {
     }
 
     /**
-     * Méthode qui permet de rénitialiser les points de vie du boss
+     * Méthode qui permet de diminuer les points de vie de 1 point
+     * NB: impossible de mettre ses points de vie à une valeur négative
      */
-    public void resetHp() {
-        this.hp = this.hpMax;
-    }
+    public void decrementHp(){
 
-    /**
-     * Méthode qui permet de rénitialiser les points de vie du boss et son
-     * invincibilité
-     */
     public void reset() {
-        resetHp();
         this.invincible = true;
     }
 
@@ -173,10 +160,6 @@ public class Boss extends BallCollider {
         down.drawHitbox(gc, "#38F000");
         left.drawHitbox(gc, "#0060F0");
         right.drawHitbox(gc, "#F642FF");
-        // c1.drawHitbox(gc, "#800AC2");
-        // c2.drawHitbox(gc, "#800AC2");
-        // c3.drawHitbox(gc, "#800AC2");
-        // c4.drawHitbox(gc, "#800AC2");
         // bottom.drawHitbox(gc, "#ffff");
     }
 

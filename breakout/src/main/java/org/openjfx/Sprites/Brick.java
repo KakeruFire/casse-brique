@@ -57,8 +57,8 @@ public class Brick extends BallCollider {
                                                                                                  // les
                                                                                                  // briques
 
-    // Attribut d'instance
-    protected int resistance;
+    // Attribut d'instance :
+    protected int resistance; //Résistance de la brique
     // Rendre la brique invicible pendant une fraction de seconde pour éviter un
     // soucis de collision:
     protected boolean invincible;// Si la brique est invincible ou non
@@ -132,7 +132,8 @@ public class Brick extends BallCollider {
 
     // Invincibilité
     /**
-     * Méthode qui permet d'obtenir le champ loopStart
+     * Méthode qui permet d'obtenir le champ loopStart qui est le tour
+     * de boucle ou la brique a commencé à être invincible
      * 
      * @return un entier qui est la valeur de loopStart
      */
@@ -142,6 +143,7 @@ public class Brick extends BallCollider {
 
     /**
      * Méthode qui permet d'obtenir le champ loopStop
+     * qui est le tour de boucle ou la brique redevindra vincible
      * 
      * @return un entier qui est la valeur de loopStop
      */
@@ -151,6 +153,7 @@ public class Brick extends BallCollider {
 
     /**
      * Méthode qui permet d'obtenir le champ invincible
+     * qui indique si la brique est invincible ou non
      * 
      * @return un booléen qui est la valeur de invincible
      */
@@ -161,7 +164,7 @@ public class Brick extends BallCollider {
     /**
      * Méthode qui change le champ invicible selon b
      * 
-     * @param b un booléen
+     * @param b un booléen qui sera la nouvelle valeur de invincible
      */
     public void setInvincible(boolean b) {
         this.invincible = b;
@@ -233,7 +236,7 @@ public class Brick extends BallCollider {
         Levels.generate(i);
     }
 
-    /*
+    /**
      * affiche toutes les briques du tableau de brique allBrick
      * 
      * @param gc de type GraphicsContext qui permet de savoir sur quel

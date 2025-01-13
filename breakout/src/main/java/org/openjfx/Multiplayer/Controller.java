@@ -197,8 +197,6 @@ public class Controller extends Plateforme {
                 || balle.isCollide(this.getDown()) && balle.isCollide(this.getLeft())
                 || balle.isCollide(this.getDown()) && balle.isCollide(this.getRight())
                 || balle.isCollide(this.getLeft())
-                || balle.isCollide(this.getLeft())
-                || balle.isCollide(this.getRight())
                 || balle.isCollide(this.getRight())) {
             balle.setPosX(this.posX + 10);
             balle.setPosY(this.posY);

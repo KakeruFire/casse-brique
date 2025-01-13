@@ -25,9 +25,28 @@ public class MenuGameOver extends Menu {
 
     // Création des boutons pour le menu GameOver
     static Button btnRetry = new Button((int) btnX, (int) (btnYStart - btnSpacing), (int) btnMenuWidth,
-            (int) btnMenuHeight);
+            (int) btnMenuHeight, () -> {
+                GameManager.chargerNiveau();
+                BreakOut.setInMenu(false);
+                BreakOut.setGameStarted(true);
+                BreakOut.getScoreMulti().resetScores(); // Réinitialiser les scores
+                BreakOut.getScoreMulti().resetTimer(); // Réinitialiser le timer si nécessaire
+            });
     static Button btnMenuPrinc = new Button((int) btnX, (int) (btnYStart + btnMenuHeight), (int) btnMenuWidth,
-            (int) btnMenuHeight);
+            (int) btnMenuHeight, () -> {
+                // Dans le cas ou on été dans les combats de boss:
+                if (BreakOut.isBossFight()) {
+                    BreakOut.setBossFight(false);
+                } else if (BreakOut.isBossSpace()) {
+                    BreakOut.setBossSpace(false);
+                } else if (BreakOut.isMultiplayer()) {
+                    BreakOut.setMultiplayer(false);
+                }
+                GameManager.resumeGame();
+                BreakOut.setGameStarted(false);
+                BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
+                BreakOut.setInMenu(true);
+            });
     static Button btnLvlSuiv = new Button((int) btnX, (int) (btnYStart + 1.5 * (btnMenuHeight + btnSpacing)),
             (int) btnMenuWidth, (int) btnMenuHeight);
 
@@ -40,34 +59,17 @@ public class MenuGameOver extends Menu {
      */
     public static void handleGameOverMenu(double mouseX, double mouseY) {
 
-        if (btnRetry.isButtonClicked(mouseX, mouseY)) {
-            GameManager.chargerNiveau();
-            BreakOut.setInMenu(false);
-            BreakOut.setGameStarted(true);
-            BreakOut.getScoreMulti().resetScores(); // Réinitialiser les scores
-            BreakOut.getScoreMulti().resetTimer(); // Réinitialiser le timer si nécessaire
-        } else if (btnMenuPrinc.isButtonClicked(mouseX, mouseY)) {
-            // Dans le cas ou on été dans les combats de boss:
-            if (BreakOut.isBossFight()) {
-                BreakOut.setBossFight(false);
-            } else if (BreakOut.isBossSpace()) {
-                BreakOut.setBossSpace(false);
-            } else if (BreakOut.isMultiplayer()) {
-                BreakOut.setMultiplayer(false);
-            }
-            GameManager.resumeGame();
-            BreakOut.setGameStarted(false);
-            BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
-            BreakOut.setInMenu(true);
+        btnRetry.action(mouseX, mouseY);
+        btnMenuPrinc.action(mouseX, mouseY);
 
-        } else if (!BreakOut.getIsGameOver() && btnLvlSuiv.isButtonClicked(mouseX, mouseY)
-                && BreakOut.getCurrentLvl() != 9) {
-            BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
-            GameManager.chargerNiveau();
-            BreakOut.setInMenu(false);
-            BreakOut.setGameStarted(true);
+        if(!BreakOut.getIsGameOver()){
+            btnLvlSuiv.action(mouseX, mouseY, () -> {
+                BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
+                GameManager.chargerNiveau();
+                BreakOut.setInMenu(false);
+                BreakOut.setGameStarted(true);
+            });
         }
-
     }
 
     /**

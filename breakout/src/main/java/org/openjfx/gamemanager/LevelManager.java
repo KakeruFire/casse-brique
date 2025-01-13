@@ -9,6 +9,7 @@ import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.StartWithBalle;
 import org.openjfx.gameHandler.BFPhase1;
 import org.openjfx.gameHandler.BreakOut;
+import org.openjfx.menu.MenuMonde;
 
 public class LevelManager {
     public static void reloadLevel(boolean lose) {
@@ -32,6 +33,8 @@ public class LevelManager {
         PauseManager.resumeGame(); // Reprend le jeu si une pause est en cours
         if(!BreakOut.isBossSpace()){
             int indexLvl = BreakOut.getCurrentLvl(); // Obtient l'indice du niveau actuel
+            
+            
             Sound.playMusicLvl(indexLvl); // Joue la musique du niveau
             BreakOut.getOst().resetMusic(); // Réinitialise la musique
 
@@ -53,6 +56,9 @@ public class LevelManager {
                 balle.updatePosition(plateforme, false);
                 balle.replaceBall();
                 plateforme.reset();
+            }
+            if(MenuMonde.getInWichWorld() == 2){
+                BreakOut.getProgress().reset();
             }
         }else{
             BFPhase2.reset();

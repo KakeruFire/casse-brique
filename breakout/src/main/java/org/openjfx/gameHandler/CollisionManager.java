@@ -71,7 +71,7 @@ public class CollisionManager {
         int checkNull = 0; // Compte le nombre de briques nulles ou détruites
         // Collsion avec le boss:
         if (BreakOut.isBossFight()) {
-            BFPhase1.handleCollision(balle, finalFlash);
+            BFPhase1.handleCollision();
         }
         // Collision avec les briques
         for (int i = 0; i < brickRows; i++) {
@@ -92,12 +92,13 @@ public class CollisionManager {
                         balle.changeTrajectory(brick);
                         if (!brick.isInvincible()) {
                             brick.dicrease();
+
+                            //Augmentation de la progressBar
+                            if((MenuMonde.getInWichWorld() == 2 || BreakOut.isBossFight()) && !ff && !brick.isInvincible()){
+                                progress.incrementBricksBroken();
+                            }
                             if (brick.getResistance() == 0) { // La brique est cassée
 
-                                //Augmentation de la progressBar
-                                if((MenuMonde.getInWichWorld() == 2 || BreakOut.isBossFight()) && !ff){
-                                    progress.incrementBricksBroken();
-                                }
                                 if (BreakOut.isMultiplayer()) {
                                     if (j < LevelsMulti.getBrickCols()) { // Brique du joueur 1
                                         BreakOut.getScoreMulti().incrementerScoreJoueur2(10);
