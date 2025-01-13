@@ -1,24 +1,26 @@
-## Build instructions
+# Conduite de Projet - COOKING BRICK
 
-This project is based on JavaFX. 
-The sources are organized to be built using Gradle within Visual Studio Code.
+### Nom 
+COOKING BRICK
 
-This is derived from, non-modular sample:
-https://github.com/openjfx/samples/tree/master
+### Description 
+Cooking Brick est une version modernisée du jeu classique de casse-briques. Le mode classique vous met au défi de détruire toutes les briques d’un niveau. Dans le monde 2, des power-ups viennent dynamiser la partie : certains vous aideront, tandis que d'autres compliqueront votre tâche. Un mode Bossfight propose deux phases palpitantes : détruisez les briques qui protègent le boss, puis esquivez ses projectiles pour l’atteindre et le vaincre. Enfin, un mode Multijoueur permet à deux joueurs de s'affronter dans des parties intenses et compétitives contre la montre.
 
-Download [JDK 17 or later](http://jdk.java.net/) for your operating system. Make sure `JAVA_HOME` is properly set to the JDK installation directory.
+### Visuel
+// Ajouter des images si besoin
 
-### Gradle
+### Installation 
+// A revoir sur discord
 
-For the first time only:
+### Utilisation
+Voici les fonctionnalitees principales du jeu :
 
-- Make sure you have installed following extensions in your Visual Studio Code:
-  - [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)
-  - [Gradle for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-gradle)
+#### Mode Classique :
+  - Dans ce Mode de jeu, on reprend les codes d'un jeu casse brique traditionel, 96 briques et une balle a vous de toutes les "casser", cependant certaines briques ont une resistence superieur aux autres.
+#### Mode Fun :
+  - Ce mode de jeu ne presente plus uniquement des briques a casser mais aussi des powerups qu'on peut recolter avec la plateforme des bonus est des malus vont rajouter du piment a la partie.
+  - Un finalFlash est aussi disponible a chaque impact avec une brique cassable la progress bar se remplit progressivement, ensuite il faut lancer le finalFlash avec la touche C, cela lance une attaque special qui reduit lq resistence d'une brique. 
 
-To run the JavaFX application, you can open the `Gradle Projects` explorer, expand `hellofx` > `Tasks` > `application` and run the Gradle task: `run`
-
-![Run](./run.png)
 
 Or alternatively run from terminal:
 
