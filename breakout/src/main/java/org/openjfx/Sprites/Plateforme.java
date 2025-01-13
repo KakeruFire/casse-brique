@@ -232,7 +232,7 @@ public class Plateforme extends BallCollider {
     /**
      * Méthode qui gère la collision entre la balle et la plateforme
      * 
-     * @param balle La balle à vérifier.
+     * @param balle La balle
      */
     public void collision(Balle balle) {
         double b = balle.getPosX();

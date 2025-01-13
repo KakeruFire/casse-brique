@@ -16,6 +16,8 @@ import javafx.scene.input.KeyEvent;
  * <li><strong>reset()</strong> Méthode qui rénitialise les attributs du finalFlash</li>
  * <li><strong>boolean isCollide(Sprite sprite)</strong> Méthode qui test la
  * collision entre le Final Flash et un sprite</li>
+ * <li><strong>resetCutInPos()(Sprite sprite)</strong> Méthode qui rénitialise la position et la dimension du Sprite pour le cut-in</li>
+ * <li><strong>resetFF()</strong> Méthode qui rénitialise la position et la dimension du Sprite pour l'attaque</li>
  * </ul>
  * 
  * @author Elias Dai
@@ -125,6 +127,14 @@ public class FinalFlash extends AnimatedSprite {
         return startPos;
     }
     /**
+     * Méthode qui modifie le champ kCPressed
+     * 
+     * @param finish un booléen qui est le nouveau kCPressed
+     */
+    public void setkCPressed(boolean kCPressed) {
+        this.kCPressed = kCPressed;
+    }
+    /**
      * Méthode qui rénitialise la position et la dimension du Sprite pour le cut-in
      */
     public void resetCutInPos() {
@@ -152,15 +162,6 @@ public class FinalFlash extends AnimatedSprite {
     }
 
     /**
-     * Méthode qui modifie le champ kCPressed
-     * 
-     * @param finish un booléen qui est le nouveau kCPressed
-     */
-    public void setkCPressed(boolean kCPressed) {
-        this.kCPressed = kCPressed;
-    }
-
-    /**
      * Méthode qui si la Hitbox du Final Flash est sorti de l'écran met finish à
      * true et rénitialise la position de la hitbox du Final Flash.
      * 
@@ -171,7 +172,9 @@ public class FinalFlash extends AnimatedSprite {
             this.reset();
         }
     }
-
+    /**
+     * Méthode permettant de rénitialiser les attributs du final flash
+     */
     public void reset(){
         this.finish = true;
         this.kCPressed = false;

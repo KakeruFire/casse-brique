@@ -156,8 +156,8 @@ public class Projectile extends Sprite {
     }
     /**
      * Méthode qui permet de clôné le projectile actuel dans allProjectile
-     * @param x un entier qui est la position en x ou sera le nouveau projectile
-     * @param y un entier qui est la position en y ou sera le nouveau projectile
+     * @param x un double qui est la position en x ou sera le nouveau projectile
+     * @param y un double qui est la position en y ou sera le nouveau projectile
      */
     public void shoot(double x, double y){
         Projectile projectile = cloneProjectile();
@@ -175,8 +175,8 @@ public class Projectile extends Sprite {
     }
     /**
      * Méthode qui permet de clôné le projectile actuel dans l'arrayList de Projectile passé en paramètre
-     * @param x un entier qui est la position en x ou sera le nouveau projectile
-     * @param y un entier qui est la position en y ou sera le nouveau projectile
+     * @param x un double qui est la position en x ou sera le nouveau projectile
+     * @param y un double qui est la position en y ou sera le nouveau projectile
      * @param list de type ArrayList<Projectile> qui est l'arraylist de projectile ou sera ajouté le projectile clôné
      */
     public void shoot(double x, double y, ArrayList<Projectile> list){
