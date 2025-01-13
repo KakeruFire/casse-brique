@@ -170,7 +170,7 @@ public class BFPhase1 {
             drawing(gc);
 
             if(!isPaused){
-                if(!BreakOut.getInstance().getFinalFlash().isStart()){
+                if(!BreakOut.getFinalFlash().isStart()){
                     bomb(loop);
                 }
                 if(boss.isInvincible()){
@@ -200,9 +200,9 @@ public class BFPhase1 {
         boolean ff = false;
         if(BreakOut.isBossFight()){
             //Si la bombe touche la plateforme
-            if(BFPhase1.getBomb().isCollide(BreakOut.getInstance().getPlat()) && !finalFlash.isStart()){
+            if(BFPhase1.getBomb().isCollide(BreakOut.getPlat()) && !finalFlash.isStart()){
                 BreakOut.getEffect().playSound(7);
-                BreakOut.getInstance().perteDeVies();
+                BreakOut.perteDeVies();
                 BFPhase1.setBombActive(false);
                 BFPhase1.getBomb().setPosY(-50);
             }
@@ -358,8 +358,7 @@ public class BFPhase1 {
                 
                 if (bricks[i][j] != null && !bricks[i][j].isDead()) {
                     // Affichage de l'image de la brique
-                    gc.drawImage(bricks[i][j].getImage(), bricks[i][j].getPosX(), bricks[i][j].getPosY(), Brick.getBrickWidth(), Brick.getBrickHeight());
-                    //bricks[i][j].drawH(gc);
+                    bricks[i][j].draw(gc);
                 }
             }
         }

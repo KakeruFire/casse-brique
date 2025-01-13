@@ -9,11 +9,14 @@ import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.StartWithBalle;
 import org.openjfx.gameHandler.BFPhase1;
 import org.openjfx.gameHandler.BreakOut;
+import org.openjfx.menu.MenuMonde;
 
 public class LevelManager {
-    public static void reloadLevel(Balle balle, Plateforme plateforme, boolean lose) {
+    public static void reloadLevel(boolean lose) {
+        Balle balle = BreakOut.getBall();
+        Plateforme plateforme = BreakOut.getPlat();
         if (lose) {
-            BreakOut.getInstance().perteDeVies(); // Diminue le nombre de vies
+            BreakOut.perteDeVies(); // Diminue le nombre de vies
             if (BreakOut.getNbDeVies() > 0) {
                 SoundManager.playFailureSound(); // Joue un son d'échec
                 balle.resetPosition(plateforme); // Replace la balle à la position initiale
@@ -28,39 +31,45 @@ public class LevelManager {
 
     public static void chargerNiveau() {
         PauseManager.resumeGame(); // Reprend le jeu si une pause est en cours
+        if(!BreakOut.isBossSpace()){
+            int indexLvl = BreakOut.getCurrentLvl(); // Obtient l'indice du niveau actuel
+            
+            
+            Sound.playMusicLvl(indexLvl); // Joue la musique du niveau
+            BreakOut.getOst().resetMusic(); // Réinitialise la musique
+
+            Brick.brickInit(indexLvl); // Initialise les briques du niveau
+            BreakOut.getFinalFlash().reset(); // Réinitialise les effets visuels
+            BreakOut.getScore().resetScore(); // Réinitialise le score
+            if (!BreakOut.getGameStarted() && BreakOut.getInMenu()) {
+                BreakOut.setGameStarted(true); // Marque le jeu comme démarré
+                BreakOut.setInMenu(false); // Sort du menu
+            }
+            Balle balle = BreakOut.getBall();
+            Plateforme plateforme = BreakOut.getPlat();
+            plateforme.setWidth(Plateforme.getPWidth());
+            BreakOut.getActivePowerUps().clear();
+            if (!BreakOut.isMultiplayer()) {
+                Balle.setIsStuck(true);
+                StartWithBalle.setIsMoving(false);
+                balle.resetPosition(plateforme);
+                balle.updatePosition(plateforme, false);
+                balle.replaceBall();
+                plateforme.reset();
+            }
+            if(MenuMonde.getInWichWorld() == 2){
+                BreakOut.getProgress().reset();
+            }
+        }else{
+            BFPhase2.reset();
+        }
         if (BreakOut.isBossFight()) {
             // Initialisation de la phase1 du bossFight
             BFPhase1.reset();
-        } else if (BreakOut.isBossSpace()) {
-            BFPhase2.reset();
-        } else if (BreakOut.isMultiplayer()) {
+        }else if (BreakOut.isMultiplayer()) {
             MultiJoueur.reset();
-        } else {
-            // TODO déplacer ce qu'il faut déplacer ici
         }
-        int indexLvl = BreakOut.getCurrentLvl(); // Obtient l'indice du niveau actuel
         BreakOut.resetNbDeVies(); // Réinitialise le nombre de vies
-        Sound.playMusicLvl(indexLvl); // Joue la musique du niveau
-        BreakOut.getOst().resetMusic(); // Réinitialise la musique
-        Brick.brickInit(indexLvl); // Initialise les briques du niveau
-        BreakOut.getInstance().getFinalFlash().reset(); // Réinitialise les effets visuels
-        BreakOut.getScore().resetScore(); // Réinitialise le score
-        if (!BreakOut.getGameStarted() && BreakOut.getInMenu()) {
-            BreakOut.setGameStarted(true); // Marque le jeu comme démarré
-            BreakOut.setInMenu(false); // Sort du menu
-        }
-        Balle balle = BreakOut.getInstance().getBalle();
-        Plateforme plateforme = BreakOut.getInstance().getPlat();
-        plateforme.setWidth(Plateforme.getPWidth());
-        BreakOut.getInstance().getActivePowerUps().clear();
-        if (!BreakOut.isMultiplayer()) {
-            Balle.setIsStuck(true);
-            StartWithBalle.setIsMoving(false);
-            balle.resetPosition(plateforme);
-            balle.updatePosition(plateforme, false);
-            balle.replaceBall();
-            plateforme.reset();
-        }
         BreakOut.setLoop(0);
     }
 }

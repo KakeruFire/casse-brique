@@ -7,8 +7,9 @@ import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Multiplayer.LevelsMulti;
 import org.openjfx.Sprites.Balle;
-import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.PowerUp;
+import org.openjfx.Sprites.ProgressBar;
+import org.openjfx.menu.MenuMonde;
 import org.openjfx.Sprites.FinalFlash;
 
 /**
@@ -19,19 +20,16 @@ import org.openjfx.Sprites.FinalFlash;
  *
  * <h4>Voici les principales méthodes de la classe :</h4>
  * <ul>
- * <li><strong>handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash
- * finalFlash, long loop, Score sc, Sound effect)</strong> : Gère les collisions
+ * <li><strong>handleBrickCollisions()</strong> : Gère les collisions
  * entre la balle et les briques.</li>
- * <li><strong>handlePlatformCollision(Balle balle, Plateforme
- * plateforme)</strong> : Gère la collision entre la balle et la plateforme
+ * <li><strong>handlePlatformCollision()</strong> : Gère la collision entre la balle et la plateforme
  * contrôlée par le joueur.</li>
  * <li><strong>handlePlatformCollisionWithIA(Balle balle, IAPlateforme
  * ia)</strong> : Gère la collision entre la balle et une plateforme contrôlée
  * par une IA.</li>
- * <li><strong>handleWallCollisions(Balle balle, int width)</strong> : Gère les
+ * <li><strong>handleWallCollisions()</strong> : Gère les
  * collisions de la balle avec les murs.</li>
- * <li><strong>handleGroundCollision(Balle balle, Plateforme
- * plateforme)</strong> : Gère la collision de la balle avec le sol.</li>
+ * <li><strong>handleGroundCollision()</strong> : Gère la collision de la balle avec le sol.</li>
  * </ul>
  *
  * @author Ouahid Houat
@@ -45,17 +43,16 @@ public class CollisionManager {
      * le score en fonction des événements.
      * Si toutes les briques sont détruites, le niveau est terminé.
      *
-     * @param balle      La balle du jeu.
-     * @param allBrick   Un tableau 2D contenant toutes les briques du niveau.
-     * @param finalFlash Un effet spécial (Final Flash) pouvant détruire les
-     *                   briques.
-     * @param loop       Le compteur de boucles du jeu (pour synchroniser les
-     *                   animations).
-     * @param sc         Le score du joueur.
-     * @param effect     Les effets sonores à jouer en cas de collision.
      */
-    public static void handleBrickCollisions(Balle balle, Brick[][] allBrick, FinalFlash finalFlash, long loop,
-            Score sc, Sound effect) {
+    public static void handleBrickCollisions() {
+        Balle balle = BreakOut.getBall();
+        FinalFlash finalFlash = BreakOut.getFinalFlash();
+        Brick[][] allBrick = Brick.getAllBrick();
+        long loop = BreakOut.getLoop();
+        Sound effect = BreakOut.getEffect();
+        Score sc = BreakOut.getScore();
+        ProgressBar progress = BreakOut.getProgress();
+
         int brickCols;
         int brickRows;
         if (!BreakOut.isBossFight()) {
@@ -95,7 +92,13 @@ public class CollisionManager {
                         balle.changeTrajectory(brick);
                         if (!brick.isInvincible()) {
                             brick.dicrease();
+
+                            //Augmentation de la progressBar
+                            if((MenuMonde.getInWichWorld() == 2 || BreakOut.isBossFight()) && !ff && !brick.isInvincible()){
+                                progress.incrementBricksBroken();
+                            }
                             if (brick.getResistance() == 0) { // La brique est cassée
+
                                 if (BreakOut.isMultiplayer()) {
                                     if (j < LevelsMulti.getBrickCols()) { // Brique du joueur 1
                                         BreakOut.getScoreMulti().incrementerScoreJoueur2(10);
@@ -108,7 +111,7 @@ public class CollisionManager {
                                 effect.playSound(2); // Son pour une brique cassée
                                 if (brick.hasPowerUp()) {
                                     PowerUp powerup = brick.getPowerUp();
-                                    BreakOut.getInstance().spawnPowerUp(powerup);
+                                    BreakOut.spawnPowerUp(powerup);
                                 }
                             } else { // Brique endommagée mais pas cassée
                                 effect.playSound(1);
@@ -138,7 +141,7 @@ public class CollisionManager {
                 // briques
                 // ont été
                 // supprimées
-                BreakOut.getInstance().resetGame(true);
+                BreakOut.resetGame(true);
             }
         }
     }
@@ -146,15 +149,13 @@ public class CollisionManager {
     /**
      * Gère la collision entre la balle et la plateforme contrôlée par le joueur.
      * La balle rebondit verticalement en cas de collision.
-     *
-     * @param balle      La balle du jeu.
-     * @param plateforme La plateforme contrôlée par le joueur.
      */
-    public static void handlePlatformCollision(Balle balle, Plateforme plateforme) {
-        plateforme.collision(balle);
+    public static void handlePlatformCollision() {
+        BreakOut.getPlat().collision(BreakOut.getBall());
     }
 
-    public static void handleWallCollisions(Balle balle) {
+    public static void handleWallCollisions() {
+        Balle balle = BreakOut.getBall();
         if (balle.checkCollisionWithWallHori()) {
             balle.reboundHorizontal();
         }
@@ -166,13 +167,10 @@ public class CollisionManager {
     /**
      * Gère la collision entre la balle et le sol.
      * Si la balle atteint le sol, le niveau est rechargé après une perte de vie.
-     *
-     * @param balle      La balle du jeu.
-     * @param plateforme La plateforme contrôlée par le joueur.
      */
-    public static void handleGroundCollision(Balle balle, Plateforme plateforme) {
-        if (balle.checkCollisionWithGround()) {
-            BreakOut.getInstance().reloadLevel(balle, plateforme, true);
+    public static void handleGroundCollision() {
+        if (BreakOut.getBall().checkCollisionWithGround()) {
+            BreakOut.reloadLevel(true);
         }
     }
 

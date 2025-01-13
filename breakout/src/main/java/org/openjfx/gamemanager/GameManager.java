@@ -1,8 +1,5 @@
 package org.openjfx.gamemanager;
 
-import org.openjfx.Score;
-import org.openjfx.Sprites.Balle;
-import org.openjfx.Sprites.Plateforme;
 import org.openjfx.gameHandler.BreakOut;
 
 /**
@@ -13,7 +10,7 @@ import org.openjfx.gameHandler.BreakOut;
  *
  * <h4>Voici les principales méthodes de la classe :</h4>
  * <ul>
- * <li><strong>resetGame(Score score, boolean won)</strong> : Réinitialise le
+ * <li><strong>resetGame(boolean won)</strong> : Réinitialise le
  * jeu après une victoire ou une défaite.</li>
  * <li><strong>reloadLevel(Balle balle, Plateforme plateforme, boolean
  * lose)</strong> : Gère le rechargement du niveau après une perte de vie.</li>
@@ -37,12 +34,11 @@ public class GameManager {
      * Met à jour le score, retourne au menu principal et définit l'état de fin de
      * partie.
      *
-     * @param score Le score actuel du joueur.
      * @param won   Un booléen indiquant si le joueur a gagné (true) ou perdu
      *              (false).
      */
-    public static void resetGame(Score score, boolean won) {
-        score.onGameOver(); // Met à jour le score final
+    public static void resetGame(boolean won) {
+        BreakOut.getScore().onGameOver(); // Met à jour le score final
         BreakOut.setLoop(0); // Remet le compteur de boucle à zéro
         BreakOut.setInMenu(true); // Retourne dans le menu
         BreakOut.setInWhichMenu(5); // Passe au menu Game Over
@@ -53,12 +49,10 @@ public class GameManager {
      * Gère le rechargement du niveau après une perte de vie.
      * Utilise la classe LevelManager pour effectuer les opérations nécessaires.
      *
-     * @param balle      La balle du jeu.
-     * @param plateforme La plateforme du jeu.
      * @param lose       Un booléen indiquant si le joueur a perdu une vie.
      */
-    public static void reloadLevel(Balle balle, Plateforme plateforme, boolean lose) {
-        LevelManager.reloadLevel(balle, plateforme, lose);
+    public static void reloadLevel(boolean lose) {
+        LevelManager.reloadLevel(lose);
     }
 
     /**

@@ -2,7 +2,6 @@ package org.openjfx.Phase2;
 
 import java.util.ArrayList;
 
-import org.openjfx.Score;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.gamemanager.GameManager;
@@ -378,7 +377,8 @@ public class Shooter {
             gc.setFont(new Font("comic sans", 25));
             gc.fillText("You're cook 💀🙏", BreakOut.getScreenWidth() / 3 + 100, BreakOut.getScreenHeight() / 2);
             gc.setFill(Color.web("#59CB1C"));
-            gc.fillText("Blud really think is gonna make it 🤣🗿 \n thoses who know 💀", BreakOut.getScreenWidth() / 3 + 200,
+            gc.fillText("Blud really think is gonna make it 🤣🗿 \n thoses who know 💀",
+                    BreakOut.getScreenWidth() / 3 + 200,
                     BreakOut.getScreenHeight() / 2 + 200);
 
             if (!BreakOut.getIsPaused()) {
@@ -523,7 +523,7 @@ public class Shooter {
         draw(gc);
         // Si le boss meurs on gagne
         if (boss.getHp() == 0) {
-            GameManager.resetGame(new Score(), true);
+            GameManager.resetGame(true);
             return;
         }
 
