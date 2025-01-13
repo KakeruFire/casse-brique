@@ -216,10 +216,5 @@ public class BrickMulti extends Brick {
 
         left = new Hitbox(this.posX, this.posY + lRHeight, w, this.height - 2 * lRHeight);
         right = new Hitbox(this.posX + (this.width - w), this.posY + lRHeight, w, this.height - 2 * lRHeight);
-
-        c1 = new Hitbox(this.posX, this.posY, cWidth, lRHeight);
-        c2 = new Hitbox(c, this.posY, cWidth, lRHeight);
-        c3 = new Hitbox(this.posX, d, cWidth, lRHeight);
-        c4 = new Hitbox(c, d, cWidth, lRHeight);
     }
 }

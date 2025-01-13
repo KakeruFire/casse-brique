@@ -151,7 +151,7 @@ public class Controller extends Plateforme {
                 balle.reverseVx();
             } else {
                 // Collision avec le haut et le bas
-                if (balle.isCollide(this.getUp()) || balle.isCollide(this.getC1()) || balle.isCollide(this.getC2())) {
+                if (balle.isCollide(this.getUp())) {
                     if (this.keyUp) {
                         if (joueur1) {
                             balle.setPosX(balle.getPosX() + this.width + 1);
@@ -166,8 +166,7 @@ public class Controller extends Plateforme {
                     } else {
                         balle.setVy(-balle.getVy());
                     }
-                } else if (balle.isCollide(this.getDown()) || balle.isCollide(this.getC3())
-                        || balle.isCollide(this.getC4())) {
+                } else if (balle.isCollide(this.getDown())) {
                     if (this.keyDown) {
                         if (joueur1) {
                             balle.setPosX(balle.getPosX() - (this.width + 10));
@@ -197,10 +196,10 @@ public class Controller extends Plateforme {
                 || balle.isCollide(this.getUp()) && balle.isCollide(this.getRight())
                 || balle.isCollide(this.getDown()) && balle.isCollide(this.getLeft())
                 || balle.isCollide(this.getDown()) && balle.isCollide(this.getRight())
-                || balle.isCollide(this.getLeft()) && balle.isCollide(this.getC1())
-                || balle.isCollide(this.getLeft()) && balle.isCollide(this.getC3())
-                || balle.isCollide(this.getRight()) && balle.isCollide(this.getC2())
-                || balle.isCollide(this.getRight()) && balle.isCollide(this.getC4())) {
+                || balle.isCollide(this.getLeft())
+                || balle.isCollide(this.getLeft())
+                || balle.isCollide(this.getRight())
+                || balle.isCollide(this.getRight())) {
             balle.setPosX(this.posX + 10);
             balle.setPosY(this.posY);
         } else {

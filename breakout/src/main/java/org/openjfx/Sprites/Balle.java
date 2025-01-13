@@ -87,10 +87,6 @@ public class Balle extends AnimatedSprite {
         boolean collisionGauche = this.isCollide(collider.getLeft());
         boolean collisionHaut = this.isCollide(collider.getUp());
         boolean collisionBas = this.isCollide(collider.getDown());
-        boolean collisionC1 = this.isCollide(collider.getC1());
-        boolean collisionC2 = this.isCollide(collider.getC2());
-        boolean collisionC3 = this.isCollide(collider.getC3());
-        boolean collisionC4 = this.isCollide(collider.getC4());
 
         if (this.isCollide(collider)) {
             if (this.vx == 0) {
@@ -105,11 +101,6 @@ public class Balle extends AnimatedSprite {
             if (collisionGauche || collisionDroite) {
                 this.reverseVx();
             } else {
-                // Collision avec les coins
-                if (collisionC1 || collisionC2 || collisionC3 || collisionC4) {
-                    this.reverseVy();
-                    return true;
-                }
                 // Collision avec le haut et le bas
                 if (collisionHaut || collisionBas) {
                     this.reverseVy();

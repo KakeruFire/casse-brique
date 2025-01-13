@@ -232,13 +232,8 @@ public class Plateforme extends BallCollider {
         boolean collisionGauche = balle.isCollide(this.left);
         boolean collisionHaut = balle.isCollide(this.up);
         boolean collisionBas = balle.isCollide(this.down);
-        boolean collisionC1 = balle.isCollide(this.c1);
-        boolean collisionC2 = balle.isCollide(this.c2);
-        boolean collisionC3 = balle.isCollide(this.c3);
-        boolean collisionC4 = balle.isCollide(this.c4);
 
-        if ((collisionDroite || collisionC4 || collisionBas)
-                && collisionC2) {
+        if (collisionDroite || collisionBas) {
             if (keyRight) {
                 balle.setVx(speed);
             } else {
@@ -250,8 +245,7 @@ public class Plateforme extends BallCollider {
             }
 
             return;
-        } else if ((collisionGauche || collisionC3 || collisionBas)
-                && !collisionC1) {
+        } else if (collisionGauche || collisionBas) {
             if (keyLeft) {
                 balle.setVx(-Math.abs(speed));
             } else {
@@ -259,7 +253,7 @@ public class Plateforme extends BallCollider {
             }
             return;
         }
-        if (collisionHaut || collisionC1 || collisionC2) {
+        if (collisionHaut) {
             if (b >= partieGauche && b <= milieu) {
                 balle.reboundHorizontalGauche();
             } else if (b >= partieGauche && b > partieDroite) {
