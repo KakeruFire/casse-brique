@@ -51,14 +51,7 @@ public class AnimatedSprite extends Sprite {
      * @param nbImages  le nombre d'images que va contenir l'animation
      * @param hitbox    la hitbox du Sprite
      */
-    <<<<<<<HEAD
-
-    public AnimatedSprite(int posX, int posY, int width, int height, String imagesPath, String extension, int fps,
-            int nbImages, Hitbox hitbox) {
-=======
-
     public AnimatedSprite(double posX, double posY, int width, int height, String imagesPath, String extension, int fps, int nbImages, Hitbox hitbox){
->>>>>>> 698e544f6931ac8d627873a686440388dbd56fc5
         super(posX, posY, width, height, hitbox);
         this.fps = fps;
         setFrames(imagesPath, extension, nbImages);
@@ -82,14 +75,7 @@ public class AnimatedSprite extends Sprite {
      * @param fps       le nombre de fps de l'animation
      * @param nbImages  le nombre d'images que va contenir l'animation
      */
-    <<<<<<<HEAD
-
-    public AnimatedSprite(int posX, int posY, int width, int height, String imagesPath, String extension, int fps,
-            int nbImages) {
-=======
-
     public AnimatedSprite(double posX, double posY, int width, int height, String imagesPath, String extension, int fps, int nbImages){
->>>>>>> 698e544f6931ac8d627873a686440388dbd56fc5
         this(posX, posY, width, height, imagesPath, extension, fps, nbImages, null);
     }
 
@@ -178,16 +164,14 @@ public class AnimatedSprite extends Sprite {
         if (this.currentFrame >= this.frames.length) {
             this.currentFrame = 0;
         }
-    }<<<<<<<HEAD
-
-    @Override =======>>>>>>>698e544f 6931 ac8d627873a686440388dbd56fc5/**
-                                                                       * Méthode qui déssine l'image de la frame
-                                                                       * courante si elle existe
-                                                                       * 
-                                                                       * @param gc le GraphicsContext ou sera déssiné le
-                                                                       *           sprite
-                                                                       */
-
+    }
+    /**
+    * Méthode qui déssine l'image de la frame
+    * courante si elle existe
+    * 
+    * @param gc le GraphicsContext ou sera déssiné le
+    *           sprite
+    */
     @Override
     public void draw(GraphicsContext gc) {
         super.draw(gc);
