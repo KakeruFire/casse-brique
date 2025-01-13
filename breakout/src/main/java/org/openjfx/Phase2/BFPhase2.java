@@ -150,7 +150,7 @@ public class BFPhase2 {
         if (countEnemy <= 100) {
             draw(gc);
             if (!BreakOut.getIsPaused()) {
-                player.resetInvincibility(currentTime);
+                player.resetInvincibility();
                 currentTime++;
             }
             handlePlayerProjectile(gc);

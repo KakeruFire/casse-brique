@@ -4,13 +4,46 @@ import java.util.ArrayList;
 
 import org.openjfx.gameHandler.BreakOut;
 
-
+/**
+ * La classe Projectile hérite de Sprite et permet de créer des projectiles
+ * 
+ * <h4>Voici les principales méthodes de la classe: </h4>
+ * <ul>
+ * <li><strong>Projectile cloneProjectile()</strong> : Méthode permettant de clôner le projectile</li>
+ * <li><strong>move()</strong> : Méthode permettant de faire bouger le projectile selon son angle</li>
+ * <li><strong>move(int angle)</strong> : Méthode qui fait bouger le projectile en fonction de l'angle donné.</li>
+ * <li><strong>boolean isOutOfScreen()</strong> : Méthode informant si le projectile est hors de l'écran</li>
+ * <li><strong>shoot()</strong> : Méthode qui permet de clôné le projectile actuel dans allProjectile</li>
+ * <li><strong>shoot(double x, double y)</strong> : Méthode qui permet de clôné le projectile actuel dans allProjectile</li>
+ * <li><strong>shoot(ArrayList<Projectile> list)</strong> : Méthode qui permet de clôné le projectile actuel dans l'arrayList de Projectile passé en paramètre</li>
+ * <li><strong>shoot(double x, double y, ArrayList<Projectile> list)</strong> : Méthode qui permet de clôné le projectile actuel dans l'arrayList de Projectile passé en paramètre</li>
+ * <li><strong>add()</strong> :  Méthode qui ajoute le projectile dans allProjectile</li>
+ * <li><strong>add(ArrayList<Projectile> list)</strong> : Méthode qui ajoute le projectile de l'arrayList de Projectile passé en paramètre</li>
+ * <li><strong>kill()</strong> : Méthode qui supprime le projectile de allProjectile</li>
+ * <li><strong>kill(ArrayList<Projectile> list)</strong> : Méthode qui supprime le projectile de l'arrayList de Projectile passé en paramètre</li>
+ * <li><strong>circle(int nb)</strong> : Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode</li>
+ * <li><strong>circle(int nb, int stAngle)</strong> : Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode</li>
+ * <li><strong>circle(int nb, double x, double y)</strong> : Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode</li>
+ * <li><strong>circle(int nb, double x, double y, int stAngle, ArrayList<Projectile> list)</strong> : Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode</li>
+ * <li><strong>circle(int nb, double x, double y, int stAngle)</strong> : Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode</li>
+ * <li><strong>cross()</strong> : Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode</li>
+ * <li><strong>cross(double x, double y)</strong> : Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode</li>
+ * <li><strong>cross(double x, double y, int stAngle)</strong> : Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode</li>
+ * <li><strong>cross(int stAngle)</strong> : Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode</li>
+ * <li><strong>cross(double x, double y, int stAngle, ArrayList<Projectile> list)</strong> : Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode</li>
+ * <li><strong>track(Hitbox target)</strong> : Méthode pour changer l'angle du projectile actuel pour qu'il suive la direction d'une cible</li>
+ * <li><strong>track(double x, double y, Hitbox target)</strong> : Méthode pour changer l'angle du projectile actuel pour qu'il suive la direction d'une cible</li>
+ * </ul>
+ * 
+ * @author Elias Dai et Ouahid Houat
+ * @version 2.5
+ */
 public class Projectile extends Sprite {
-    private int vx = 0;
-    private int vy = 0;
-    private int speed;
-    private int angle = 0;
-    private static ArrayList<Projectile> allProjectile = new ArrayList<Projectile>();
+    private int vx = 0; //La vitesse en x
+    private int vy = 0; //La vitesse en y
+    private int speed; //La vitesse générale
+    private int angle = 0;//L'angle du projectile
+    private static ArrayList<Projectile> allProjectile = new ArrayList<Projectile>();//Liste des projectiles
 
     /**
      * Constructeur de la classe Projectile qui permet d'initialiser les attributs de la classe
@@ -36,27 +69,49 @@ public class Projectile extends Sprite {
     public static ArrayList<Projectile> getAllProjectile() {
         return allProjectile;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ speed qui est la vitesse du projectile
+     * @return la valeur de speed
+     */
     public int getSpeed() {
         return speed;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ angle qui est l'angle du projectile
+     * Cet angle est dans le sens horaire, 0 veut dire que le projectile se dirige à droite à l'horizontal
+     * @return la valeur de speed
+     */
     public int getAngle() {
         return angle;
     }
+    /**
+     * Méthode qui permet de modifier le champ speed qui est la vitesse du projectile
+     * @param speed la nouvelle vitesse
+     */
     public void setSpeed(int speed) {
         this.speed = speed;
     }
+    /**
+     * Méthode qui permet de modifier le champ angle qui est l'angle du projectile
+     * @param angle le nouvel angle
+     */
     public void setAngle(int angle) {
         this.angle = angle;
     }
 
-    // Méthode pour cloner le projectile
+    /**
+     * Méthode permettant de clôner le projectile
+     * @return le clône du projectile ayant appelé cette méthode qui est de type Projectile
+     */
     public Projectile cloneProjectile() {
         Projectile ret = new Projectile(this.posX, this.posY, this.width, this.height, this.speed, this.angle, "");
         ret.setImage(this.image);
         return ret;
     }
 
-    // Méthode de déplacement
+    /**
+     * Méthode permettant de faire bouger le projectile selon son angle
+     */
     public void move() {
         this.move(this.angle);
     }
@@ -84,7 +139,10 @@ public class Projectile extends Sprite {
         vy = (int) Math.round(vitesse * dy);
     }
 
-    // Détection si hors de l'écran
+    /**
+     * Méthode informant si le projectile est hors de l'écran
+     * @return true si c'est le cas, false sinon
+     */
     public boolean isOutOfScreen() {
         return this.posX < 0 || this.posX > BreakOut.getScreenWidth() || this.posY < 0
                 || this.posY > BreakOut.getScreenHeight();
@@ -98,8 +156,8 @@ public class Projectile extends Sprite {
     }
     /**
      * Méthode qui permet de clôné le projectile actuel dans allProjectile
-     * @param x un entier qui est la position en x ou sera le nouveau projectile
-     * @param y un entier qui est la position en y ou sera le nouveau projectile
+     * @param x un double qui est la position en x ou sera le nouveau projectile
+     * @param y un double qui est la position en y ou sera le nouveau projectile
      */
     public void shoot(double x, double y){
         Projectile projectile = cloneProjectile();
@@ -117,8 +175,8 @@ public class Projectile extends Sprite {
     }
     /**
      * Méthode qui permet de clôné le projectile actuel dans l'arrayList de Projectile passé en paramètre
-     * @param x un entier qui est la position en x ou sera le nouveau projectile
-     * @param y un entier qui est la position en y ou sera le nouveau projectile
+     * @param x un double qui est la position en x ou sera le nouveau projectile
+     * @param y un double qui est la position en y ou sera le nouveau projectile
      * @param list de type ArrayList<Projectile> qui est l'arraylist de projectile ou sera ajouté le projectile clôné
      */
     public void shoot(double x, double y, ArrayList<Projectile> list){
@@ -128,20 +186,27 @@ public class Projectile extends Sprite {
         list.add(projectile);
     }
     /**
-     * Méthode qui ajoute le sprite dans allProjectile
+     * Méthode qui ajoute le projectile dans allProjectile
      */
     public void add(){
         allProjectile.add(this);
     }
     /**
-     * Méthode qui supprime le sprite de allProjectile
+     * Méthode qui ajoute le projectile de l'arrayList de Projectile passé en paramètre
+     * @param list un arrayList de Projectile
+     */
+    public void add(ArrayList<Projectile> list){
+        list.add(this);
+    }
+    /**
+     * Méthode qui supprime le projectile de allProjectile
      */
     public void kill(){
         allProjectile.remove(this);
     }
     /**
-     * Méthode qui supprime le sprite de l'arrayList de Projectile passé en paramètre
-     * @list un arrayList de Projectile
+     * Méthode qui supprime le projectile de l'arrayList de Projectile passé en paramètre
+     * @param list un arrayList de Projectile
      */
     public void kill(ArrayList<Projectile> list){
         list.remove(this);
@@ -164,8 +229,8 @@ public class Projectile extends Sprite {
     /**
     * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
     * @param nb le nombre de projectile à créer
-    * @param x un entier qui est la position en x ou sera les nouveaux projectiles
-    * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+    * @param x un double qui est la position en x ou sera les nouveaux projectiles
+    * @param y un double qui est la position en y ou sera les nouveaux projectiles
     */
     public void circle(int nb, double x, double y){
         circle(nb, x, y, 0, allProjectile);
@@ -173,8 +238,8 @@ public class Projectile extends Sprite {
     /**
     * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
     * @param nb le nombre de projectile à créer
-    * @param x un entier qui est la position en x ou sera les nouveaux projectiles
-    * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+    * @param x un double qui est la position en x ou sera les nouveaux projectiles
+    * @param y un double qui est la position en y ou sera les nouveaux projectiles
     * @param stAngle l'angle de départ
     */
     public void circle(int nb, double x, double y, int stAngle){
@@ -183,8 +248,8 @@ public class Projectile extends Sprite {
     /**
     * Méthode permettant de créer des projectiles tiré de manière circulaire à partir du projectile appelant cette méthode
     * @param nb le nombre de projectile à créer
-    * @param x un entier qui est la position en x ou sera les nouveaux projectiles
-    * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+    * @param x un double qui est la position en x ou sera les nouveaux projectiles
+    * @param y un double qui est la position en y ou sera les nouveaux projectiles
     * @param stAngle l'angle de départ
     * @param list de type ArrayList<Projectile> qui est l'arraylist de projectile ou sera ajouté le projectile clôné
     */
@@ -206,16 +271,16 @@ public class Projectile extends Sprite {
     }
     /**
      * Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode
-     * @param x un entier qui est la position en x ou sera les nouveaux projectiles
-     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+     * @param x un double qui est la position en x ou sera les nouveaux projectiles
+     * @param y un double qui est la position en y ou sera les nouveaux projectiles
      */
     public void cross(double x, double y){
         circle(4, x, y);
     }
     /**
      * Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode
-     * @param x un entier qui est la position en x ou sera les nouveaux projectiles
-     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+     * @param x un double qui est la position en x ou sera les nouveaux projectiles
+     * @param y un double qui est la position en y ou sera les nouveaux projectiles
      * @param stAngle l'angle de départ
      */
     public void cross(double x, double y, int stAngle){
@@ -230,8 +295,8 @@ public class Projectile extends Sprite {
     }
     /**
      * Méthode permettant de créer des projectiles tiré en 'croix' à partir du projectile appellant cette méthode
-     * @param x un entier qui est la position en x ou sera les nouveaux projectiles
-     * @param y un entier qui est la position en y ou sera les nouveaux projectiles
+     * @param x un double qui est la position en x ou sera les nouveaux projectiles
+     * @param y un double qui est la position en y ou sera les nouveaux projectiles
      * @param stAngle l'angle de départ
      * @param list de type ArrayList<Projectile> qui est l'arraylist de projectile ou sera ajouté le projectile clôné
      */
