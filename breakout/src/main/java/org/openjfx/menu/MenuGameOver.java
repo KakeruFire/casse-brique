@@ -39,7 +39,6 @@ public class MenuGameOver extends Menu {
      * @param mouseY La position Y du clic de la souris.
      */
     public static void handleGameOverMenu(double mouseX, double mouseY) {
-
         if (btnRetry.isButtonClicked(mouseX, mouseY)) {
             GameManager.chargerNiveau();
             BreakOut.setInMenu(false);
