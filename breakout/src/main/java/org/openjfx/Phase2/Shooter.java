@@ -526,7 +526,7 @@ public class Shooter {
     public static void shooter(GraphicsContext gc) {
         if (!BreakOut.getIsPaused()) {
             currentTime++;
-            player.resetInvincibility(currentTime);
+            player.resetInvincibility();
         }
         playerShoot(gc);
         handleBossShoot(gc);

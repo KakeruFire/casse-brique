@@ -6,6 +6,9 @@ import org.openjfx.Sprites.Hitbox;
 /**
  * La classe Boss2 étends la classe Boss et représente le boss
  * de la phase 2 du combat de boss
+ * 
+ * @author Elias Dai
+ * @version 1.2
  */
 public class Boss2 extends Boss {
 
