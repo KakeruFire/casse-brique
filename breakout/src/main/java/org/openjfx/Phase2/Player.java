@@ -64,18 +64,46 @@ public class Player extends Sprite {
     public static int getPlayerdim() {
         return playerDim;
     }
+    /**
+     * Méthode pour obtenir le champ loopStart qui est le tour
+     * de boucle auquel le joueur est devenu invincible
+     * 
+     * @return un entier qui est la valeur de loopStart
+     */
     public long getLoopStart() {
         return loopStart;
     }
+    /**
+     * Méthode pour obtenir le champ loopStop qui est le tour
+     * de boucle auquel le joueur doit redevenir vincible
+     * 
+     * @return un entier qui est la valeur de loopStop
+     */
     public long getLoopStop() {
         return loopStop;
     }
+    /**
+     * Méthode qui permet de modifier le champ loopStart qui est le tour
+     * de boucle auquel le joueur est devenu invincible
+     * @param loopStart un entier qui sera le nouveau loopStart
+     */
     public void setLoopStart(long loopStart) {
         this.loopStart = loopStart;
     }
+    /**
+     * Méthode qui permet de modifier le champ loopStop qui est le tour
+     * de boucle auquel le joueur doit redevenir vincible
+     * @param loopStop un entier qui sera le nouveau loopStop
+     */
     public void setLoopStop(long loopStop) {
         this.loopStop = loopStop;
     }
+    /**
+     * Méthode pour obtenir le champ INVINCIBILITY_DURATION qui est
+     * le temps d'invincibilité
+     * 
+     * @return un entier qui est la valeur de loopStop
+     */
     public static long getInvincibilityDuration() {
         return INVINCIBILITY_DURATION;
     }
