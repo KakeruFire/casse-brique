@@ -2,7 +2,6 @@ package org.openjfx.Phase2;
 
 import java.util.ArrayList;
 
-import org.openjfx.Score;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.gamemanager.GameManager;
@@ -170,11 +169,21 @@ public class Shooter {
     public static int getProjectilespeed() {
         return projectileSpeed;
     }
-
+     /**
+     * Méthode qui permet d'obtenir la valeur du champ phase3Time qui est le compteur de 
+     * tour de boucle de la phase 3
+     * 
+     * @return un entier étant la valeur du champ phase3Time
+     */
     public static long getPhase3Time() {
         return phase3Time;
     }
-
+    /**
+     * Méthode permettant de modifier la valeur du champ phase3Time qui est le compteur de 
+     * tour de boucle de la phase 3
+     * 
+     * @param phase3Time le nouveau phase3Time
+     */
     public static void setPhase3Time(long phase3Time) {
         Shooter.phase3Time = phase3Time;
     }
@@ -261,11 +270,14 @@ public class Shooter {
      */
     private static void playerShoot(GraphicsContext gc) {
         if (!BreakOut.getIsPaused() && !player.isInvincible()) {
+
+            //On tire un projectile a un certain interval
             if (currentTime % playerShootInterval == 0) {
                 BreakOut.getEffect().playSound(8);
                 projectPlayer.shoot(player.getPosX() + player.getWidth() / 2, player.getPosY(), playerProjectile);
             }
         }
+        //On gère les projectiles:
         for (int i = 0; i < playerProjectile.size(); i++) {
             Projectile project = playerProjectile.get(i);
             project.drawHitbox(gc, "#19B000");
@@ -275,10 +287,8 @@ public class Shooter {
 
                 // Collision avec le boss
                 if (project.isCollide(boss)) {
-                    // System.out.println(boss.getHp());
                     playerProjectile.remove(project);
                     boss.setHp(boss.getHp() - 1);
-                    System.out.println(boss.getHp());
                 }
             }
             if (project.isOutOfScreen()) {
@@ -371,6 +381,7 @@ public class Shooter {
             }
             handleTrackProjectile(gc);
         }
+        //L'armageddon:
         if (phase3Time > 6000) {
 
             // Affichage d'un texte humoristique pour dire au joueur qu'il est fini
@@ -412,7 +423,7 @@ public class Shooter {
     }
 
     /**
-     * Méthode qui fait tirer le boss
+     * Méthode qui fait tirer le boss et gère ses phases
      */
     private static void bossShoot(GraphicsContext gc) {
         // Deuxième phase du combat de boss
@@ -491,7 +502,7 @@ public class Shooter {
 
             if (!BreakOut.getIsPaused()) {
 
-                // Calcul de distance
+                // Calcul de distance pour déterminer quand suivre le joueur
                 double dst = Math.sqrt(
                         Math.pow(pro.getPosX() - player.getPosX(), 2) + Math.pow(pro.getPosY() - player.getPosY(), 2));
                 if (dst <= 200 && dst > 100) {
@@ -535,7 +546,6 @@ public class Shooter {
      * @param gc le GraphicsContext ou les sprites seront affichés
      */
     private static void draw(GraphicsContext gc) {
-        // boss.drawHitbox(gc);
         boss.draw(gc);
         player.draw(gc, currentTime);
     }
