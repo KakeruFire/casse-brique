@@ -146,10 +146,6 @@ public class Boss extends BallCollider{
         down.drawHitbox(gc, "#38F000");
         left.drawHitbox(gc, "#0060F0");
         right.drawHitbox(gc, "#F642FF");
-        c1.drawHitbox(gc, "#800AC2");
-        c2.drawHitbox(gc, "#800AC2");
-        c3.drawHitbox(gc, "#800AC2");
-        c4.drawHitbox(gc, "#800AC2");
         //bottom.drawHitbox(gc, "#ffff");
     }
     /**
