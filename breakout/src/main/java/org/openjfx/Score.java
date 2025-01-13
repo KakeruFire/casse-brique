@@ -145,7 +145,7 @@ public class Score {
         saveScore(0);
     }
 
-    public void drawScorebar(GraphicsContext gc, double width, int NbDeVies) {
+    public void drawScorebar(GraphicsContext gc, double width, int NbDeVies, boolean scoreDisplay) {
         // Hauteur et position de la barre de score
         double scorebarY = 20;
         double scorebarHeight = 30;
@@ -177,9 +177,10 @@ public class Score {
             double ballX = ballsXStart + (i * (ballRadius + 5)); // Espace de 5px entre chaque balle
             gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une balle
         }
-
-        // Affichage du score actuel au centre
-        gc.setTextAlign(TextAlignment.CENTER);
-        gc.fillText("Score: " + getScore(), width / 2, textY);
+        if(scoreDisplay){
+            // Affichage du score actuel au centre
+            gc.setTextAlign(TextAlignment.CENTER);
+            gc.fillText("Score: " + getScore(), width / 2, textY);
+        }
     }
 }
