@@ -1,6 +1,6 @@
 package org.openjfx.Sprites;
 
-import org.Actionner;
+import org.openjfx.Actionner;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -78,6 +78,7 @@ public class Button extends Sprite {
         this(posX, posY, width, height, ""); // Pour les boutons
         this.action = action;
     }
+
     /**
      * Constructeur de la classe Button avec image.
      * 
@@ -139,9 +140,11 @@ public class Button extends Sprite {
     public double getY() {
         return this.posY;
     }
+
     public Actionner getAction() {
         return action;
     }
+
     public void setAction(Actionner action) {
         this.action = action;
     }
@@ -189,16 +192,18 @@ public class Button extends Sprite {
         return mouseX >= this.posX && mouseX <= this.posX + this.width && mouseY >= this.posY
                 && mouseY <= this.posY + this.height;
     }
-    public void action(double mouseX, double mouseY, Actionner action){
-        if(this.isButtonClicked(mouseX, mouseY)){
+
+    public void action(double mouseX, double mouseY, Actionner action) {
+        if (this.isButtonClicked(mouseX, mouseY)) {
             action.action();
         }
     }
-    public void action(double mouseX, double mouseY){
-        if(this.isButtonClicked(mouseX, mouseY)){
-            if(this.action != null){
+
+    public void action(double mouseX, double mouseY) {
+        if (this.isButtonClicked(mouseX, mouseY)) {
+            if (this.action != null) {
                 this.action.action();
-            }else{
+            } else {
                 System.out.println("Le champ action est null");
             }
         }

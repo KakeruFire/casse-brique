@@ -1,9 +1,7 @@
 package org.openjfx.gameHandler;
 
 import org.openjfx.Sprites.Brick;
-import org.openjfx.Sprites.FinalFlash;
 import org.openjfx.Sprites.Sprite;
-import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Boss;
 
 import java.util.Random;
