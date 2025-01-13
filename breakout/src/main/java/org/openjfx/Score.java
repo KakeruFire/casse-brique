@@ -2,9 +2,13 @@ package org.openjfx;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+
+import org.openjfx.gameHandler.BreakOut;
+import org.openjfx.menu.MenuMonde;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -54,13 +58,16 @@ public class Score {
     private int score; // Le score actuel du joueur
     private int bestScore; // Le meilleur score enregistré
 
+    private static final String SECTION_MONDE1 = "monde1";
+    private static final String SECTION_MONDE2 = "monde2";
+    private static final String PATH = "Score/Score.txt";
+
     /**
      * Constructeur de la classe Score.
      * Initialise le score actuel à 0 et charge le meilleur score depuis le fichier.
      */
     public Score() {
         this.score = 0;
-        this.bestScore = loadScore(); // Chargement du meilleur score
     }
 
     /**
@@ -96,10 +103,32 @@ public class Score {
      * @return La valeur du meilleur score, ou 0 si le fichier n'existe pas ou est
      *         vide.
      */
-    public int loadScore() {
-        try (BufferedReader reader = new BufferedReader(new FileReader("Score/highscore.txt"))) {
-            return Integer.parseInt(reader.readLine());
-        } catch (IOException | NumberFormatException e) {
+    public static int LoadScoreFromSave(int lvl, int world) {
+        try {
+            File fichier = new File(PATH);
+            BufferedReader reader = new BufferedReader(new FileReader(fichier));
+
+            String ligne;
+            String section = "";
+
+            while ((ligne = reader.readLine()) != null) {
+                if (ligne.startsWith("[")) {
+                    
+                    section = ligne.replace("[", "").replace("]", "").trim();
+                } else if (section.equals(getSectionName(world))) {
+                    
+                    String[] parts = ligne.split(" ");
+                    int currentLvl = Integer.parseInt(parts[0]);
+                    int savedScore = Integer.parseInt(parts[1]);
+
+                    if (currentLvl == lvl) {
+                        reader.close();
+                        return savedScore;
+                    }
+                }
+            }
+            reader.close();
+        } catch (IOException e) {
             System.err.println("Erreur lors du chargement du score.");
         }
         return 0;
@@ -110,10 +139,42 @@ public class Score {
      * 
      * @param score Le meilleur score à sauvegarder.
      */
-    public void saveScore(int score) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("Score/highscore.txt"))) {
-            writer.write(String.valueOf(score));
-            bestScore = score; // Mise à jour du meilleur score
+    public void SaveScorelvl(int lvl, int world, int score) {
+        try {
+            File fichier = new File(PATH);
+            StringBuilder fileContent = new StringBuilder();
+            BufferedReader reader = new BufferedReader(new FileReader(fichier));
+
+            String ligne;
+            String section = "";
+
+            while ((ligne = reader.readLine()) != null) {
+                if (ligne.startsWith("[")) {
+                    section = ligne.replace("[", "").replace("]", "").trim();
+                    fileContent.append(ligne).append(System.lineSeparator());
+                } else if (section.equals(getSectionName(world))) {
+                    String[] parts = ligne.split(" ");
+                    int currentLvl = Integer.parseInt(parts[0]);
+                    int savedScore = Integer.parseInt(parts[1]);
+
+                    if (currentLvl == lvl) {
+
+                        if (score <= savedScore) {
+                            return;
+                        }
+                        ligne = currentLvl + " " + score;
+                    }
+                    fileContent.append(ligne).append(System.lineSeparator());
+                } else {
+                    fileContent.append(ligne).append(System.lineSeparator());
+                }
+            }
+            reader.close();
+
+            BufferedWriter writer = new BufferedWriter(new FileWriter(fichier));
+            writer.write(fileContent.toString());
+            writer.close();
+
         } catch (IOException e) {
             System.err.println("Erreur lors de la sauvegarde du score.");
         }
@@ -131,18 +192,18 @@ public class Score {
      * Si c'est le cas, met à jour le meilleur score et le sauvegarde dans le
      * fichier.
      */
-    public void onGameOver() {
+    public void onGameOver(int lvl, int world) {
         if (score > bestScore) {
             bestScore = score;
-            saveScore(bestScore);
+            SaveScorelvl(lvl, world, bestScore);
         }
     }
 
     /**
      * Réinitialise le score enregistré dans highscore.txt
      */
-    public void resetBestScore() {
-        saveScore(0);
+    public void resetBestScore(int lvl, int world) {
+        ResetHigherScoreLvlFromSave(lvl, world);
     }
 
     public void drawScorebar(GraphicsContext gc, double width, int NbDeVies, boolean scoreDisplay) {
@@ -161,7 +222,7 @@ public class Score {
         gc.setFill(Color.WHITE);
         gc.setFont(Font.font(20));
         gc.setTextAlign(TextAlignment.LEFT);
-        gc.fillText("Best Score: " + getBestScore(), 10, textY);
+        gc.fillText("Best Score: " + LoadScoreFromSave(BreakOut.getCurrentLvl() + 1, MenuMonde.getInWichWorld()), 10, textY);
 
         // Calcul de la position de départ des balles après le texte "Best Score"
         double textWidth = gc.getFont().getSize() * ("Best Score: " + getBestScore()).length() * 0.5; // Approximation
@@ -181,6 +242,88 @@ public class Score {
             // Affichage du score actuel au centre
             gc.setTextAlign(TextAlignment.CENTER);
             gc.fillText("Score: " + getScore(), width / 2, textY);
+        }
+    }
+
+    //!Méthodes qui rénitialise les scores, j'utiliserai cette fonctions à l'avenir..
+
+    public static void ResetAllScore() {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(PATH))) {
+
+            File fichier = new File(PATH);
+            if (fichier.delete()) {
+                System.out.println("Fichier supprimé avec succès.");
+            }
+            if (fichier.createNewFile()) {
+                System.out.println("Fichier recréé avec succès !");
+            }
+
+            writer.write("[" + SECTION_MONDE1 + "]");
+            writer.newLine();
+            for (int i = 1; i <= 10; i++) {
+                writer.write(i + " " + 0);
+                writer.newLine();
+            }
+
+            writer.write("[" + SECTION_MONDE2 + "]");
+            writer.newLine();
+            for (int i = 1; i <= 10; i++) {
+                writer.write(i + " " + 0);
+                writer.newLine();
+            }
+
+        } catch (IOException e) {
+            System.err.println("Problème rencontré dans la fonctions newscore");
+        }
+
+    }
+
+    //!Méthodes qui rénitialise le score du niveau courant, il est probable que cette méthode ne soit jamais utilisé dans le cas ou on préfère améliorer le code !
+
+    public static void ResetHigherScoreLvlFromSave(int lvl, int world) {
+        try {
+            File fichier = new File(PATH);
+            StringBuilder fileContent = new StringBuilder();
+            BufferedReader reader = new BufferedReader(new FileReader(fichier));
+    
+            String ligne;
+            String section = "";
+    
+            while ((ligne = reader.readLine()) != null) {
+                if (ligne.startsWith("[")) {
+                    section = ligne.replace("[", "").replace("]", "").trim();
+                    fileContent.append(ligne).append(System.lineSeparator());
+                } else if (section.equals(getSectionName(world))) {
+                    String[] parts = ligne.split(" ");
+                    int currentLvl = Integer.parseInt(parts[0]);
+
+                    if (currentLvl == lvl) {
+                        ligne = currentLvl + " 0";
+                    }
+                    fileContent.append(ligne).append(System.lineSeparator());
+                } else {
+                    fileContent.append(ligne).append(System.lineSeparator());
+                }
+            }
+            reader.close();
+    
+            BufferedWriter writer = new BufferedWriter(new FileWriter(fichier));
+            writer.write(fileContent.toString());
+            writer.close();
+    
+        } catch (IOException e) {
+            System.err.println("Erreur lors de la réinitialisation du score.");
+        }
+    }
+
+    private static String getSectionName(int world) {
+        switch (world) {
+            case 1:
+                return SECTION_MONDE1;
+            case 2:
+                return SECTION_MONDE2;
+            default:
+                throw new IllegalArgumentException("Monde inconnu : " + world);
         }
     }
 }
