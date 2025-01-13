@@ -9,11 +9,14 @@ public class Player extends Sprite {
 
     private static final int playerDim = 50; // Dimension du joueur
     private static final long invincibilityDuration = 300; // Durée de l'invincibilité
-    private long loopStart;
-    private long loopStop;
+    private long loopStart; //Tour de boucle du début de l'invincibilité
+    private long loopStop; //Tour de boucle de la fin de l'invincibilité
 
-    private boolean invincible = false;
+    private boolean invincible = false; //Si le joueur est invincible ou non
 
+    /**
+     * Constructeur de la classe Player qui initialise les principaux attributs de la classe
+     */
     public Player() {
         super(0, 0, playerDim, playerDim, "cake.png",
                 new Hitbox(playerDim / 2, playerDim / 2, playerDim / 4, playerDim / 4));

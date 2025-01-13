@@ -25,6 +25,7 @@ public class testShooter {
         Projectile.getAllProjectile().add(null);
 
         Shooter.reset();
+
         assertTrue(Shooter.getCurrentTime() == 0);
         assertTrue(Shooter.getCrossAngle() == 0);
         assertTrue(Shooter.getCircleAngle() == 360);
@@ -36,4 +37,6 @@ public class testShooter {
         assertTrue(Shooter.getPlayerProjectile().size() == 0);
         assertTrue(Projectile.getAllProjectile().size() == 0);
     }
+    //! On ne peut pas tester les autres méthodes, cela serait infernal, il suffit de regarder
+    //! Si le combat se passe comme on le veut
 }
