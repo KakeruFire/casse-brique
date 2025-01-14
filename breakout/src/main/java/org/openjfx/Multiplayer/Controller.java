@@ -117,7 +117,7 @@ public class Controller extends Plateforme {
         if (this.keyUp && this.posY > 50) {
             this.setPosY(this.posY - Plateforme.speed);
         }
-        if (this.keyDown && this.posY + this.height < BreakOut.getScreenHeight()) {
+        if (this.keyDown && this.posY + this.height < BreakOut.getScreenHeight() - 25) {
             this.setPosY(this.posY + Plateforme.speed);
         }
     }

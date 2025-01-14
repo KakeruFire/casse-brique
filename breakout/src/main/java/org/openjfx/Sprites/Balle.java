@@ -161,11 +161,11 @@ public class Balle extends AnimatedSprite {
     /**
      * Vérifie si la balle est tombée au sol
      * 
-     * @return true si la balle est sous la plateforme, sinon false
+     * @return true si la touche le sol, false sinon
      */
     public boolean checkCollisionWithGround() {
         // Vérifie si la balle touche le sol
-        return this.posY > BreakOut.getScreenHeight();
+        return this.posY + this.height > BreakOut.getScreenHeight();
     }
 
     /**
