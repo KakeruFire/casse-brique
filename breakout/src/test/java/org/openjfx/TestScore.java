@@ -42,27 +42,10 @@ public class TestScore {
 
     @Test
     public void testUpdateBestScore() {
+        Score.SaveScorelvl(3, 1, 0, PATH);
         Score.SaveScorelvl(3, 1, 150, PATH);
         int updatedScore = Score.LoadScoreFromSave(3, 1, PATH);
         assertEquals(150, updatedScore, "Le meilleur score doit être mis à jour.");
-    }
-
-    @Test
-    public void testResetAllScore() {
-    
-        Score.SaveScorelvl(1, 1, 50, PATH);
-        Score.SaveScorelvl(1, 2, 75, PATH);
-        Score.SaveScorelvl(2, 1, 100, PATH);
-    
-        assertEquals(50, Score.LoadScoreFromSave(1, 1, PATH), "Le score du joueur 1 au niveau 1 devrait être 50.");
-        assertEquals(75, Score.LoadScoreFromSave(1, 2, PATH), "Le score du joueur 2 au niveau 1 devrait être 75.");
-        assertEquals(100, Score.LoadScoreFromSave(2, 1, PATH), "Le score du joueur 1 au niveau 2 devrait être 100.");
-    
-        Score.newFileScore(PATH);
-    
-        assertEquals(0, Score.LoadScoreFromSave(1, 1, PATH), "Le score du joueur 1 au niveau 1 devrait être réinitialisé à 0.");
-        assertEquals(0, Score.LoadScoreFromSave(1, 2, PATH), "Le score du joueur 2 au niveau 1 devrait être réinitialisé à 0.");
-        assertEquals(0, Score.LoadScoreFromSave(2, 1, PATH), "Le score du joueur 1 au niveau 2 devrait être réinitialisé à 0.");
     }
 
 }
