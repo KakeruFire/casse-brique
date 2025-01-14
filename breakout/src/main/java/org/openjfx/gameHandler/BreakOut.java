@@ -2,6 +2,7 @@ package org.openjfx.gameHandler;
 
 import org.openjfx.Levels;
 import org.openjfx.Score;
+import org.openjfx.ScoreBar;
 import org.openjfx.Sound;
 import org.openjfx.Multiplayer.MultiJoueur;
 import org.openjfx.Multiplayer.ScoreMulti;
@@ -85,6 +86,7 @@ public class BreakOut extends Application {
 
     // Initialisation du score
     private static Score sc = new Score();
+    private static ScoreBar scoreBar = new ScoreBar(sc);
 
     // Initialisation du score pour le multi
     private static ScoreMulti scoreMulti = ScoreMulti.getInstance();
@@ -98,6 +100,10 @@ public class BreakOut extends Application {
 
     public static Score getScore() {
         return sc;
+    }
+
+    public static ScoreBar getScoreBar() {
+        return scoreBar;
     }
 
     public static ScoreMulti getScoreMulti() {
@@ -447,7 +453,7 @@ public class BreakOut extends Application {
 
     private static void drawScorebar(GraphicsContext gc) {
         if (!multiplayer){
-            sc.drawScorebar(gc, width, NbDeVies, MenuMonde.getInWichWorld() != 3);
+            scoreBar.drawScorebar(gc, width, NbDeVies, MenuMonde.getInWichWorld() != 3);
         }
         else scoreMulti.drawScores(gc, width);
     }

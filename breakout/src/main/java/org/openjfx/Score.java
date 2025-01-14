@@ -7,13 +7,6 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
-import org.openjfx.gameHandler.BreakOut;
-import org.openjfx.menu.MenuMonde;
-
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.TextAlignment;
 
 /**
  * La classe Score gère le score actuel du joueur et le meilleur score
@@ -68,6 +61,7 @@ public class Score {
      */
     public Score() {
         this.score = 0;
+        
     }
 
     /**
@@ -206,45 +200,7 @@ public class Score {
         ResetHigherScoreLvlFromSave(lvl, world);
     }
 
-    public void drawScorebar(GraphicsContext gc, double width, int NbDeVies, boolean scoreDisplay) {
-        // Hauteur et position de la barre de score
-        double scorebarY = 20;
-        double scorebarHeight = 30;
-
-        // Couleur de fond de la barre de score
-        gc.setFill(Color.GRAY);
-        gc.fillRect(0, scorebarY, width, scorebarHeight);
-
-        // Position verticale pour centrer le texte dans la barre de score
-        double textY = scorebarY + (scorebarHeight / 2) + 5;
-
-        // Affichage du meilleur score à gauche
-        gc.setFill(Color.WHITE);
-        gc.setFont(Font.font(20));
-        gc.setTextAlign(TextAlignment.LEFT);
-        gc.fillText("Best Score: " + LoadScoreFromSave(BreakOut.getCurrentLvl() + 1, MenuMonde.getInWichWorld()), 10, textY);
-
-        // Calcul de la position de départ des balles après le texte "Best Score"
-        double textWidth = gc.getFont().getSize() * ("Best Score: " + getBestScore()).length() * 0.5; // Approximation
-                                                                                                      // de la
-                                                                                                      // largeur du
-                                                                                                      // texte
-        double ballsXStart = 10 + textWidth + 10; // Position de départ des balles à droite du texte
-        double ballRadius = 10; // Taille de chaque balle
-        double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des balles
-
-        // Dessine les balles en fonction du nombre de vies restantes
-        for (int i = 0; i < NbDeVies; i++) {
-            double ballX = ballsXStart + (i * (ballRadius + 5)); // Espace de 5px entre chaque balle
-            gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une balle
-        }
-        if(scoreDisplay){
-            // Affichage du score actuel au centre
-            gc.setTextAlign(TextAlignment.CENTER);
-            gc.fillText("Score: " + getScore(), width / 2, textY);
-        }
-    }
-
+    
     //!Méthodes qui rénitialise les scores, j'utiliserai cette fonctions à l'avenir..
 
     public static void ResetAllScore() {
@@ -326,4 +282,11 @@ public class Score {
                 throw new IllegalArgumentException("Monde inconnu : " + world);
         }
     }
+
+    // Méthode pour charger le meilleur score pour un niveau et un monde spécifiques
+    public void loadBestScore(int lvl, int world) {
+        bestScore = LoadScoreFromSave(lvl, world);
+    }
+
+
 }
