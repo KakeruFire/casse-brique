@@ -4,7 +4,7 @@
 COOKING BRICK!
 
 ### Description 
-Cooking Brick est une version modernisée du jeu classique de casse-brique. Il existe plusieurs modes de jeu :
+Cooking Brick! est une version modernisée du jeu classique de casse-brique. Il existe plusieurs modes de jeu :
 
   1. Le mode classique vous met au défi de détruire toutes les briques d’un niveau. 
   2. Dans le mode fun, des power-ups viennent dynamiser la partie : certains vous aideront, tandis que d'autres compliqueront votre tâche. 
