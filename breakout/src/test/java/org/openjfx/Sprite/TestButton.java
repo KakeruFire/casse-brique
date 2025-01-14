@@ -7,18 +7,18 @@ import org.junit.jupiter.api.Test;
 import org.openjfx.Sprites.Button;
 
 public class TestButton {
-    private Button button;
+    private static Button button;
 
     @BeforeEach
     public void setUp() {
         // Créer un bouton pour les tests
-        button = new Button(100, 100, 200, 50);
+        button = new Button(300, 210, 50, 50);
     }
 
     @Test
     public void testButtonClicked() {
         // Vérifier que le bouton est cliqué à l'intérieur de ses limites
-        assertTrue(button.isButtonClicked(120, 120));
+        assertTrue(button.isButtonClicked(320, 240));
         assertFalse(button.isButtonClicked(50, 50)); // En dehors du bouton
    }
 }
