@@ -13,53 +13,44 @@ public class TestScore {
     @BeforeEach
     public void setUp() {
         score = new Score();
-        Score.ResetAllScore();
+        bestScoreBeforeTests = Score.LoadScoreFromSave(1, 1);
     }
 
     @AfterEach
-    public void RemettreLeVraiMeilleurScore() {
-        bestScoreBeforeTests = Score.LoadScoreFromSave(1,1);
-        Score.SaveScorelvl(1, 1,bestScoreBeforeTests);
+    public void restoreBestScore() {
+        Score.SaveScorelvl(1, 1, bestScoreBeforeTests);
     }
 
     @Test
-    public void testScoreInitial() {
-        assertEquals(0, score.getScore());
+    public void testInitialScore() {
+        assertEquals(0, score.getScore(), "Le score initial doit être 0.");
     }
 
     @Test
-    public void testChargerScoreDepuisFichier() {
-        // Simuler l'écriture d'un score dans le fichier
-        Score.SaveScorelvl(2,1,100);
-        assertEquals(100, Score.LoadScoreFromSave(2,1));
+    public void testLoadScoreFromFile() {
+        Score.SaveScorelvl(2, 1, 100);
+        int loadedScore = Score.LoadScoreFromSave(2, 1);
+        assertEquals(100, loadedScore, "Le score chargé doit correspondre au score enregistré.");
     }
 
     @Test
-    public void testDefinirScore() {
+    public void testSetScore() {
         score.setScore(50);
-        assertEquals(50, score.getScore());
+        assertEquals(50, score.getScore(), "Le score doit être mis à jour correctement.");
     }
 
     @Test
-    public void testReinitialiserScore() {
+    public void testResetScore() {
         score.setScore(20);
         score.resetScore();
-        assertEquals(0, score.getScore());
+        assertEquals(0, score.getScore(), "Le score doit être réinitialisé à 0.");
     }
 
-    // @Test
-    // public void testFinDePartieMetAJourMeilleurScore() {
-    //     // Réinitialiser le meilleur score avant de commencer
-    //     score.resetBestScore(); // Met le score sauvegardé à 0 pour le test
-
-    //     // Définir le score pour ce test
-    //     score.setScore(150);
-    //     score.onGameOver();
-    //     // Définir le score pour ce test
-    //     score.setScore(150);
-    //     score.onGameOver();
-
-    //     // Vérifier si le meilleur score a bien été mis à jour
-    //     assertEquals(150, score.loadScore());
-    // }
+    @Test
+    public void testUpdateBestScore() {
+        Score.SaveScorelvl(3, 1, 0);
+        Score.SaveScorelvl(3, 1, 150);
+        int updatedScore = Score.LoadScoreFromSave(3, 1);
+        assertEquals(150, updatedScore, "Le meilleur score doit être mis à jour.");
+    }
 }
