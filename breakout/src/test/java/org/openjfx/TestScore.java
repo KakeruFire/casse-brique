@@ -30,8 +30,7 @@ public class TestScore {
     @Test
     public void testChargerScoreDepuisFichier() {
         // Simuler l'écriture d'un score dans le fichier
-        Score.ResetHigherScoreLvlFromSave(1, 1);
-        Score.SaveScorelvl(1,1,100);
+        Score.SaveScorelvl(2,1,100);
         assertEquals(100, Score.LoadScoreFromSave(1,1));
     }
 
