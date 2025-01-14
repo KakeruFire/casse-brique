@@ -57,6 +57,7 @@ public class MenuMonde extends Menu {
             BreakOut.setMultiplayer(true);
             BreakOut.setGameStarted(true);
             BreakOut.setInMenu(false);
+            inWichWorld = 4;
         });
         Menu.handleRetourClick(mouseX, mouseY);
     }

@@ -113,7 +113,7 @@ public class Controller extends Plateforme {
      * Cette méthode assure que la plateforme ne dépasse pas les bords de l'écran.
      */
     public void updatePosController() {
-        System.out.println(this.getPosY());
+       
         if (this.keyUp && this.posY > 50) {
             this.setPosY(this.posY - Plateforme.speed);
         }
