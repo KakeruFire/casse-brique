@@ -44,9 +44,9 @@ Voici les fonctionnalités principales du jeu :
   - Dans ce mode de jeu, le joueur est confronté à un combat de boss qui se fait en deux phases :
     1. Phase 1 :
 
-    - Le but est de détruire la ligne de défense du boss qui est des briques de niveaux de résistances différentes, afin de l'atteindre directement. Cependant, une plateforme complique la tache du joueur puisqu'elle bouge en fonction des mouvements de la balle.
+      - Le but est de détruire la ligne de défense du boss qui est des briques de niveaux de résistances différentes, afin de l'atteindre directement. Cependant, une plateforme complique la tache du joueur puisqu'elle bouge en fonction des mouvements de la balle.
 
-    - Une fois que l'ensemble des briques de défense du boss est cassé, le boss devient vulnérable, chaque coup de balle le visant réduit ses points de vie jusqu'à l'assommer.
+      - Une fois que l'ensemble des briques de défense du boss est cassé, le boss devient vulnérable, chaque coup de balle le visant réduit ses points de vie jusqu'à l'assommer.
 
     2. Phase 2 :
       - Le but de cette phase est d'esquiver les attaques des pâtisseries :
@@ -57,15 +57,15 @@ Voici les fonctionnalités principales du jeu :
 
 ### Mode Multi-Joueur :
 
-- Le mode de jeu multi-Joueur permet à 2 joueurs de s'affronter l'un contre l'autre tandis qu'un chronomètre de 5 minutes est déclenché.
+Le mode de jeu multi-Joueur permet à 2 joueurs de s'affronter l'un contre l'autre tandis qu'un chronomètre de 5 minutes est déclenché.
 
-- Le joueur 1 qui déplace sa plateforme a l'aide des touches haut et bas du clavier, a pour but de détruire les briques bleues de son adversaire tandis que le joueur 2 qui bouge sa plateforme vers le haut avec la touche S et vers le bas avec la touche Z doit détruire les briques rouges.
+Le joueur 1 qui déplace sa plateforme a l'aide des touches haut et bas du clavier, a pour but de détruire les briques bleues de son adversaire tandis que le joueur 2 qui bouge sa plateforme vers le haut avec la touche S et vers le bas avec la touche Z doit détruire les briques rouges.
 
 - Deux cas de figure mettent fin à la partie :
 
-1. Un des 2 joueurs a cassé toutes les briques du deuxième joueur avant la fin du chrono, il gagne la partie et le menu de victoire est affiché.
+  1. Un des 2 joueurs a cassé toutes les briques du deuxième joueur avant la fin du chrono, il gagne la partie et le menu de victoire est affiché.
 
-2. Le temps du chrono s'est écoulé, le joueur ayant cassé le plus de brique remporte la partie, dans le cas d'une égalité aucun des deux joueurs n'a gagne un rematch est proposer dans le menu.
+  2. Le temps du chrono s'est écoulé, le joueur ayant cassé le plus de brique remporte la partie, dans le cas d'une égalité aucun des deux joueurs n'a gagne un rematch est proposer dans le menu.
 
 ### Fonctionnalités implémentées pour une expérience de jeu inoubliable :
 
@@ -86,8 +86,9 @@ Voici les fonctionnalités principales du jeu :
   8. Final Flash : Une attaque spéciale unique qui se déclenche une fois la barre de progression remplie, réduisant instantanément la résistance d’une brique.
 
   9. Bossfight en deux phases :
-    - Phase 1 : Détruisez les briques qui protègent le boss.
-    - Phase 2 : Esquivez les projectiles du boss pour l’atteindre et le vaincre.
+      - Phase 1 : Détruisez les briques qui protègent le boss.
+      
+      - Phase 2 : Esquivez les projectiles du boss pour l’atteindre et le vaincre.
 
   10. Plateforme IA dans le Bossfight : Une plateforme contrôlée par l’IA intervient pour ajouter de la difficulté et de la stratégie au combat.
   
