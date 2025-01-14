@@ -42,6 +42,7 @@ Voici les fonctionnalités principales du jeu :
 
 #### Mode HARDCORE :
   - Dans ce mode de jeu, le joueur est confronté à un combat de boss qui se fait en deux phases :
+  
     1. Phase 1 :
 
         - Le but est de détruire la ligne de défense du boss qui est des briques de niveaux de résistances différentes, afin de l'atteindre directement. Cependant, une plateforme complique la tache du joueur puisqu'elle bouge en fonction des mouvements de la balle.
