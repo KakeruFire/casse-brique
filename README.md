@@ -11,14 +11,10 @@ Cooking Brick est une version modernisée du jeu classique de casse-brique. Il e
   3. Un mode Bossfight propose deux phases palpitantes : détruisez les briques qui protègent le boss, puis esquivez ses projectiles pour l’atteindre et le vaincre. 
   4. Enfin, un mode multijoueur qui permet à deux joueurs de s'affronter dans des parties intenses et compétitives contre la montre.
 
-### Visuel
-
-
 ### Installation 
 Avoir une version de Java 11 ou supérieur. Avoir les librairies nécessaires pour JavaFX (compatible avec la même version de JDK).
 
-Pour lancer le jeu depuis le terminal, veuillez vous rendre au niveau du dossier breakout et lancez la commande 
-
+Pour lancer le jeu depuis le terminal, veuillez vous rendre au niveau du dossier breakout et lancez la commande suivante:
 
 ```bash
 ./gradlew run
