@@ -19,8 +19,10 @@ Avoir une version de Java 11 ou supérieur. Avoir les librairies nécessaires po
 
 Pour lancer le jeu depuis le terminal, veuillez vous rendre au niveau du dossier breakout et lancez la commande 
 
-#### ./gradlew run
 
+```bash
+./gradlew run
+```
 
 ### Utilisation
 Voici les fonctionnalités principales du jeu :
