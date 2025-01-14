@@ -24,7 +24,7 @@ public class WorldMenu extends Menu {
     // Création des boutons du menu des mondes
     static Button[] worldBtns = new Button[4];
 
-    static String[] worldBtnsName = {"Monde 1", "Monde 2", "HARDCORE", "Multiplayer"};
+    static String[] worldBtnsName = {"CLASSIC", "FUN", "HARDCORE", "2-PLAYER"};
 
     static {
         for (int i = 0; i < worldBtns.length; i++) {
