@@ -7,10 +7,12 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 import org.openjfx.Multiplayer.Controller;
+import org.openjfx.Sprites.Balle;
 
 public class TestController {
 
     private Controller controller;
+    Balle ball = new Balle(0);
 
     @BeforeEach
     void setUp() {
@@ -78,14 +80,14 @@ public class TestController {
         controller.handleKeyPress(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.Z, false, false, false, false),
                 true);
         double initialY = controller.getPosY();
-        controller.updatePosController();
+        controller.updatePosController(ball);
         assertEquals(initialY - Controller.getSpeed(), controller.getPosY());
 
         controller.handleKeyRelease(new KeyEvent(KeyEvent.KEY_RELEASED, "", "", KeyCode.Z, false, false, false, false),
                 true);
         controller.handleKeyPress(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.S, false, false, false, false),
                 true);
-        controller.updatePosController();
+        controller.updatePosController(ball);
         assertEquals(initialY, controller.getPosY());
     }
 
