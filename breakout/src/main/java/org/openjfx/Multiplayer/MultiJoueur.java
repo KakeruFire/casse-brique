@@ -61,7 +61,8 @@ public class MultiJoueur {
         balle.multiLaunch(); // Prépare et lance la balle pour le mode multijoueur
         LevelsMulti.levelInit(LevelsMulti.tableauInitMulti());
         ScoreMulti.getInstance().resetTimer();
-
+        joueur1.setPosY(BreakOut.getScreenHeight()/2);
+        joueur2.setPosY(BreakOut.getScreenHeight()/2);
     }
 
     /**
@@ -78,8 +79,6 @@ public class MultiJoueur {
         boolean ScoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2() == 240;
 
         // Met à jour la position des plateformes des joueurs
-        joueur1.updatePosController();
-        joueur2.updatePosController();
         updatePositionJoueur();
 
         downCollision();
