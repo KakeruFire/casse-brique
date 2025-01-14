@@ -2,7 +2,6 @@ package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -14,12 +13,6 @@ public class TestScore {
     public void setUp() {
         score = new Score();
         Score.newFileScore(PATH);
-    }
-
-    @AfterEach
-    public void restoreBestScore() {
-        int bestScoreBeforeTests = Score.LoadScoreFromSave(1, 1, PATH);
-        Score.SaveScorelvl(1, 1, bestScoreBeforeTests, PATH);
     }
 
     @Test
