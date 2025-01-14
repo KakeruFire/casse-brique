@@ -174,7 +174,7 @@ public class MultiJoueur {
      */
     private static void downCollision() {
         if (balle.getPosY() + balle.getHeight()*3 >= BreakOut.getScreenHeight()) {
-            balle.setVy(-balle.getVy()); // Inverse la direction verticale de la balle
+            balle.setVy(-Math.abs(balle.getVy())); // Inverse la direction verticale de la balle
         }
     }
 }
