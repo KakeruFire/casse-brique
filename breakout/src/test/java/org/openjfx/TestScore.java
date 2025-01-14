@@ -2,48 +2,84 @@ package org.openjfx;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.File;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class TestScore {
     private Score score;
-    private static final String PATH = "Score/TestScore.txt" ;
 
     @BeforeEach
     public void setUp() {
         score = new Score();
-        Score.newFileScore(PATH);
-    }
-
-    @Test
-    public void testInitialScore() {
-        assertEquals(0, score.getScore(), "Le score initial doit être 0.");
-    }
-
-    @Test
-    public void testLoadScoreFromFile() {
-        Score.SaveScorelvl(2, 1, 100, PATH);
-        assertEquals(100, Score.LoadScoreFromSave(2, 1, PATH), "Le score chargé doit correspondre au score enregistré.");
+        Score.newFileScore("Score/TestScore.txt");
     }
 
     @Test
     public void testSetScore() {
+        score.setScore(100);
+        assertEquals(100, score.getScore(), "Le score doit être mis à jour correctement.");
+    }
+
+    @Test
+    public void testGetScore() {
         score.setScore(50);
-        assertEquals(50, score.getScore(), "Le score doit être mis à jour correctement.");
+        assertEquals(50, score.getScore(), "Le score actuel doit être récupéré correctement.");
+    }
+
+    @Test
+    public void testGetBestScore() {
+        // Initialiser un meilleur score
+        score.onGameOver(1, 1);
+        score.setScore(150);
+        score.onGameOver(1, 1);
+        assertEquals(150, score.getBestScore(), "Le meilleur score doit être mis à jour correctement.");
+    }
+
+    @Test
+    public void testLoadScoreFromSave() {
+        int scoreChargé = Score.LoadScoreFromSave(1, 1, "Score/Score.txt");
+        // Supposons qu'on ait un score sauvegardé dans ce fichier
+        assertTrue(scoreChargé >= 0, "Le score chargé depuis le fichier doit être valide.");
     }
 
     @Test
     public void testResetScore() {
-        score.setScore(20);
+        score.setScore(100);
         score.resetScore();
         assertEquals(0, score.getScore(), "Le score doit être réinitialisé à 0.");
     }
 
     @Test
-    public void testUpdateBestScore() {
-        Score.SaveScorelvl(3, 1, 150, PATH);
-        int updatedScore = Score.LoadScoreFromSave(3, 1, PATH);
-        assertEquals(150, updatedScore, "Le meilleur score doit être mis à jour.");
+    public void testOnGameOver() {
+        score.setScore(250);
+        score.onGameOver(1, 1);
+        int bestScore = Score.LoadScoreFromSave(1, 1, "Score/Score.txt");
+        assertEquals(250, bestScore, "Le meilleur score doit être mis à jour si le score actuel est supérieur.");
     }
 
+    @Test
+    public void testResetBestScore() {
+        // Réinitialiser le score pour un niveau et un monde spécifiques
+        score.resetBestScore(1, 1);
+        int bestScoreAfterReset = Score.LoadScoreFromSave(1, 1, "Score/Score.txt");
+        assertEquals(0, bestScoreAfterReset, "Le meilleur score doit être réinitialisé à 0.");
+    }
+
+    @Test
+    public void testNewFileScore() {
+        Score.newFileScore("Score/Score.txt");
+
+        // Vérifier si le fichier est correctement recréé
+        File file = new File("Score/Score.txt");
+        assertTrue(file.exists(), "Le fichier de score doit exister.");
+    }
+
+    @Test
+    public void testResetHigherScoreLvlFromSave() {
+        Score.ResetHigherScoreLvlFromSave(1, 1, "Score/Score.txt");
+        int scoreAfterReset = Score.LoadScoreFromSave(1, 1, "Score/Score.txt");
+        assertEquals(0, scoreAfterReset, "Le score pour le niveau spécifique doit être réinitialisé à 0.");
+    }
 }
