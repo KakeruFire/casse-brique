@@ -160,7 +160,7 @@ public class CollisionManager {
             balle.reboundHorizontal();
         }
         if (balle.checkCollisionWithWallVerti()) {
-            balle.reboundVertical(); // Rebond vertical (haut de l'écran)
+            balle.setVy(Math.abs(balle.getVy()));
         }
     }
 
