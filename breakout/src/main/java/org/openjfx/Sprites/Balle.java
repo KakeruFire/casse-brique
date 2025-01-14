@@ -109,7 +109,7 @@ public class Balle extends AnimatedSprite {
      * @param collider le ballCollider avec qui la balle rentre en collision
      * @return true si la collision a lieu, false sinon
      */
-    private boolean collideWithSide(BallCollider collider) {
+    public boolean collideWithSide(BallCollider collider) {
         if (this.isCollide(collider.getLeft())) {
             this.vx = -Math.abs(this.vx);
             return true;
@@ -126,7 +126,7 @@ public class Balle extends AnimatedSprite {
      * @param collider le ballCollider avec qui la balle rentre en collision
      * @return true si la collision a lieu, false sinon
      */
-    private boolean colliderWithUpDown(BallCollider collider) {
+    public boolean colliderWithUpDown(BallCollider collider) {
         // Collision avec le haut et le bas
         if (this.isCollide(collider.getUp())) {
             this.vy = -Math.abs(this.vy);

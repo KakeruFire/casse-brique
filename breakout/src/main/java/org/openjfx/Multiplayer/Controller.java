@@ -148,21 +148,17 @@ public class Controller extends Plateforme {
         if (balle.getHitbox().isCollide(this.hitbox)) {
             
             //Collision avec les côtés
-            if(balle.isCollide(this.left)){
-                balle.setVx(- Math.abs(balle.getSpeed()));
-            }else if(balle.isCollide(this.right)){
-                balle.setVx( Math.abs(balle.getSpeed()));
-            }
+            balle.collideWithSide(this);
             //Collision avec le haut et le bas:
             if(balle.isCollide(this.up)){
                 if(keyUp){
-                    balle.setVy(- (Plateforme.getSpeed()/2) * Math.abs(balle.getSpeed()));
+                    balle.setVy(- Plateforme.getSpeed());
                 }else{
                     balle.setVy(- Math.abs(balle.getSpeed()));
                 }
             }else if(balle.isCollide(this.down)){
                 if(keyDown){
-                    balle.setVy((Plateforme.getSpeed()/2) * Math.abs(balle.getSpeed()));
+                    balle.setVy(Plateforme.getSpeed());
                 }else{
                     balle.setVy(Math.abs(balle.getSpeed()));
                 }
