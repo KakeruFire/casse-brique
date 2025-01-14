@@ -44,16 +44,16 @@ Voici les fonctionnalités principales du jeu :
   - Dans ce mode de jeu, le joueur est confronté à un combat de boss qui se fait en deux phases :
     1. Phase 1 :
 
-      - Le but est de détruire la ligne de défense du boss qui est des briques de niveaux de résistances différentes, afin de l'atteindre directement. Cependant, une plateforme complique la tache du joueur puisqu'elle bouge en fonction des mouvements de la balle.
+        - Le but est de détruire la ligne de défense du boss qui est des briques de niveaux de résistances différentes, afin de l'atteindre directement. Cependant, une plateforme complique la tache du joueur puisqu'elle bouge en fonction des mouvements de la balle.
 
-      - Une fois que l'ensemble des briques de défense du boss est cassé, le boss devient vulnérable, chaque coup de balle le visant réduit ses points de vie jusqu'à l'assommer.
+        - Une fois que l'ensemble des briques de défense du boss est cassé, le boss devient vulnérable, chaque coup de balle le visant réduit ses points de vie jusqu'à l'assommer.
 
     2. Phase 2 :
-      - Le but de cette phase est d'esquiver les attaques des pâtisseries :
+        - Le but de cette phase est d'esquiver les attaques des pâtisseries :
 
-      - Dans un premier temps, le joueur incarne un gâteau et doit se protéger des projectiles qui sont envoyés vers lui par des ennemis sous la forme d'éclair au chocolat et de tasse de thé. Le joueur peut éliminer ces ennemis grâce aux projectiles qu'il envoie en tant constant depuis son gâteau. S'il est touché par un projectile ennemi, il perdu une vie et au bout de trois vies, la partie est terminé. Le joueur peut passer à la phase de combat final s'il réussit à survivre aux attaques ennemies.
+        - Dans un premier temps, le joueur incarne un gâteau et doit se protéger des projectiles qui sont envoyés vers lui par des ennemis sous la forme d'éclair au chocolat et de tasse de thé. Le joueur peut éliminer ces ennemis grâce aux projectiles qu'il envoie en tant constant depuis son gâteau. S'il est touché par un projectile ennemi, il perdu une vie et au bout de trois vies, la partie est terminé. Le joueur peut passer à la phase de combat final s'il réussit à survivre aux attaques ennemies.
 
-      - Une fois passer à la dernière étape, le joueur a pour objectif de détruire un gâteau démoniaque qui envoie des tirs de laser et des projectiles sur lui, il doit pouvoir le viser pour l'affaiblir jusqu'à ce que le gâteau n'ait plus de vie.
+        - Une fois passer à la dernière étape, le joueur a pour objectif de détruire un gâteau démoniaque qui envoie des tirs de laser et des projectiles sur lui, il doit pouvoir le viser pour l'affaiblir jusqu'à ce que le gâteau n'ait plus de vie.
 
 ### Mode Multi-Joueur :
 
