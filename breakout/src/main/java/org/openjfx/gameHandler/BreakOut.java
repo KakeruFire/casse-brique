@@ -319,15 +319,19 @@ public class BreakOut extends Application {
     }
 
     private static void drawScorebar(GraphicsContext gc) {
-        if (!multiplayer) {
-            ScoreBar scoreBar = new ScoreBar(sc);
-            scoreBar.drawScorebar(gc, WIDTH, NbDeVies, WorldMenu.getInWhichWorld() != 3);
-        } else {
+        if (multiplayer) {
             ScoreMulti scoreMulti = ScoreMulti.getInstance();
             ScoreBar.drawMultiplayerScoreBar(gc, WIDTH,
                     scoreMulti.getScoreJoueur1(),
                     scoreMulti.getScoreJoueur2(),
                     scoreMulti.getRemainingTime());
+        
+        } else if (bossFight) {
+            ScoreBar scoreBar = new ScoreBar(sc);
+            scoreBar.drawScorebar(gc, WIDTH, NbDeVies, false);
+        } else {
+            ScoreBar scoreBar = new ScoreBar(sc);
+            scoreBar.drawScorebar(gc, WIDTH, NbDeVies, WorldMenu.getInWhichWorld() != 3);
         }
     }
 

@@ -1,6 +1,5 @@
 package org.openjfx.Multiplayer;
 
-import org.openjfx.ScoreBar;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Hitbox;
 import org.openjfx.Sprites.Plateforme;

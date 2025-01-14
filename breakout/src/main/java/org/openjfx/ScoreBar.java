@@ -32,7 +32,8 @@ public class ScoreBar {
 
     /**
      * Dessine la barre de score, y compris le meilleur score, le nombre de vies restantes,
-     * et le score actuel si applicable.
+     * et le score actuel si applicable. Pendant le bossfight (scoreDisplay = false), 
+     * seules les petites boules représentant les vies restantes sont affichées au centre.
      *
      * @param gc            Le contexte graphique utilisé pour dessiner.
      * @param width         La largeur de l'écran pour adapter l'affichage.
@@ -44,36 +45,48 @@ public class ScoreBar {
         gc.setFill(Color.GRAY);
         gc.fillRect(0, scorebarY, width, scorebarHeight);
 
-        // Position verticale pour centrer le texte dans la barre de score
+        // Position verticale pour centrer les éléments dans la barre de score
         double textY = scorebarY + (scorebarHeight / 2) + 5;
 
-        // Affichage du meilleur score à gauche
-        gc.setFill(Color.WHITE);
-        gc.setFont(Font.font(20));
-        gc.setTextAlign(TextAlignment.LEFT);
-        score.loadBestScore(BreakOut.getCurrentLvl() + 1, WorldMenu.getInWhichWorld());
-        gc.fillText("Best Score: " + score.getBestScore(), 10, textY);
+        if (scoreDisplay) {
+            // Affichage du meilleur score à gauche
+            gc.setFill(Color.WHITE);
+            gc.setFont(Font.font(20));
+            gc.setTextAlign(TextAlignment.LEFT);
+            score.loadBestScore(BreakOut.getCurrentLvl() + 1, WorldMenu.getInWhichWorld());
+            gc.fillText("Best Score: " + score.getBestScore(), 10, textY);
 
-        // Calcul de la position de départ des balles après le texte "Best Score"
-        double textWidth = gc.getFont().getSize() * ("Best Score: " + score.getBestScore()).length() * 0.5; // Approximation
-                                                                                                      // de la
-                                                                                                      // largeur du
-                                                                                                      // texte
-        double ballsXStart = 10 + textWidth + 10; // Position de départ des balles à droite du texte
-        double ballRadius = 10; // Taille de chaque balle
-        double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des balles
+            // Calcul de la position de départ des balles après le texte "Best Score"
+            double textWidth = gc.getFont().getSize() * ("Best Score: " + score.getBestScore()).length() * 0.5; // Approximation
+            double ballsXStart = 10 + textWidth + 10; // Position de départ des balles à droite du texte
+            double ballRadius = 10; // Taille de chaque balle
+            double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des balles
 
-        // Dessine les balles en fonction du nombre de vies restantes
-        for (int i = 0; i < NbDeVies; i++) {
-            double ballX = ballsXStart + (i * (ballRadius + 5)); // Espace de 5px entre chaque balle
-            gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une balle
-        }
-        if(scoreDisplay){
+            // Dessine les balles en fonction du nombre de vies restantes
+            for (int i = 0; i < NbDeVies; i++) {
+                double ballX = ballsXStart + (i * (ballRadius + 5)); // Espace de 5px entre chaque balle
+                gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une balle
+            }
+
             // Affichage du score actuel au centre
             gc.setTextAlign(TextAlignment.CENTER);
             gc.fillText("Score: " + score.getScore(), width / 2, textY);
+        } else {
+            // Pendant le bossfight : affiche les petites boules représentant les vies restantes au centre
+            gc.setFill(Color.WHITE);
+            double ballRadius = 10; // Taille des petites boules
+            double spacing = ballRadius + 5; // Espace entre les boules
+            double totalWidth = NbDeVies * ballRadius + (NbDeVies - 1) * 5; // Largeur totale des boules
+            double startX = (width - totalWidth) / 2; // Position de départ pour centrer les boules
+            double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des boules
+
+            for (int i = 0; i < NbDeVies; i++) {
+                double ballX = startX + i * spacing;
+                gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une petite boule
+            }
         }
     }
+
 
     /**
      * Dessine la barre de score en mode multijoueur, incluant les scores des joueurs 
@@ -103,6 +116,5 @@ public class ScoreBar {
         gc.setTextAlign(TextAlignment.RIGHT);
         gc.fillText("Joueur 2: " + scoreJoueur2, width - 100, textY);
     }
-
 
 }
