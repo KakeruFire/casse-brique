@@ -156,11 +156,10 @@ public class CollisionManager {
 
     public static void handleWallCollisions() {
         Balle balle = BreakOut.getBall();
-        if (balle.checkCollisionWithWallHori()) {
-            balle.reboundHorizontal();
-        }
+        balle.checkCollisionWithWallHori();
+        
         if (balle.checkCollisionWithWallVerti()) {
-            balle.reboundVertical(); // Rebond vertical (haut de l'écran)
+            balle.setVy(Math.abs(balle.getVy()));
         }
     }
 

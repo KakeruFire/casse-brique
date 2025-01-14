@@ -119,16 +119,19 @@ public abstract class BallCollider extends Sprite {
         down.drawHitbox(gc, "#38F000");
         left.drawHitbox(gc, "#0060F0");
         right.drawHitbox(gc, "#F642FF");
+
     }
+
     /**
      * Méthode qui permet d'initialiser les hitboxs du ballcollider
      */
     public void initHitboxes() {
         // Hitboxs du ballCollider:
         up = new Hitbox(this.posX, this.posY, this.width, lRHeight);
-        down = new Hitbox(this.posX, this.posY + this.height - lRHeight, this.width,lRHeight);
+        down = new Hitbox(this.posX, this.posY + this.height - lRHeight, this.width, lRHeight);
 
         left = new Hitbox(this.posX, this.posY + lRHeight, lRWidth, this.height - 2 * lRHeight);
-        right = new Hitbox(this.posX + (this.width - lRWidth), this.posY + lRHeight, lRWidth, this.height - 2 * lRHeight);
+        right = new Hitbox(this.posX + (this.width - lRWidth), this.posY + lRHeight, lRWidth,
+                this.height - 2 * lRHeight);
     }
 }

@@ -7,6 +7,7 @@ package org.openjfx.IA;
  * fonction des entrées fournies,
  * en activant chaque neurone de la couche et en ajustant les poids selon une
  * récompense.
+ * 
  * @author Ibrir Mohamed
  */
 public class ReseauNeuronal {

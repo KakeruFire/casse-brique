@@ -39,25 +39,30 @@ public class Plateforme extends BallCollider {
 
     private static final int Pwidth = 100;
     private static final int Pheight = 15;
-    protected static int speed = BreakOut.getSpeedBall() * 2; //La vitesse de la plateforme
-    private boolean keyLeft = false; //Si la touche droite a été préssé
-    private boolean keyRight = false; //Si la touche gauche a été préssé
+    protected static int speed = BreakOut.getSpeedBall() * 2; // La vitesse de la plateforme
+    private boolean keyLeft = false; // Si la touche droite a été préssé
+    private boolean keyRight = false; // Si la touche gauche a été préssé
 
     /**
-     * Constructeur de la classe Plateforme qui permet d'initialiser les principaux attributs de la classe
-     * @param posX la position en x de la plateforme
-     * @param posY la position en y de la plateforme
+     * Constructeur de la classe Plateforme qui permet d'initialiser les principaux
+     * attributs de la classe
+     * 
+     * @param posX      la position en x de la plateforme
+     * @param posY      la position en y de la plateforme
      * @param imageName le chemin vers l'image de la plateforme
      */
     public Plateforme(int posX, int posY, String imageName) {
         super(posX, posY, Pwidth, Pheight, imageName);
     }
+
     /**
-     * Constructeur de la classe Plateforme qui permet d'initialiser les principaux attributs de la classe
-     * @param posX la position en x de la plateforme
-     * @param posY la position en y de la plateforme
-     * @param pwidht la largeur de la plateforme
-     * @param pheight la hauteur de la plateforme
+     * Constructeur de la classe Plateforme qui permet d'initialiser les principaux
+     * attributs de la classe
+     * 
+     * @param posX      la position en x de la plateforme
+     * @param posY      la position en y de la plateforme
+     * @param pwidht    la largeur de la plateforme
+     * @param pheight   la hauteur de la plateforme
      * @param imageName le chemin vers l'image de la plateforme
      */
     public Plateforme(int posX, int posY, int pwidth, int pheight, String imageName) {
@@ -144,10 +149,14 @@ public class Plateforme extends BallCollider {
     /**
      * Méthode permettant de déplacer la plateforme à gauche
      * 
-     * @param speed un entier qui est la vitesse du déplacement
+     * @param balle la balle du jeu
      */
-    private void moveLeft() {
-        if (this.posX >= 0) {
+    private void moveLeft(Balle balle) {
+        int lim = 0;
+        if(this.left.isCollide(balle)){
+            lim += balle.width;
+        }
+        if (this.posX >= lim) {
             this.setPosX(this.posX - speed);
         }
     }
@@ -155,10 +164,14 @@ public class Plateforme extends BallCollider {
     /**
      * Méthode permettant de déplacer la plateforme à droite
      * 
-     * @param speed un entier qui est la vitesse du déplacement
+     * @param balle la balle du jeu
      */
-    private void moveRight() {
-        if (this.posX + this.width <= BreakOut.getScreenWidth()) {
+    private void moveRight(Balle balle) {
+        int lim = 0;
+        if(this.right.isCollide(balle)){
+            lim += balle.getWidth();
+        }
+        if (this.posX + this.width <= BreakOut.getScreenWidth() + lim) {
             this.setPosX(this.posX + speed);
         }
     }
@@ -166,13 +179,14 @@ public class Plateforme extends BallCollider {
     /**
      * Méthode permettant de faire bouger la plateforme selon la touche qui a été
      * préssé
+     * @param balle la balle du jeu qui peu rentrer en collision avec la plateforme
      */
-    public void move() {
+    public void move(Balle balle) {
         if (this.keyLeft) {
-            this.moveLeft();
+            this.moveLeft(balle);
         }
         if (this.keyRight) {
-            this.moveRight();
+            this.moveRight(balle);
         }
 
     }

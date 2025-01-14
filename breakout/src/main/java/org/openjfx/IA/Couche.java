@@ -6,6 +6,7 @@ package org.openjfx.IA;
  * Cette couche permet d'activer les neurones en fonction des entrées fournies
  * et d'ajuster
  * les poids de chaque neurone selon une récompense donnée.
+ * 
  * @author Ibrir Mohamed
  */
 public class Couche {
@@ -51,7 +52,7 @@ public class Couche {
         }
     }
 
-    public Neurone [] getNeurone(){
+    public Neurone[] getNeurone() {
         return this.neurones;
     }
 }

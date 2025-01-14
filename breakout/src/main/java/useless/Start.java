@@ -12,6 +12,7 @@ import javafx.scene.input.KeyEvent;
  * Les classes qui étendent {@code Start} doivent implémenter les méthodes pour
  * vérifier l'état de la touche pressée et pour démarrer l'objet.
  * </p>
+ * 
  * @author Ibrir Mohamed
  */
 public abstract class Start {

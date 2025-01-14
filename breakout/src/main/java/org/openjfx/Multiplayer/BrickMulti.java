@@ -157,11 +157,14 @@ public class BrickMulti extends Brick {
     public static void display(GraphicsContext gc) {
         for (int i = 0; i < LevelsMulti.getBrickRows(); i++) {
             for (int j = 0; j < LevelsMulti.getBrickCols() * 2; j++) {
-                if (Bricks[i][j] != null && !Bricks[i][j].isDead()) {
+                if (BrickMulti.isAlive(i, j)) {
                     Bricks[i][j].draw(gc);
                 }
             }
         }
+    }
+    private static boolean isAlive(int i, int j) {
+        return Bricks[i][j] != null && !Bricks[i][j].isDead();
     }
 
     /**

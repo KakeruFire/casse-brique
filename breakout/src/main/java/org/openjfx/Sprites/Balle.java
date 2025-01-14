@@ -7,8 +7,8 @@ import org.openjfx.gameHandler.BreakOut;
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
     private static final int hauteur = BreakOut.getScreenHeight();
-    private int vy;
-    private int vx;
+    private double vy;
+    private double vx;
     private int speed;
     private static boolean isStuck = true;
 
@@ -33,7 +33,7 @@ public class Balle extends AnimatedSprite {
     }
 
     // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
-    public int getVy() {
+    public double getVy() {
         return this.vy;
     }
 
@@ -41,16 +41,16 @@ public class Balle extends AnimatedSprite {
         return speed;
     }
 
-    public int getVx() {
+    public double getVx() {
         return this.vx;
     }
 
     // Méthodes pour définir les vitesses verticale et horizontale
-    public void setVy(int vy) {
+    public void setVy(double vy) {
         this.vy = vy;
     }
 
-    public void setVx(int vx) {
+    public void setVx(double vx) {
         this.vx = vx;
     }
 
@@ -85,29 +85,31 @@ public class Balle extends AnimatedSprite {
     public boolean changeTrajectory(BallCollider collider) {
 
         if (this.isCollide(collider)) {
-            //Si la balle arrive à la verticale
+            // Si la balle arrive à la verticale
             if (this.vx == 0) {
                 return colliderWithUpDown(collider);
             }
-            //Si la balle arrive à l'horizontal:
-            if(this.vy == 0){
+            // Si la balle arrive à l'horizontal:
+            if (this.vy == 0) {
                 return collideWithSide(collider);
             }
             // Collision avec les côté
-            if(!collideWithSide(collider)){
+            if (!collideWithSide(collider)) {
                 return colliderWithUpDown(collider);
-            }else {
+            } else {
                 return true;
             }
         }
         return false;
     }
+
     /**
      * Méthode qui gère la collision avec les côté gauche et droit d'un ballCollider
+     * 
      * @param collider le ballCollider avec qui la balle rentre en collision
      * @return true si la collision a lieu, false sinon
      */
-    private boolean collideWithSide(BallCollider collider){
+    public boolean collideWithSide(BallCollider collider) {
         if (this.isCollide(collider.getLeft())) {
             this.vx = -Math.abs(this.vx);
             return true;
@@ -117,12 +119,14 @@ public class Balle extends AnimatedSprite {
         }
         return false;
     }
+
     /**
      * Méthode qui gère la collision avec les côté haut et bas d'un ballCollider
+     * 
      * @param collider le ballCollider avec qui la balle rentre en collision
      * @return true si la collision a lieu, false sinon
      */
-    private boolean colliderWithUpDown(BallCollider collider){
+    public boolean colliderWithUpDown(BallCollider collider) {
         // Collision avec le haut et le bas
         if (this.isCollide(collider.getUp())) {
             this.vy = -Math.abs(this.vy);
@@ -130,22 +134,21 @@ public class Balle extends AnimatedSprite {
         } else if (this.isCollide(collider.getDown())) {
             this.vy = Math.abs(this.vy);
             return true;
-        }return false;
+        }
+        return false;
     }
 
     /**
      * Vérifie la collision avec les murs horizontaux (gauche et droite)
+     * Et fait rebondir la balle en conséquence
      * 
-     * @return true si collision avec les murs latéraux détectée, sinon false
      */
-    public boolean checkCollisionWithWallHori() {
-        // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        if (this.posX - this.width <= 0 || this.posX >= BreakOut.getScreenWidth() - this.width * 2) { // Si la balle est
-                                                                                                      // à gauche ou à
-            // droite de l'écran
-            return true; // Retourne vrai si collision
+    public void checkCollisionWithWallHori() {
+        if(this.posX - this.width/2 <= 0){
+            this.vx = Math.abs(this.vx);
+        }else if(this.posX >= BreakOut.getScreenWidth() - this.width*2){
+            this.vx = -Math.abs(this.vx);
         }
-        return false; // Retourne faux si aucune collision n'est détectée
     }
 
     /**
@@ -155,23 +158,17 @@ public class Balle extends AnimatedSprite {
      */
     public boolean checkCollisionWithWallVerti() {
         // Vérifie si la balle touche le plafond
-        if (this.posY <= 50) // Si la balle est au-dessus du plafond (50 pour qu'elle ne rentre pas
-                             // dans la scorebar)
-            return true; // Retourne vrai si collision
-        return false; // Retourne faux si aucune collision n'est détectée
+        return this.posY <= 50;
     }
 
     /**
      * Vérifie si la balle est tombée au sol
      * 
-     * @return true si la balle est sous la plateforme, sinon false
+     * @return true si la touche le sol, false sinon
      */
     public boolean checkCollisionWithGround() {
         // Vérifie si la balle touche le sol
-        if (this.posY > BreakOut.getScreenHeight()) {
-            return true;
-        } // Retourne vrai si collision
-        return false; // Retourne faux si aucune collision n'est détectée
+        return this.posY + this.height > BreakOut.getScreenHeight();
     }
 
     /**
@@ -267,6 +264,13 @@ public class Balle extends AnimatedSprite {
                 this.resetPosition(plateforme);
             }
         } else {
+            if(Math.abs(this.vy) > this.speed){
+                if(this.vy > 0){
+                    this.vy -= 0.05;
+                }else{
+                    this.vy += 0.05;
+                }
+            }
             this.setPosX(this.posX + this.vx);
             this.setPosY(this.posY + this.vy);
         }

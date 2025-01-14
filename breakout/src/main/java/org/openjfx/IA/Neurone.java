@@ -5,6 +5,7 @@ package org.openjfx.IA;
  * avec un poids et une fonction d'activation ReLU.
  * Ce neurone ajuste son poids en fonction d'une récompense pour s'adapter à des
  * situations futures.
+ * 
  * @author Ibrir Mohamed
  */
 public class Neurone {
@@ -39,7 +40,7 @@ public class Neurone {
         this.poids += 0.1 * reward;
     }
 
-    public double getPoids(){
+    public double getPoids() {
         return this.poids;
     }
 }

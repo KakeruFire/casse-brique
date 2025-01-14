@@ -61,7 +61,8 @@ public class MultiJoueur {
         balle.multiLaunch(); // Prépare et lance la balle pour le mode multijoueur
         LevelsMulti.levelInit(LevelsMulti.tableauInitMulti());
         ScoreMulti.getInstance().resetTimer();
-
+        joueur1.setPosY(BreakOut.getScreenHeight()/2);
+        joueur2.setPosY(BreakOut.getScreenHeight()/2);
     }
 
     /**
@@ -74,6 +75,10 @@ public class MultiJoueur {
         // Affiche les briques
         BrickMulti.display(gc);
 
+        boolean ScoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1() == 240;
+        boolean ScoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2() == 240;
+
+        // Met à jour la position des plateformes des joueurs
         updatePositionJoueur();
 
         downCollision();
@@ -103,7 +108,7 @@ public class MultiJoueur {
      * 
      * @return Une chaîne représentant le gagnant.
      */
-    private static String determineWinner(){
+    private static String determineWinner() {
         if (BrickMulti.getRemainingBricksJ1() == 0) {
             return "Joueur 2 gagne !";
         } else if (BrickMulti.getRemainingBricksJ2() == 0) {
@@ -128,7 +133,7 @@ public class MultiJoueur {
      * 
      * @param gc Le contexte graphique pour dessiner les éléments du jeu.
      */
-    private static void joueurDraw(GraphicsContext gc){
+    private static void joueurDraw(GraphicsContext gc) {
         joueur1.draw(gc);
         joueur2.draw(gc);
     }
@@ -138,7 +143,7 @@ public class MultiJoueur {
      * 
      * @param gc Le contexte graphique pour dessiner les éléments du jeu.
      */
-    private static void joueurCollision(GraphicsContext gc){
+    private static void joueurCollision(GraphicsContext gc) {
         joueur1.collision(balle, true);
         joueur2.collision(balle, false);
     }
@@ -146,9 +151,10 @@ public class MultiJoueur {
     /**
      * Méthode qui vérifie si le temps est écoulé.
      * 
-     * @return true si le temps est écoulé ou qu'un des joueurs a cassé toutes les briques de l'autre, sinon false.
+     * @return true si le temps est écoulé ou qu'un des joueurs a cassé toutes les
+     *         briques de l'autre, sinon false.
      */
-    private static boolean checkTime(){
+    private static boolean checkTime() {
         boolean ScoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1() == 240;
         boolean ScoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2() == 240;
 
@@ -158,17 +164,17 @@ public class MultiJoueur {
     /**
      * Met à jour la position des plateformes des joueurs
      */
-    private static void updatePositionJoueur(){
-        joueur1.updatePosController();
-        joueur2.updatePosController();
+    private static void updatePositionJoueur() {
+        joueur1.updatePosController(balle);
+        joueur2.updatePosController(balle);
     }
 
     /**
      * Gestion de la collision de la balle avec le bas de l'écran
      */
-    private static void downCollision(){
-        if (balle.getPosY() + balle.getHeight() >= BreakOut.getScreenHeight()) {
-            balle.setVy(-balle.getVy()); // Inverse la direction verticale de la balle
+    private static void downCollision() {
+        if (balle.getPosY() + balle.getHeight()*3 >= BreakOut.getScreenHeight()) {
+            balle.setVy(-Math.abs(balle.getVy())); // Inverse la direction verticale de la balle
         }
     }
 }
