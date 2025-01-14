@@ -151,7 +151,7 @@ public class Score {
      * @param world permet de trouver la section dans fichier qui correspond au
      *              monde.
      */
-    public void SaveScorelvl(int lvl, int world, int score) {
+    public static void SaveScorelvl(int lvl, int world, int score) {
         try {
             File fichier = new File(PATH);
             StringBuilder fileContent = new StringBuilder();
