@@ -5,7 +5,7 @@ import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class MenuPrincipale extends Menu {
+public class MenuPrincipal extends Menu {
 
     // Création des boutons du menu principal
     static Button btnPlay = new Button(width/2 - btnWidth/2, 250, btnWidth, btnHeight);
@@ -20,8 +20,7 @@ public class MenuPrincipale extends Menu {
     public static void handleMenuPrinc(double mouseX, double mouseY) {
         btnPlay.action(mouseX, mouseY, () -> {
             BreakOut.setInWhichMenu(Menu.MenuType.WORLD_MENU.getIndex());
-            BreakOut.setGameStarted(false);
-            BreakOut.setInMenu(true);
+            notInGame();
         });
             
         btnQuit.action(mouseX, mouseY, () -> {
@@ -34,10 +33,8 @@ public class MenuPrincipale extends Menu {
      *
      * @param gc Le contexte graphique utilisé pour dessiner le menu (principal).
      */
-    static public void drawMenuPrinc(GraphicsContext gc) {
+    public static void drawMenuPrinc(GraphicsContext gc) {
         btnPlay.draw(gc, "Jouer", "#FFFFFF");
         btnQuit.draw(gc, "Quitter", "#FFFFFF");
     }
-
-
 }

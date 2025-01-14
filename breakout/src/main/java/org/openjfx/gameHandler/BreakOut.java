@@ -24,7 +24,7 @@ import org.openjfx.menu.MenuGameOver;
 import org.openjfx.menu.MenuLvl;
 import org.openjfx.menu.MenuMonde;
 import org.openjfx.menu.MenuPause;
-import org.openjfx.menu.MenuPrincipale;
+import org.openjfx.menu.MenuPrincipal;
 
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
@@ -349,10 +349,11 @@ public class BreakOut extends Application {
     }
 
     private void run(GraphicsContext gc) {
-        
-        backgroundManager.draw(gc);
+        if (inMenu && inWhichMenu >= 0 && inWhichMenu < 5){
+            backgroundManager.draw(gc);
+        }
         if (inMenu && inWhichMenu == 0) {
-            MenuPrincipale.drawMenuPrinc(gc); // affiche le menu au début
+            MenuPrincipal.drawMenuPrinc(gc); // affiche le menu au début
         } else if (inMenu && inWhichMenu == 1) {
             MenuMonde.drawWorldMenu(gc); // affiche le menu des mondes
         } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {

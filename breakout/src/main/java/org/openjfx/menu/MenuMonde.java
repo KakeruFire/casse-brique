@@ -57,8 +57,7 @@ public class MenuMonde extends Menu {
         worldBtns[3].action(mouseX, mouseY, () -> { // Bouton CO-OP
             MultiJoueur.reset();
             BreakOut.setMultiplayer(true);
-            BreakOut.setGameStarted(true);
-            BreakOut.setInMenu(false);
+            inGame();
         });
         Menu.handleRetourClick(mouseX, mouseY);
     }

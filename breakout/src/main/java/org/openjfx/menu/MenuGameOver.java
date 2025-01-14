@@ -27,8 +27,7 @@ public class MenuGameOver extends Menu {
     static Button btnRetry = new Button((int) btnX, (int) (btnYStart - btnSpacing), (int) btnMenuWidth,
             (int) btnMenuHeight, () -> {
                 GameManager.chargerNiveau();
-                BreakOut.setInMenu(false);
-                BreakOut.setGameStarted(true);
+                inGame();
                 BreakOut.getScoreMulti().resetScores(); // Réinitialiser les scores
                 BreakOut.getScoreMulti().resetTimer(); // Réinitialiser le timer si nécessaire
             });
@@ -43,9 +42,8 @@ public class MenuGameOver extends Menu {
                     BreakOut.setMultiplayer(false);
                 }
                 GameManager.resumeGame();
-                BreakOut.setGameStarted(false);
-                BreakOut.setInWhichMenu(1); // Revient dans le menu des mondes
-                BreakOut.setInMenu(true);
+                notInGame();
+                BreakOut.setInWhichMenu(MenuType.WORLD_MENU.getIndex()); // Revient dans le menu des mondes
             });
     static Button btnLvlSuiv = new Button((int) btnX, (int) (btnYStart + 1.5 * (btnMenuHeight + btnSpacing)),
             (int) btnMenuWidth, (int) btnMenuHeight);
@@ -66,8 +64,7 @@ public class MenuGameOver extends Menu {
             btnLvlSuiv.action(mouseX, mouseY, () -> {
                 BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
                 GameManager.chargerNiveau();
-                BreakOut.setInMenu(false);
-                BreakOut.setGameStarted(true);
+                inGame();
             });
         }
     }

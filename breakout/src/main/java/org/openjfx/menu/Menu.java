@@ -64,8 +64,8 @@ public abstract class Menu {
     public enum MenuType{
         MAIN_MENU(0),
         WORLD_MENU(1),
-        //LVL_WORLD1_MENU(2),
-        //LVL_WORLD2_MENU(3),
+        LVL_WORLD1_MENU(2),
+        LVL_WORLD2_MENU(3),
         BOSSFIGHT_MENU(4),
         GAMEOVER_MENU(5),
         PAUSE_MENU(6);
@@ -118,20 +118,20 @@ public abstract class Menu {
      * @param mouseY La position Y de la souris lors du clic.
      */
     public static void handleClick(double mouseX, double mouseY) {
-        switch (BreakOut.getInWhichMenu()) {
-            case 0:
-                MenuPrincipale.handleMenuPrinc(mouseX, mouseY);
+        switch (MenuType.fromIndex(BreakOut.getInWhichMenu())) {
+            case MAIN_MENU:
+                MenuPrincipal.handleMenuPrinc(mouseX, mouseY);
                 break;
-            case 1:
+            case WORLD_MENU:
                 MenuMonde.handleWorldMenu(mouseX, mouseY);
                 break;
-            case 4:
+            case BOSSFIGHT_MENU:
                 MenuBoss.handleBossButton(mouseX, mouseY);
                 break;
-            case 5:
+            case GAMEOVER_MENU:
                 MenuGameOver.handleGameOverMenu(mouseX, mouseY);
                 break;
-            case 6:
+            case PAUSE_MENU:
                 MenuPause.handlePauseMenu(mouseX, mouseY);
                 break;
             default:
@@ -139,4 +139,19 @@ public abstract class Menu {
         }
     }
 
+    /**
+     * Méthode qui modifie les variables gameStarted et inMenu pour dire qu'on est dans un menu.
+     */
+    public static void notInGame(){
+        BreakOut.setGameStarted(false);
+        BreakOut.setInMenu(true);
+    }
+
+    /**
+     * Méthode qui modifie les variables gameStarted et inMenu pour dire qu'on est en jeu.
+     */
+    public static void inGame(){
+        BreakOut.setGameStarted(true);
+        BreakOut.setInMenu(false);
+    }
 }

@@ -12,14 +12,12 @@ public class MenuBoss extends Menu {
     public static void handleBossButton(double mouseX, double mouseY) {
         btnBoss.action(mouseX, mouseY, () -> {
             BreakOut.setBossFight(true);
-            BreakOut.setInMenu(false);
-            BreakOut.setGameStarted(true);
+            inGame();
             GameManager.chargerNiveau();
         });
         btnBoss2.action(mouseX, mouseY, () -> {
             BreakOut.setBossSpace(true);
-            BreakOut.setInMenu(false);
-            BreakOut.setGameStarted(true);
+            inGame();
             GameManager.chargerNiveau();
         });
         Menu.handleRetourClick(mouseX, mouseY);
