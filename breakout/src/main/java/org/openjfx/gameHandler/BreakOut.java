@@ -39,7 +39,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import useless.BackgroundManager;
 
 public class BreakOut extends Application {
 
@@ -77,10 +76,6 @@ public class BreakOut extends Application {
     private static Balle balle;
     private static StartWithBalle startballe;
     private static int speedBall = 2;
-
-    // Initialisation des briques
-
-    private Brick[][] allBrick = Brick.getAllBrick();
 
     private static long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
@@ -318,11 +313,12 @@ public class BreakOut extends Application {
                 if (multiplayer) {
                     MultiJoueur.getPlayer1().handleKeyPress(e, true);
                     MultiJoueur.getPlayer2().handleKeyPress(e, false);
-                } else {
+                } else if(isBossSpace()){
+                    BFPhase2.handlePause(e);
+                }else {
                     plateforme.handleKeyPressed(e);
                     if (!Balle.isStuck() && progress.isFull() && (MenuMonde.getInWhichWorld() == 2 || bossFight)) {
                         finalFlash.cPressed(e, plateforme);
-                        progress.reset();
                     }
                 }
                 startballe.startBall(e); // Lancement de la balle uniquement en jeu
@@ -353,7 +349,7 @@ public class BreakOut extends Application {
     }
 
     private void run(GraphicsContext gc) {
-
+        
         backgroundManager.draw(gc);
         if (inMenu && inWhichMenu == 0) {
             MenuPrincipale.drawMenuPrinc(gc); // affiche le menu au début
@@ -385,7 +381,7 @@ public class BreakOut extends Application {
 
             }
             if (bossFight) {
-                if (BFPhase1.bossFight(gc, loop, balle, isPaused)) {
+                if (BFPhase1.bossFight(gc)) {
                     resetGame(true);
                 }
             } else if (bossSpace) {
@@ -451,7 +447,7 @@ public class BreakOut extends Application {
 
     private static void drawScorebar(GraphicsContext gc) {
         if (!multiplayer){
-            sc.drawScorebar(gc, width, NbDeVies);
+            sc.drawScorebar(gc, width, NbDeVies, MenuMonde.getInWhichWorld() != 3);
         }
         else scoreMulti.drawScores(gc, width);
     }

@@ -4,6 +4,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 import org.openjfx.Phase2.Shooter;
+import org.openjfx.Sprites.Projectile;
 
 public class testShooter {
 
@@ -15,13 +16,27 @@ public class testShooter {
         Shooter.setCurrentTime(3);
         Shooter.setCrossAngle(2);
         Shooter.setCircleAngle(2);
-        //BreakOut.getInstance().perteDeVies(); Refaire cette méthode
         Shooter.getCross().setSpeed(0);
+
+        //Pour les listes de projectiles:
+        Shooter.getTrackProjectiles().add(null);
+        Shooter.getTrapProjectiles().add(null);
+        Shooter.getPlayerProjectile().add(null);
+        Projectile.getAllProjectile().add(null);
+
         Shooter.reset();
+
         assertTrue(Shooter.getCurrentTime() == 0);
         assertTrue(Shooter.getCrossAngle() == 0);
-        assertTrue(Shooter.getCircleAngle() == 0);
+        assertTrue(Shooter.getCircleAngle() == 360);
         assertTrue(Shooter.getCross().getSpeed() == Shooter.getProjectilespeed()*4);
-        //TODO les clear
+        
+        //Pour tester si les clear des array ont bien lieu:
+        assertTrue(Shooter.getTrackProjectiles().size() == 0);
+        assertTrue(Shooter.getTrapProjectiles().size() == 0);
+        assertTrue(Shooter.getPlayerProjectile().size() == 0);
+        assertTrue(Projectile.getAllProjectile().size() == 0);
     }
+    //! On ne peut pas tester les autres méthodes, cela serait infernal, il suffit de regarder
+    //! Si le combat se passe comme on le veut
 }

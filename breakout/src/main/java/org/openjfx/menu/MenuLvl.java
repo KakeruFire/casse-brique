@@ -41,6 +41,7 @@ public class MenuLvl extends Menu {
      */
     public static void handleLvlMenu(double mouseX, double mouseY) {
         for (int i = 0; i < lvlBtns.length; i++) {
+
             if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
                 BreakOut.setCurrentLvl(i);
                 GameManager.chargerNiveau();

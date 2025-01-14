@@ -8,21 +8,21 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 
 /**
-     * La classe Sprite représente un Sprite du jeu et elle hérite de hitbox car un Sprite est une 'boîte'.
-     * Ne pas confondre Sprite et Hitbox bien que ces classes aient les même attribus
-     * 
-     * <h4>Voici les principales méthodes de la classe: </h4>
-     * <ul>
-     * <li><strong>draw(GraphicsContext gc)</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
-     * <li><strong>drawHitbox(GraphicsContext gc)</strong> :  Méthode qui affiche la hitbox du sprite selon ses attributs</li>
-     * <li><strong>add()</strong> :  Méthode qui ajoute le sprite dans group</li>
-     * <li><strong>kill()</strong> :  Méthode qui supprime le sprite de group</li>
-     * <li><strong>boolean isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
-     * <li><strong>boolean isCollide(Hitbox hitbox)</strong> :  Méthode qui test la collision entre this et une Hitbox</li>
-     * </ul>
-     * 
-     * @author Elias Dai
-     * @version 2.4
+* La classe Sprite représente un Sprite du jeu et elle hérite de hitbox car un Sprite est une 'boîte'.
+* Ne pas confondre Sprite et Hitbox bien que ces classes aient les même attribus
+* 
+* <h4>Voici les principales méthodes de la classe: </h4>
+* <ul>
+* <li><strong>draw(GraphicsContext gc)</strong> :  Méthode qui affiche le sprite selon ses attributs</li>
+* <li><strong>drawHitbox(GraphicsContext gc)</strong> :  Méthode qui affiche la hitbox du sprite selon ses attributs</li>
+* <li><strong>add()</strong> :  Méthode qui ajoute le sprite dans group</li>
+* <li><strong>kill()</strong> :  Méthode qui supprime le sprite de group</li>
+* <li><strong>boolean isCollide(Sprite sprite)</strong> :  Méthode qui test la collision entre this et un autre sprite</li>
+* <li><strong>boolean isCollide(Hitbox hitbox)</strong> :  Méthode qui test la collision entre this et une Hitbox</li>
+* </ul>
+* 
+* @author Elias Dai
+* @version 2.4
 */
 
 public class Sprite extends Hitbox{
@@ -88,10 +88,10 @@ public class Sprite extends Hitbox{
         this(posX, posY, width, height, "", hitbox);
     }
 
-    //On override les accesseus disponible dans Hibox pour que la position de la Hitbox soit modifier par rapport à celle du Sprite
+    //On override les accesseurs disponibles dans Hibox pour que la position de la Hitbox soit modifier par rapport à celle du Sprite
     /**
      * Méthode qui modifie la position en x du Sprite. Elle conserve l'écart en x entre le Sprite et sa Hitbox
-     * @param posX un entier qui est la nouvelle position en x
+     * @param posX un double qui est la nouvelle position en x
      */
     @Override
     public void setPosX(double posX) {
@@ -101,13 +101,33 @@ public class Sprite extends Hitbox{
     }
     /**
      * Méthode qui modifie la position en y du Sprite. Elle conserve l'écart en y entre le Sprite et sa Hitbox
-     * @param posY un entier qui est la nouvelle position en y
+     * @param posY un double qui est la nouvelle position en y
      */
     @Override
     public void setPosY(double posY) {
         double diff = this.hitbox.getPosY() - this.posY;
         super.setPosY(posY);
         hitbox.posY = diff + posY;
+    }
+    /**
+     * Méthode qui modifie la largeur du Sprite. Elle conserve l'écart en x entre le Sprite et sa Hitbox
+     * @param width un entier qui est la nouvelle largeur
+     */
+    @Override
+    public void setWidth(int width) {
+        super.setWidth(width);
+        int diff = width - this.hitbox.width;
+        this.hitbox.width += diff;
+    }
+    /**
+     * Méthode qui modifie la hauteur du Sprite. Elle conserve l'écart en y entre le Sprite et sa Hitbox
+     * @param height un entier qui est la nouvelle hauteur
+     */
+    @Override
+    public void setHeight(int height) {
+        super.setHeight(height);
+        int diff = width - this.hitbox.width;
+        this.hitbox.width += diff;
     }
     
     /**
