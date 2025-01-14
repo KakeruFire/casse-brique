@@ -8,16 +8,37 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 
+/**
+* La classe {@code ScoreBar} est responsable de l'affichage de la barre de score 
+* dans le jeu, incluant les scores, les vies restantes, et d'autres informations utiles.
+* 
+* @author Marc Younan
+*/
 public class ScoreBar {
 
     private final Score score ;
-    public static final double scorebarHeight = 30 ;
-    public static final double scorebarY = 20 ;
+    public static final double scorebarHeight = 30 ; // Hauteur de la barre de score.
+    public static final double scorebarY = 20 ;    // Position verticale de la barre de score.
 
+
+    /**
+     * Constructeur de la classe {@code ScoreBar}.
+     *
+     * @param score L'objet {@code Score} utilisé pour gérer les scores.
+     */
     public ScoreBar(Score score) {
         this.score = score;
     }
 
+    /**
+     * Dessine la barre de score, y compris le meilleur score, le nombre de vies restantes,
+     * et le score actuel si applicable.
+     *
+     * @param gc            Le contexte graphique utilisé pour dessiner.
+     * @param width         La largeur de l'écran pour adapter l'affichage.
+     * @param NbDeVies      Le nombre de vies restantes du joueur.
+     * @param scoreDisplay  Indique si le score actuel doit être affiché.
+     */
     public void drawScorebar(GraphicsContext gc, double width, int NbDeVies, boolean scoreDisplay) {
         // Couleur de fond de la barre de score
         gc.setFill(Color.GRAY);
@@ -55,10 +76,14 @@ public class ScoreBar {
     }
 
     /**
-     * Dessine les scores des joueurs et le temps restant sur l'écran.
-     * 
-     * @param gc    Le contexte graphique pour le rendu.
-     * @param width La largeur de l'écran pour positionner les scores.
+     * Dessine la barre de score en mode multijoueur, incluant les scores des joueurs 
+     * et le temps restant.
+     *
+     * @param gc            Le contexte graphique utilisé pour dessiner.
+     * @param width         La largeur de l'écran pour adapter l'affichage.
+     * @param scoreJoueur1  Le score du joueur 1.
+     * @param scoreJoueur2  Le score du joueur 2.
+     * @param remainingTime Le temps restant dans le jeu.
      */
     public static void drawMultiplayerScoreBar(GraphicsContext gc, double width, int scoreJoueur1, int scoreJoueur2, String remainingTime) {
         gc.setFill(Color.GRAY);
