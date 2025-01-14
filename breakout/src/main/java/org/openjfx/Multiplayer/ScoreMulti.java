@@ -1,10 +1,5 @@
 package org.openjfx.Multiplayer;
 
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.TextAlignment;
-
 /**
  * Classe ScoreMulti pour gérer les scores et le chronomètre dans un mode
  * multijoueur.
@@ -114,34 +109,6 @@ public class ScoreMulti {
         } else {
             System.out.println("Égalité !");
         }
-    }
-
-    /**
-     * Dessine les scores des joueurs et le temps restant sur l'écran.
-     * 
-     * @param gc    Le contexte graphique pour le rendu.
-     * @param width La largeur de l'écran pour positionner les scores.
-     */
-    public void drawScores(GraphicsContext gc, double width) {
-        double scorebarY = 20;
-        double scorebarHeight = 30;
-
-        gc.setFill(Color.GRAY);
-        gc.fillRect(0, scorebarY, width, scorebarHeight);
-
-        double textY = scorebarY + (scorebarHeight / 2) + 5;
-
-        gc.setFill(Color.WHITE);
-        gc.setFont(Font.font(20));
-        gc.setTextAlign(TextAlignment.LEFT);
-
-        gc.fillText("Joueur 1: " + scoreJoueur1, 100, textY);
-
-        gc.setTextAlign(TextAlignment.CENTER);
-        gc.fillText("Temps restant: " + getRemainingTime(), width / 2, textY);
-
-        gc.setTextAlign(TextAlignment.RIGHT);
-        gc.fillText("Joueur 2: " + scoreJoueur2, width - 100, textY);
     }
 
     /**

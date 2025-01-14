@@ -2,6 +2,7 @@ package org.openjfx.gameHandler;
 
 import org.openjfx.Levels;
 import org.openjfx.Score;
+import org.openjfx.ScoreBar;
 import org.openjfx.Sound;
 import org.openjfx.Multiplayer.MultiJoueur;
 import org.openjfx.Multiplayer.ScoreMulti;
@@ -85,6 +86,7 @@ public class BreakOut extends Application {
 
     // Initialisation du score
     private static Score sc = new Score();
+    private static ScoreBar scoreBar = new ScoreBar(sc);
 
     // Initialisation du score pour le multi
     private static ScoreMulti scoreMulti = ScoreMulti.getInstance();
@@ -97,6 +99,10 @@ public class BreakOut extends Application {
 
     public static Score getScore() {
         return sc;
+    }
+
+    public static ScoreBar getScoreBar() {
+        return scoreBar;
     }
 
     public static ScoreMulti getScoreMulti() {
@@ -320,9 +326,9 @@ public class BreakOut extends Application {
                 if (multiplayer) {
                     MultiJoueur.getPlayer1().handleKeyPress(e, true);
                     MultiJoueur.getPlayer2().handleKeyPress(e, false);
-                } else if(isBossSpace()){
+                } else if (isBossSpace()) {
                     BFPhase2.handlePause(e);
-                }else {
+                } else {
                     plateforme.handleKeyPressed(e);
                     if (!Balle.isStuck() && progress.isFull() && (WorldMenu.getInWhichWorld() == 2 || bossFight)) {
                         finalFlash.cPressed(e, plateforme);
@@ -423,7 +429,7 @@ public class BreakOut extends Application {
             }
             drawScorebar(gc);
             PauseMenu.drawPauseButton(gc, WIDTH - 30, 10);
-            if(WorldMenu.getInWhichWorld() == 2 || bossFight){
+            if (WorldMenu.getInWhichWorld() == 2 || bossFight) {
                 progress.draw(gc);
             }
             if (isPaused) {
@@ -454,10 +460,16 @@ public class BreakOut extends Application {
     }
 
     private static void drawScorebar(GraphicsContext gc) {
-        if (!multiplayer){
-            sc.drawScorebar(gc, WIDTH, NbDeVies, WorldMenu.getInWhichWorld() != 3);
+        if (!multiplayer) {
+            ScoreBar scoreBar = new ScoreBar(sc);
+            scoreBar.drawScorebar(gc, WIDTH, NbDeVies, WorldMenu.getInWhichWorld() != 3);
+        } else {
+            ScoreMulti scoreMulti = ScoreMulti.getInstance();
+            ScoreBar.drawMultiplayerScoreBar(gc, WIDTH,
+                    scoreMulti.getScoreJoueur1(),
+                    scoreMulti.getScoreJoueur2(),
+                    scoreMulti.getRemainingTime());
         }
-        else scoreMulti.drawScores(gc, WIDTH);
     }
 
     public static void resetGame(boolean won) {

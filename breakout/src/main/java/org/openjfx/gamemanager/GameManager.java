@@ -1,6 +1,8 @@
 package org.openjfx.gamemanager;
 
 import org.openjfx.gameHandler.BreakOut;
+import org.openjfx.menu.WorldMenu;
+
 
 /**
  * La classe GameManager gère les principales fonctionnalités de gestion du jeu,
@@ -38,7 +40,7 @@ public class GameManager {
      *              (false).
      */
     public static void resetGame(boolean won) {
-        BreakOut.getScore().onGameOver(); // Met à jour le score final
+        BreakOut.getScore().onGameOver(BreakOut.getCurrentLvl()+1, WorldMenu.getInWhichWorld()); // Met à jour le score final
         BreakOut.setLoop(0); // Remet le compteur de boucle à zéro
         BreakOut.setInWhichMenu(5); // Passe au menu Game Over
         BreakOut.setInMenu(true); // Retourne dans le menu
