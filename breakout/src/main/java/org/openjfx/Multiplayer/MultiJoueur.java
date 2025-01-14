@@ -165,8 +165,8 @@ public class MultiJoueur {
      * Met à jour la position des plateformes des joueurs
      */
     private static void updatePositionJoueur() {
-        joueur1.updatePosController();
-        joueur2.updatePosController();
+        joueur1.updatePosController(balle);
+        joueur2.updatePosController(balle);
     }
 
     /**

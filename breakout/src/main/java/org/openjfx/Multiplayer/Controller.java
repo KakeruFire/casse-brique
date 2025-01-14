@@ -112,12 +112,16 @@ public class Controller extends Plateforme {
      * Si la touche "bas" est pressée, la plateforme se déplace vers le bas.
      * Cette méthode assure que la plateforme ne dépasse pas les bords de l'écran.
      */
-    public void updatePosController() {
-       
-        if (this.keyUp && this.posY > 50) {
+    public void updatePosController(Balle balle) {
+        int lim1 = 50;
+        int lim2 = 25;
+       if(this.down.isCollide(balle)){
+            lim2 += balle.getHeight() + 3;
+        }
+        if (this.keyUp && this.posY > lim1) {
             this.setPosY(this.posY - Plateforme.speed);
         }
-        if (this.keyDown && this.posY + this.height < BreakOut.getScreenHeight() - 25) {
+        if (this.keyDown && this.posY + this.height < BreakOut.getScreenHeight() - lim2) {
             this.setPosY(this.posY + Plateforme.speed);
         }
     }
