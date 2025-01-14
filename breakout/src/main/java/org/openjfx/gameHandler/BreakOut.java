@@ -421,7 +421,7 @@ public class BreakOut extends Application {
             if (isPaused) {
                 MenuPause.drawPauseMenu(gc);
             } else {
-                plateforme.move(); // déplacement de la plateforme
+                plateforme.move(balle); // déplacement de la plateforme
                 // Gérer les collisions
                 if (!bossSpace) {
                     if (!multiplayer) {

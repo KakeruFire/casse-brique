@@ -149,10 +149,14 @@ public class Plateforme extends BallCollider {
     /**
      * Méthode permettant de déplacer la plateforme à gauche
      * 
-     * @param speed un entier qui est la vitesse du déplacement
+     * @param balle la balle du jeu
      */
-    private void moveLeft() {
-        if (this.posX >= 0) {
+    private void moveLeft(Balle balle) {
+        int lim = 0;
+        if(this.left.isCollide(balle)){
+            lim += balle.width;
+        }
+        if (this.posX >= lim) {
             this.setPosX(this.posX - speed);
         }
     }
@@ -160,10 +164,14 @@ public class Plateforme extends BallCollider {
     /**
      * Méthode permettant de déplacer la plateforme à droite
      * 
-     * @param speed un entier qui est la vitesse du déplacement
+     * @param balle la balle du jeu
      */
-    private void moveRight() {
-        if (this.posX + this.width <= BreakOut.getScreenWidth()) {
+    private void moveRight(Balle balle) {
+        int lim = 0;
+        if(this.right.isCollide(balle)){
+            lim += balle.getWidth();
+        }
+        if (this.posX + this.width <= BreakOut.getScreenWidth() + lim) {
             this.setPosX(this.posX + speed);
         }
     }
@@ -171,13 +179,14 @@ public class Plateforme extends BallCollider {
     /**
      * Méthode permettant de faire bouger la plateforme selon la touche qui a été
      * préssé
+     * @param balle la balle du jeu qui peu rentrer en collision avec la plateforme
      */
-    public void move() {
+    public void move(Balle balle) {
         if (this.keyLeft) {
-            this.moveLeft();
+            this.moveLeft(balle);
         }
         if (this.keyRight) {
-            this.moveRight();
+            this.moveRight(balle);
         }
 
     }

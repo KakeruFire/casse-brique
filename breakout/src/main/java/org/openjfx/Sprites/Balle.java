@@ -140,12 +140,15 @@ public class Balle extends AnimatedSprite {
 
     /**
      * Vérifie la collision avec les murs horizontaux (gauche et droite)
+     * Et fait rebondir la balle en conséquence
      * 
-     * @return true si collision avec les murs latéraux détectée, sinon false
      */
-    public boolean checkCollisionWithWallHori() {
-        // Vérifie si la balle touche les bords gauche ou droit de l'écran
-        return this.posX - this.width <= 0 || this.posX >= BreakOut.getScreenWidth() - this.width * 2;
+    public void checkCollisionWithWallHori() {
+        if(this.posX - this.width/2 <= 0){
+            this.vx = Math.abs(this.vx);
+        }else if(this.posX >= BreakOut.getScreenWidth() - this.width*2){
+            this.vx = -Math.abs(this.vx);
+        }
     }
 
     /**
