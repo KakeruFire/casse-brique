@@ -34,6 +34,11 @@ import java.io.IOException;
  * <li><strong>onGameOver()</strong> : vérifie si le score actuel est supérieur
  * au meilleur score
  * et le met à jour en conséquence.</li>
+ * <li><strong>resetAllScore</strong> : rénitialise les meilleur scores à 0 dans
+ * le fichier qui sauvegarde les scores.</li>
+ * <li><strong>ResetHigherScoreLvlFromSave(int lvl, int world)</strong> :
+ * rénitilise le meilleur score à 0 dans
+ * le fichier qui sauvegarde les score</li>
  * </ul>
  * 
  * <p>
@@ -93,12 +98,17 @@ public class Score {
     /**
      * Charge le meilleur score depuis un fichier.
      * 
+     * @param world permet de trouver la section dans fichier qui correspond au
+     *              monde
+     * @param lvl   permet de trouver la ligne dans le fichier qui correspond au
+     *              niveau
+     * 
      * @return La valeur du meilleur score, ou 0 si le fichier n'existe pas ou est
      *         vide.
      */
-    public static int LoadScoreFromSave(int lvl, int world) {
+    public static int LoadScoreFromSave(int lvl, int world, String path) {
         try {
-            File fichier = new File(PATH);
+            File fichier = new File(path);
             BufferedReader reader = new BufferedReader(new FileReader(fichier));
 
             String ligne;
@@ -131,12 +141,15 @@ public class Score {
      * Sauvegarde le meilleur score dans un fichier.
      * 
      * @param score Le meilleur score à sauvegarder.
+     * @param lvl   permet de trouver la ligne dans le fichier qui correspond au
+     *              niveau.
+     * @param world permet de trouver la section dans fichier qui correspond au
+     *              monde.
      */
-    public void SaveScorelvl(int lvl, int world, int score) {
-        try {
-            File fichier = new File(PATH);
+    public static void SaveScorelvl(int lvl, int world, int score, String path) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(new File(path)))) {
+            File fichier = new File(path);
             StringBuilder fileContent = new StringBuilder();
-            BufferedReader reader = new BufferedReader(new FileReader(fichier));
 
             String ligne;
             String section = "";
@@ -184,27 +197,40 @@ public class Score {
      * Vérifie si le score actuel est supérieur au meilleur score enregistré.
      * Si c'est le cas, met à jour le meilleur score et le sauvegarde dans le
      * fichier.
+     * 
+     * @param lvl   correspond au niveau courant
+     * @param world correspond au monde courant
      */
     public void onGameOver(int lvl, int world) {
         if (score > bestScore) {
             bestScore = score;
-            SaveScorelvl(lvl, world, bestScore);
+            SaveScorelvl(lvl, world, bestScore, PATH);
         }
     }
 
     /**
      * Réinitialise le score enregistré dans highscore.txt
+     * 
+     * @param lvl   correspond au niveau courant
+     * @param world correspond au monde courant
      */
     public void resetBestScore(int lvl, int world) {
-        ResetHigherScoreLvlFromSave(lvl, world);
+        ResetHigherScoreLvlFromSave(lvl, world, PATH);
     }
 
-    // ! Méthodes qui réinitialise les scores, j'utiliserai ces fonctions à l'avenir..
+    // ! Méthodes qui réinitialise les scores, j'utiliserai ces fonctions à
+    // l'avenir..
 
-    public static void ResetAllScore() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(PATH))) {
+    /**
+     * Réinitialise tous les scores enregistrés en recréant le fichier de
+     * sauvegarde.
+     * Chaque niveau est réinitialisé avec un score de 0 dans les sections
+     * correspondantes.
+     */
+    public static void newFileScore(String path) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(path))) {
 
-            File fichier = new File(PATH);
+            File fichier = new File(path);
             if (fichier.delete()) {
                 System.out.println("Fichier supprimé avec succès.");
             }
@@ -236,9 +262,15 @@ public class Score {
     // cette méthode ne soit jamais utilisé dans le cas ou on préfère améliorer le
     // code !
 
-    public static void ResetHigherScoreLvlFromSave(int lvl, int world) {
+    /**
+     * Réinitialise le score d'un niveau spécifique dans un monde donné.
+     * 
+     * @param lvl   Le numéro du niveau à réinitialiser.
+     * @param world Le numéro du monde auquel appartient le niveau.
+     */
+    public static void ResetHigherScoreLvlFromSave(int lvl, int world, String path) {
         try {
-            File fichier = new File(PATH);
+            File fichier = new File(path);
             StringBuilder fileContent = new StringBuilder();
             BufferedReader reader = new BufferedReader(new FileReader(fichier));
 
@@ -272,6 +304,14 @@ public class Score {
         }
     }
 
+    /**
+     * Retourne le nom de la section correspondant au numéro de monde donné.
+     * 
+     * @param world Le numéro du monde (1 ou 2).
+     * @return Le nom de la section correspondante.
+     * 
+     * @throws IllegalArgumentException si le monde est invalide.
+     */
     private static String getSectionName(int world) {
         switch (world) {
             case 1:
@@ -285,7 +325,7 @@ public class Score {
 
     // Méthode pour charger le meilleur score pour un niveau et un monde spécifiques
     public void loadBestScore(int lvl, int world) {
-        bestScore = LoadScoreFromSave(lvl, world);
+        bestScore = LoadScoreFromSave(lvl, world, PATH);
     }
 
 }
