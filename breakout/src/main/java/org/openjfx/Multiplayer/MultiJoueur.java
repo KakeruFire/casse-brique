@@ -4,7 +4,7 @@ import javafx.scene.canvas.GraphicsContext;
 
 import org.openjfx.Sprites.Balle;
 import org.openjfx.gameHandler.BreakOut;
-import org.openjfx.menu.MenuGameOver;
+import org.openjfx.menu.GameOverMenu;
 
 /**
  * Classe MultiJoueur pour gérer le mode multijoueur du jeu.
@@ -91,10 +91,10 @@ public class MultiJoueur {
 
             // Détermine le gagnant
             String winner = determineWinner();
-            MenuGameOver.setWinner(winner);
+            GameOverMenu.setWinner(winner);
 
             // Affiche le menu Game Over
-            MenuGameOver.drawGameOverMenu(gc, true);
+            GameOverMenu.drawGameOverMenu(gc, true);
             return; // Termine la boucle de jeu
         }
 
