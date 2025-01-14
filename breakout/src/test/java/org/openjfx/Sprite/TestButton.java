@@ -1,4 +1,4 @@
-package test.java.org.openjfx.Sprite;
+package org.openjfx.Sprite;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -20,5 +20,5 @@ public class TestButton {
         // Vérifier que le bouton est cliqué à l'intérieur de ses limites
         assertTrue(button.isButtonClicked(320, 240));
         assertFalse(button.isButtonClicked(50, 50)); // En dehors du bouton
-   }
+    }
 }
