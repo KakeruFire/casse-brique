@@ -83,15 +83,13 @@ public class MenuLvl extends Menu {
      * @param gc Le contexte graphique utilisé pour dessiner le menu (des niveaux).
      */
     public static void drawLvlMenu(GraphicsContext gc, int inWhichMenu) {
-
+        
         Menu.btnRetour.setPosX((width - btnWidth) / 2 - 200);
         Menu.btnRetour.draw(gc, "", "#402E2E");
 
-        if (inWhichMenu == 4) { // Si on est dans le menu des niveaux du monde 3
-            MenuBoss.btnBoss.setDisable(false);
-            MenuBoss.btnBoss2.setDisable(false);
-            MenuBoss.btnBoss.draw(gc, "Phase 1", "#402EAA");
-            MenuBoss.btnBoss2.draw(gc, "Phase 2", "#402EAA");
+        if (inWhichMenu == 4) { // Si on est dans le menu du boss
+            setDisableBtnsBoss(false);
+            drawBossBtns(gc);
             setDisableLvlBtns(true);
         } else {
             displayLvlBtns(gc);
@@ -101,4 +99,23 @@ public class MenuLvl extends Menu {
 
     }
 
+    /**
+     * Méthode qui active ou désactive les boutons de boss.
+     * 
+     * @param disabled : true = désactivé ; false = activé.
+     */
+    public static void setDisableBtnsBoss(boolean disabled){
+        MenuBoss.btnBoss.setDisable(disabled);
+        MenuBoss.btnBoss2.setDisable(disabled);
+    }
+
+    /**
+     * Méthode qui dessine les boutons de Boss : Phase 1 et 2.
+     * 
+     * @param gc Le contexte graphique dans lequel on va dessiner les boutons.
+     */
+    public static void drawBossBtns(GraphicsContext gc){
+        MenuBoss.btnBoss.draw(gc, "Phase 1", "#402EAA");
+        MenuBoss.btnBoss2.draw(gc, "Phase 2", "#402EAA");
+    }
 }

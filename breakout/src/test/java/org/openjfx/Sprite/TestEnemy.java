@@ -6,10 +6,17 @@ import org.junit.jupiter.api.Test;
 import org.openjfx.Phase2.Enemy;
 import org.openjfx.gameHandler.BreakOut;
 
+/**
+ * Classe TestEnemy qui sert principalement à savoir si un ennemi est bien descendu après l'appel de la méthode {@code moveDown()} 
+ * et s'il n'est pas en dehors de la fenêtre de jeu.
+ */
 public class TestEnemy {
 
     private Enemy enemy;
 
+    /**
+     * Le SetUp avant chaque test.
+     */
     @BeforeEach
     public void setUp(){
         // Initialisation de valeurs utiles pour l'affichage
@@ -22,12 +29,18 @@ public class TestEnemy {
         Enemy.getAllEnemies().clear();
     }
 
+    /**
+     * Teste si l'ennemi descend bien comme il faut.
+     */
     @Test
     public void testMoveDown(){
         enemy.moveDown();
         assertEquals(102, enemy.getPosY());
     }
 
+    /**
+     * Teste si l'ennemi est en dehors de l'écran.
+     */
     @Test
     public void testIsOutOfScreen(){
         // * Test en dehors de l'écran de jeu

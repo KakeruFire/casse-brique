@@ -12,7 +12,7 @@ public class MenuMonde extends Menu {
     // Création des boutons du menu des mondes
     static Button[] worldBtns = new Button[4];
 
-    static String[] worldBtnsName = {"Monde 1", "Monde 2", "HARDCORE", "CO-OP"};
+    static String[] worldBtnsName = {"Monde 1", "Monde 2", "HARDCORE", "Multiplayer"};
 
     static {
         for (int i = 0; i < worldBtns.length; i++) {
@@ -34,7 +34,7 @@ public class MenuMonde extends Menu {
      * Méthode qui permet de modifier la valeur de inWhichWorld qui informe dans quel
      * monde on est
      * 
-     * @param inWinchWorld de type entier qui est le nouveau inWhichWorld
+     * @param inWhichWorld de type entier qui est le nouveau inWhichWorld
      */
     public static void setInWhichWorld(int inWhichWorld) {
         MenuMonde.inWhichWorld = inWhichWorld;

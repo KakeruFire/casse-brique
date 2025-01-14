@@ -61,6 +61,19 @@ public class MenuPause extends Menu {
      * @param gc Le contexte graphique utilisé pour dessiner le menu (de Pause).
      */
     public static void drawPauseMenu(GraphicsContext gc) {
+        draw(gc);
+        // Dessiner les boutons
+        MenuGameOver.btnMenuPrinc.draw(gc, "Home", "#BF616A");
+        MenuGameOver.btnRetry.draw(gc, "Retry", "#A3BE8C");
+        btnResume.draw(gc, "Resume", "#5E81AC");
+    }
+
+    /**
+     * Méthode qui dessine la pause (sans les boutons).
+     * 
+     * @param gc Le contexte graphique dans lequel on va dessiner.
+     */
+    public static void draw(GraphicsContext gc){
         // Dessiner le fond semi-transparent
         gc.setFill(Color.rgb(0, 0, 0, 0.7)); // Fond noir transparent
         gc.fillRect(0, 0, width, height);
@@ -84,11 +97,5 @@ public class MenuPause extends Menu {
         // gc.setTextAlign(TextAlignment.CENTER);
         // gc.setTextBaseline(VPos.CENTER);
         gc.fillText("Pause", width / 2, boxY + boxHeight / 5);
-
-        // Dessiner les boutons
-        MenuGameOver.btnMenuPrinc.draw(gc, "Home", "#BF616A");
-        MenuGameOver.btnRetry.draw(gc, "Retry", "#A3BE8C");
-        btnResume.draw(gc, "Resume", "#5E81AC");
     }
-
 }
