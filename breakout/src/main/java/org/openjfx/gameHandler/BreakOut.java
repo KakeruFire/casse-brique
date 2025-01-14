@@ -45,8 +45,8 @@ public class BreakOut extends Application {
     // * INITIALISATION DE TOUTES LES VARIABLES
 
     // Initialisation de l'écran
-    private static final int width = 1024;
-    private static final int height = 768;
+    private static final int WIDTH = 1024;
+    private static final int HEIGHT = 768;
 
     // Initialisation de la plateforme
     private static Plateforme plateforme;
@@ -126,11 +126,11 @@ public class BreakOut extends Application {
         NbDeVies = 3;
     }
     public static int getScreenWidth() {
-        return width;
+        return WIDTH;
     }
 
     public static int getScreenHeight() {
-        return height;
+        return HEIGHT;
     }
 
     public static List<PowerUp> getActivePowerUps() {
@@ -258,17 +258,17 @@ public class BreakOut extends Application {
         ost.loopMusic(0); // Joue la musique d'intro ou du menu principal
 
         // * Création de la zone de dessin
-        canvas = new Canvas(width, height);
+        canvas = new Canvas(WIDTH, HEIGHT);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        backgroundManager = new Sprite(0, 0, width, height, "backgrounds/background1.png");
+        backgroundManager = new Sprite(0, 0, WIDTH, HEIGHT, "backgrounds/background1.png");
 
         // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
         // * Création de la plateforme contrôlée par le joueur
-        plateforme = new Plateforme((width / 2), (height - 70), "plateform.png");
+        plateforme = new Plateforme((WIDTH / 2), (HEIGHT - 70), "plateform.png");
 
         // * Initialisation de la balle
         balle = new Balle(speedBall);
@@ -291,8 +291,8 @@ public class BreakOut extends Application {
         });
 
         // * Configuration de la fenêtre de jeu
-        stage.setWidth(width);
-        stage.setHeight(height);
+        stage.setWidth(WIDTH);
+        stage.setHeight(HEIGHT);
         stage.setTitle("Cooking Brick");
         try {
             Image icon = new Image(
@@ -359,7 +359,7 @@ public class BreakOut extends Application {
             MenuLvl.drawLvlMenu(gc, getInWhichMenu()); // affiche le menu des niveaux
         } else if (gameStarted) {
             gc.setFill(Color.BLACK);
-            gc.fillRect(0, 0, width, height);
+            gc.fillRect(0, 0, WIDTH, HEIGHT);
             gc.setFill(Color.WHITE);
             gc.setFont(Font.font(25));
             gc.setFill(Color.WHITE); // affiche le jeu
@@ -414,7 +414,7 @@ public class BreakOut extends Application {
                 }
             }
             drawScorebar(gc);
-            MenuPause.drawPauseButton(gc, width - 30, 10);
+            MenuPause.drawPauseButton(gc, WIDTH - 30, 10);
             if(MenuMonde.getInWichWorld() == 2 || bossFight){
                 progress.draw(gc);
             }
@@ -447,9 +447,9 @@ public class BreakOut extends Application {
 
     private static void drawScorebar(GraphicsContext gc) {
         if (!multiplayer){
-            sc.drawScorebar(gc, width, NbDeVies, MenuMonde.getInWichWorld() != 3);
+            sc.drawScorebar(gc, WIDTH, NbDeVies, MenuMonde.getInWichWorld() != 3);
         }
-        else scoreMulti.drawScores(gc, width);
+        else scoreMulti.drawScores(gc, WIDTH);
     }
 
     public static void resetGame(boolean won) {

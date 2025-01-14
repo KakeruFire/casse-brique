@@ -113,11 +113,12 @@ public class Controller extends Plateforme {
      * Cette méthode assure que la plateforme ne dépasse pas les bords de l'écran.
      */
     public void updatePosController() {
-        if (this.keyUp && this.getPosY() + height / 4 > 0) {
-            this.setPosY(this.getPosY() - Plateforme.speed);
+        System.out.println(this.getPosY());
+        if (this.keyUp && this.posY > 50) {
+            this.setPosY(this.posY - Plateforme.speed);
         }
-        if (this.keyDown && this.getPosY() + 3 * height / 4 < BreakOut.getScreenHeight()) {
-            this.setPosY(this.getPosY() + Plateforme.speed);
+        if (this.keyDown && this.posY + this.height < BreakOut.getScreenHeight()) {
+            this.setPosY(this.posY + Plateforme.speed);
         }
     }
 
@@ -149,14 +150,15 @@ public class Controller extends Plateforme {
             
             //Collision avec les côtés
             balle.collideWithSide(this);
-            //Collision avec le haut et le bas:
+            //Collision avec le haut:
             if(balle.isCollide(this.up)){
                 if(keyUp){
                     balle.setVy(- Plateforme.getSpeed());
                 }else{
                     balle.setVy(- Math.abs(balle.getSpeed()));
                 }
-            }else if(balle.isCollide(this.down)){
+            }//Collision avec le bas:
+            else if(balle.isCollide(this.down)){
                 if(keyDown){
                     balle.setVy(Plateforme.getSpeed());
                 }else{
