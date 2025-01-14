@@ -80,9 +80,14 @@ Voici les fonctionnalités principales du jeu :
   ### Auteurs et Remerciements :
 
   DAI Elias
-  IBRIR Mohammed  
+
+  IBRIR Mohamed  
+
   HOUAT Ouahid  
-  KHATIRI Mohammed
+
+  KHATIRI Mohamed
+
   LIN Catherine
+  
   YOUNAN Marc
 
