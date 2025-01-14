@@ -40,8 +40,8 @@ public class GameManager {
     public static void resetGame(boolean won) {
         BreakOut.getScore().onGameOver(); // Met à jour le score final
         BreakOut.setLoop(0); // Remet le compteur de boucle à zéro
-        BreakOut.setInMenu(true); // Retourne dans le menu
         BreakOut.setInWhichMenu(5); // Passe au menu Game Over
+        BreakOut.setInMenu(true); // Retourne dans le menu
         BreakOut.setIsGameOver(!won); // Met à jour l'état de victoire/défaite
     }
 

@@ -91,7 +91,6 @@ public class BreakOut extends Application {
 
     private static Sprite backgroundManager;
 
-    
     // Initialisation du son
     private static Sound ost = new Sound();
     private static Sound effect = new Sound();
@@ -107,9 +106,11 @@ public class BreakOut extends Application {
     public static int getSpeedBall() {
         return speedBall;
     }
+
     public static int getNbDeVies() {
         return NbDeVies;
     }
+
     public static long getLoop() {
         return loop;
     }
@@ -125,6 +126,7 @@ public class BreakOut extends Application {
     public static void resetNbDeVies() {
         NbDeVies = 3;
     }
+
     public static int getScreenWidth() {
         return width;
     }
@@ -136,9 +138,11 @@ public class BreakOut extends Application {
     public static List<PowerUp> getActivePowerUps() {
         return activePowerUps;
     }
+
     public static ProgressBar getProgress() {
         return progress;
     }
+
     public Plateforme getPlateforme() {
         return plateforme;
     }
@@ -171,7 +175,8 @@ public class BreakOut extends Application {
     public static boolean isMultiplayer() {
         return multiplayer;
     }
-    public static FinalFlash getFinalFlash(){
+
+    public static FinalFlash getFinalFlash() {
         return finalFlash;
     }
 
@@ -208,9 +213,10 @@ public class BreakOut extends Application {
     public static int getCurrentLvl() {
         return currentLvl;
     }
-    public static Balle getBall(){
+
+    public static Balle getBall() {
         return balle;
-    } 
+    }
 
     public static void setCurrentLvl(int value) {
         currentLvl = value;
@@ -251,6 +257,7 @@ public class BreakOut extends Application {
     public static void setBossSpace(boolean bossSpace) {
         BreakOut.bossSpace = bossSpace;
     }
+
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
     @Override
     public void start(Stage stage) throws Exception {
@@ -349,8 +356,9 @@ public class BreakOut extends Application {
     }
 
     private void run(GraphicsContext gc) {
-
-        backgroundManager.draw(gc);
+        if (inMenu && inWhichMenu >= 0 && inWhichMenu < 5) {
+            backgroundManager.draw(gc);
+        }
         if (inMenu && inWhichMenu == 0) {
             MenuPrincipale.drawMenuPrinc(gc); // affiche le menu au début
         } else if (inMenu && inWhichMenu == 1) {
@@ -415,7 +423,7 @@ public class BreakOut extends Application {
             }
             drawScorebar(gc);
             MenuPause.drawPauseButton(gc, width - 30, 10);
-            if(MenuMonde.getInWichWorld() == 2 || bossFight){
+            if (MenuMonde.getInWichWorld() == 2 || bossFight) {
                 progress.draw(gc);
             }
             if (isPaused) {
@@ -493,5 +501,4 @@ public class BreakOut extends Application {
         launch(args);
     }
 
-    
 }

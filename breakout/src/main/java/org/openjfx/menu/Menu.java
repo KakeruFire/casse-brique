@@ -25,7 +25,6 @@ import org.openjfx.gameHandler.BreakOut;
  * 
  * @author Catherine Lin
  * @version 4.0
- * @version 4.0
  */
 public abstract class Menu {
 

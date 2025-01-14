@@ -26,9 +26,6 @@ public class MultiJoueur {
     // Référence à la balle unique du jeu
     private static Balle balle = BreakOut.getBall();
 
-    // Gestion des scores pour le mode multijoueur
-    static ScoreMulti scoreMulti = BreakOut.getScoreMulti();
-
     // Nombre total de niveaux pour le mode multijoueur
     private static int totalLevels = 1;
 
@@ -77,52 +74,101 @@ public class MultiJoueur {
         // Affiche les briques
         BrickMulti.display(gc);
 
-        // Met à jour la position des plateformes des joueurs
-        joueur1.updatePosController();
-        joueur2.updatePosController();
+        updatePositionJoueur();
 
-        // Gestion de la collision de la balle avec le bas de l'écran
-        if (balle.getPosY() + balle.getHeight() >= BreakOut.getScreenHeight()) {
-            balle.setVy(-balle.getVy()); // Inverse la direction verticale de la balle
-        }
+        downCollision();
 
-        // Vérifie si le temps est écoulé
-        if (BreakOut.getScoreMulti().isTimeUp() || BreakOut.getScoreMulti().getScoreJoueur1() == 240
-                || BreakOut.getScoreMulti().getScoreJoueur2() == 240) {
+        if (checkTime()) {
             // Met à jour l'état du jeu pour signaler la fin de partie
             BreakOut.setInWhichMenu(5);
             BreakOut.setInMenu(true);
             BreakOut.setIsGameOver(true);
 
             // Détermine le gagnant
-            if (BrickMulti.getRemainingBricksJ1() == 0) {
-                MenuGameOver.setWinner("Joueur 2 gagne !");
-            } else if (BrickMulti.getRemainingBricksJ2() == 0) {
-                MenuGameOver.setWinner("Joueur 1 gagne !");
-            } else if (BreakOut.getScoreMulti().isTimeUp()) {
-                // Si le temps est écoulé, compare les scores
-                int scoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1();
-                int scoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2();
-                if (scoreJ1 > scoreJ2) {
-                    MenuGameOver.setWinner("Joueur 1 gagne !");
-                } else if (scoreJ2 > scoreJ1) {
-                    MenuGameOver.setWinner("Joueur 2 gagne !");
-                } else {
-                    MenuGameOver.setWinner("Égalité !");
-                }
-            }
+            String winner = determineWinner();
+            MenuGameOver.setWinner(winner);
 
             // Affiche le menu Game Over
             MenuGameOver.drawGameOverMenu(gc, true);
             return; // Termine la boucle de jeu
         }
 
-        // Dessine les plateformes des joueurs
+        joueurDraw(gc);
+
+        joueurCollision(gc);
+    }
+
+    /**
+     * Détermine le gagnant de la partie.
+     * 
+     * @return Une chaîne représentant le gagnant.
+     */
+    private static String determineWinner(){
+        if (BrickMulti.getRemainingBricksJ1() == 0) {
+            return "Joueur 2 gagne !";
+        } else if (BrickMulti.getRemainingBricksJ2() == 0) {
+            return "Joueur 1 gagne !";
+        } else if (BreakOut.getScoreMulti().isTimeUp()) {
+            // Si le temps est écoulé, compare les scores
+            int scoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1();
+            int scoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2();
+            if (scoreJ1 > scoreJ2) {
+                return "Joueur 1 gagne !";
+            } else if (scoreJ2 > scoreJ1) {
+                return "Joueur 2 gagne !";
+            } else {
+                return "Égalité !";
+            }
+        }
+        return ""; // Ne devrait pas arriver, parce que sinon c'est un bug.
+    }
+
+    /**
+     * Méthode qui dessine les plateformes des joueurs.
+     * 
+     * @param gc Le contexte graphique pour dessiner les éléments du jeu.
+     */
+    private static void joueurDraw(GraphicsContext gc){
         joueur1.draw(gc);
         joueur2.draw(gc);
+    }
 
-        // Gère les collisions entre les plateformes et la balle
+    /**
+     * Méthode qui gère les collisions entre les plateformes et la balle.
+     * 
+     * @param gc Le contexte graphique pour dessiner les éléments du jeu.
+     */
+    private static void joueurCollision(GraphicsContext gc){
         joueur1.collision(balle, true);
         joueur2.collision(balle, false);
+    }
+
+    /**
+     * Méthode qui vérifie si le temps est écoulé.
+     * 
+     * @return true si le temps est écoulé ou qu'un des joueurs a cassé toutes les briques de l'autre, sinon false.
+     */
+    private static boolean checkTime(){
+        boolean ScoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1() == 240;
+        boolean ScoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2() == 240;
+
+        return BreakOut.getScoreMulti().isTimeUp() || ScoreJ1 || ScoreJ2;
+    }
+
+    /**
+     * Met à jour la position des plateformes des joueurs
+     */
+    private static void updatePositionJoueur(){
+        joueur1.updatePosController();
+        joueur2.updatePosController();
+    }
+
+    /**
+     * Gestion de la collision de la balle avec le bas de l'écran
+     */
+    private static void downCollision(){
+        if (balle.getPosY() + balle.getHeight() >= BreakOut.getScreenHeight()) {
+            balle.setVy(-balle.getVy()); // Inverse la direction verticale de la balle
+        }
     }
 }
