@@ -1,7 +1,7 @@
 # Conduite de Projet - COOKING BRICK
 
 ### Nom 
-COOKING BRICK
+COOKING BRICK!
 
 ### Description 
 Cooking Brick est une version modernisée du jeu classique de casse-brique. Il existe plusieurs modes de jeu :
@@ -12,10 +12,15 @@ Cooking Brick est une version modernisée du jeu classique de casse-brique. Il e
   4. Enfin, un mode multijoueur qui permet à deux joueurs de s'affronter dans des parties intenses et compétitives contre la montre.
 
 ### Visuel
-// Ajouter des images si besoin
+
 
 ### Installation 
-// A revoir sur discord
+Avoir une version de Java 11 ou supérieur. Avoir les librairies nécessaires pour JavaFX (compatible avec la même version de JDK).
+
+Pour lancer le jeu depuis le terminal, veuillez vous rendre au niveau du dossier breakout et lancez la commande 
+
+####./gradlew run
+
 
 ### Utilisation
 Voici les fonctionnalités principales du jeu :
@@ -44,7 +49,7 @@ Voici les fonctionnalités principales du jeu :
 
         - Une fois passer à la dernière étape, le joueur a pour objectif de détruire un gâteau démoniaque qui envoie des tirs de laser et des projectiles sur lui, il doit pouvoir le viser pour l'affaiblir jusqu'à ce que le gâteau n'ait plus de vie.
 
-#### Mode Multi-Joueur :
+### Mode Multi-Joueur :
         - Le mode de jeu multi-Joueur permet à 2 joueurs de s'affronter l'un contre l'autre tandis qu'un chronomètre de 5 minutes est déclenché.
 
         - Le joueur 1 qui déplace sa plateforme a l'aide des touches haut et bas du clavier, a pour but de détruire les briques bleues de son adversaire tandis que le joueur 2 qui bouge sa plateforme vers le haut avec la touche S et vers le bas avec la touche Z doit détruire les briques rouges.
