@@ -11,16 +11,14 @@ import javafx.scene.text.TextAlignment;
 public class ScoreBar {
 
     private final Score score ;
+    public static final double scorebarHeight = 30 ;
+    public static final double scorebarY = 20 ;
 
     public ScoreBar(Score score) {
         this.score = score;
     }
 
     public void drawScorebar(GraphicsContext gc, double width, int NbDeVies, boolean scoreDisplay) {
-        // Hauteur et position de la barre de score
-        double scorebarY = 20;
-        double scorebarHeight = 30;
-
         // Couleur de fond de la barre de score
         gc.setFill(Color.GRAY);
         gc.fillRect(0, scorebarY, width, scorebarHeight);
@@ -63,9 +61,6 @@ public class ScoreBar {
      * @param width La largeur de l'écran pour positionner les scores.
      */
     public static void drawMultiplayerScoreBar(GraphicsContext gc, double width, int scoreJoueur1, int scoreJoueur2, String remainingTime) {
-        double scorebarY = 20;
-        double scorebarHeight = 30;
-
         gc.setFill(Color.GRAY);
         gc.fillRect(0, scorebarY, width, scorebarHeight);
 

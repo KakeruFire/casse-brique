@@ -1,5 +1,6 @@
 package org.openjfx.Multiplayer;
 
+import org.openjfx.ScoreBar;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Hitbox;
 import org.openjfx.Sprites.Plateforme;
@@ -113,10 +114,10 @@ public class Controller extends Plateforme {
      * Cette méthode assure que la plateforme ne dépasse pas les bords de l'écran.
      */
     public void updatePosController() {
-        if (this.keyUp && this.getPosY() + height / 4 > 0) {
+        if (this.keyUp && this.getPosY() > ScoreBar.scorebarHeight) {
             this.setPosY(this.getPosY() - Plateforme.speed);
         }
-        if (this.keyDown && this.getPosY() + 3 * height / 4 < BreakOut.getScreenHeight()) {
+        if (this.keyDown && this.getPosY() + this.getHeight() < BreakOut.getScreenHeight()) {
             this.setPosY(this.getPosY() + Plateforme.speed);
         }
     }
