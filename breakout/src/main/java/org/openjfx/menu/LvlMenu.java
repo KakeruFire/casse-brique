@@ -6,7 +6,15 @@ import org.openjfx.gamemanager.GameManager;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class MenuLvl extends Menu {
+/**
+ * Classe LvlMenu gère le menu des niveaux.
+ * Cette classe contient les boutons des niveaux 1 à 10 et elle les gère pour les mondes 1 et 2.
+ * Avec un bouton Retour pour revenir au menu des modes de jeu (ou des mondes).
+ * 
+ * @author Catherine Lin
+ * @version 2.0
+ */
+public class LvlMenu extends Menu {
     // Largeur et Hauteur de l'écran de jeu
     private static final int width = BreakOut.getScreenWidth();
     private static final int height = BreakOut.getScreenHeight();
@@ -94,7 +102,7 @@ public class MenuLvl extends Menu {
         } else {
             displayLvlBtns(gc);
             setDisableLvlBtns(false);
-            MenuBoss.btnBoss.setDisable(true);
+            BossMenu.btnBoss.setDisable(true);
         }
 
     }
@@ -105,8 +113,8 @@ public class MenuLvl extends Menu {
      * @param disabled : true = désactivé ; false = activé.
      */
     public static void setDisableBtnsBoss(boolean disabled){
-        MenuBoss.btnBoss.setDisable(disabled);
-        MenuBoss.btnBoss2.setDisable(disabled);
+        BossMenu.btnBoss.setDisable(disabled);
+        BossMenu.btnBoss2.setDisable(disabled);
     }
 
     /**
@@ -115,7 +123,7 @@ public class MenuLvl extends Menu {
      * @param gc Le contexte graphique dans lequel on va dessiner les boutons.
      */
     public static void drawBossBtns(GraphicsContext gc){
-        MenuBoss.btnBoss.draw(gc, "Phase 1", "#402EAA");
-        MenuBoss.btnBoss2.draw(gc, "Phase 2", "#402EAA");
+        BossMenu.btnBoss.draw(gc, "Phase 1", "#402EAA");
+        BossMenu.btnBoss2.draw(gc, "Phase 2", "#402EAA");
     }
 }

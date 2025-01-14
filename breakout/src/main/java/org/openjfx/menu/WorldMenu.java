@@ -6,7 +6,19 @@ import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class MenuMonde extends Menu {
+/**
+ * Classe WorldMenu qui représente le menu des modes de jeu (ou des mondes) dans lequel on peut choisir un mode de jeu.
+ * Elle gère les clics sur les boutons et gère aussi le dessin du menu.
+ * Sachant que : 
+ * - le Monde 1 reprend les règles basiques du Casse-Briques.
+ * - le Monde 2 reprend les règles du Monde 1 mais en rajoutant des power-up et un Final Flash.
+ * - HARDCORE représente un mode de jeu extrême (très difficile) avec un Boss en 2 Phases.
+ * - Multiplayer est un mode de jeu qui permettra à 2 joueurs de jouer l'un contre l'autre sur un ordinateur.
+ * 
+ * @author Catherine Lin
+ * @version 2.0
+ */
+public class WorldMenu extends Menu {
 
     private static int inWhichWorld; // Informe dans quel monde on est
     // Création des boutons du menu des mondes
@@ -37,7 +49,7 @@ public class MenuMonde extends Menu {
      * @param inWhichWorld de type entier qui est le nouveau inWhichWorld
      */
     public static void setInWhichWorld(int inWhichWorld) {
-        MenuMonde.inWhichWorld = inWhichWorld;
+        WorldMenu.inWhichWorld = inWhichWorld;
     }
 
     /**

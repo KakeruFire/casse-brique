@@ -9,7 +9,7 @@ import org.openjfx.Multiplayer.LevelsMulti;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.PowerUp;
 import org.openjfx.Sprites.ProgressBar;
-import org.openjfx.menu.MenuMonde;
+import org.openjfx.menu.WorldMenu;
 import org.openjfx.Sprites.FinalFlash;
 
 /**
@@ -94,7 +94,7 @@ public class CollisionManager {
                             brick.dicrease();
 
                             //Augmentation de la progressBar
-                            if((MenuMonde.getInWhichWorld() == 2 || BreakOut.isBossFight()) && !ff && !brick.isInvincible()){
+                            if((WorldMenu.getInWhichWorld() == 2 || BreakOut.isBossFight()) && !ff && !brick.isInvincible()){
                                 progress.incrementBricksBroken();
                             }
                             if (brick.getResistance() == 0) { // La brique est cassée

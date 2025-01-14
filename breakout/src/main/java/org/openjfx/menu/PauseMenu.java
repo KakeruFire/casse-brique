@@ -8,7 +8,15 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-public class MenuPause extends Menu {
+/**
+ * Classe PauseMenu qui représente le menu pause dans lequel on figera le jeu en arrière-plan et on pourra choisir de revenir au menu principal
+ * ou rejouer le niveau ou encore reprendre sa partie en cours.
+ * Elle gère les clics sur les boutons Resume, Retry, Home et gère aussi le dessin du menu.
+ * 
+ * @author Catherine Lin
+ * @version 2.0
+ */
+public class PauseMenu extends Menu {
 
     // Création du bouton Pause dans la ScoreBar
     static Button btnPause = new Button(width - btnWidth / 2 + 40, 20, 30, 30, "pause.png");
@@ -34,8 +42,8 @@ public class MenuPause extends Menu {
             BreakOut.setIsPaused(false); // Reprendre la partie
             BreakOut.setInMenu(false);
         });
-        MenuGameOver.btnMenuPrinc.action(mouseX, mouseY);
-        MenuGameOver.btnRetry.action(mouseX, mouseY);
+        GameOverMenu.btnMenuPrinc.action(mouseX, mouseY);
+        GameOverMenu.btnRetry.action(mouseX, mouseY);
     }
 
     /**
@@ -63,8 +71,8 @@ public class MenuPause extends Menu {
     public static void drawPauseMenu(GraphicsContext gc) {
         draw(gc);
         // Dessiner les boutons
-        MenuGameOver.btnMenuPrinc.draw(gc, "Home", "#BF616A");
-        MenuGameOver.btnRetry.draw(gc, "Retry", "#A3BE8C");
+        GameOverMenu.btnMenuPrinc.draw(gc, "Home", "#BF616A");
+        GameOverMenu.btnRetry.draw(gc, "Retry", "#A3BE8C");
         btnResume.draw(gc, "Resume", "#5E81AC");
     }
 

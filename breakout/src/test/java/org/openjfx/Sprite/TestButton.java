@@ -18,7 +18,7 @@ public class TestButton {
     @Test
     public void testButtonClicked() {
         // Vérifier que le bouton est cliqué à l'intérieur de ses limites
-        assertTrue(button.isButtonClicked(150, 120));
+        assertTrue(button.isButtonClicked(120, 120));
         assertFalse(button.isButtonClicked(50, 50)); // En dehors du bouton
    }
 }

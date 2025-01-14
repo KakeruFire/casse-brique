@@ -5,14 +5,14 @@ import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.gamemanager.GameManager;
 
 /**
- * La classe MenuBoss représente le menu spécifique pour les combats contre les boss dans le jeu.
+ * La classe BossMenu représente le menu spécifique pour les combats contre les boss dans le jeu.
  * <p>
  * Elle hérite de la classe abstraite {@link Menu} et contient des boutons spécifiques pour accéder
  * aux différents combats de boss. Les actions associées aux boutons permettent de configurer
  * l'état du jeu et de charger le niveau correspondant.
  * </p>
  */
-public class MenuBoss extends Menu {
+public class BossMenu extends Menu {
     // Bouton de boss de la Phase 1
     static Button btnBoss = new Button((width - btnWidth) / 2, height / 2, btnWidth, btnHeight);
     // Bouton de boss de la Phase 2

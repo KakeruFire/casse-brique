@@ -5,7 +5,14 @@ import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class MenuPrincipal extends Menu {
+/**
+ * Classe MainMenu qui représente le menu principal dans lequel on choisit de jouer ou de quitter le jeu.
+ * Elle gère les clics sur les boutons Play et Quit et gère aussi le dessin du menu.
+ * 
+ * @author Catherine Lin
+ * @version 2.0
+ */
+public class MainMenu extends Menu {
 
     // Création des boutons du menu principal
     static Button btnPlay = new Button(width/2 - btnWidth/2, 250, btnWidth, btnHeight);

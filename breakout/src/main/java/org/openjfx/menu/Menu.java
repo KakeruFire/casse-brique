@@ -7,8 +7,7 @@ import org.openjfx.gameHandler.BreakOut;
  * La classe Menu gère les différents menus d'une application JavaFX, notamment
  * :
  * le menu principal, le menu des mondes, le menu de sélection des niveaux, le
- * menu de pause et le
- * menu de fin de partie.
+ * menu de pause, le menu de fin de partie et le menu du boss.
  *
  * <p>
  * Elle fournit des méthodes pour dessiner chaque menu à l'écran et gérer les
@@ -139,22 +138,22 @@ public abstract class Menu {
     public static void handleClick(double mouseX, double mouseY) {
         switch (MenuType.fromIndex(BreakOut.getInWhichMenu())) {
             case MAIN_MENU:
-                MenuPrincipal.handleMenuPrinc(mouseX, mouseY);
+                MainMenu.handleMenuPrinc(mouseX, mouseY);
                 break;
             case WORLD_MENU:
-                MenuMonde.handleWorldMenu(mouseX, mouseY);
+                WorldMenu.handleWorldMenu(mouseX, mouseY);
                 break;
             case BOSSFIGHT_MENU:
-                MenuBoss.handleBossButton(mouseX, mouseY);
+                BossMenu.handleBossButton(mouseX, mouseY);
                 break;
             case GAMEOVER_MENU:
-                MenuGameOver.handleGameOverMenu(mouseX, mouseY);
+                GameOverMenu.handleGameOverMenu(mouseX, mouseY);
                 break;
             case PAUSE_MENU:
-                MenuPause.handlePauseMenu(mouseX, mouseY);
+                PauseMenu.handlePauseMenu(mouseX, mouseY);
                 break;
             default:
-                MenuLvl.handleLvlMenu(mouseX, mouseY);
+                LvlMenu.handleLvlMenu(mouseX, mouseY);
         }
     }
 
