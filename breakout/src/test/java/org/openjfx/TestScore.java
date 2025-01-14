@@ -39,7 +39,7 @@ public class TestScore {
 
     @Test
     public void testLoadScoreFromSave() {
-        int scoreChargé = Score.LoadScoreFromSave(1, 1, "Score/Score.txt");
+        int scoreChargé = Score.LoadScoreFromSave(1, 1, "Score/TestScore.txt");
         // Supposons qu'on ait un score sauvegardé dans ce fichier
         assertTrue(scoreChargé >= 0, "Le score chargé depuis le fichier doit être valide.");
     }
@@ -55,7 +55,7 @@ public class TestScore {
     public void testOnGameOver() {
         score.setScore(250);
         score.onGameOver(1, 1);
-        int bestScore = Score.LoadScoreFromSave(1, 1, "Score/Score.txt");
+        int bestScore = Score.LoadScoreFromSave(1, 1, "Score/TestScore.txt");
         assertEquals(250, bestScore, "Le meilleur score doit être mis à jour si le score actuel est supérieur.");
     }
 
@@ -63,23 +63,23 @@ public class TestScore {
     public void testResetBestScore() {
         // Réinitialiser le score pour un niveau et un monde spécifiques
         score.resetBestScore(1, 1);
-        int bestScoreAfterReset = Score.LoadScoreFromSave(1, 1, "Score/Score.txt");
+        int bestScoreAfterReset = Score.LoadScoreFromSave(1, 1, "Score/TestScore.txt");
         assertEquals(0, bestScoreAfterReset, "Le meilleur score doit être réinitialisé à 0.");
     }
 
     @Test
     public void testNewFileScore() {
-        Score.newFileScore("Score/Score.txt");
+        Score.newFileScore("Score/TestScore.txt");
 
         // Vérifier si le fichier est correctement recréé
-        File file = new File("Score/Score.txt");
+        File file = new File("Score/TestScore.txt");
         assertTrue(file.exists(), "Le fichier de score doit exister.");
     }
 
     @Test
     public void testResetHigherScoreLvlFromSave() {
-        Score.ResetHigherScoreLvlFromSave(1, 1, "Score/Score.txt");
-        int scoreAfterReset = Score.LoadScoreFromSave(1, 1, "Score/Score.txt");
+        Score.ResetHigherScoreLvlFromSave(1, 1, "Score/TestScore.txt");
+        int scoreAfterReset = Score.LoadScoreFromSave(1, 1, "Score/TestScore.txt");
         assertEquals(0, scoreAfterReset, "Le score pour le niveau spécifique doit être réinitialisé à 0.");
     }
 }
