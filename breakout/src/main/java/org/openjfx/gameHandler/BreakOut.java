@@ -97,95 +97,6 @@ public class BreakOut extends Application {
     private static Sound ost = new Sound();
     private static Sound effect = new Sound();
 
-    public static Score getScore() {
-        return sc;
-    }
-
-    public static ScoreBar getScoreBar() {
-        return scoreBar;
-    }
-
-    public static ScoreMulti getScoreMulti() {
-        return scoreMulti;
-    }
-
-    public static int getSpeedBall() {
-        return speedBall;
-    }
-
-    public static int getNbDeVies() {
-        return NbDeVies;
-    }
-
-    public static long getLoop() {
-        return loop;
-    }
-
-    public static void setLoop(long nloop) {
-        loop = nloop;
-    }
-
-    public static void setNbDeVies(int NbDeVie) {
-        NbDeVies = NbDeVie;
-    }
-
-    public static void resetNbDeVies() {
-        NbDeVies = 3;
-    }
-
-    public static int getScreenWidth() {
-        return WIDTH;
-    }
-
-    public static int getScreenHeight() {
-        return HEIGHT;
-    }
-
-    public static List<PowerUp> getActivePowerUps() {
-        return activePowerUps;
-    }
-
-    public static ProgressBar getProgress() {
-        return progress;
-    }
-
-    public Plateforme getPlateforme() {
-        return plateforme;
-    }
-
-    // * Getter et Setter des variables utilisées dans Menu.java
-    public static boolean getGameStarted() {
-        return gameStarted;
-    }
-
-    public static void setGameStarted(boolean value) {
-        gameStarted = value;
-    }
-
-    public static boolean getInMenu() {
-        return inMenu;
-    }
-
-    public static void setInMenu(boolean value) {
-        inMenu = value;
-    }
-
-    public static int getInWhichMenu() {
-        return inWhichMenu;
-    }
-
-    public static void setMultiplayer(boolean multiplayer) {
-        BreakOut.multiplayer = multiplayer;
-    }
-
-    public static boolean isMultiplayer() {
-        return multiplayer;
-    }
-
-    public static FinalFlash getFinalFlash() {
-        return finalFlash;
-    }
-
     public static void setInWhichMenu(int value) {
         inWhichMenu = value;
         switch (value) {
@@ -208,60 +119,8 @@ public class BreakOut extends Application {
         Sound.playRightMusic(ost, effect);
     }
 
-    public static boolean getIsGameOver() {
-        return isGameOver;
-    }
-
-    public static void setIsGameOver(boolean value) {
-        isGameOver = value;
-    }
-
-    public static int getCurrentLvl() {
-        return currentLvl;
-    }
-
-    public static Balle getBall() {
-        return balle;
-    }
-
-    public static void setCurrentLvl(int value) {
-        currentLvl = value;
-    }
-
-    public static Sound getOst() {
-        return ost;
-    }
-
-    public static Sound getEffect() {
-        return effect;
-    }
-
-    public static boolean getIsPaused() {
-        return isPaused;
-    }
-
-    public static void setIsPaused(boolean value) {
-        isPaused = value;
-    }
-
-    public static Plateforme getPlat() {
-        return plateforme;
-    }
-
-    public static void setBossFight(boolean bossFight) {
-        BreakOut.bossFight = bossFight;
-    }
-
-    public static boolean isBossFight() {
-        return bossFight;
-    }
-
-    public static boolean isBossSpace() {
-        return bossSpace;
-    }
-
-    public static void setBossSpace(boolean bossSpace) {
-        BreakOut.bossSpace = bossSpace;
+    public static void main(String[] args) {
+        launch(args);
     }
 
     // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
@@ -509,8 +368,150 @@ public class BreakOut extends Application {
         activePowerUps.add(powerup);
     }
 
-    public static void main(String[] args) {
-        launch(args);
+    // * Getter et Setter des variables utilisées dans Menu.java
+
+    public static Score getScore() {
+        return sc;
+    }
+
+    public static ScoreBar getScoreBar() {
+        return scoreBar;
+    }
+
+    public static ScoreMulti getScoreMulti() {
+        return scoreMulti;
+    }
+
+    public static int getSpeedBall() {
+        return speedBall;
+    }
+
+    public static int getNbDeVies() {
+        return NbDeVies;
+    }
+
+    public static long getLoop() {
+        return loop;
+    }
+
+    public static void setLoop(long nloop) {
+        loop = nloop;
+    }
+
+    public static void setNbDeVies(int NbDeVie) {
+        NbDeVies = NbDeVie;
+    }
+
+    public static void resetNbDeVies() {
+        NbDeVies = 3;
+    }
+
+    public static int getScreenWidth() {
+        return WIDTH;
+    }
+
+    public static int getScreenHeight() {
+        return HEIGHT;
+    }
+
+    public static List<PowerUp> getActivePowerUps() {
+        return activePowerUps;
+    }
+
+    public static ProgressBar getProgress() {
+        return progress;
+    }
+
+    public Plateforme getPlateforme() {
+        return plateforme;
+    }
+
+    public static boolean getGameStarted() {
+        return gameStarted;
+    }
+
+    public static void setGameStarted(boolean value) {
+        gameStarted = value;
+    }
+
+    public static boolean getInMenu() {
+        return inMenu;
+    }
+
+    public static void setInMenu(boolean value) {
+        inMenu = value;
+    }
+
+    public static int getInWhichMenu() {
+        return inWhichMenu;
+    }
+
+    public static void setMultiplayer(boolean multiplayer) {
+        BreakOut.multiplayer = multiplayer;
+    }
+
+    public static boolean isMultiplayer() {
+        return multiplayer;
+    }
+
+    public static FinalFlash getFinalFlash() {
+        return finalFlash;
+    }
+
+    public static boolean getIsGameOver() {
+        return isGameOver;
+    }
+
+    public static void setIsGameOver(boolean value) {
+        isGameOver = value;
+    }
+
+    public static int getCurrentLvl() {
+        return currentLvl;
+    }
+
+    public static Balle getBall() {
+        return balle;
+    }
+
+    public static void setCurrentLvl(int value) {
+        currentLvl = value;
+    }
+
+    public static Sound getOst() {
+        return ost;
+    }
+
+    public static Sound getEffect() {
+        return effect;
+    }
+
+    public static boolean getIsPaused() {
+        return isPaused;
+    }
+
+    public static void setIsPaused(boolean value) {
+        isPaused = value;
+    }
+
+    public static Plateforme getPlat() {
+        return plateforme;
+    }
+
+    public static void setBossFight(boolean bossFight) {
+        BreakOut.bossFight = bossFight;
+    }
+
+    public static boolean isBossFight() {
+        return bossFight;
+    }
+
+    public static boolean isBossSpace() {
+        return bossSpace;
+    }
+
+    public static void setBossSpace(boolean bossSpace) {
+        BreakOut.bossSpace = bossSpace;
     }
 
 }
