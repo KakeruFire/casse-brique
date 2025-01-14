@@ -152,10 +152,9 @@ public class Score {
      *              monde.
      */
     public static void SaveScorelvl(int lvl, int world, int score, String path) {
-        try {
+        try ( BufferedReader reader = new BufferedReader(new FileReader(new File(path)))){
             File fichier = new File(path);
             StringBuilder fileContent = new StringBuilder();
-            BufferedReader reader = new BufferedReader(new FileReader(fichier));
 
             String ligne;
             String section = "";
