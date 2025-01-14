@@ -455,7 +455,14 @@ public class BreakOut extends Application {
         if (!multiplayer){
             scoreBar.drawScorebar(gc, width, NbDeVies, MenuMonde.getInWichWorld() != 3);
         }
-        else scoreMulti.drawScores(gc, width);
+        else {
+            ScoreMulti scoreMulti = ScoreMulti.getInstance();
+            ScoreBar.drawMultiplayerScoreBar(gc, width, 
+                scoreMulti.getScoreJoueur1(), 
+                scoreMulti.getScoreJoueur2(), 
+                scoreMulti.getRemainingTime()
+            );
+        }
     }
 
     public static void resetGame(boolean won) {
