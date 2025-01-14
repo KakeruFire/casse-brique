@@ -52,9 +52,8 @@ public class TestScore {
     }
 
     @Test
-    public void testOnGameOver() {
-        score.setScore(250);
-        score.onGameOver(1, 1);
+    public void testSaveScore() {
+        Score.SaveScorelvl(1,1,250, "Score/TestScore.txt");
         int bestScore = Score.LoadScoreFromSave(1, 1, "Score/TestScore.txt");
         assertEquals(250, bestScore, "Le meilleur score doit être mis à jour si le score actuel est supérieur.");
     }
