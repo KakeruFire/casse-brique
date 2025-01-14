@@ -7,8 +7,8 @@ import org.openjfx.gameHandler.BreakOut;
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
     private static final int hauteur = BreakOut.getScreenHeight();
-    private int vy;
-    private int vx;
+    private double vy;
+    private double vx;
     private int speed;
     private static boolean isStuck = true;
 
@@ -33,7 +33,7 @@ public class Balle extends AnimatedSprite {
     }
 
     // Méthodes d'accès pour récupérer les vitesses verticale et horizontale
-    public int getVy() {
+    public double getVy() {
         return this.vy;
     }
 
@@ -41,16 +41,16 @@ public class Balle extends AnimatedSprite {
         return speed;
     }
 
-    public int getVx() {
+    public double getVx() {
         return this.vx;
     }
 
     // Méthodes pour définir les vitesses verticale et horizontale
-    public void setVy(int vy) {
+    public void setVy(double vy) {
         this.vy = vy;
     }
 
-    public void setVx(int vx) {
+    public void setVx(double vx) {
         this.vx = vx;
     }
 
@@ -261,6 +261,13 @@ public class Balle extends AnimatedSprite {
                 this.resetPosition(plateforme);
             }
         } else {
+            if(Math.abs(this.vy) > this.speed){
+                if(this.vy > 0){
+                    this.vy -= 0.05;
+                }else{
+                    this.vy += 0.05;
+                }
+            }
             this.setPosX(this.posX + this.vx);
             this.setPosY(this.posY + this.vy);
         }
