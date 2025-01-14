@@ -61,25 +61,45 @@ public abstract class Menu {
     protected static int gapX = 20; // Espace entre les colonnes
     protected static int gapY = 15; // Espace entre les lignes
 
+    /**
+     * Représente les différents types de menus (qui seront reconnus en tant qu'indice pour le code).
+     */
     public enum MenuType{
-        MAIN_MENU(0),
-        WORLD_MENU(1),
-        LVL_WORLD1_MENU(2),
-        LVL_WORLD2_MENU(3),
-        BOSSFIGHT_MENU(4),
-        GAMEOVER_MENU(5),
-        PAUSE_MENU(6);
+        MAIN_MENU(0), // Menu Principal
+        WORLD_MENU(1), // Menu Des Modes de jeu (ou Menu des Mondes)
+        LVL_WORLD1_MENU(2), // Menu des Niveaux du Monde 1
+        LVL_WORLD2_MENU(3), // Menu des Niveaux du Monde 2
+        BOSSFIGHT_MENU(4), // Menu du Boss Fight
+        GAMEOVER_MENU(5), // Menu Game Over (qui s'affichera uniquement à la victoire ou la défaite d'un niveau/mode de jeu)
+        PAUSE_MENU(6); // Menu de Pause 
 
-        private final int indexMenu;
+        private final int indexMenu; // Indice associé au type de menu
 
+        /**
+         * Constructeur pour associer un indice au type de menu.
+         *
+         * @param index L'indice du menu.
+         */
         MenuType(int index){
             this.indexMenu = index;
         }
 
+        /**
+         * Renvoie l'indice associé au type de menu.
+         * 
+         * @return indexMenu, l'indice associé au menu
+         */
         public int getIndex(){
             return indexMenu;
         }
 
+        /**
+         * Renvoie le type de menu donné par l'indice associé.
+         * 
+         * @param indexMenu L'indice du menu.
+         * @return Le type de menu correspondant.
+         * @throws IllegalArgumentException Si l'indice ne correspond à aucun menu.
+         */
         public static MenuType fromIndex(int indexMenu) {
             for (MenuType type : values()) {
                 if (type.getIndex() == indexMenu) {
