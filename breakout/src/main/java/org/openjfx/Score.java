@@ -111,9 +111,9 @@ public class Score {
      * @return La valeur du meilleur score, ou 0 si le fichier n'existe pas ou est
      *         vide.
      */
-    public static int LoadScoreFromSave(int lvl, int world) {
+    public static int LoadScoreFromSave(int lvl, int world, String path) {
         try {
-            File fichier = new File(PATH);
+            File fichier = new File(path);
             BufferedReader reader = new BufferedReader(new FileReader(fichier));
 
             String ligne;
@@ -151,9 +151,9 @@ public class Score {
      * @param world permet de trouver la section dans fichier qui correspond au
      *              monde.
      */
-    public static void SaveScorelvl(int lvl, int world, int score) {
+    public static void SaveScorelvl(int lvl, int world, int score, String path) {
         try {
-            File fichier = new File(PATH);
+            File fichier = new File(path);
             StringBuilder fileContent = new StringBuilder();
             BufferedReader reader = new BufferedReader(new FileReader(fichier));
 
@@ -210,7 +210,7 @@ public class Score {
     public void onGameOver(int lvl, int world) {
         if (score > bestScore) {
             bestScore = score;
-            SaveScorelvl(lvl, world, bestScore);
+            SaveScorelvl(lvl, world, bestScore, PATH);
         }
     }
 
@@ -221,7 +221,7 @@ public class Score {
      * @param world correspond au monde courant
      */
     public void resetBestScore(int lvl, int world) {
-        ResetHigherScoreLvlFromSave(lvl, world);
+        ResetHigherScoreLvlFromSave(lvl, world, PATH);
     }
 
 
@@ -253,7 +253,7 @@ public class Score {
         gc.setFill(Color.WHITE);
         gc.setFont(Font.font(20));
         gc.setTextAlign(TextAlignment.LEFT);
-        gc.fillText("Best Score: " + LoadScoreFromSave(BreakOut.getCurrentLvl() + 1, MenuMonde.getInWichWorld()), 10,
+        gc.fillText("Best Score: " + LoadScoreFromSave(BreakOut.getCurrentLvl() + 1, MenuMonde.getInWichWorld(), PATH), 10,
                 textY);
 
         // Calcul de la position de départ des balles après le texte "Best Score"
@@ -285,10 +285,10 @@ public class Score {
      * Chaque niveau est réinitialisé avec un score de 0 dans les sections
      * correspondantes.
      */
-    public static void ResetAllScore() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(PATH))) {
+    public static void newFileScore(String path) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(path))) {
 
-            File fichier = new File(PATH);
+            File fichier = new File(path);
             if (fichier.delete()) {
                 System.out.println("Fichier supprimé avec succès.");
             }
@@ -323,9 +323,9 @@ public class Score {
     * @param lvl   Le numéro du niveau à réinitialiser.
     * @param world Le numéro du monde auquel appartient le niveau.
     */
-    public static void ResetHigherScoreLvlFromSave(int lvl, int world) {
+    public static void ResetHigherScoreLvlFromSave(int lvl, int world, String path) {
         try {
-            File fichier = new File(PATH);
+            File fichier = new File(path);
             StringBuilder fileContent = new StringBuilder();
             BufferedReader reader = new BufferedReader(new FileReader(fichier));
 
