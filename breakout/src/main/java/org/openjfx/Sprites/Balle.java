@@ -4,6 +4,14 @@ import java.util.Random;
 
 import org.openjfx.gameHandler.BreakOut;
 
+/**
+ * La classe Balle représente une balle dans le jeu BreakOut.
+ * Elle hérite de la classe AnimatedSprite et gère les propriétés et
+ * comportements de la balle.
+ * 
+ * @author Mohamed Khatiri
+ * @version 2.0
+ */
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
     private static final int hauteur = BreakOut.getScreenHeight();
@@ -16,9 +24,6 @@ public class Balle extends AnimatedSprite {
      * Constructeur de la classe Balle
      * 
      * @param speed la vitesse initiale de la balle
-     * 
-     * @author Khatiri Mohamed
-     * @version 2.0
      */
     public Balle(int speed) {
         super((largeur / 2), (hauteur / 2), 11, 11, "balle/ballemasterclass", ".png", 6, 4);
@@ -52,15 +57,6 @@ public class Balle extends AnimatedSprite {
 
     public void setVx(double vx) {
         this.vx = vx;
-    }
-
-    /**
-     * Modifie la valeur du champ speed.
-     * 
-     * @param speed entier représentant la vitesse de la balle.
-     */
-    public void setSpeed(int speed) {
-        this.speed = speed;
     }
 
     /*
@@ -153,9 +149,9 @@ public class Balle extends AnimatedSprite {
      * 
      */
     public void checkCollisionWithWallHori() {
-        if(this.posX - this.width/2 <= 0){
+        if (this.posX - this.width / 2 <= 0) {
             this.vx = Math.abs(this.vx);
-        }else if(this.posX >= BreakOut.getScreenWidth() - this.width*2){
+        } else if (this.posX >= BreakOut.getScreenWidth() - this.width * 2) {
             this.vx = -Math.abs(this.vx);
         }
     }
@@ -273,10 +269,10 @@ public class Balle extends AnimatedSprite {
                 this.resetPosition(plateforme);
             }
         } else {
-            if(Math.abs(this.vy) > this.speed){
-                if(this.vy > 0){
+            if (Math.abs(this.vy) > this.speed) {
+                if (this.vy > 0) {
                     this.vy -= 0.05;
-                }else{
+                } else {
                     this.vy += 0.05;
                 }
             }
