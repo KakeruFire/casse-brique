@@ -249,8 +249,8 @@ public class BFPhase2 {
     }
     /**
      * Méthode permettant de déclencher la pause lors de la phase 2 quand on
-     * appuie sur la touche echap
-     * @param e de type KeyEvent la touche qui a été préssé.
+     * appuie sur la touche ECHAP.
+     * @param e de type KeyEvent la touche qui a été préssée.
      */
     public static void handlePause(KeyEvent e){
         if(e != null && e.getCode() == javafx.scene.input.KeyCode.ESCAPE){
