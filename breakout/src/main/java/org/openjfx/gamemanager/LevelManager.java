@@ -31,9 +31,9 @@ public class LevelManager {
 
     public static void chargerNiveau() {
         PauseManager.resumeGame(); // Reprend le jeu si une pause est en cours
+        Balle balle = BreakOut.getBall();
         if(!BreakOut.isBossSpace()){
             int indexLvl = BreakOut.getCurrentLvl(); // Obtient l'indice du niveau actuel
-            
             
             Sound.playMusicLvl(indexLvl); // Joue la musique du niveau
             BreakOut.getOst().resetMusic(); // Réinitialise la musique
@@ -41,11 +41,12 @@ public class LevelManager {
             Brick.brickInit(indexLvl); // Initialise les briques du niveau
             BreakOut.getFinalFlash().reset(); // Réinitialise les effets visuels
             BreakOut.getScore().resetScore(); // Réinitialise le score
+
             if (!BreakOut.getGameStarted() && BreakOut.getInMenu()) {
                 BreakOut.setGameStarted(true); // Marque le jeu comme démarré
                 BreakOut.setInMenu(false); // Sort du menu
             }
-            Balle balle = BreakOut.getBall();
+            balle.setSpeed(2 + indexLvl/2); // Change la vitesse de la balle
             Plateforme plateforme = BreakOut.getPlat();
             plateforme.setWidth(Plateforme.getPWidth());
             BreakOut.getActivePowerUps().clear();
@@ -66,9 +67,12 @@ public class LevelManager {
         if (BreakOut.isBossFight()) {
             // Initialisation de la phase1 du bossFight
             BFPhase1.reset();
+            balle.setSpeed(2); // Change la vitesse de la balle
         }else if (BreakOut.isMultiplayer()) {
             MultiJoueur.reset();
+            balle.setSpeed(2); // Change la vitesse de la balle
         }
+        Plateforme.setSpeed(balle.getSpeed()*2);
         BreakOut.resetNbDeVies(); // Réinitialise le nombre de vies
         BreakOut.setLoop(0);
     }
