@@ -52,7 +52,7 @@ public class Plateforme extends BallCollider {
      * @param imageName le chemin vers l'image de la plateforme
      */
     public Plateforme(int posX, int posY, String imageName) {
-        super(posX, posY, Pwidth, Pheight, imageName);
+        this(posX, posY, Pwidth, Pheight, imageName);
     }
 
     /**
@@ -67,6 +67,8 @@ public class Plateforme extends BallCollider {
      */
     public Plateforme(int posX, int posY, int pwidth, int pheight, String imageName) {
         super(posX, posY, pwidth, pheight, imageName);
+        this.hWidth = pwidth/4;
+        this.initHitboxes();
     }
 
     /**
@@ -254,7 +256,16 @@ public class Plateforme extends BallCollider {
         double partieGauche = this.posX;
         double milieu = this.posX + this.width / 3 + this.width/10;
         double partieDroite = this.posX + (2 * this.width) / 3 - this.width/10;
-
+        //Quand la balle touche le haut de la plateforme
+        if (balle.isCollide(this.up)) {
+            if (b >= partieGauche && b <= milieu) {
+                balle.reboundHorizontalGauche();
+            } else if (b > partieDroite) {
+                balle.reboundHorizontalDroite();
+            } else if (b > milieu && b <= partieDroite) {
+                balle.reboundMilieu();
+            }return;
+        }
         //Quand la balle touche la droite ou le bas de la plateforme
         if ((balle.isCollide(this.right) || balle.isCollide(this.down))) {
             if (keyRight) {
@@ -277,16 +288,7 @@ public class Plateforme extends BallCollider {
             }
             return;
         }
-        //Quand la balle touche le haut de la plateforme
-        if (balle.isCollide(this.up)) {
-            if (b >= partieGauche && b <= milieu) {
-                balle.reboundHorizontalGauche();
-            } else if (b > partieDroite) {
-                balle.reboundHorizontalDroite();
-            } else if (b >= milieu && b <= partieDroite) {
-                balle.reboundMilieu();
-            }
-        }
+        System.out.println("droite : " + partieDroite + " milieu : " + milieu + " partie gauche : " + partieGauche);
 
     }
 }
