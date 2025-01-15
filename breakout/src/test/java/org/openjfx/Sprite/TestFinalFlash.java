@@ -8,20 +8,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
-import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.Plateform;
 import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.input.KeyEvent;
 
 public class TestFinalFlash {
-    private Plateforme plateform = new Plateforme(10, 700,100, 10, "");
+    private Plateform plateform = new Plateform(10, 700,100, 10, "");
     private FinalFlash finalFlash = new FinalFlash(plateform);
     private Brick brick = new Brick(10, 80, 1, "");
 
 
     @BeforeEach
     public void reset(){
-        plateform = new Plateforme(10, 700,100, 10, "");
+        plateform = new Plateform(10, 700,100, 10, "");
         finalFlash = new FinalFlash(plateform);
         brick = new Brick(0, 80, 1, "");
     }
@@ -68,7 +68,7 @@ public class TestFinalFlash {
      * Test pour voir si la méthode finalFlash fonctionne
      * Ici on suppose que le cut-in est fini.
      */
-    public void TestsDuFinalFlash(){
+    public void TestOfFinalFlash(){
 
         finalFlash.cPressed(new KeyEvent(null, null, null, javafx.scene.input.KeyCode.C, false, false, false, false), plateform);
         double p = finalFlash.getHitbox().getPosY();

@@ -7,12 +7,12 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 import org.openjfx.Multiplayer.Controller;
-import org.openjfx.Sprites.Balle;
+import org.openjfx.Sprites.Ball;
 
 public class TestController {
 
     private Controller controller;
-    Balle ball = new Balle(0);
+    Ball ball = new Ball(0);
 
     @BeforeEach
     void setUp() {

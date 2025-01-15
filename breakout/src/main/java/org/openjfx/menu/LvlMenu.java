@@ -52,11 +52,11 @@ public class LvlMenu extends Menu {
 
             if (lvlBtns[i].isButtonClicked(mouseX, mouseY)) {
                 BreakOut.setCurrentLvl(i);
-                GameManager.chargerNiveau();
+                GameManager.loadLevel();
                 return;
             }
         }
-        Menu.handleRetourClick(mouseX, mouseY);
+        Menu.handlebackClick(mouseX, mouseY);
     }
 
     /**
@@ -92,8 +92,8 @@ public class LvlMenu extends Menu {
      */
     public static void drawLvlMenu(GraphicsContext gc, int inWhichMenu) {
         
-        Menu.btnRetour.setPosX((width - btnWidth) / 2 - 200);
-        Menu.btnRetour.draw(gc, "", "#402E2E");
+        Menu.btnBack.setPosX((width - btnWidth) / 2 - 200);
+        Menu.btnBack.draw(gc, "", "#402E2E");
 
         if (inWhichMenu == 4) { // Si on est dans le menu du boss
             setDisableBtnsBoss(false);

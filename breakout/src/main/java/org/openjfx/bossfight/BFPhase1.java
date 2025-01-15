@@ -6,7 +6,7 @@ import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.Sprites.Boss;
 
 import java.util.Random;
-import org.openjfx.IA.IAPlateforme;
+import org.openjfx.IA.IAPlateform;
 
 import javafx.scene.canvas.GraphicsContext;
 
@@ -38,7 +38,7 @@ public class BFPhase1 {
     private static Brick[][] bricks = new Brick[bricksRows][bricksCols];
 
     private static Boss boss = new Boss();//le boss
-    private static IAPlateforme ai = new IAPlateforme(100, 33,"keyboard2.png");
+    private static IAPlateform ai = new IAPlateform(100, 33,"keyboard2.png");
     private static Sprite bomb = new Sprite(0, 0, 50, 50, "cake.png");
     
 
@@ -132,7 +132,7 @@ public class BFPhase1 {
      * Méthode qui permet d'obtenir la valeur du champ ai qui est la plateforme piloté par intelligence artificielle
      * @return ai de type IAPlateforme
      */
-    public static IAPlateforme getAi() {
+    public static IAPlateform getAi() {
         return ai;
     }
     /**
@@ -201,7 +201,7 @@ public class BFPhase1 {
             //Si la bombe touche la plateforme
             if(BFPhase1.getBomb().isCollide(BreakOut.getPlat()) && !BreakOut.getFinalFlash().isStart()){
                 BreakOut.getEffect().playSound(7);
-                BreakOut.perteDeVies();
+                BreakOut.lifeLose();
                 BFPhase1.setBombActive(false);
                 BFPhase1.getBomb().setPosY(-50);
             }

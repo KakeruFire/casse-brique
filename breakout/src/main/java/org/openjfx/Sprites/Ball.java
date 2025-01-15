@@ -10,9 +10,9 @@ import org.openjfx.gameHandler.BreakOut;
  * @author Khatiri Mohamed
  * @version 2.0
  */
-public class Balle extends AnimatedSprite {
-    private static final int largeur = BreakOut.getScreenWidth();
-    private static final int hauteur = BreakOut.getScreenHeight();
+public class Ball extends AnimatedSprite {
+    private static final int screenWidth = BreakOut.getScreenWidth();
+    private static final int screenHeight = BreakOut.getScreenHeight();
     private double vy;
     private double vx;
     private int speed;
@@ -23,8 +23,8 @@ public class Balle extends AnimatedSprite {
      * 
      * @param speed la vitesse initiale de la balle
      */
-    public Balle(int speed) {
-        super((largeur / 2), (hauteur / 2), 11, 11, "balle/ballemasterclass", ".png", 6, 4);
+    public Ball(int speed) {
+        super((screenWidth / 2), (screenHeight / 2), 11, 11, "balle/ballemasterclass", ".png", 6, 4);
         this.vx = 0;
         this.vy = -Math.abs(speed);
         this.speed = speed;
@@ -206,7 +206,7 @@ public class Balle extends AnimatedSprite {
      * réinitialisée
      * dans une position spécifique.
      */
-    public void reboundMilieu() {
+    public void reboundMiddle() {
         this.vx = 0;
         this.vy = -this.vy;
     }
@@ -218,7 +218,7 @@ public class Balle extends AnimatedSprite {
      * sur la valeur négative de la vitesse initiale.
      * Sinon, la vitesse horizontale est inversée pour être négative.
      */
-    public void reboundHorizontalGauche() {
+    public void reboundHorizontalLeft() {
         if (this.vx == 0) {
             this.vx = -speed;
         } else {
@@ -234,7 +234,7 @@ public class Balle extends AnimatedSprite {
      * sur la valeur positive de la vitesse initiale.
      * Sinon, la vitesse horizontale est inversée pour être positive.
      */
-    public void reboundHorizontalDroite() {
+    public void reboundHorizontalRight() {
         if (this.vx == 0) {
             this.vx = speed;
         } else {
@@ -263,17 +263,17 @@ public class Balle extends AnimatedSprite {
      * En mode multijoueur, la position de la balle est toujours mise à jour
      * indépendamment de l'état de `isStuck`.
      * 
-     * @param plateforme  la plateforme utilisée pour repositionner la balle si elle
+     * @param plateform  la plateforme utilisée pour repositionner la balle si elle
      *                    est bloquée.
-     * @param multijoueur true si le jeu est en mode multijoueur, false sinon.
+     * @param multiplayer true si le jeu est en mode multijoueur, false sinon.
      */
-    public void updatePosition(Plateforme plateforme, boolean multijoueur) {
-        if (!multijoueur) {
+    public void updatePosition(Plateform plateform, boolean multiplayer) {
+        if (!multiplayer) {
             if (!isStuck) {
                 this.setPosX(this.posX + this.vx);
                 this.setPosY(this.posY + this.vy);
             } else {
-                this.resetPosition(plateforme);
+                this.resetPosition(plateform);
             }
         } else {
             if(Math.abs(this.vy) > this.speed){
@@ -342,11 +342,11 @@ public class Balle extends AnimatedSprite {
     /**
      * Réinitialise la position de la balle au-dessus de la plateforme
      * 
-     * @param plateforme la plateforme pour positionner la balle
+     * @param plateform la plateforme pour positionner la balle
      */
-    public void resetPosition(Plateforme plateforme) {
-        this.setPosX(plateforme.getPosX() + (plateforme.getWidth() / 2));
-        this.setPosY((plateforme.getPosY() - this.width - 2) - 10);
+    public void resetPosition(Plateform plateform) {
+        this.setPosX(plateform.getPosX() + (plateform.getWidth() / 2));
+        this.setPosY((plateform.getPosY() - this.width - 2) - 10);
     }
 
     /**

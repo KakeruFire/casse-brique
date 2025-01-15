@@ -53,7 +53,7 @@ public abstract class Menu {
     protected static double btnYStart = boxY + boxHeight * 0.4;
 
     // Création du bonton Retour utilisé dans plusieurs menus
-    static Button btnRetour = new Button(300, 170, 50, 50, "back.png");
+    static Button btnBack = new Button(300, 170, 50, 50, "back.png");
 
     // Espaces entre colonnes et lignes pour les boutons des niveaux
     protected static int gapX = 20; // Espace entre les colonnes
@@ -114,8 +114,8 @@ public abstract class Menu {
      * @param mouseX La position X du clic de la souris.
      * @param mouseY La position Y du clic de la souris.
      */
-    public static void handleRetourClick(double mouseX, double mouseY) {
-        btnRetour.action(mouseX, mouseY, () -> {
+    public static void handlebackClick(double mouseX, double mouseY) {
+        btnBack.action(mouseX, mouseY, () -> {
             MenuType currentMenu = MenuType.fromIndex(BreakOut.getInWhichMenu());
             switch (currentMenu) {
                 case WORLD_MENU:

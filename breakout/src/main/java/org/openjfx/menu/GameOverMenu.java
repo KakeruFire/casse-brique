@@ -26,7 +26,7 @@ public class GameOverMenu extends Menu {
     // Création des boutons pour le menu GameOver
     static Button btnRetry = new Button((int) btnX, (int) (btnYStart - btnSpacing), (int) btnMenuWidth,
             (int) btnMenuHeight, () -> {
-                GameManager.chargerNiveau();
+                GameManager.loadLevel();
                 inGame();
                 BreakOut.getScoreMulti().resetScores(); // Réinitialiser les scores
                 BreakOut.getScoreMulti().resetTimer(); // Réinitialiser le timer si nécessaire
@@ -56,7 +56,7 @@ public class GameOverMenu extends Menu {
 
         btnLvlSuiv.action(mouseX, mouseY, () -> {
             BreakOut.setCurrentLvl(BreakOut.getCurrentLvl() + 1);
-            GameManager.chargerNiveau();
+            GameManager.loadLevel();
             inGame();
         });
     }

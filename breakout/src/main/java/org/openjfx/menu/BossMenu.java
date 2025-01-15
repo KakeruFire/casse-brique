@@ -28,13 +28,13 @@ public class BossMenu extends Menu {
         btnBoss.action(mouseX, mouseY, () -> {
             BreakOut.setBossFight(true); // Active mode combat de boss Phase 1
             inGame(); // bascule dans l'état "en jeu"
-            GameManager.chargerNiveau(); // Charge le niveau correspondant (ici le combat de boss)
+            GameManager.loadLevel(); // Charge le niveau correspondant (ici le combat de boss)
         });
         btnBoss2.action(mouseX, mouseY, () -> {
             BreakOut.setBossSpace(true); // Active mode combat de boss Phase 2
             inGame();
-            GameManager.chargerNiveau();
+            GameManager.loadLevel();
         });
-        Menu.handleRetourClick(mouseX, mouseY); // Gère le clic sur le bouton retour
+        Menu.handlebackClick(mouseX, mouseY); // Gère le clic sur le bouton retour
     }
 }

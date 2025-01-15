@@ -37,10 +37,10 @@ public class ScoreBar {
      *
      * @param gc            Le contexte graphique utilisé pour dessiner.
      * @param width         La largeur de l'écran pour adapter l'affichage.
-     * @param NbDeVies      Le nombre de vies restantes du joueur.
+     * @param nbLife      Le nombre de vies restantes du joueur.
      * @param scoreDisplay  Indique si le score actuel doit être affiché.
      */
-    public void drawScorebar(GraphicsContext gc, double width, int NbDeVies, boolean scoreDisplay) {
+    public void drawScorebar(GraphicsContext gc, double width, int nbLife, boolean scoreDisplay) {
         // Couleur de fond de la barre de score
         gc.setFill(Color.GRAY);
         gc.fillRect(0, scorebarY, width, scorebarHeight);
@@ -63,7 +63,7 @@ public class ScoreBar {
             double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des balles
 
             // Dessine les balles en fonction du nombre de vies restantes
-            for (int i = 0; i < NbDeVies; i++) {
+            for (int i = 0; i < nbLife; i++) {
                 double ballX = ballsXStart + (i * (ballRadius + 5)); // Espace de 5px entre chaque balle
                 gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une balle
             }
@@ -76,11 +76,11 @@ public class ScoreBar {
             gc.setFill(Color.WHITE);
             double ballRadius = 10; // Taille des petites boules
             double spacing = ballRadius + 5; // Espace entre les boules
-            double totalWidth = NbDeVies * ballRadius + (NbDeVies - 1) * 5; // Largeur totale des boules
+            double totalWidth = nbLife * ballRadius + (nbLife - 1) * 5; // Largeur totale des boules
             double startX = (width - totalWidth) / 2; // Position de départ pour centrer les boules
             double ballsY = scorebarY + (scorebarHeight / 2) - ballRadius / 2; // Centrage vertical des boules
 
-            for (int i = 0; i < NbDeVies; i++) {
+            for (int i = 0; i < nbLife; i++) {
                 double ballX = startX + i * spacing;
                 gc.fillOval(ballX, ballsY, ballRadius, ballRadius); // Dessine une petite boule
             }
@@ -94,11 +94,11 @@ public class ScoreBar {
      *
      * @param gc            Le contexte graphique utilisé pour dessiner.
      * @param width         La largeur de l'écran pour adapter l'affichage.
-     * @param scoreJoueur1  Le score du joueur 1.
-     * @param scoreJoueur2  Le score du joueur 2.
+     * @param scorePlayer1  Le score du joueur 1.
+     * @param scorePlayer2  Le score du joueur 2.
      * @param remainingTime Le temps restant dans le jeu.
      */
-    public static void drawMultiplayerScoreBar(GraphicsContext gc, double width, int scoreJoueur1, int scoreJoueur2, String remainingTime) {
+    public static void drawMultiplayerScoreBar(GraphicsContext gc, double width, int scorePlayer1, int scorePlayer2, String remainingTime) {
         gc.setFill(Color.GRAY);
         gc.fillRect(0, scorebarY, width, scorebarHeight);
 
@@ -108,13 +108,13 @@ public class ScoreBar {
         gc.setFont(Font.font(20));
 
         gc.setTextAlign(TextAlignment.LEFT);
-        gc.fillText("Joueur 1: " + scoreJoueur1, 100, textY);
+        gc.fillText("Joueur 1: " + scorePlayer1, 100, textY);
 
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText("Temps restant: " + remainingTime, width / 2, textY);
 
         gc.setTextAlign(TextAlignment.RIGHT);
-        gc.fillText("Joueur 2: " + scoreJoueur2, width - 100, textY);
+        gc.fillText("Joueur 2: " + scorePlayer2, width - 100, textY);
     }
 
 }

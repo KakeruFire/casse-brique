@@ -2,12 +2,12 @@ package org.openjfx.Multiplayer;
 
 import javafx.scene.canvas.GraphicsContext;
 
-import org.openjfx.Sprites.Balle;
+import org.openjfx.Sprites.Ball;
 import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.menu.GameOverMenu;
 
 /**
- * Classe MultiJoueur pour gérer le mode multijoueur du jeu.
+ * Classe MultiPlayer pour gérer le mode multijoueur du jeu.
  * Cette classe s'occupe des interactions entre les joueurs, la balle, et les
  * briques,
  * ainsi que de la logique générale du mode multijoueur.
@@ -15,16 +15,16 @@ import org.openjfx.menu.GameOverMenu;
  * @author Marc Younan
  * @version 1.7
  */
-public class MultiJoueur {
+public class MultiPlayer {
 
     // Initialisation des plateformes des joueurs
-    private static Controller joueur1 = new Controller(200, BreakOut.getScreenHeight() / 2, 20, 100,
+    private static Controller player1 = new Controller(200, BreakOut.getScreenHeight() / 2, 20, 100,
             "plateformMulti.png");
-    private static Controller joueur2 = new Controller(BreakOut.getScreenWidth() - 200, BreakOut.getScreenHeight() / 2,
+    private static Controller player2 = new Controller(BreakOut.getScreenWidth() - 200, BreakOut.getScreenHeight() / 2,
             20, 100, "plateformMulti.png");
 
     // Référence à la balle unique du jeu
-    private static Balle balle = BreakOut.getBall();
+    private static Ball ball = BreakOut.getBall();
 
     // Nombre total de niveaux pour le mode multijoueur
     private static int totalLevels = 1;
@@ -35,7 +35,7 @@ public class MultiJoueur {
      * @return Le contrôleur du joueur 1.
      */
     public static Controller getPlayer1() {
-        return joueur1;
+        return player1;
     }
 
     /**
@@ -44,7 +44,7 @@ public class MultiJoueur {
      * @return Le contrôleur du joueur 2.
      */
     public static Controller getPlayer2() {
-        return joueur2;
+        return player2;
     }
 
     /**
@@ -58,11 +58,11 @@ public class MultiJoueur {
 
         // Initialisation des niveaux
         LevelsMulti.initLevels(totalLevels);
-        balle.multiLaunch(); // Prépare et lance la balle pour le mode multijoueur
+        ball.multiLaunch(); // Prépare et lance la balle pour le mode multijoueur
         LevelsMulti.levelInit(LevelsMulti.tableauInitMulti());
         ScoreMulti.getInstance().resetTimer();
-        joueur1.setPosY(BreakOut.getScreenHeight() / 2);
-        joueur2.setPosY(BreakOut.getScreenHeight() / 2);
+        player1.setPosY(BreakOut.getScreenHeight() / 2);
+        player2.setPosY(BreakOut.getScreenHeight() / 2);
     }
 
     /**
@@ -76,11 +76,11 @@ public class MultiJoueur {
         // Affiche les briques
         BrickMulti.display(gc);
 
-        boolean ScoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1() == 240;
-        boolean ScoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2() == 240;
+        boolean ScoreJ1 = BreakOut.getScoreMulti().getScorePlayer1() == 240;
+        boolean ScoreJ2 = BreakOut.getScoreMulti().getScorePlayer2() == 240;
 
         // Met à jour la position des plateformes des joueurs
-        updatePositionJoueur();
+        updatePositionPlayer();
 
         downCollision();
 
@@ -99,9 +99,9 @@ public class MultiJoueur {
             return; // Termine la boucle de jeu
         }
 
-        joueurDraw(gc);
+        playerDraw(gc);
 
-        joueurCollision(gc);
+        playerCollision(gc);
     }
 
     /**
@@ -116,8 +116,8 @@ public class MultiJoueur {
             return "Joueur 1 gagne !";
         } else if (BreakOut.getScoreMulti().isTimeUp()) {
             // Si le temps est écoulé, compare les scores
-            int scoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1();
-            int scoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2();
+            int scoreJ1 = BreakOut.getScoreMulti().getScorePlayer1();
+            int scoreJ2 = BreakOut.getScoreMulti().getScorePlayer2();
             if (scoreJ1 > scoreJ2) {
                 return "Joueur 1 gagne !";
             } else if (scoreJ2 > scoreJ1) {
@@ -134,9 +134,9 @@ public class MultiJoueur {
      * 
      * @param gc Le contexte graphique pour dessiner les éléments du jeu.
      */
-    private static void joueurDraw(GraphicsContext gc) {
-        joueur1.draw(gc);
-        joueur2.draw(gc);
+    private static void playerDraw(GraphicsContext gc) {
+        player1.draw(gc);
+        player2.draw(gc);
     }
 
     /**
@@ -144,9 +144,9 @@ public class MultiJoueur {
      * 
      * @param gc Le contexte graphique pour dessiner les éléments du jeu.
      */
-    private static void joueurCollision(GraphicsContext gc) {
-        joueur1.collision(balle, true);
-        joueur2.collision(balle, false);
+    private static void playerCollision(GraphicsContext gc) {
+        player1.collision(ball, true);
+        player2.collision(ball, false);
     }
 
     /**
@@ -156,8 +156,8 @@ public class MultiJoueur {
      *         briques de l'autre, sinon false.
      */
     private static boolean checkTime() {
-        boolean ScoreJ1 = BreakOut.getScoreMulti().getScoreJoueur1() == 240;
-        boolean ScoreJ2 = BreakOut.getScoreMulti().getScoreJoueur2() == 240;
+        boolean ScoreJ1 = BreakOut.getScoreMulti().getScorePlayer1() == 240;
+        boolean ScoreJ2 = BreakOut.getScoreMulti().getScorePlayer2() == 240;
 
         return BreakOut.getScoreMulti().isTimeUp() || ScoreJ1 || ScoreJ2;
     }
@@ -165,17 +165,17 @@ public class MultiJoueur {
     /**
      * Met à jour la position des plateformes des joueurs
      */
-    private static void updatePositionJoueur() {
-        joueur1.updatePosController(balle);
-        joueur2.updatePosController(balle);
+    private static void updatePositionPlayer() {
+        player1.updatePosController(ball);
+        player2.updatePosController(ball);
     }
 
     /**
      * Gestion de la collision de la balle avec le bas de l'écran
      */
     private static void downCollision() {
-        if (balle.getPosY() + balle.getHeight() * 3 >= BreakOut.getScreenHeight()) {
-            balle.setVy(-Math.abs(balle.getVy())); // Inverse la direction verticale de la balle
+        if (ball.getPosY() + ball.getHeight() * 3 >= BreakOut.getScreenHeight()) {
+            ball.setVy(-Math.abs(ball.getVy())); // Inverse la direction verticale de la balle
         }
     }
 }
