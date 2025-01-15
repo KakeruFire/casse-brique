@@ -1,5 +1,7 @@
 package org.openjfx.Multiplayer;
 
+import org.openjfx.gameHandler.BreakOut;
+
 /**
  * Classe ScoreMulti pour gérer les scores et le chronomètre dans un mode
  * multijoueur.
@@ -21,6 +23,12 @@ public class ScoreMulti {
 
     private long totalGameTimeMs; // Temps total en millisecondes
     private long startTimeMs; // Temps de démarrage en millisecondes
+
+    private long pauseStartMs = 0;
+    private long totalPauseMs = 0;
+    private long lastRemainingMinutes; // Dernières minutes affichées
+    private long lastRemainingSeconds; // Dernières secondes affichées
+
 
     /**
      * Constructeur privé de la classe ScoreMulti.
@@ -125,6 +133,8 @@ public class ScoreMulti {
      */
     public void resetTimer() {
         this.startTimeMs = System.currentTimeMillis();
+        totalPauseMs = 0;
+        pauseStartMs = 0;
     }
 
     /**
@@ -133,7 +143,24 @@ public class ScoreMulti {
      * @return Une chaîne représentant le temps restant.
      */
     public String getRemainingTime() {
-        long elapsedTimeMs = System.currentTimeMillis() - startTimeMs;
+        long currentTimeMs = System.currentTimeMillis(); // Temps actuel en millisecondes
+        long elapsedTimeMs;
+
+        if(BreakOut.getIsPaused()){
+            if(pauseStartMs == 0){
+                pauseStartMs = currentTimeMs; // On note le moment où la pause a commencé
+            }
+            return String.format("%02d:%02d", lastRemainingMinutes, lastRemainingSeconds);
+            //elapsedTimeMs = (currentTimeMs - startTimeMs) - totalPauseMs; // Ne pas ajouter le temps de pause encore en cours
+        }else{   
+            if (pauseStartMs != 0){
+                totalPauseMs += currentTimeMs - pauseStartMs;
+                pauseStartMs = 0; // Réinitialisation du moment où commence la pause
+            }
+            elapsedTimeMs = (currentTimeMs - startTimeMs) - totalPauseMs;
+        }
+
+        
         long remainingTimeMs = totalGameTimeMs - elapsedTimeMs;
 
         if (remainingTimeMs <= 0) {
@@ -142,6 +169,10 @@ public class ScoreMulti {
 
         long minutes = (remainingTimeMs / 1000) / 60;
         long seconds = (remainingTimeMs / 1000) % 60;
+
+        // Stockage des dernières valeurs du timer pour les afficher pdt la pause
+        lastRemainingMinutes = minutes;
+        lastRemainingSeconds = seconds;
 
         return String.format("%02d:%02d", minutes, seconds);
     }
