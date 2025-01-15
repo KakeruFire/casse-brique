@@ -46,7 +46,7 @@ public class LevelManager {
                 BreakOut.setGameStarted(true); // Marque le jeu comme démarré
                 BreakOut.setInMenu(false); // Sort du menu
             }
-            balle.setSpeed(2 + (int) Math.floor(indexLvl/2)); // Change la vitesse de la balle
+            balle.setSpeed(2 + (int) Math.floor(indexLvl/4)); // Change la vitesse de la balle
             Plateforme plateforme = BreakOut.getPlat();
             plateforme.setWidth(Plateforme.getPWidth());
             BreakOut.getActivePowerUps().clear();
