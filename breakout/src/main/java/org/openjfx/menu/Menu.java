@@ -159,6 +159,7 @@ public abstract class Menu {
 
     /**
      * Méthode qui modifie les variables gameStarted et inMenu pour dire qu'on est dans un menu.
+     * isGameStarted = false ; inMenu = true
      */
     public static void notInGame(){
         BreakOut.setGameStarted(false);
@@ -167,6 +168,7 @@ public abstract class Menu {
 
     /**
      * Méthode qui modifie les variables gameStarted et inMenu pour dire qu'on est en jeu.
+     * isGameStarted = true ; inMenu = false
      */
     public static void inGame(){
         BreakOut.setGameStarted(true);
