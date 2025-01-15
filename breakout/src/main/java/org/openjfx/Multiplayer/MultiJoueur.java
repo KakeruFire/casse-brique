@@ -61,8 +61,8 @@ public class MultiJoueur {
         balle.multiLaunch(); // Prépare et lance la balle pour le mode multijoueur
         LevelsMulti.levelInit(LevelsMulti.tableauInitMulti());
         ScoreMulti.getInstance().resetTimer();
-        joueur1.setPosY(BreakOut.getScreenHeight()/2);
-        joueur2.setPosY(BreakOut.getScreenHeight()/2);
+        joueur1.setPosY(BreakOut.getScreenHeight() / 2);
+        joueur2.setPosY(BreakOut.getScreenHeight() / 2);
     }
 
     /**
@@ -71,6 +71,7 @@ public class MultiJoueur {
      * 
      * @param gc Le contexte graphique pour dessiner les éléments du jeu.
      */
+    @SuppressWarnings("unused")
     public static void run(GraphicsContext gc) {
         // Affiche les briques
         BrickMulti.display(gc);
@@ -173,7 +174,7 @@ public class MultiJoueur {
      * Gestion de la collision de la balle avec le bas de l'écran
      */
     private static void downCollision() {
-        if (balle.getPosY() + balle.getHeight()*3 >= BreakOut.getScreenHeight()) {
+        if (balle.getPosY() + balle.getHeight() * 3 >= BreakOut.getScreenHeight()) {
             balle.setVy(-Math.abs(balle.getVy())); // Inverse la direction verticale de la balle
         }
     }
