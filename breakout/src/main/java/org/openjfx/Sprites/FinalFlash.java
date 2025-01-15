@@ -16,6 +16,8 @@ import javafx.scene.input.KeyEvent;
  * <li><strong>reset()</strong> Méthode qui rénitialise les attributs du finalFlash</li>
  * <li><strong>boolean isCollide(Sprite sprite)</strong> Méthode qui test la
  * collision entre le Final Flash et un sprite</li>
+ * <li><strong>resetCutInPos()(Sprite sprite)</strong> Méthode qui rénitialise la position et la dimension du Sprite pour le cut-in</li>
+ * <li><strong>resetFF()</strong> Méthode qui rénitialise la position et la dimension du Sprite pour l'attaque</li>
  * </ul>
  * 
  * @author Elias Dai
@@ -33,11 +35,11 @@ public class FinalFlash extends AnimatedSprite {
      * Constructeur de la classe FinalFlash
      * Initialialise les attributs d'instance de la classe
      * 
-     * @param plateforme de type Plateforme qui est la plateforme sur laquelle va
+     * @param plateform de type Plateform qui est la plateforme sur laquelle va
      *                   être tiré le finalFlash
      */
-    public FinalFlash(Plateforme plateforme) {
-        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn/finalFlashCutIn",".png",33,63, new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
+    public FinalFlash(Plateform plateform) {
+        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn/finalFlashCutIn",".png",33,63, new Hitbox(plateform.posX, (plateform.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
@@ -125,6 +127,14 @@ public class FinalFlash extends AnimatedSprite {
         return startPos;
     }
     /**
+     * Méthode qui modifie le champ kCPressed
+     * 
+     * @param finish un booléen qui est le nouveau kCPressed
+     */
+    public void setkCPressed(boolean kCPressed) {
+        this.kCPressed = kCPressed;
+    }
+    /**
      * Méthode qui rénitialise la position et la dimension du Sprite pour le cut-in
      */
     public void resetCutInPos() {
@@ -152,15 +162,6 @@ public class FinalFlash extends AnimatedSprite {
     }
 
     /**
-     * Méthode qui modifie le champ kCPressed
-     * 
-     * @param finish un booléen qui est le nouveau kCPressed
-     */
-    public void setkCPressed(boolean kCPressed) {
-        this.kCPressed = kCPressed;
-    }
-
-    /**
      * Méthode qui si la Hitbox du Final Flash est sorti de l'écran met finish à
      * true et rénitialise la position de la hitbox du Final Flash.
      * 
@@ -171,7 +172,9 @@ public class FinalFlash extends AnimatedSprite {
             this.reset();
         }
     }
-
+    /**
+     * Méthode permettant de rénitialiser les attributs du final flash
+     */
     public void reset(){
         this.finish = true;
         this.kCPressed = false;
@@ -183,11 +186,11 @@ public class FinalFlash extends AnimatedSprite {
     /**
      * Méthode qui rénitialise la position de la hitbox du final flash
      * 
-     * @param plateforme de type Plateforme qui est la plateforme sur laquelle le
+     * @param plateform de type Plateforme qui est la plateforme sur laquelle le
      *                   final flash va être tiré
      */
-    private void resetHitboxPosition(Plateforme plateforme) {
-        this.hitbox.posX = plateforme.posX;
+    private void resetHitboxPosition(Plateform plateform) {
+        this.hitbox.posX = plateform.posX;
         this.hitbox.posY = (int) (this.height * 1.5);
     }
 
@@ -206,7 +209,7 @@ public class FinalFlash extends AnimatedSprite {
      *                  va être tiré.
      * @return true si c'est le cas, false sinon.
      */
-    public void cPressed(KeyEvent event, Plateforme plateforme) {
+    public void cPressed(KeyEvent event, Plateform plateforme) {
         if (event != null && event.getCode() == javafx.scene.input.KeyCode.C) {
             if (!this.kCPressed) {
                 this.activate();
@@ -217,6 +220,7 @@ public class FinalFlash extends AnimatedSprite {
                 this.startPos = (int) plateforme.getPosX();
                 this.resetCutInPos();
                 BreakOut.getEffect().playSound(4);
+                BreakOut.getProgress().reset();
             }
         }
     }
@@ -260,8 +264,6 @@ public class FinalFlash extends AnimatedSprite {
     /**
      * Méthode qui permet de savoir quand le cut-in doit s'arrêter. Si c'est le moment il affiche le final flash
      * @param loop un entier étant le tour de boucle actuel
-     * @param plateforme de type Plateform qui est la plateforme sur laquelle le
-     *                  final flash va être tiré.
      */
     private void cutIn() {
         if (this.isComplete() && !cutIn) {

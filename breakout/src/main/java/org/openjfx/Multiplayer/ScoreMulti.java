@@ -1,9 +1,6 @@
 package org.openjfx.Multiplayer;
 
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.TextAlignment;
+import org.openjfx.gameHandler.BreakOut;
 
 /**
  * Classe ScoreMulti pour gérer les scores et le chronomètre dans un mode
@@ -21,11 +18,17 @@ public class ScoreMulti {
 
     private static ScoreMulti instance;
 
-    private int scoreJoueur1; // Score du joueur 1
-    private int scoreJoueur2; // Score du joueur 2
+    private int scorePlayer1; // Score du joueur 1
+    private int scorePlayer2; // Score du joueur 2
 
     private long totalGameTimeMs; // Temps total en millisecondes
     private long startTimeMs; // Temps de démarrage en millisecondes
+
+    private long pauseStartMs = 0;
+    private long totalPauseMs = 0;
+    private long lastRemainingMinutes; // Dernières minutes affichées
+    private long lastRemainingSeconds; // Dernières secondes affichées
+
 
     /**
      * Constructeur privé de la classe ScoreMulti.
@@ -33,8 +36,8 @@ public class ScoreMulti {
      * défaut.
      */
     private ScoreMulti() {
-        this.scoreJoueur1 = 0;
-        this.scoreJoueur2 = 0;
+        this.scorePlayer1 = 0;
+        this.scorePlayer2 = 0;
         this.totalGameTimeMs = 5 * 60 * 1000; // Par défaut : 1 minute
         this.startTimeMs = System.currentTimeMillis();
     }
@@ -63,8 +66,8 @@ public class ScoreMulti {
      * 
      * @return Le score actuel du joueur 1.
      */
-    public int getScoreJoueur1() {
-        return scoreJoueur1;
+    public int getScorePlayer1() {
+        return scorePlayer1;
     }
 
     /**
@@ -72,8 +75,8 @@ public class ScoreMulti {
      * 
      * @return Le score actuel du joueur 2.
      */
-    public int getScoreJoueur2() {
-        return scoreJoueur2;
+    public int getScorePlayer2() {
+        return scorePlayer2;
     }
 
     /**
@@ -81,8 +84,8 @@ public class ScoreMulti {
      * 
      * @param points Les points à ajouter au score du joueur 1.
      */
-    public void incrementerScoreJoueur1(int points) {
-        this.scoreJoueur1 += points;
+    public void incrementScorePlayer1(int points) {
+        this.scorePlayer1 += points;
     }
 
     /**
@@ -90,58 +93,16 @@ public class ScoreMulti {
      * 
      * @param points Les points à ajouter au score du joueur 2.
      */
-    public void incrementerScoreJoueur2(int points) {
-        this.scoreJoueur2 += points;
+    public void incrementScorePlayer2(int points) {
+        this.scorePlayer2 += points;
     }
 
     /**
      * Réinitialise les scores des deux joueurs à zéro.
      */
     public void resetScores() {
-        this.scoreJoueur1 = 0;
-        this.scoreJoueur2 = 0;
-        System.out.println("Scores remis à zéro.");
-    }
-
-    /**
-     * Détermine et affiche le gagnant en fonction des scores actuels.
-     */
-    public void determineWinner() {
-        if (scoreJoueur1 > scoreJoueur2) {
-            System.out.println("Joueur 1 gagne avec un score de " + scoreJoueur1 + " !");
-        } else if (scoreJoueur1 < scoreJoueur2) {
-            System.out.println("Joueur 2 gagne avec un score de " + scoreJoueur2 + " !");
-        } else {
-            System.out.println("Égalité !");
-        }
-    }
-
-    /**
-     * Dessine les scores des joueurs et le temps restant sur l'écran.
-     * 
-     * @param gc    Le contexte graphique pour le rendu.
-     * @param width La largeur de l'écran pour positionner les scores.
-     */
-    public void drawScores(GraphicsContext gc, double width) {
-        double scorebarY = 20;
-        double scorebarHeight = 30;
-
-        gc.setFill(Color.GRAY);
-        gc.fillRect(0, scorebarY, width, scorebarHeight);
-
-        double textY = scorebarY + (scorebarHeight / 2) + 5;
-
-        gc.setFill(Color.WHITE);
-        gc.setFont(Font.font(20));
-        gc.setTextAlign(TextAlignment.LEFT);
-
-        gc.fillText("Joueur 1: " + scoreJoueur1, 100, textY);
-
-        gc.setTextAlign(TextAlignment.CENTER);
-        gc.fillText("Temps restant: " + getRemainingTime(), width / 2, textY);
-
-        gc.setTextAlign(TextAlignment.RIGHT);
-        gc.fillText("Joueur 2: " + scoreJoueur2, width - 100, textY);
+        this.scorePlayer1 = 0;
+        this.scorePlayer2 = 0;
     }
 
     /**
@@ -158,6 +119,8 @@ public class ScoreMulti {
      */
     public void resetTimer() {
         this.startTimeMs = System.currentTimeMillis();
+        totalPauseMs = 0;
+        pauseStartMs = 0;
     }
 
     /**
@@ -166,7 +129,24 @@ public class ScoreMulti {
      * @return Une chaîne représentant le temps restant.
      */
     public String getRemainingTime() {
-        long elapsedTimeMs = System.currentTimeMillis() - startTimeMs;
+        long currentTimeMs = System.currentTimeMillis(); // Temps actuel en millisecondes
+        long elapsedTimeMs;
+
+        if(BreakOut.getIsPaused()){
+            if(pauseStartMs == 0){
+                pauseStartMs = currentTimeMs; // On note le moment où la pause a commencé
+            }
+            return String.format("%02d:%02d", lastRemainingMinutes, lastRemainingSeconds);
+            //elapsedTimeMs = (currentTimeMs - startTimeMs) - totalPauseMs; // Ne pas ajouter le temps de pause encore en cours
+        }else{   
+            if (pauseStartMs != 0){
+                totalPauseMs += currentTimeMs - pauseStartMs;
+                pauseStartMs = 0; // Réinitialisation du moment où commence la pause
+            }
+            elapsedTimeMs = (currentTimeMs - startTimeMs) - totalPauseMs;
+        }
+
+        
         long remainingTimeMs = totalGameTimeMs - elapsedTimeMs;
 
         if (remainingTimeMs <= 0) {
@@ -175,6 +155,10 @@ public class ScoreMulti {
 
         long minutes = (remainingTimeMs / 1000) / 60;
         long seconds = (remainingTimeMs / 1000) % 60;
+
+        // Stockage des dernières valeurs du timer pour les afficher pdt la pause
+        lastRemainingMinutes = minutes;
+        lastRemainingSeconds = seconds;
 
         return String.format("%02d:%02d", minutes, seconds);
     }

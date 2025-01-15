@@ -1,5 +1,7 @@
 package org.openjfx.Sprites;
 
+import org.openjfx.Actionner;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -33,6 +35,8 @@ import javafx.scene.text.TextAlignment;
  * est au-dessus du bouton.</li>
  * <li><strong>setDisable(boolean isDisabled)</strong> : Modifie l'état du
  * bouton (activé ou désactivé).</li>
+ * <li><strong>action(double mouseX, double mouseY, Actionner action)</strong> :La méthode action permet quand on clique sur le bouton d'éxécuter une action</li>
+ * <li><strong>action(double mouseX, double mouseY)</strong> : La méthode action permet quand on clique sur le bouton d'éxécuter l'action du champ action</li>
  * </ul>
  * 
  * <p>
@@ -49,6 +53,7 @@ public class Button extends Sprite {
 
     private Font customFont = Font.loadFont(getClass().getResourceAsStream("/org/openjfx/Fonts/Cookies1.ttf"),
             this.height * 0.4);
+    private Actionner action;
 
     /**
      * Constructeur de la classe Button avec image.
@@ -61,6 +66,33 @@ public class Button extends Sprite {
      */
     public Button(int posX, int posY, int width, int height, String imgName) {
         super(posX, posY, width, height, imgName);
+    }
+
+    /**
+     * Constructeur de la classe Button sans image.
+     * 
+     * @param posX   La position en X du bouton.
+     * @param posY   La position en Y du bouton.
+     * @param width  La largeur du bouton.
+     * @param height La hauteur du bouton.
+     */
+    public Button(int posX, int posY, int width, int height, Actionner action) {
+        this(posX, posY, width, height, ""); // Pour les boutons
+        this.action = action;
+    }
+
+    /**
+     * Constructeur de la classe Button avec image.
+     * 
+     * @param posX    La position en X du bouton.
+     * @param posY    La position en Y du bouton.
+     * @param width   La largeur du bouton.
+     * @param height  La hauteur du bouton.
+     * @param imgName Le nom de l'image du bouton.
+     */
+    public Button(int posX, int posY, int width, int height, String imgName, Actionner action) {
+        super(posX, posY, width, height, imgName);
+        this.action = action;
     }
 
     /**
@@ -110,6 +142,20 @@ public class Button extends Sprite {
     public double getY() {
         return this.posY;
     }
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ action qui est l'action du bouton
+     * @return la valeur du champ action de type Actionner
+     */
+    public Actionner getAction() {
+        return action;
+    }
+    /**
+     * Méthode qui permet de modifier la valeur du champ action qui est l'action du bouton
+     * @parma action la nouvelle action
+     */
+    public void setAction(Actionner action) {
+        this.action = action;
+    }
 
     /**
      * Dessine le bouton avec le texte spécifié et la couleur de fond.
@@ -153,6 +199,31 @@ public class Button extends Sprite {
         }
         return mouseX >= this.posX && mouseX <= this.posX + this.width && mouseY >= this.posY
                 && mouseY <= this.posY + this.height;
+    }
+    /**
+     * La méthode action permet quand on clique sur le bouton d'éxécuter une action
+     * @param mouseX la position de la souris en x
+     * @param mouseY la position de la souris en y
+     * @param action l'action à éxécuté
+     */
+    public void action(double mouseX, double mouseY, Actionner action) {
+        if (this.isButtonClicked(mouseX, mouseY)) {
+            action.action();
+        }
+    }
+    /**
+     * La méthode action permet quand on clique sur le bouton d'éxécuter l'action du champ action
+     * @param mouseX la position de la souris en x
+     * @param mouseY la position de la souris en y
+     */
+    public void action(double mouseX, double mouseY) {
+        if (this.isButtonClicked(mouseX, mouseY)) {
+            if (this.action != null) {
+                this.action.action();
+            } else {
+                System.out.println("Le champ action est null");
+            }
+        }
     }
 
 }

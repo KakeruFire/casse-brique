@@ -2,28 +2,31 @@ package org.openjfx.gameHandler;
 
 import org.openjfx.Levels;
 import org.openjfx.Score;
+import org.openjfx.ScoreBar;
 import org.openjfx.Sound;
-import org.openjfx.Multiplayer.MultiJoueur;
+import org.openjfx.Multiplayer.MultiPlayer;
 import org.openjfx.Multiplayer.ScoreMulti;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.FinalFlash;
-import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.Plateform;
 import org.openjfx.Sprites.PowerUp;
+import org.openjfx.Sprites.ProgressBar;
 import org.openjfx.Sprites.Sprite;
-import org.openjfx.Phase2.BFPhase2;
+
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import org.openjfx.Sprites.Balle;
-import org.openjfx.Sprites.StartWithBalle;
-import org.openjfx.gamemanager.GameManager;
+import org.openjfx.Sprites.Ball;
+import org.openjfx.Sprites.StartWithBall;
+import org.openjfx.bossfight.BFPhase1;
+import org.openjfx.bossfight.BFPhase2;
 import org.openjfx.menu.Menu;
-import org.openjfx.menu.MenuGameOver;
-import org.openjfx.menu.MenuLvl;
-import org.openjfx.menu.MenuMonde;
-import org.openjfx.menu.MenuPause;
-import org.openjfx.menu.MenuPrincipale;
+import org.openjfx.menu.GameOverMenu;
+import org.openjfx.menu.LvlMenu;
+import org.openjfx.menu.WorldMenu;
+import org.openjfx.menu.PauseMenu;
+import org.openjfx.menu.MainMenu;
 
 import javafx.scene.input.MouseEvent;
 import javafx.animation.KeyFrame;
@@ -38,53 +41,23 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import useless.BackgroundManager;
 
 public class BreakOut extends Application {
-    private static BreakOut instance; // Singleton pour accéder à l'instance
-
-    public BreakOut() {
-        instance = this;
-    }
-
-    public static BreakOut getInstance() {
-        return instance;
-    }
-
-    public static long getLoop() {
-        return loop;
-    }
-
-    public static void setLoop(long nloop) {
-        loop = nloop;
-    }
 
     // * INITIALISATION DE TOUTES LES VARIABLES
 
     // Initialisation de l'écran
-    private static final int width = 1024;
-    private static final int height = 768;
+    private static final int WIDTH = 1024;
+    private static final int HEIGHT = 768;
 
     // Initialisation de la plateforme
-    private Plateforme plateforme;
+    private static Plateform plateform;
     // ! private IAPlateforme ia;
 
-    // Initialisation du NbDeVies
-    private static int NbDeVies = 3;
+    // Initialisation du nbLifes
+    private static int nbLife = 3;
 
     private Canvas canvas;
-
-    public static int getNbDeVies() {
-        return NbDeVies;
-    }
-
-    public static void setNbDeVies(int NbDeVie) {
-        NbDeVies = NbDeVie;
-    }
-
-    public static void resetNbDeVies() {
-        NbDeVies = 3;
-    }
 
     // Initialisation du menu
     private static boolean gameStarted = false;
@@ -102,29 +75,312 @@ public class BreakOut extends Application {
     private static ArrayList<PowerUp> activePowerUps = new ArrayList<>();
 
     // Initialisation de la balle
-    private Balle balle;
-    private StartWithBalle startballe;
+    private static Ball ball;
+    private static StartWithBall startball;
     private static int speedBall = 2;
-
-    // Initialisation des briques
-
-    private Brick[][] allBrick = Brick.getAllBrick();
 
     private static long loop = 0;// Compteur des tours de boucles du jeu lors d'une partie
 
     // Initialisation des attaques spéciales
-    private FinalFlash finalFlash;
+    private static FinalFlash finalFlash;
+    public static ProgressBar progress = new ProgressBar();
 
     // Initialisation du score
     private static Score sc = new Score();
+    private static ScoreBar scoreBar = new ScoreBar(sc);
 
     // Initialisation du score pour le multi
     private static ScoreMulti scoreMulti = ScoreMulti.getInstance();
 
     private static Sprite backgroundManager;
 
+    // Initialisation du son
+    private static Sound ost = new Sound();
+    private static Sound effect = new Sound();
+
+    public static void setInWhichMenu(int value) {
+        inWhichMenu = value;
+        switch (value) {
+            case 0: // Menu principal
+                backgroundManager.setImage("backgrounds/background1.png");
+                break;
+            case 1: // Menu des mondes
+                backgroundManager.setImage("backgrounds/Menu.png");
+                break;
+            case 2: // Monde 1
+                backgroundManager.setImage("backgrounds/world1.png");
+                break;
+            case 3: // Monde 2
+                backgroundManager.setImage("backgrounds/world2.png");
+                break;
+            case 4: // Monde 3
+                backgroundManager.setImage("backgrounds/world3.png");
+                break;
+        }
+        Sound.playRightMusic(ost, effect);
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
+    @Override
+    public void start(Stage stage) throws Exception {
+        // * Chargement et lecture de la musique d'ouverture
+        ost.loopMusic(0); // Joue la musique d'intro ou du menu principal
+
+        // * Création de la zone de dessin
+        canvas = new Canvas(WIDTH, HEIGHT);
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+
+        backgroundManager = new Sprite(0, 0, WIDTH, HEIGHT, "backgrounds/background1.png");
+
+        // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+        tl.setCycleCount(Timeline.INDEFINITE);
+
+        // * Création de la plateforme contrôlée par le joueur
+        plateform = new Plateform((WIDTH / 2), (HEIGHT - 70), "plateform.png");
+
+        // * Initialisation de la balle
+        ball = new Ball(speedBall);
+        startball = new StartWithBall();
+
+        // * Initialisation de l'attaque spéciale
+        finalFlash = new FinalFlash(plateform);
+
+        // * Gestion des clics de souris pour le menu principal
+        if (inMenu) {
+            canvas.setOnMouseClicked(BreakOut::handleMouseClick);
+        }
+        // Déplacement du joueur de la phase 2 du combat de boss selon le curseur de la
+        // souris
+        canvas.setOnMouseMoved(e -> {
+            if (!isPaused && bossSpace) {
+                BFPhase2.getPlayer().setPosX((int) e.getX() - BFPhase2.getPlayer().getWidth() / 2);
+                BFPhase2.getPlayer().setPosY((int) e.getY() - BFPhase2.getPlayer().getHeight() / 2);
+            }
+        });
+
+        // * Configuration de la fenêtre de jeu
+        stage.setWidth(WIDTH);
+        stage.setHeight(HEIGHT);
+        stage.setTitle("Cooking Brick");
+        try {
+            Image icon = new Image(
+                    Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/CookingBrickLogo.png")));
+            stage.getIcons().add(icon);
+        } catch (Exception e) {
+            System.out.println("Erreur lors du chargement de l'icône : " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        stage.setScene(new Scene(new StackPane(canvas)));
+        stage.setResizable(false);
+
+        // * Initialisation de la gestion des touches pour le lancement de la balle et
+        // l'attaque spéciale
+        canvas.setOnKeyPressed(e -> {
+            if (!inMenu) {
+                if (multiplayer) {
+                    MultiPlayer.getPlayer1().handleKeyPress(e, true);
+                    MultiPlayer.getPlayer2().handleKeyPress(e, false);
+                } else if (isBossSpace()) {
+                    BFPhase2.handlePause(e);
+                } else {
+                    plateform.handleKeyPressed(e);
+                    if (!Ball.isStuck() && progress.isFull() && (WorldMenu.getInWhichWorld() == 2 || bossFight)) {
+                        finalFlash.cPressed(e, plateform);
+                    }
+                }
+                startball.startBall(e); // Lancement de la balle uniquement en jeu
+            }
+        });
+        canvas.setOnKeyReleased(e -> {
+            if (!inMenu) {
+                if (multiplayer) {
+                    MultiPlayer.getPlayer1().handleKeyRelease(e, true);
+                    MultiPlayer.getPlayer2().handleKeyRelease(e, false);
+                } else {
+                    plateform.handleKeyRelease(e);
+                }
+            }
+        });
+
+        // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
+        canvas.requestFocus();
+
+        // * Initialisation des niveaux de jeu
+        Levels.allLevelInit();
+
+        // * Affichage de la fenêtre de jeu
+        stage.show();
+
+        // * Démarrage de la boucle de jeu
+        tl.play();
+    }
+
+    private void run(GraphicsContext gc) {
+        if (inMenu && inWhichMenu >= 0 && inWhichMenu < 5) {
+            backgroundManager.draw(gc);
+        }
+        if (inMenu && inWhichMenu == 0) {
+            MainMenu.drawMenuPrinc(gc); // affiche le menu au début
+        } else if (inMenu && inWhichMenu == 1) {
+            WorldMenu.drawWorldMenu(gc); // affiche le menu des mondes
+        } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
+            LvlMenu.drawLvlMenu(gc, getInWhichMenu()); // affiche le menu des niveaux
+        } else if (gameStarted) {
+            gc.setFill(Color.BLACK);
+            gc.fillRect(0, 0, WIDTH, HEIGHT);
+            gc.setFill(Color.WHITE);
+            gc.setFont(Font.font(25));
+            gc.setFill(Color.WHITE); // affiche le jeu
+        }
+
+        if (gameStarted) {
+
+            loop++;
+
+            if ((WorldMenu.getInWhichWorld() == 2 || bossFight) && !isPaused) {
+                finalFlash.finalFlash();
+                if (finalFlash.isFinish()) {
+                    ball.updatePosition(plateform, false);
+                }
+            } else {
+                if (!isPaused) {
+                    ball.updatePosition(plateform, multiplayer);
+                }
+
+            }
+            if (bossFight) {
+                if (BFPhase1.bossFight(gc)) {
+                    resetGame(true);
+                }
+            } else if (bossSpace) {
+                BFPhase2.bossFight(gc);
+            } else if (multiplayer) {
+                MultiPlayer.run(gc);
+            } else {
+                Brick.display(gc);
+                PowerUp.updatePowerUps(gc);
+            }
+
+            // Dessiner de la balle, des briques et de la plateforme
+            if (!bossSpace) {
+                if (!Ball.isStuck() && !isPaused) {
+                    ball.drawAnimation(gc, loop);
+                } else {
+                    ball.draw(gc);
+                }
+                if (!multiplayer) {
+                    plateform.draw(gc);
+                }
+            }
+            if (!bossSpace || !multiplayer) {
+                if (finalFlash.isStart()) {
+                    if (!isPaused) {
+                        finalFlash.drawAnimation(gc, loop);
+                    } else {
+                        finalFlash.draw(gc);
+                    }
+                }
+            }
+            drawScorebar(gc);
+            PauseMenu.drawPauseButton(gc, WIDTH - 30, 10);
+            if (WorldMenu.getInWhichWorld() == 2 || bossFight) {
+                progress.draw(gc);
+            }
+            if (isPaused) {
+                PauseMenu.drawPauseMenu(gc);
+            } else {
+                plateform.move(ball); // déplacement de la plateforme
+                // Gérer les collisions
+                if (!bossSpace) {
+                    if (!multiplayer) {
+                        CollisionManager.handlePlatformCollision();
+                        CollisionManager.handleGroundCollision();
+                    }
+                    CollisionManager.handleBrickCollisions();
+                    CollisionManager.handleWallCollisions();
+                }
+            }
+            if (inMenu && inWhichMenu == 5) {
+                GameManager.pauseGame();
+                GameOverMenu.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
+            }
+
+        } else {
+            ball.resetPosition(plateform);
+            // reset aussi le sens du mouvement !!!!
+            Ball.setIsStuck(true);
+            StartWithBall.setIsMoving(false);
+        }
+    }
+
+    private static void drawScorebar(GraphicsContext gc) {
+        if (multiplayer) {
+            ScoreMulti scoreMulti = ScoreMulti.getInstance();
+            ScoreBar.drawMultiplayerScoreBar(gc, WIDTH,
+                    scoreMulti.getScorePlayer1(),
+                    scoreMulti.getScorePlayer2(),
+                    scoreMulti.getRemainingTime());
+        
+        } else if (bossFight) {
+            ScoreBar scoreBar = new ScoreBar(sc);
+            scoreBar.drawScorebar(gc, WIDTH, nbLife, false);
+        } else {
+            ScoreBar scoreBar = new ScoreBar(sc);
+            scoreBar.drawScorebar(gc, WIDTH, nbLife, WorldMenu.getInWhichWorld() != 3);
+        }
+    }
+
+    public static void resetGame(boolean won) {
+        GameManager.resetGame(won);
+    }
+
+    public static void reloadLevel(boolean lose) {
+        GameManager.reloadLevel(lose);
+    }
+
+    public static void lifeLose() {
+        nbLife--;
+        if (nbLife <= 0) {
+            resetGame(false);
+        }
+    }
+
+    private static void handleMouseClick(MouseEvent event) {
+        double mouseX = event.getX();
+        double mouseY = event.getY();
+
+        // Si on est dans le jeu, on vérifie si le bouton Pause est cliqué
+        if (!isPaused && gameStarted && PauseMenu.getBtnPause().isButtonClicked(mouseX, mouseY)) {
+            isPaused = true; // Met le jeu en pause
+            inMenu = true;
+            inWhichMenu = 6;
+        }
+        if (inMenu) {
+            Menu.handleClick(mouseX, mouseY);
+        } else if (!gameStarted) {
+            gameStarted = true;
+            inMenu = false;
+        }
+    }
+
+    public static void spawnPowerUp(PowerUp powerup) {
+        activePowerUps.add(powerup);
+    }
+
+    // * Getter et Setter des variables utilisées dans Menu.java
+
     public static Score getScore() {
         return sc;
+    }
+
+    public static ScoreBar getScoreBar() {
+        return scoreBar;
     }
 
     public static ScoreMulti getScoreMulti() {
@@ -135,27 +391,46 @@ public class BreakOut extends Application {
         return speedBall;
     }
 
-    public FinalFlash getFinalFlash() {
-        return finalFlash;
+    public static int getNbLife() {
+        return nbLife;
     }
 
-    // Initialisation du son
-    private static Sound ost = new Sound();
-    private static Sound effect = new Sound();
+    public static long getLoop() {
+        return loop;
+    }
+
+    public static void setLoop(long nloop) {
+        loop = nloop;
+    }
+
+    public static void setNbLife(int nbLife) {
+        BreakOut.nbLife = nbLife;
+    }
+
+    public static void resetNbLife() {
+        nbLife = 3;
+    }
 
     public static int getScreenWidth() {
-        return width;
+        return WIDTH;
     }
 
     public static int getScreenHeight() {
-        return height;
+        return HEIGHT;
     }
 
-    public List<PowerUp> getActivePowerUps() {
+    public static List<PowerUp> getActivePowerUps() {
         return activePowerUps;
     }
 
-    // * Getter et Setter des variables utilisées dans Menu.java
+    public static ProgressBar getProgress() {
+        return progress;
+    }
+
+    public Plateform getPlateform() {
+        return plateform;
+    }
+
     public static boolean getGameStarted() {
         return gameStarted;
     }
@@ -184,26 +459,8 @@ public class BreakOut extends Application {
         return multiplayer;
     }
 
-    public static void setInWhichMenu(int value) {
-        inWhichMenu = value;
-        switch (value) {
-            case 0: // Menu principal
-                backgroundManager.setImage("backgrounds/background1.png");
-                break;
-            case 1: // Menu des mondes
-                backgroundManager.setImage("backgrounds/Menu.png");
-                break;
-            case 2: // Monde 1
-                backgroundManager.setImage("backgrounds/world1.png");
-                break;
-            case 3: // Monde 2
-                backgroundManager.setImage("backgrounds/world2.png");
-                break;
-            case 4: // Monde 3
-                backgroundManager.setImage("backgrounds/world3.png");
-                break;
-        }
-        Sound.playRightMusic(ost, effect);
+    public static FinalFlash getFinalFlash() {
+        return finalFlash;
     }
 
     public static boolean getIsGameOver() {
@@ -216,6 +473,10 @@ public class BreakOut extends Application {
 
     public static int getCurrentLvl() {
         return currentLvl;
+    }
+
+    public static Ball getBall() {
+        return ball;
     }
 
     public static void setCurrentLvl(int value) {
@@ -238,12 +499,8 @@ public class BreakOut extends Application {
         isPaused = value;
     }
 
-    public Balle getBalle() {
-        return balle;
-    }
-
-    public Plateforme getPlat() {
-        return plateforme;
+    public static Plateform getPlat() {
+        return plateform;
     }
 
     public static void setBossFight(boolean bossFight) {
@@ -262,242 +519,4 @@ public class BreakOut extends Application {
         BreakOut.bossSpace = bossSpace;
     }
 
-    // * INITIALISATION DE LA SCÈNE ET DES COMPOSANTS DU JEU
-    @Override
-    public void start(Stage stage) throws Exception {
-        // * Chargement et lecture de la musique d'ouverture
-        ost.loopMusic(0); // Joue la musique d'intro ou du menu principal
-
-        // * Création de la zone de dessin
-        canvas = new Canvas(width, height);
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-
-        backgroundManager = new Sprite(0, 0, width, height, "backgrounds/background1.png");
-
-        // * Création d'une boucle de jeu, exécutée toutes les 10 millisecondes
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-        tl.setCycleCount(Timeline.INDEFINITE);
-
-        // * Création de la plateforme contrôlée par le joueur
-        plateforme = new Plateforme((width / 2), (height - 70), "plateform.png");
-
-        // * Initialisation de la balle
-        balle = new Balle(speedBall);
-        startballe = new StartWithBalle();
-
-        // * Initialisation de l'attaque spéciale
-        finalFlash = new FinalFlash(plateforme);
-
-        // * Gestion des clics de souris pour le menu principal
-        if (inMenu) {
-            canvas.setOnMouseClicked(this::handleMouseClick);
-        }
-        // Déplacement du joueur de la phase 2 du combat de boss selon le curseur de la
-        // souris
-        canvas.setOnMouseMoved(e -> {
-            if (!isPaused && bossSpace) {
-                BFPhase2.getPlayer().setPosX((int) e.getX() - BFPhase2.getPlayer().getWidth() / 2);
-                BFPhase2.getPlayer().setPosY((int) e.getY() - BFPhase2.getPlayer().getHeight() / 2);
-            }
-        });
-
-        // * Configuration de la fenêtre de jeu
-        stage.setWidth(width);
-        stage.setHeight(height);
-        stage.setTitle("Cooking Brick");
-        try {
-            Image icon = new Image(
-                    Files.newInputStream(Paths.get("src/main/resources/org/openjfx/Images/CookingBrickLogo.png")));
-            stage.getIcons().add(icon);
-        } catch (Exception e) {
-            System.out.println("Erreur lors du chargement de l'icône : " + e.getMessage());
-            e.printStackTrace();
-        }
-
-        stage.setScene(new Scene(new StackPane(canvas)));
-        stage.setResizable(false);
-
-        // * Initialisation de la gestion des touches pour le lancement de la balle et
-        // l'attaque spéciale
-        canvas.setOnKeyPressed(e -> {
-            if (!inMenu) {
-                if (multiplayer) {
-                    MultiJoueur.getPlayer1().handleKeyPress(e, true);
-                    MultiJoueur.getPlayer2().handleKeyPress(e, false);
-                } else {
-                    plateforme.handleKeyPressed(e);
-                    if (!Balle.isStuck() && (MenuMonde.getInWichWorld() == 2 || bossFight)) {
-                        finalFlash.cPressed(e, plateforme);
-                    }
-                }
-                startballe.startBall(e); // Lancement de la balle uniquement en jeu
-            }
-        });
-        canvas.setOnKeyReleased(e -> {
-            if (!inMenu) {
-                if (multiplayer) {
-                    MultiJoueur.getPlayer1().handleKeyRelease(e, true);
-                    MultiJoueur.getPlayer2().handleKeyRelease(e, false);
-                } else {
-                    plateforme.handleKeyRelease(e);
-                }
-            }
-        });
-
-        // * Assure que le canvas est prêt à recevoir les entrées de l'utilisateur
-        canvas.requestFocus();
-
-        // * Initialisation des niveaux de jeu
-        Levels.allLevelInit();
-
-        // * Affichage de la fenêtre de jeu
-        stage.show();
-
-        // * Démarrage de la boucle de jeu
-        tl.play();
-    }
-
-    private void run(GraphicsContext gc) {
-
-        backgroundManager.draw(gc);
-        if (inMenu && inWhichMenu == 0) {
-            MenuPrincipale.drawMenuPrinc(gc); // affiche le menu au début
-        } else if (inMenu && inWhichMenu == 1) {
-            MenuMonde.drawWorldMenu(gc); // affiche le menu des mondes
-        } else if (inMenu && inWhichMenu >= 1 && inWhichMenu < 5) {
-            MenuLvl.drawLvlMenu(gc, getInWhichMenu()); // affiche le menu des niveaux
-        } else if (gameStarted) {
-            gc.setFill(Color.BLACK);
-            gc.fillRect(0, 0, width, height);
-            gc.setFill(Color.WHITE);
-            gc.setFont(Font.font(25));
-            gc.setFill(Color.WHITE); // affiche le jeu
-        }
-
-        if (gameStarted) {
-
-            loop++;
-
-            if ((MenuMonde.getInWichWorld() == 2 || bossFight) && !isPaused) {
-                finalFlash.finalFlash();
-                if (finalFlash.isFinish()) {
-                    balle.updatePosition(plateforme, false);
-                }
-            } else {
-                if (!isPaused) {
-                    balle.updatePosition(plateforme, multiplayer);
-                }
-
-            }
-            if (bossFight) {
-                if (BFPhase1.bossFight(gc, loop, balle, isPaused)) {
-                    resetGame(true);
-                }
-            } else if (bossSpace) {
-                BFPhase2.bossFight(gc);
-            } else if (multiplayer) {
-                MultiJoueur.run(gc);
-            } else {
-                Brick.display(gc);
-                PowerUp.updatePowerUps(gc);
-            }
-
-            // Dessiner de la balle, des briques et de la plateforme
-            if (!bossSpace) {
-                if (!Balle.isStuck() && !isPaused) {
-                    balle.drawAnimation(gc, loop);
-                } else {
-                    balle.draw(gc);
-                }
-                if (!multiplayer) {
-                    plateforme.draw(gc);
-                }
-            }
-            if (!bossSpace || !multiplayer) {
-                if (finalFlash.isStart()) {
-                    if (!isPaused) {
-                        finalFlash.drawAnimation(gc, loop);
-                    } else {
-                        finalFlash.draw(gc);
-                    }
-                }
-            }
-            drawScorebar(gc);
-            MenuPause.drawPauseButton(gc, width - 30, 10);
-            if (isPaused) {
-                MenuPause.drawPauseMenu(gc);
-            } else {
-                plateforme.move(); // déplacement de la plateforme
-                // Gérer les collisions
-                if (!bossSpace) {
-                    if (!multiplayer) {
-                        CollisionManager.handlePlatformCollision(balle, plateforme);
-                        CollisionManager.handleGroundCollision(balle, plateforme);
-                    }
-                    CollisionManager.handleBrickCollisions(balle, allBrick, finalFlash, loop, sc, effect);
-                    CollisionManager.handleWallCollisions(balle);
-                }
-            }
-            if (inMenu && inWhichMenu == 5) {
-                GameManager.pauseGame();
-                MenuGameOver.drawGameOverMenu(gc, isGameOver); // affiche le menu GameOver
-            }
-
-        } else {
-            balle.resetPosition(plateforme);
-            // reset aussi le sens du mouvement !!!!
-            Balle.setIsStuck(true);
-            StartWithBalle.setIsMoving(false);
-        }
-    }
-
-    private void drawScorebar(GraphicsContext gc) {
-        if (!multiplayer){
-            sc.drawScorebar(gc, width, NbDeVies);
-        }
-        else scoreMulti.drawScores(gc, width);
-    }
-
-    public void resetGame(boolean won) {
-        GameManager.resetGame(sc, won);
-    }
-
-    public void reloadLevel(Balle balle, Plateforme plat, boolean lose) {
-        GameManager.reloadLevel(balle, plat, lose);
-    }
-
-    public void perteDeVies() {
-        NbDeVies--;
-        if (NbDeVies <= 0) {
-            resetGame(false);
-        }
-    }
-
-    private void handleMouseClick(MouseEvent event) {
-        double mouseX = event.getX();
-        double mouseY = event.getY();
-
-        // Si on est dans le jeu, on vérifie si le bouton Pause est cliqué
-        if (!isPaused && gameStarted && MenuPause.getBtnPause().isButtonClicked(mouseX, mouseY)) {
-            isPaused = true; // Met le jeu en pause
-            inMenu = true;
-            inWhichMenu = 6;
-        }
-        if (inMenu) {
-            Menu.handleClick(mouseX, mouseY);
-        } else if (!gameStarted) {
-            gameStarted = true;
-            inMenu = false;
-        }
-    }
-
-    public void spawnPowerUp(PowerUp powerup) {
-        activePowerUps.add(powerup);
-    }
-
-    public static void main(String[] args) {
-        launch(args);
-    }
-
-    
 }

@@ -66,6 +66,8 @@ public class Sound {
         tracks.add("src/main/resources/org/openjfx/audio/ost/08 - Separation.mp3");// 7
         tracks.add("src/main/resources/org/openjfx/audio/ost/09 - Period ('P4D'ver.).mp3");// 8
         tracks.add("src/main/resources/org/openjfx/audio/ost/10 - Colorful World.mp3");// 9
+        tracks.add("src/main/resources/org/openjfx/audio/ost/11 - Trial.mp3");// 10
+        tracks.add("src/main/resources/org/openjfx/audio/ost/12 - Torna.mp3");// 11
 
         // Ajouter des bruitages si nécessaire
         sounds.add("src/main/resources/org/openjfx/audio/soundEffect/launchBall.mp3");// 0
@@ -124,7 +126,6 @@ public class Sound {
         // Comparer la musique en cours avec celle que l'on veut jouer
         if (mediaPlayer != null && isSameSong(mediaPlayer, trackPath)) {
             // La musique est déjà en cours de lecture, on ne fait rien
-            // System.out.println("La musique est déjà en cours.");
         } else {
             // La musique est différente, on l'arrête et on joue la nouvelle musique
             stopCurrentMusic();
@@ -144,7 +145,6 @@ public class Sound {
         // Comparer la musique en cours avec celle que l'on veut jouer en boucle
         if (mediaPlayer != null && isSameSong(mediaPlayer, trackPath)) {
             // La musique est déjà en cours de lecture en boucle, on ne fait rien
-            System.out.println("La musique est déjà en cours en boucle.");
         } else {
             // La musique est différente, on l'arrête et on la joue en boucle
             stopCurrentMusic();

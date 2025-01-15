@@ -6,7 +6,7 @@ import java.util.Iterator;
 
 import org.openjfx.Levels;
 import org.openjfx.gameHandler.BreakOut;
-import org.openjfx.gamemanager.GameManager;
+import org.openjfx.gameHandler.GameManager;
 
 /**
  * La classe <code>PowerUp</code> représente un power-up dans le jeu.
@@ -208,36 +208,35 @@ public class PowerUp extends Sprite {
         }
         switch (actualType) {
             case EXTRA_LIFE:
-                if (BreakOut.getNbDeVies() < 5)
-                    BreakOut.setNbDeVies(BreakOut.getNbDeVies() + 1); // Augmente le nombre de vies
+                if (BreakOut.getNbLife() < 5)
+                    BreakOut.setNbLife(BreakOut.getNbLife() + 1); // Augmente le nombre de vies
                 break;
             case DEATH_BOMB:
-                int NbDeVies = BreakOut.getNbDeVies() - 1;
-                BreakOut.setNbDeVies(NbDeVies);
+                int nbLife = BreakOut.getNbLife() - 1;
+                BreakOut.setNbLife(nbLife);
 
-                if (NbDeVies < 1) {
+                if (nbLife < 1) {
                     // Si plus de vies, fin du jeu et retour au menu Game Over
                     BreakOut.setGameStarted(false);
-                    BreakOut.setNbDeVies(3); // Réinitialise les vies pour la prochaine partie
-                    GameManager.resetGame(BreakOut.getScore(), false);
+                    GameManager.resetGame(false);
+                    BreakOut.resetNbLife(); // Réinitialise les vies pour la prochaine partie
                 }
                 break;
             default:
                 break;
         }
-        // TODO : Sound.playPowerUpSound();
     }
 
     public boolean expanding(long loop) {
         if (!this.isActive) {
-            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
+            BreakOut.getPlat().setWidth(BreakOut.getPlat().getWidth() * 2);
             this.activate(loop);
             return false;
         } else {
             loopStart++;
             if (this.loopStart == (this.loopStop + duration)) {
                 this.deactivate();
-                BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
+                BreakOut.getPlat().setWidth(BreakOut.getPlat().getWidth() / 2);
                 return true;
             }
             return false;
@@ -246,14 +245,14 @@ public class PowerUp extends Sprite {
 
     public boolean reducing(long loop) {
         if (!this.isActive) {
-            BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() / 2);
+            BreakOut.getPlat().setWidth(BreakOut.getPlat().getWidth() / 2);
             this.activate(loop);
             return false;
         } else {
             loopStart++;
             if (this.loopStart == (this.loopStop + duration)) {
                 this.deactivate();
-                BreakOut.getInstance().getPlat().setWidth(BreakOut.getInstance().getPlat().getWidth() * 2);
+                BreakOut.getPlat().setWidth(BreakOut.getPlat().getWidth() * 2);
                 return true;
             }
             return false;
@@ -275,20 +274,19 @@ public class PowerUp extends Sprite {
     }
 
     public static void updatePowerUps(GraphicsContext gc) {
-        Iterator<PowerUp> iterator = BreakOut.getInstance().getActivePowerUps().iterator();
-        // System.out.println(activePowerUps.size());
+        Iterator<PowerUp> iterator = BreakOut.getActivePowerUps().iterator();
 
         while (iterator.hasNext()) {
             PowerUp powerup = iterator.next();
             if (!powerup.isActive()) {
                 powerup.draw(gc); // Dessiner le power-up
             }
-            if (!BreakOut.getInstance().getFinalFlash().isStart() && !BreakOut.getIsPaused()) {
+            if (!BreakOut.getFinalFlash().isStart() && !BreakOut.getIsPaused()) {
                 if (!powerup.isActive()) {
                     powerup.updatePosition(); // Faire tomber le power-up
 
                     // Vérifie la collision avec la plateforme
-                    if (BreakOut.getInstance().getPlat().isCollide(powerup)) {
+                    if (BreakOut.getPlat().isCollide(powerup)) {
 
                         if (powerup.getType().toString().equals("Expand Platform")
                                 || powerup.getType().toString().equals("Reduce Platform")) {
