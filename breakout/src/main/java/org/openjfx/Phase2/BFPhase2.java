@@ -12,6 +12,29 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Menu;
 import javafx.scene.input.KeyEvent;
 
+/**
+ * La classe BFPhase2 encapsule toutes les fonctionnalités liées à la phase 2 du combat de boss.
+ * 
+ * <h4>Voici les principales méthodes de la classe :</h4>
+ * <ul>
+ * <li><strong>void bossFight(GraphicsContext gc)</strong> : Méthode principale qui gère le déroulement du combat de boss dans la phase 2.</li>
+ * <li><strong>void playerCollision(Projectile project, Player player)</strong> : Gère la collision entre les projectiles ennemis et le joueur.</li>
+ * <li><strong>void initializeEnemies()</strong> : Initialise les ennemis pour le combat.</li>
+ * <li><strong>void handlePlayerProjectile(GraphicsContext gc)</strong> : Gère les projectiles lancés par le joueur.</li>
+ * <li><strong>void handleEnemiesProj(GraphicsContext gc)</strong> : Gère les projectiles lancés par les ennemis.</li>
+ * <li><strong>void handlePause(KeyEvent e)</strong> : Déclenche la pause du jeu lorsqu'une touche spécifique est pressée.</li>
+ * </ul>
+ * 
+ * <h4>Attributs principaux :</h4>
+ * <ul>
+ * <li>Gestion des ennemis et de leurs projectiles.</li>
+ * <li>Réinitialisation de la phase en cas de redémarrage.</li>
+ * <li>Système de détection des collisions pour les projectiles et le joueur.</li>
+ * </ul>
+ * 
+ * @author Catherine Lin, Elias Dai
+ * @version 1.0
+ */
 public class BFPhase2 {
     private static Projectile origin = new Projectile(-10, -68, 10, 10, 80, 270, "");
     private static ArrayList<Enemy> enemies = Enemy.getAllEnemies();
@@ -24,28 +47,53 @@ public class BFPhase2 {
     private static Sprite fond = new Sprite(0, 0, BreakOut.getScreenWidth(), BreakOut.getScreenHeight(), "backgrounds/background2.png"); //Image de fond du niveau
 
     // ! GETTER
+    /**
+     * Renvoie l'objet joueur de la Phase 2.
+     * 
+     * @return joueur de type Player.
+     */
     public static Player getPlayer() {
         return player;
     }
 
+    /**
+     * Modifie le temps actuel.
+     * 
+     * @param currentTime currentTime temps actuel en millisecondes.
+     */
     public static void setCurrentTime(long currentTime) {
         BFPhase2.currentTime = currentTime;
     }
 
+    /**
+     * Retourne le projectile d'origine.
+     * 
+     * @return un objet Projectile utilisé comme modèle.
+     */
     public static Projectile getOrigin() {
         return origin;
     }
 
+    /**
+     * Retourne la liste des ennemis actifs.
+     * 
+     * @return une liste d'objets Enemy.
+     */
     public static ArrayList<Enemy> getEnemies() {
         return enemies;
     }
 
+    /**
+     * Retourne le nombre total d'ennemis vaincus.
+     * 
+     * @return le nombre d'ennemis éliminés.
+     */
     public static int getCountEnemy() {
         return countEnemy;
     }
 
     /**
-     * Méthode qui rénitialise la phase2
+     * Méthode qui rénitialise la phase2, incluant les ennemis, projectiles et état du joueur.
      */
     public static void reset() {
         currentTime = 0;
@@ -57,16 +105,21 @@ public class BFPhase2 {
         resetLife = false;
     }
 
+    /**
+     * Dessine le joueur et les éléments graphiques liés à la phase.
+     * 
+     * @param gc contexte graphique pour le rendu.
+     */
     public static void draw(GraphicsContext gc) {
         // origin.drawHitbox(gc);
         player.draw(gc, currentTime);
     }
 
     /**
-     * Méthode qui gère la collision entre un projecile et le joueur
+     * Gère la collision entre un projectile ennemi et le joueur.
      * 
-     * @param project
-     * @param player
+     * @param project le projectile impliqué dans la collision.
+     * @param player le joueur ciblé.
      */
     public static void playerCollision(Projectile project, Player player) {
         if (project.isCollide(player)) {
@@ -79,6 +132,9 @@ public class BFPhase2 {
         }
     }
 
+    /**
+     * Initialise les ennemis avec des positions et images aléatoires.
+     */
     public static void initializeEnemies() {
         // Ajoutez des ennemis avec différentes positions
         for (int i = 1; i < 10; i++) {
@@ -94,6 +150,9 @@ public class BFPhase2 {
         }
     }
 
+    /**
+     * Gère les tirs des ennemis, avec des trajectoires aléatoires.
+     */
     public static void enemiesShoot() {
         Random r = new Random();
         for (int j = 0; j < enemies.size(); j++) {
@@ -103,6 +162,11 @@ public class BFPhase2 {
         }
     }
 
+    /**
+     * Gère les projectiles ennemis (affichage, déplacement, collisions).
+     * 
+     * @param gc contexte graphique pour le rendu.
+     */
     public static void handleEnemiesProj(GraphicsContext gc) {
         for (int i = 0; i < enemyProjectile.size(); i++) {
             Projectile s = enemyProjectile.get(i);
@@ -119,6 +183,11 @@ public class BFPhase2 {
         }
     }
 
+    /**
+     * Gère les projectiles tirés par le joueur.
+     * 
+     * @param gc contexte graphique pour le rendu.
+     */
     public static void handlePlayerProjectile(GraphicsContext gc) {
 
         if (currentTime % 40 == 0) {
@@ -145,6 +214,11 @@ public class BFPhase2 {
         }
     }
 
+    /**
+     * Méthode principale qui gère la phase de combat de boss.
+     * 
+     * @param gc contexte graphique pour le rendu.
+     */
     public static void bossFight(GraphicsContext gc) {
         fond.draw(gc);
         if (countEnemy <= 100) {

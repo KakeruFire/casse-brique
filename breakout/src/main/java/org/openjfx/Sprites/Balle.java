@@ -4,6 +4,12 @@ import java.util.Random;
 
 import org.openjfx.gameHandler.BreakOut;
 
+/**
+ * Classe Ball
+ * 
+ * @author Khatiri Mohamed
+ * @version 2.0
+ */
 public class Balle extends AnimatedSprite {
     private static final int largeur = BreakOut.getScreenWidth();
     private static final int hauteur = BreakOut.getScreenHeight();
@@ -16,9 +22,6 @@ public class Balle extends AnimatedSprite {
      * Constructeur de la classe Balle
      * 
      * @param speed la vitesse initiale de la balle
-     * 
-     * @author Khatiri Mohamed
-     * @version 2.0
      */
     public Balle(int speed) {
         super((largeur / 2), (hauteur / 2), 11, 11, "balle/ballemasterclass", ".png", 6, 4);
