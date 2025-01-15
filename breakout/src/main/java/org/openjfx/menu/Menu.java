@@ -53,7 +53,7 @@ public abstract class Menu {
     protected static double btnYStart = boxY + boxHeight * 0.4;
 
     // Création du bonton Retour utilisé dans plusieurs menus
-    static Button btnRetour = new Button(300, 210, 50, 50, "back.png");
+    static Button btnRetour = new Button(300, 170, 50, 50, "back.png");
 
     // Espaces entre colonnes et lignes pour les boutons des niveaux
     protected static int gapX = 20; // Espace entre les colonnes
