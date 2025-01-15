@@ -3,8 +3,8 @@ package org.openjfx;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
-import org.openjfx.Phase2.Shooter;
 import org.openjfx.Sprites.Projectile;
+import org.openjfx.bossfight.Shooter;
 
 public class testShooter {
 

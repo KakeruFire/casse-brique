@@ -217,11 +217,6 @@ public class Levels {
         // Génération des niveaux aléatoires
         for (int i = 5; i < level.length; i++) {
             level[i] = aleaLevel(i);
-            /*
-             * for(int[] j : level[i]){
-             * System.out.println(Arrays.toString(j));
-             * }System.out.println();
-             */
         }
 
     }

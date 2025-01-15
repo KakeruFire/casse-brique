@@ -1,7 +1,8 @@
-package org.openjfx.gameHandler;
+package org.openjfx.bossfight;
 
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Sprite;
+import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.Sprites.Boss;
 
 import java.util.Random;

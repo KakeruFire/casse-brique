@@ -2,7 +2,7 @@ package org.openjfx.menu;
 
 import org.openjfx.Sprites.Button;
 import org.openjfx.gameHandler.BreakOut;
-import org.openjfx.gamemanager.GameManager;
+import org.openjfx.gameHandler.GameManager;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;

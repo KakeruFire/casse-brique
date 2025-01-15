@@ -4,7 +4,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
-import org.openjfx.Phase2.Player;
+import org.openjfx.bossfight.Player;
 
 public class testPlayer{
 

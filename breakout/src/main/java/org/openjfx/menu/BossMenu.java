@@ -2,7 +2,7 @@ package org.openjfx.menu;
 
 import org.openjfx.Sprites.Button;
 import org.openjfx.gameHandler.BreakOut;
-import org.openjfx.gamemanager.GameManager;
+import org.openjfx.gameHandler.GameManager;
 
 /**
  * La classe BossMenu représente le menu spécifique pour les combats contre les boss dans le jeu.

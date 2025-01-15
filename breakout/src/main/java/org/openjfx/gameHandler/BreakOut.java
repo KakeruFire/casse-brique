@@ -12,14 +12,15 @@ import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.PowerUp;
 import org.openjfx.Sprites.ProgressBar;
 import org.openjfx.Sprites.Sprite;
-import org.openjfx.Phase2.BFPhase2;
+
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.StartWithBalle;
-import org.openjfx.gamemanager.GameManager;
+import org.openjfx.bossfight.BFPhase1;
+import org.openjfx.bossfight.BFPhase2;
 import org.openjfx.menu.Menu;
 import org.openjfx.menu.GameOverMenu;
 import org.openjfx.menu.LvlMenu;

@@ -1,14 +1,13 @@
-package org.openjfx.gamemanager;
+package org.openjfx.gameHandler;
 
-import org.openjfx.Phase2.BFPhase2;
 import org.openjfx.Multiplayer.MultiJoueur;
 import org.openjfx.Sound;
 import org.openjfx.Sprites.Balle;
 import org.openjfx.Sprites.Brick;
 import org.openjfx.Sprites.Plateforme;
 import org.openjfx.Sprites.StartWithBalle;
-import org.openjfx.gameHandler.BFPhase1;
-import org.openjfx.gameHandler.BreakOut;
+import org.openjfx.bossfight.BFPhase1;
+import org.openjfx.bossfight.BFPhase2;
 import org.openjfx.menu.WorldMenu;
 
 /**

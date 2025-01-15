@@ -132,7 +132,6 @@ public class TestBalle {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         try {
             balle.draw(gc);
-            System.out.println("Test de dessin de la balle réussi.");
         } catch (Exception e) {
             fail("Erreur lors du dessin de la balle : " + e.getMessage());
         }

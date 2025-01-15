@@ -1,6 +1,4 @@
-package org.openjfx.gamemanager;
-
-import org.openjfx.gameHandler.BreakOut;
+package org.openjfx.gameHandler;
 
 /**
  * Classe responsable de la gestion des sons dans le jeu.

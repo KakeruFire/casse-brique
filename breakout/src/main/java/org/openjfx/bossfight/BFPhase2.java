@@ -1,4 +1,4 @@
-package org.openjfx.Phase2;
+package org.openjfx.bossfight;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -6,7 +6,7 @@ import java.util.Random;
 import org.openjfx.Sprites.Projectile;
 import org.openjfx.Sprites.Sprite;
 import org.openjfx.gameHandler.BreakOut;
-import org.openjfx.gamemanager.GameManager;
+import org.openjfx.gameHandler.GameManager;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyEvent;

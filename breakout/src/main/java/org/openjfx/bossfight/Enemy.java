@@ -1,4 +1,4 @@
-package org.openjfx.Phase2;
+package org.openjfx.bossfight;
 
 import java.util.ArrayList;
 

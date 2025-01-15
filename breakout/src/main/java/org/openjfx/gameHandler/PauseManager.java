@@ -1,6 +1,4 @@
-package org.openjfx.gamemanager;
-
-import org.openjfx.gameHandler.BreakOut;
+package org.openjfx.gameHandler;
 
 /**
  * Classe responsable de la gestion de la pause dans le jeu.

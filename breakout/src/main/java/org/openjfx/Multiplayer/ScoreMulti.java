@@ -103,20 +103,6 @@ public class ScoreMulti {
     public void resetScores() {
         this.scoreJoueur1 = 0;
         this.scoreJoueur2 = 0;
-        System.out.println("Scores remis à zéro.");
-    }
-
-    /**
-     * Détermine et affiche le gagnant en fonction des scores actuels.
-     */
-    public void determineWinner() {
-        if (scoreJoueur1 > scoreJoueur2) {
-            System.out.println("Joueur 1 gagne avec un score de " + scoreJoueur1 + " !");
-        } else if (scoreJoueur1 < scoreJoueur2) {
-            System.out.println("Joueur 2 gagne avec un score de " + scoreJoueur2 + " !");
-        } else {
-            System.out.println("Égalité !");
-        }
     }
 
     /**

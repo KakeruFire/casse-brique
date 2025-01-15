@@ -288,7 +288,6 @@ public class Plateforme extends BallCollider {
             }
             return;
         }
-        System.out.println("droite : " + partieDroite + " milieu : " + milieu + " partie gauche : " + partieGauche);
 
     }
 }

@@ -1,6 +1,5 @@
-package org.openjfx.gamemanager;
+package org.openjfx.gameHandler;
 
-import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.menu.WorldMenu;
 
 

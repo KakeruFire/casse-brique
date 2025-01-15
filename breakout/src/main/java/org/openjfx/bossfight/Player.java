@@ -1,4 +1,4 @@
-package org.openjfx.Phase2;
+package org.openjfx.bossfight;
 
 import org.openjfx.Sprites.Hitbox;
 import org.openjfx.Sprites.Sprite;

@@ -6,7 +6,7 @@ import java.util.Iterator;
 
 import org.openjfx.Levels;
 import org.openjfx.gameHandler.BreakOut;
-import org.openjfx.gamemanager.GameManager;
+import org.openjfx.gameHandler.GameManager;
 
 /**
  * La classe <code>PowerUp</code> représente un power-up dans le jeu.
@@ -275,7 +275,6 @@ public class PowerUp extends Sprite {
 
     public static void updatePowerUps(GraphicsContext gc) {
         Iterator<PowerUp> iterator = BreakOut.getActivePowerUps().iterator();
-        // System.out.println(activePowerUps.size());
 
         while (iterator.hasNext()) {
             PowerUp powerup = iterator.next();
