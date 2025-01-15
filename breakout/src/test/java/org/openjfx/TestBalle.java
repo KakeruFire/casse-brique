@@ -63,6 +63,7 @@ public class TestBalle {
         assertTrue(balle.checkCollisionWithWallVerti(), "La collision avec le plafond n'est pas détectée.");
     }
 
+    @SuppressWarnings("unused")
     @Disabled
     @Test
     public void testCollisionAvecLeSol() {

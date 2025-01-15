@@ -9,7 +9,6 @@ import org.openjfx.gameHandler.BreakOut;
 import org.openjfx.gamemanager.GameManager;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Menu;
 import javafx.scene.input.KeyEvent;
 
 public class BFPhase2 {

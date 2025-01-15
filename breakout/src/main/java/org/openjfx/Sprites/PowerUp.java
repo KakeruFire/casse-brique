@@ -225,7 +225,6 @@ public class PowerUp extends Sprite {
             default:
                 break;
         }
-        // TODO : Sound.playPowerUpSound();
     }
 
     public boolean expanding(long loop) {
