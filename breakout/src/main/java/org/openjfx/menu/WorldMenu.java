@@ -28,7 +28,7 @@ public class WorldMenu extends Menu {
 
     static {
         for (int i = 0; i < worldBtns.length; i++) {
-            worldBtns[i] = new Button((width - btnWidth) / 2, 200 + i * 100, btnWidth, btnHeight);
+            worldBtns[i] = new Button((width - btnWidth) / 2, 150 + i * 100, btnWidth, btnHeight);
         }
     }
 
