@@ -331,7 +331,7 @@ public class Shooter {
     private static void phase2() {
 
         // Tir circulaire en spirale
-        if (currentTime % 75 == 0) {
+        if (currentTime % 85 == 0) {
 
             circle.circle(45, bossCord[0], bossCord[1], circleAngle);
         }
@@ -389,12 +389,14 @@ public class Shooter {
             gc.setFont(new Font("comic sans", 25));
             gc.fillText("You're cook 💀🙏", BreakOut.getScreenWidth() / 3 + 100, BreakOut.getScreenHeight() / 2);
             gc.setFill(Color.web("#59CB1C"));
-            gc.fillText("Blud really think is gonna make it 🤣🗿 \n thoses who know 💀",
+            gc.fillText("Blud really thought that he's gonna make it 🤣🗿 \n thoses who know 💀",
                     BreakOut.getScreenWidth() / 3 + 200,
                     BreakOut.getScreenHeight() / 2 + 200);
 
             if (!BreakOut.getIsPaused()) {
-
+                //Lancement des deux premières phases
+                phase2();
+                phase1();
                 // double tir en spirale mouvant
                 if (phase3Time % 65 == 0) {
                     circle.circle(20, BreakOut.getScreenWidth() / 4, posY, circleAngle);
