@@ -54,6 +54,15 @@ public class Balle extends AnimatedSprite {
         this.vx = vx;
     }
 
+    /**
+     * Modifie la valeur du champ speed.
+     * 
+     * @param speed entier représentant la vitesse de la balle.
+     */
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
     /*
      * Méthode qui inverse la vitesse horizontale de la balle
      */
