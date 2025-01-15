@@ -1,5 +1,5 @@
 package org.openjfx;
 
-class TestMultiJoueur {
+class TestMultiPlayer {
 
 }

@@ -4,7 +4,7 @@ import org.openjfx.Sound;
 
 import javafx.scene.input.KeyEvent;
 
-/** La classe {@code StartWithBalle} est responsable de démarrer le mouvement de
+/** La classe {@code StartWithBall} est responsable de démarrer le mouvement de
  * la balle dans le jeu lorsque
  * la barre d'espace est pressée. Cette classe étend {@code Start} et fournit
  * les implémentations nécessaires
@@ -16,7 +16,7 @@ import javafx.scene.input.KeyEvent;
  * </p>
  * @author Ibrir Mohamed
  */
-public class StartWithBalle{
+public class StartWithBall{
     static Sound effect = new Sound();
     /**
      * Indicateur statique pour suivre l'état de mouvement de la balle.
@@ -43,7 +43,7 @@ public class StartWithBalle{
         if (isKeyPressed(event) && !isMoving) {
             effect.playSound(0);
             isMoving = true;
-            Balle.launch(isMoving); // Active le mouvement de la balle
+            Ball.launch(isMoving); // Active le mouvement de la balle
         }
     }
 

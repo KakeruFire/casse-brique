@@ -1,8 +1,8 @@
 package org.openjfx.Multiplayer;
 
-import org.openjfx.Sprites.Balle;
+import org.openjfx.Sprites.Ball;
 import org.openjfx.Sprites.Hitbox;
-import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.Plateform;
 import org.openjfx.gameHandler.BreakOut;
 
 import javafx.scene.input.KeyEvent;
@@ -16,7 +16,7 @@ import javafx.scene.input.KeyEvent;
  * Cette classe étend la classe Plateforme, qui représente une plateforme dans
  * le jeu.
  */
-public class Controller extends Plateforme {
+public class Controller extends Plateform {
 
     // Indicateurs pour savoir si les touches de mouvement sont pressées
     private boolean keyUp;
@@ -112,17 +112,17 @@ public class Controller extends Plateforme {
      * Si la touche "bas" est pressée, la plateforme se déplace vers le bas.
      * Cette méthode assure que la plateforme ne dépasse pas les bords de l'écran.
      */
-    public void updatePosController(Balle balle) {
+    public void updatePosController(Ball ball) {
         int lim1 = 50;
         int lim2 = 25;
-       if(this.down.isCollide(balle)){
-            lim2 += balle.getHeight() + 3;
+       if(this.down.isCollide(ball)){
+            lim2 += ball.getHeight() + 3;
         }
         if (this.keyUp && this.posY > lim1) {
-            this.setPosY(this.posY - Plateforme.speed);
+            this.setPosY(this.posY - Plateform.speed);
         }
         if (this.keyDown && this.posY + this.height < BreakOut.getScreenHeight() - lim2) {
-            this.setPosY(this.posY + Plateforme.speed);
+            this.setPosY(this.posY + Plateform.speed);
         }
     }
 
@@ -149,24 +149,24 @@ public class Controller extends Plateforme {
      * 
      * @param balle La balle à vérifier.
      */
-    public void collision(Balle balle, boolean joueur1) {
-        if (balle.getHitbox().isCollide(this.hitbox)) {
+    public void collision(Ball ball, boolean joueur1) {
+        if (ball.getHitbox().isCollide(this.hitbox)) {
             
             //Collision avec les côtés
-            balle.collideWithSide(this);
+            ball.collideWithSide(this);
             //Collision avec le haut:
-            if(balle.isCollide(this.up)){
+            if(ball.isCollide(this.up)){
                 if(keyUp){
-                    balle.setVy(- Plateforme.getSpeed());
+                    ball.setVy(- Plateform.getSpeed());
                 }else{
-                    balle.setVy(- Math.abs(balle.getSpeed()));
+                    ball.setVy(- Math.abs(ball.getSpeed()));
                 }
             }//Collision avec le bas:
-            else if(balle.isCollide(this.down)){
+            else if(ball.isCollide(this.down)){
                 if(keyDown){
-                    balle.setVy(Plateforme.getSpeed());
+                    ball.setVy(Plateform.getSpeed());
                 }else{
-                    balle.setVy(Math.abs(balle.getSpeed()));
+                    ball.setVy(Math.abs(ball.getSpeed()));
                 }
             }
         }

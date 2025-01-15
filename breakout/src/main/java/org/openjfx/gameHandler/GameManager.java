@@ -15,7 +15,7 @@ import org.openjfx.menu.WorldMenu;
  * jeu après une victoire ou une défaite.</li>
  * <li><strong>reloadLevel(Balle balle, Plateforme plateforme, boolean
  * lose)</strong> : Gère le rechargement du niveau après une perte de vie.</li>
- * <li><strong>chargerNiveau()</strong> : Charge un niveau spécifique du
+ * <li><strong>loadLevel()</strong> : Charge un niveau spécifique du
  * jeu.</li>
  * <li><strong>pauseGame()</strong> : Met le jeu en pause.</li>
  * <li><strong>resumeGame()</strong> : Reprend le jeu après une pause.</li>
@@ -60,8 +60,8 @@ public class GameManager {
      * Charge un niveau spécifique du jeu.
      * Utilise la classe LevelManager pour effectuer les opérations nécessaires.
      */
-    public static void chargerNiveau() {
-        LevelManager.chargerNiveau();
+    public static void loadLevel() {
+        LevelManager.loadLevel();
     }
 
     /**

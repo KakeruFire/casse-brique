@@ -5,7 +5,7 @@ import org.openjfx.gameHandler.BreakOut;
 import javafx.scene.input.KeyEvent;
 
 /**
- * La classe Plateforme représente une plateforme dans le jeu
+ * La classe Plateform représente une plateforme dans le jeu
  * <p>
  * Elle permet de gérer la position, la taille et les interactions
  * de la plateforme avec d'autres objets, notamment la balle.
@@ -28,14 +28,16 @@ import javafx.scene.input.KeyEvent;
  * gérer ce qu'il se passe quand on relâche les touches gauches et droite</li>
  * <li><strong>reset()</strong> : Méthode permettant de remettre les attributs
  * keyLeft et keyRight à false</li>
- * <li><strong>collision(Balle balle)</strong> : Gère la collision entre la
+ * <li><strong>collision(Ball ball)</strong> : Gère la collision entre la
  * balle et la plateforme</li>
+ * <strong>move(Ball ball)</strong> : Méthode permettant de faire bouger la plateforme selon la touche qui a été
+ * préssé</li>
  * </ul>
  * 
  * @author Marc Younan et Elias Dai
  * @version 3.3
  */
-public class Plateforme extends BallCollider {
+public class Plateform extends BallCollider {
 
     private static final int Pwidth = 100;
     private static final int Pheight = 15;
@@ -44,19 +46,19 @@ public class Plateforme extends BallCollider {
     private boolean keyRight = false; // Si la touche gauche a été préssé
 
     /**
-     * Constructeur de la classe Plateforme qui permet d'initialiser les principaux
+     * Constructeur de la classe Plateform qui permet d'initialiser les principaux
      * attributs de la classe
      * 
      * @param posX      la position en x de la plateforme
      * @param posY      la position en y de la plateforme
      * @param imageName le chemin vers l'image de la plateforme
      */
-    public Plateforme(int posX, int posY, String imageName) {
+    public Plateform(int posX, int posY, String imageName) {
         this(posX, posY, Pwidth, Pheight, imageName);
     }
 
     /**
-     * Constructeur de la classe Plateforme qui permet d'initialiser les principaux
+     * Constructeur de la classe Plateform qui permet d'initialiser les principaux
      * attributs de la classe
      * 
      * @param posX      la position en x de la plateforme
@@ -65,7 +67,7 @@ public class Plateforme extends BallCollider {
      * @param pheight   la hauteur de la plateforme
      * @param imageName le chemin vers l'image de la plateforme
      */
-    public Plateforme(int posX, int posY, int pwidth, int pheight, String imageName) {
+    public Plateform(int posX, int posY, int pwidth, int pheight, String imageName) {
         super(posX, posY, pwidth, pheight, imageName);
         this.hWidth = pwidth/4;
         this.initHitboxes();
@@ -105,7 +107,7 @@ public class Plateforme extends BallCollider {
      * @param speed un entier qui est le nouveau speed
      */
     public static void setSpeed(int speed) {
-        Plateforme.speed = speed;
+        Plateform.speed = speed;
     }
 
     /**
@@ -151,12 +153,12 @@ public class Plateforme extends BallCollider {
     /**
      * Méthode permettant de déplacer la plateforme à gauche
      * 
-     * @param balle la balle du jeu
+     * @param ball la balle du jeu
      */
-    private void moveLeft(Balle balle) {
+    private void moveLeft(Ball ball) {
         int lim = 0;
-        if(this.left.isCollide(balle)){
-            lim += balle.width;
+        if(this.left.isCollide(ball)){
+            lim += ball.width;
         }
         if (this.posX >= lim) {
             this.setPosX(this.posX - speed);
@@ -166,12 +168,12 @@ public class Plateforme extends BallCollider {
     /**
      * Méthode permettant de déplacer la plateforme à droite
      * 
-     * @param balle la balle du jeu
+     * @param ball la balle du jeu
      */
-    private void moveRight(Balle balle) {
+    private void moveRight(Ball ball) {
         int lim = 0;
-        if(this.right.isCollide(balle)){
-            lim += balle.getWidth();
+        if(this.right.isCollide(ball)){
+            lim += ball.getWidth();
         }
         if (this.posX + this.width <= BreakOut.getScreenWidth() + lim) {
             this.setPosX(this.posX + speed);
@@ -183,12 +185,12 @@ public class Plateforme extends BallCollider {
      * préssé
      * @param balle la balle du jeu qui peu rentrer en collision avec la plateforme
      */
-    public void move(Balle balle) {
+    public void move(Ball ball) {
         if (this.keyLeft) {
-            this.moveLeft(balle);
+            this.moveLeft(ball);
         }
         if (this.keyRight) {
-            this.moveRight(balle);
+            this.moveRight(ball);
         }
 
     }
@@ -250,41 +252,41 @@ public class Plateforme extends BallCollider {
      * 
      * @param balle La balle
      */
-    public void collision(Balle balle) {
-        double b = balle.getPosX();
+    public void collision(Ball ball) {
+        double b = ball.getPosX();
 
         double partieGauche = this.posX;
         double milieu = this.posX + this.width / 3 + this.width/10;
         double partieDroite = this.posX + (2 * this.width) / 3 - this.width/10;
         //Quand la balle touche le haut de la plateforme
-        if (balle.isCollide(this.up)) {
+        if (ball.isCollide(this.up)) {
             if (b >= partieGauche && b <= milieu) {
-                balle.reboundHorizontalGauche();
+                ball.reboundHorizontalLeft();
             } else if (b > partieDroite) {
-                balle.reboundHorizontalDroite();
+                ball.reboundHorizontalRight();
             } else if (b > milieu && b <= partieDroite) {
-                balle.reboundMilieu();
+                ball.reboundMiddle();
             }return;
         }
         //Quand la balle touche la droite ou le bas de la plateforme
-        if ((balle.isCollide(this.right) || balle.isCollide(this.down))) {
+        if ((ball.isCollide(this.right) || ball.isCollide(this.down))) {
             if (keyRight) {
-                balle.setVx(speed);
+                ball.setVx(speed);
             } else {
-                if (balle.getVx() != 0) {
-                    balle.setVx(-speed / 2);
+                if (ball.getVx() != 0) {
+                    ball.setVx(-speed / 2);
                 } else {
-                    balle.reboundHorizontalGauche();
+                    ball.reboundHorizontalLeft();
                 }
             }
 
             return;
         } //Quand la balle touche la droite ou le bas de la plateforme
-        else if ((balle.isCollide(this.left) || balle.isCollide(this.down))) {
+        else if ((ball.isCollide(this.left) || ball.isCollide(this.down))) {
             if (keyLeft) {
-                balle.setVx(-Math.abs(speed));
+                ball.setVx(-Math.abs(speed));
             } else {
-                balle.setVx(-speed / 2);
+                ball.setVx(-speed / 2);
             }
             return;
         }

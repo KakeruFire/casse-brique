@@ -35,6 +35,8 @@ import javafx.scene.text.TextAlignment;
  * est au-dessus du bouton.</li>
  * <li><strong>setDisable(boolean isDisabled)</strong> : Modifie l'état du
  * bouton (activé ou désactivé).</li>
+ * <li><strong>action(double mouseX, double mouseY, Actionner action)</strong> :La méthode action permet quand on clique sur le bouton d'éxécuter une action</li>
+ * <li><strong>action(double mouseX, double mouseY)</strong> : La méthode action permet quand on clique sur le bouton d'éxécuter l'action du champ action</li>
  * </ul>
  * 
  * <p>
@@ -140,11 +142,17 @@ public class Button extends Sprite {
     public double getY() {
         return this.posY;
     }
-
+    /**
+     * Méthode qui permet d'obtenir la valeur du champ action qui est l'action du bouton
+     * @return la valeur du champ action de type Actionner
+     */
     public Actionner getAction() {
         return action;
     }
-
+    /**
+     * Méthode qui permet de modifier la valeur du champ action qui est l'action du bouton
+     * @parma action la nouvelle action
+     */
     public void setAction(Actionner action) {
         this.action = action;
     }
@@ -192,13 +200,22 @@ public class Button extends Sprite {
         return mouseX >= this.posX && mouseX <= this.posX + this.width && mouseY >= this.posY
                 && mouseY <= this.posY + this.height;
     }
-
+    /**
+     * La méthode action permet quand on clique sur le bouton d'éxécuter une action
+     * @param mouseX la position de la souris en x
+     * @param mouseY la position de la souris en y
+     * @param action l'action à éxécuté
+     */
     public void action(double mouseX, double mouseY, Actionner action) {
         if (this.isButtonClicked(mouseX, mouseY)) {
             action.action();
         }
     }
-
+    /**
+     * La méthode action permet quand on clique sur le bouton d'éxécuter l'action du champ action
+     * @param mouseX la position de la souris en x
+     * @param mouseY la position de la souris en y
+     */
     public void action(double mouseX, double mouseY) {
         if (this.isButtonClicked(mouseX, mouseY)) {
             if (this.action != null) {

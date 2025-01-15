@@ -18,8 +18,8 @@ public class ScoreMulti {
 
     private static ScoreMulti instance;
 
-    private int scoreJoueur1; // Score du joueur 1
-    private int scoreJoueur2; // Score du joueur 2
+    private int scorePlayer1; // Score du joueur 1
+    private int scorePlayer2; // Score du joueur 2
 
     private long totalGameTimeMs; // Temps total en millisecondes
     private long startTimeMs; // Temps de démarrage en millisecondes
@@ -36,8 +36,8 @@ public class ScoreMulti {
      * défaut.
      */
     private ScoreMulti() {
-        this.scoreJoueur1 = 0;
-        this.scoreJoueur2 = 0;
+        this.scorePlayer1 = 0;
+        this.scorePlayer2 = 0;
         this.totalGameTimeMs = 5 * 60 * 1000; // Par défaut : 1 minute
         this.startTimeMs = System.currentTimeMillis();
     }
@@ -66,8 +66,8 @@ public class ScoreMulti {
      * 
      * @return Le score actuel du joueur 1.
      */
-    public int getScoreJoueur1() {
-        return scoreJoueur1;
+    public int getScorePlayer1() {
+        return scorePlayer1;
     }
 
     /**
@@ -75,8 +75,8 @@ public class ScoreMulti {
      * 
      * @return Le score actuel du joueur 2.
      */
-    public int getScoreJoueur2() {
-        return scoreJoueur2;
+    public int getScorePlayer2() {
+        return scorePlayer2;
     }
 
     /**
@@ -84,8 +84,8 @@ public class ScoreMulti {
      * 
      * @param points Les points à ajouter au score du joueur 1.
      */
-    public void incrementerScoreJoueur1(int points) {
-        this.scoreJoueur1 += points;
+    public void incrementScorePlayer1(int points) {
+        this.scorePlayer1 += points;
     }
 
     /**
@@ -93,16 +93,16 @@ public class ScoreMulti {
      * 
      * @param points Les points à ajouter au score du joueur 2.
      */
-    public void incrementerScoreJoueur2(int points) {
-        this.scoreJoueur2 += points;
+    public void incrementScorePlayer2(int points) {
+        this.scorePlayer2 += points;
     }
 
     /**
      * Réinitialise les scores des deux joueurs à zéro.
      */
     public void resetScores() {
-        this.scoreJoueur1 = 0;
-        this.scoreJoueur2 = 0;
+        this.scorePlayer1 = 0;
+        this.scorePlayer2 = 0;
     }
 
     /**

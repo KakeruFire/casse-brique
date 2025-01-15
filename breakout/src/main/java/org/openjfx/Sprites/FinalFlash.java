@@ -35,11 +35,11 @@ public class FinalFlash extends AnimatedSprite {
      * Constructeur de la classe FinalFlash
      * Initialialise les attributs d'instance de la classe
      * 
-     * @param plateforme de type Plateforme qui est la plateforme sur laquelle va
+     * @param plateform de type Plateform qui est la plateforme sur laquelle va
      *                   être tiré le finalFlash
      */
-    public FinalFlash(Plateforme plateforme) {
-        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn/finalFlashCutIn",".png",33,63, new Hitbox(plateforme.posX, (plateforme.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
+    public FinalFlash(Plateform plateform) {
+        super(0, BreakOut.getScreenHeight() / 2 - ((407 * BreakOut.getScreenWidth()) / 847)/2, BreakOut.getScreenWidth() , (407 * BreakOut.getScreenWidth()) / 847, "finalFlashCutIn/finalFlashCutIn",".png",33,63, new Hitbox(plateform.posX, (plateform.posY - Brick.getBrickHeight()), (int) (Brick.getBrickWidth() * 1.25), Brick.getBrickHeight()));
         this.finish = true;
         this.start = false;
         this.kCPressed = false;
@@ -186,11 +186,11 @@ public class FinalFlash extends AnimatedSprite {
     /**
      * Méthode qui rénitialise la position de la hitbox du final flash
      * 
-     * @param plateforme de type Plateforme qui est la plateforme sur laquelle le
+     * @param plateform de type Plateforme qui est la plateforme sur laquelle le
      *                   final flash va être tiré
      */
-    private void resetHitboxPosition(Plateforme plateforme) {
-        this.hitbox.posX = plateforme.posX;
+    private void resetHitboxPosition(Plateform plateform) {
+        this.hitbox.posX = plateform.posX;
         this.hitbox.posY = (int) (this.height * 1.5);
     }
 
@@ -209,7 +209,7 @@ public class FinalFlash extends AnimatedSprite {
      *                  va être tiré.
      * @return true si c'est le cas, false sinon.
      */
-    public void cPressed(KeyEvent event, Plateforme plateforme) {
+    public void cPressed(KeyEvent event, Plateform plateforme) {
         if (event != null && event.getCode() == javafx.scene.input.KeyCode.C) {
             if (!this.kCPressed) {
                 this.activate();
@@ -264,8 +264,6 @@ public class FinalFlash extends AnimatedSprite {
     /**
      * Méthode qui permet de savoir quand le cut-in doit s'arrêter. Si c'est le moment il affiche le final flash
      * @param loop un entier étant le tour de boucle actuel
-     * @param plateforme de type Plateform qui est la plateforme sur laquelle le
-     *                  final flash va être tiré.
      */
     private void cutIn() {
         if (this.isComplete() && !cutIn) {

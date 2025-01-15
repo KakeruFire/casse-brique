@@ -3,17 +3,17 @@ package org.openjfx.Sprite;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
-import org.openjfx.Sprites.Balle;
-import org.openjfx.Sprites.Plateforme;
+import org.openjfx.Sprites.Ball;
+import org.openjfx.Sprites.Plateform;
 
 import javafx.scene.input.KeyEvent;
 
-public class TestPlateforme {
-    Plateforme plat = new Plateforme(100, 100, "");
-    Balle ball = new Balle(0);
+public class TestPlateform {
+    Plateform plat = new Plateform(100, 100, "");
+    Ball ball = new Ball(0);
 
     public void reset(){
-        plat = new Plateforme(100, 100, "");
+        plat = new Plateform(100, 100, "");
         plat.reset();
     }
     @Test
@@ -95,14 +95,14 @@ public class TestPlateforme {
         //La touche droite est préssé:
         plat.setKeyRight(true);
         plat.move(ball);
-        assertTrue(plat.getPosX() == (pos + Plateforme.getSpeed()));
+        assertTrue(plat.getPosX() == (pos + Plateform.getSpeed()));
         plat.reset();
         pos = plat.getPosX();
 
         //La touche gauche est préssé:
         plat.setKeyLeft(true);
         plat.move(ball);
-        assertTrue(plat.getPosX() == (pos - Plateforme.getSpeed()));
+        assertTrue(plat.getPosX() == (pos - Plateform.getSpeed()));
         
         plat.reset();
         pos = plat.getPosX();

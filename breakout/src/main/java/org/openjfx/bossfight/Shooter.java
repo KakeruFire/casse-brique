@@ -260,7 +260,7 @@ public class Shooter {
         trapProjectiles.clear();
         trackProjectiles.clear();
         boss.reset();
-        BreakOut.resetNbDeVies();
+        BreakOut.resetNbLife();
     }
 
     /**

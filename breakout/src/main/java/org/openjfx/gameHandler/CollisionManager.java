@@ -6,7 +6,7 @@ import org.openjfx.Multiplayer.BrickMulti;
 import org.openjfx.Score;
 import org.openjfx.Sound;
 import org.openjfx.Multiplayer.LevelsMulti;
-import org.openjfx.Sprites.Balle;
+import org.openjfx.Sprites.Ball;
 import org.openjfx.Sprites.PowerUp;
 import org.openjfx.Sprites.ProgressBar;
 import org.openjfx.bossfight.BFPhase1;
@@ -48,7 +48,7 @@ public class CollisionManager {
      *
      */
     public static void handleBrickCollisions() {
-        Balle balle = BreakOut.getBall();
+        Ball ball = BreakOut.getBall();
         FinalFlash finalFlash = BreakOut.getFinalFlash();
         Brick[][] allBrick = Brick.getAllBrick();
         long loop = BreakOut.getLoop();
@@ -91,8 +91,8 @@ public class CollisionManager {
                     if (!brick.isInvincible() && finalFlash.isCollide(brick)) {
                         ff = true;
                     }
-                    if (balle.isCollide(brick) || ff) {
-                        balle.changeTrajectory(brick);
+                    if (ball.isCollide(brick) || ff) {
+                        ball.changeTrajectory(brick);
                         if (!brick.isInvincible()) {
                             brick.dicrease();
 
@@ -105,9 +105,9 @@ public class CollisionManager {
 
                                 if (BreakOut.isMultiplayer()) {
                                     if (j < LevelsMulti.getBrickCols()) { // Brique du joueur 1
-                                        BreakOut.getScoreMulti().incrementerScoreJoueur2(10);
+                                        BreakOut.getScoreMulti().incrementScorePlayer2(10);
                                     } else { // Brique du joueur 2
-                                        BreakOut.getScoreMulti().incrementerScoreJoueur1(10);
+                                        BreakOut.getScoreMulti().incrementScorePlayer1(10);
                                     }
                                 } else { // Mode solo
                                     sc.setScore(sc.getScore() + 10);
@@ -157,11 +157,11 @@ public class CollisionManager {
     }
 
     public static void handleWallCollisions() {
-        Balle balle = BreakOut.getBall();
-        balle.checkCollisionWithWallHori();
+        Ball ball = BreakOut.getBall();
+        ball.checkCollisionWithWallHori();
 
-        if (balle.checkCollisionWithWallVerti()) {
-            balle.setVy(Math.abs(balle.getVy()));
+        if (ball.checkCollisionWithWallVerti()) {
+            ball.setVy(Math.abs(ball.getVy()));
         }
     }
 

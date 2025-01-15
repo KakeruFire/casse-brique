@@ -126,7 +126,7 @@ public class BFPhase2 {
             if (!player.isInvincible()) {
                 player.getShooted(currentTime);
                 project.kill();
-                BreakOut.perteDeVies();
+                BreakOut.lifeLose();
             }
         }
     }
@@ -239,7 +239,7 @@ public class BFPhase2 {
             handleEnemiesProj(gc);
         } else {
             if (!resetLife) {
-                BreakOut.resetNbDeVies();
+                BreakOut.resetNbLife();
                 resetLife = true;
                 fond.setImage("backgrounds/oven.jpg");
             }

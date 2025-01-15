@@ -1,6 +1,6 @@
 package org.openjfx.menu;
 
-import org.openjfx.Multiplayer.MultiJoueur;
+import org.openjfx.Multiplayer.MultiPlayer;
 import org.openjfx.Sprites.Button;
 import org.openjfx.gameHandler.BreakOut;
 
@@ -67,11 +67,11 @@ public class WorldMenu extends Menu {
             }
         }
         worldBtns[3].action(mouseX, mouseY, () -> { // Bouton CO-OP
-            MultiJoueur.reset();
+            MultiPlayer.reset();
             BreakOut.setMultiplayer(true);
             inGame();
         });
-        Menu.handleRetourClick(mouseX, mouseY);
+        Menu.handlebackClick(mouseX, mouseY);
     }
 
     /**
@@ -82,8 +82,8 @@ public class WorldMenu extends Menu {
      */
     public static void drawWorldMenu(GraphicsContext gc) {
         drawWorldBtns(gc);
-        btnRetour.setPosX((width - btnWidth) / 2 - 100);
-        btnRetour.draw(gc, "", "#402E2E");
+        btnBack.setPosX((width - btnWidth) / 2 - 100);
+        btnBack.draw(gc, "", "#402E2E");
     }
 
     /**

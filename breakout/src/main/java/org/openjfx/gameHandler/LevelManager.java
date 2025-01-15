@@ -1,11 +1,11 @@
 package org.openjfx.gameHandler;
 
-import org.openjfx.Multiplayer.MultiJoueur;
+import org.openjfx.Multiplayer.MultiPlayer;
 import org.openjfx.Sound;
-import org.openjfx.Sprites.Balle;
+import org.openjfx.Sprites.Ball;
 import org.openjfx.Sprites.Brick;
-import org.openjfx.Sprites.Plateforme;
-import org.openjfx.Sprites.StartWithBalle;
+import org.openjfx.Sprites.Plateform;
+import org.openjfx.Sprites.StartWithBall;
 import org.openjfx.bossfight.BFPhase1;
 import org.openjfx.bossfight.BFPhase2;
 import org.openjfx.menu.WorldMenu;
@@ -28,16 +28,16 @@ public class LevelManager {
      * @param lose Indique si une vie a été perdue (true) ou non (false).
      */
     public static void reloadLevel(boolean lose) {
-        Balle balle = BreakOut.getBall();
-        Plateforme plateforme = BreakOut.getPlat();
+        Ball balle = BreakOut.getBall();
+        Plateform plateforme = BreakOut.getPlat();
         if (lose) {
-            BreakOut.perteDeVies(); // Diminue le nombre de vies
-            if (BreakOut.getNbDeVies() > 0) {
+            BreakOut.lifeLose(); // Diminue le nombre de vies
+            if (BreakOut.getNbLife() > 0) {
                 SoundManager.playFailureSound(); // Joue un son d'échec
                 balle.resetPosition(plateforme); // Replace la balle à la position initiale
                 balle.updatePosition(plateforme, false); // Synchronise la position de la balle avec la plateforme
-                Balle.setIsStuck(true); // La balle reste collée à la plateforme
-                StartWithBalle.setIsMoving(false); // La balle n'est pas en mouvement
+                Ball.setIsStuck(true); // La balle reste collée à la plateforme
+                StartWithBall.setIsMoving(false); // La balle n'est pas en mouvement
                 balle.replaceBall(); // Réinitialise la position de la balle
                 plateforme.reset(); // Réinitialise la plateforme
             }
@@ -50,9 +50,9 @@ public class LevelManager {
      * et réinitialise les éléments visuels et les scores. Elle gère également 
      * les différents modes de jeu, tels que les combats de boss ou le mode multijoueur.
      */
-    public static void chargerNiveau() {
+    public static void loadLevel() {
         PauseManager.resumeGame(); // Reprend le jeu si une pause est en cours
-        Balle balle = BreakOut.getBall();
+        Ball balle = BreakOut.getBall();
 
         if (!BreakOut.isBossSpace()) {
             int indexLvl = BreakOut.getCurrentLvl(); // Obtient l'indice du niveau actuel
@@ -69,13 +69,13 @@ public class LevelManager {
                 BreakOut.setInMenu(false); // Sort du menu
             }
             balle.setSpeed(2 + (int) Math.floor(indexLvl / 4)); // Change la vitesse de la balle
-            Plateforme plateforme = BreakOut.getPlat();
-            plateforme.setWidth(Plateforme.getPWidth()); // Définit la largeur de la plateforme
+            Plateform plateforme = BreakOut.getPlat();
+            plateforme.setWidth(Plateform.getPWidth()); // Définit la largeur de la plateforme
             BreakOut.getActivePowerUps().clear(); // Réinitialise les power-ups actifs
 
             if (!BreakOut.isMultiplayer()) {
-                Balle.setIsStuck(true); // La balle reste collée à la plateforme
-                StartWithBalle.setIsMoving(false); // La balle n'est pas en mouvement
+                Ball.setIsStuck(true); // La balle reste collée à la plateforme
+                StartWithBall.setIsMoving(false); // La balle n'est pas en mouvement
                 balle.resetPosition(plateforme); // Replace la balle à sa position initiale
                 balle.updatePosition(plateforme, false); // Synchronise la position de la balle avec la plateforme
                 balle.replaceBall(); // Réinitialise la position de la balle
@@ -93,12 +93,12 @@ public class LevelManager {
             BFPhase1.reset(); // Réinitialise la phase 1 du combat de boss
             balle.setSpeed(2); // Définit une vitesse fixe pour la balle
         } else if (BreakOut.isMultiplayer()) {
-            MultiJoueur.reset(); // Réinitialise le mode multijoueur
+            MultiPlayer.reset(); // Réinitialise le mode multijoueur
             balle.setSpeed(2); // Définit une vitesse fixe pour la balle
         }
 
-        Plateforme.setSpeed(balle.getSpeed() * 2); // Ajuste la vitesse de la plateforme
-        BreakOut.resetNbDeVies(); // Réinitialise le nombre de vies
+        Plateform.setSpeed(balle.getSpeed() * 2); // Ajuste la vitesse de la plateforme
+        BreakOut.resetNbLife(); // Réinitialise le nombre de vies
         BreakOut.setLoop(0); // Réinitialise la boucle principale
     }
 }

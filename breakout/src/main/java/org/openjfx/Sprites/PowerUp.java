@@ -208,18 +208,18 @@ public class PowerUp extends Sprite {
         }
         switch (actualType) {
             case EXTRA_LIFE:
-                if (BreakOut.getNbDeVies() < 5)
-                    BreakOut.setNbDeVies(BreakOut.getNbDeVies() + 1); // Augmente le nombre de vies
+                if (BreakOut.getNbLife() < 5)
+                    BreakOut.setNbLife(BreakOut.getNbLife() + 1); // Augmente le nombre de vies
                 break;
             case DEATH_BOMB:
-                int NbDeVies = BreakOut.getNbDeVies() - 1;
-                BreakOut.setNbDeVies(NbDeVies);
+                int nbLife = BreakOut.getNbLife() - 1;
+                BreakOut.setNbLife(nbLife);
 
-                if (NbDeVies < 1) {
+                if (nbLife < 1) {
                     // Si plus de vies, fin du jeu et retour au menu Game Over
                     BreakOut.setGameStarted(false);
                     GameManager.resetGame(false);
-                    BreakOut.resetNbDeVies(); // Réinitialise les vies pour la prochaine partie
+                    BreakOut.resetNbLife(); // Réinitialise les vies pour la prochaine partie
                 }
                 break;
             default:

@@ -1,7 +1,7 @@
 package org.openjfx.IA;
 
 /**
- * La classe {@code ReseauNeuronal} représente un réseau neuronal simple composé
+ * La classe {@code NeuronalNetwork} représente un réseau neuronal simple composé
  * d'une seule couche de neurones.
  * Ce réseau est utilisé par la plateforme IA pour prendre des décisions en
  * fonction des entrées fournies,
@@ -10,18 +10,18 @@ package org.openjfx.IA;
  * 
  * @author Ibrir Mohamed
  */
-public class ReseauNeuronal {
+public class NeuronalNetwork {
 
-    private Couche couche;
+    private Layer couche;
 
     /**
-     * Initialise une nouvelle instance de {@code ReseauNeuronal} avec un nombre
+     * Initialise une nouvelle instance de {@code NeuronalNetwork} avec un nombre
      * donné de neurones dans sa couche.
      *
-     * @param nombreDeNeurones le nombre de neurones dans la couche du réseau
+     * @param numberNeurons le nombre de neurones dans la couche du réseau
      */
-    public ReseauNeuronal(int nombreDeNeurones) {
-        couche = new Couche(nombreDeNeurones);
+    public NeuronalNetwork(int numberNeurons) {
+        couche = new Layer(numberNeurons);
     }
 
     /**
@@ -29,14 +29,14 @@ public class ReseauNeuronal {
      * de la couche et en
      * sommant leurs sorties.
      *
-     * @param entrees un tableau de valeurs d'entrée pour les neurones
+     * @param entry un tableau de valeurs d'entrée pour les neurones
      * @return une valeur de décision entre -1 et 1
      */
-    public double decider(double[] entrees) {
-        double[] sorties = couche.activer(entrees);
+    public double decide(double[] entry) {
+        double[] exits = couche.activate(entry);
         double decision = 0;
-        for (double sortie : sorties) {
-            decision += sortie;
+        for (double exit : exits) {
+            decision += exit;
         }
         return Math.max(-1, Math.min(decision, 1));
     }
@@ -46,7 +46,7 @@ public class ReseauNeuronal {
      *
      * @param reward la récompense (entre -1 et 1)
      */
-    public void ajusterPoids(double reward) {
-        couche.ajusterPoids(Math.max(-1, Math.min(reward, 1)));
+    public void ajustWeight(double reward) {
+        couche.ajustWeight(Math.max(-1, Math.min(reward, 1)));
     }
 }
