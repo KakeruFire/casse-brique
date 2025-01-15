@@ -19,8 +19,8 @@ import javafx.scene.canvas.GraphicsContext;
  */
 public abstract class BallCollider extends Sprite {
 
-    protected static final int lRWidth = 3;
-    protected static final int lRHeight = 3;
+    protected int hWidth = 3;//Largeur des hitbox des côté
+    protected int hHeight = 3;//Hauteur des hitbox du haut et du bas
 
     // Hitboxs du ballCollider
     protected Hitbox up; // Celle pour le haut
@@ -127,11 +127,11 @@ public abstract class BallCollider extends Sprite {
      */
     public void initHitboxes() {
         // Hitboxs du ballCollider:
-        up = new Hitbox(this.posX, this.posY, this.width, lRHeight);
-        down = new Hitbox(this.posX, this.posY + this.height - lRHeight, this.width, lRHeight);
+        up = new Hitbox(this.posX, this.posY, this.width, hHeight);
+        down = new Hitbox(this.posX, this.posY + this.height - hHeight, this.width, hHeight);
 
-        left = new Hitbox(this.posX, this.posY + lRHeight, lRWidth, this.height - 2 * lRHeight);
-        right = new Hitbox(this.posX + (this.width - lRWidth), this.posY + lRHeight, lRWidth,
-                this.height - 2 * lRHeight);
+        left = new Hitbox(this.posX, this.posY + hHeight, hWidth, this.height - 2 * hHeight);
+        right = new Hitbox(this.posX + (this.width - hWidth), this.posY + hHeight, hWidth,
+                this.height - 2 * hHeight);
     }
 }
