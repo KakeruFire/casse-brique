@@ -57,6 +57,7 @@ public class Score {
 
     private static final String SECTION_MONDE1 = "monde1";
     private static final String SECTION_MONDE2 = "monde2";
+    private static final String BOSS_FIGHT1 = "bossfight1";
     private static final String PATH = "Score/Score.txt";
 
     /**
@@ -318,6 +319,8 @@ public class Score {
                 return SECTION_MONDE1;
             case 2:
                 return SECTION_MONDE2;
+            case 3:
+                return BOSS_FIGHT1;
             default:
                 throw new IllegalArgumentException("Monde inconnu : " + world);
         }
